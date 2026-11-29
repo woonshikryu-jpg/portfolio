@@ -50,6 +50,9 @@ table.rc{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:6px
 .tag.st{background:#EEF0F4;color:#3B4453}
 .form5{letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#3B4453}
 .form5 b{color:var(--g)}
+.form5 .nw{display:inline-block;min-width:18px;text-align:center;border:1.5px solid var(--ink);border-radius:6px;padding:0 3px;margin-right:2px}
+.form5 .old{color:#9AA3AF}
+.f5h{font-size:11px;font-weight:700;color:var(--sub);margin-left:4px}
 .pickbar{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
 .big{border:0;border-radius:14px;padding:14px 22px;font-weight:900;font-size:16px;background:var(--ink);color:#fff}
 .big:disabled{opacity:.35;cursor:not-allowed}
@@ -133,7 +136,7 @@ canvas{width:100%;display:block}
       <h2>출전표 <span id="raceNo" style="color:var(--sub);font-weight:700;font-size:15px"></span></h2>
       <div class="cbox"><div id="courseSvg"></div><div class="cinfo"><div class="hint" style="margin:0">오늘의 서킷 · 2바퀴(2,000m)</div><div id="ctype" class="ctype" style="margin:4px 0 8px"></div><div id="cstats" class="cstats"></div>
         <div class="legend" style="margin-top:8px"><span><b style="background:var(--st)"></b>직선: 기운을 써서 가속 · 앞 포로 뒤에 붙으면 슬립스트림</span><span><b style="background:var(--cv)"></b>코너: 기운 충전</span><span><b style="background:#8E9BAD"></b>길 폭: 출발선만 8마리(24m), 그 뒤로 3~4마리(8~11.5m) — 앞이 막히면 빈틈이 날 때까지 기다림</span></div></div></div>
-      <table class="rc"><thead><tr><th>포로</th><th>적성</th><th>각질</th><th>최근 5경기</th><th style="text-align:right">고른 사람</th></tr></thead><tbody id="rcBody"></tbody></table>
+      <table class="rc"><thead><tr><th>포로</th><th>적성</th><th>각질</th><th>최근 5경기 <span class="f5h">· 네모가 가장 최근, 오른쪽으로 갈수록 예전</span></th><th style="text-align:right">고른 사람</th></tr></thead><tbody id="rcBody"></tbody></table>
       <div class="pickbar"><button class="big g" id="goBtn" disabled>내 포로를 골라 주세요</button><span id="pickInfo" class="st"></span></div>
     </div>
     <div class="hud">
@@ -380,7 +383,7 @@ function newCard() {
   $('cstats').innerHTML = `<span>코너 ${course.corners}개</span><span>코너 비율 ${Math.round(course.curveRatio * 100)}%</span><span>가장 긴 직선 ${Math.round(course.longest)}m</span><span>한 바퀴 1,000m</span>`;
   $('courseSvg').innerHTML = circuitSvg(course);
   const rare = rareSet();
-  $('rcBody').innerHTML = entries.map((e, i) => `<tr class="p" data-i="${i}"><td><span class="tok" style="background:${e.color}">${i + 1}</span>${e.name}${rare.has(i) ? ' <span class="tag st" title="고른 사람이 적은 4마리">숨은 포로</span>' : ''}</td><td><span class="tag ${e.apt === '직진' ? 'S' : 'C'}">${e.apt}형</span></td><td><span class="tag st">${e.style}</span> <span class="st">${STYK[e.style]}</span></td><td class="form5">${e.recent.map(r => r <= 3 ? `<b>${r}</b>` : r).join(' ')}</td><td style="text-align:right">${crowd[i]}명</td></tr>`).join('');
+  $('rcBody').innerHTML = entries.map((e, i) => `<tr class="p" data-i="${i}"><td><span class="tok" style="background:${e.color}">${i + 1}</span>${e.name}${rare.has(i) ? ' <span class="tag st" title="고른 사람이 적은 4마리">숨은 포로</span>' : ''}</td><td><span class="tag ${e.apt === '직진' ? 'S' : 'C'}">${e.apt}형</span></td><td><span class="tag st">${e.style}</span> <span class="st">${STYK[e.style]}</span></td><td class="form5" title="왼쪽이 가장 최근 경기">${e.recent.map((r, k) => { const v = r <= 3 ? `<b>${r}</b>` : r; return k === 0 ? `<span class="nw">${v}</span>` : k >= 3 ? `<span class="old">${v}</span>` : v; }).join(' ')}</td><td style="text-align:right">${crowd[i]}명</td></tr>`).join('');
   document.querySelectorAll('#rcBody tr').forEach(tr => tr.onclick = () => pick(+tr.dataset.i));
   $('goBtn').disabled = true; $('goBtn').textContent = '내 포로를 골라 주세요'; $('pickInfo').textContent = '';
   $('pickWrap').style.display = 'grid'; $('raceWrap').style.display = 'none'; $('resWrap').style.display = 'none'; setStep(1);
