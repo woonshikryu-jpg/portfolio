@@ -176,7 +176,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   <h2>5분마다 열리는 <em>약 3분</em>짜리 한 판</h2>
   <p class="lead">광장의 포로 서킷에서 5분 간격으로 열립니다. 큐를 기다리는 동안 한 판을 보기에 알맞은 길이입니다.</p>
   <div class="flow">
-    <div class="st"><span class="tm">60초</span><b>출전표 · 내 포로 고르기</b><ul><li>오늘의 서킷(3종 중 하나) 공개</li><li>포로 8마리의 적성 · 성격 · 최근 5경기 · 고른 사람 수</li><li>한 마리를 골라 응원단에 들어감(무료)</li></ul></div>
+    <div class="st"><span class="tm">30초</span><b>출전표 · 내 포로 고르기</b><ul><li>오늘의 서킷(3종 중 하나) 공개</li><li>포로 8마리의 적성 · 성격 · 최근 5경기 · 고른 사람 수</li><li>한 마리를 골라 응원단에 들어감(무료)</li></ul></div>
     <div class="st"><span class="tm">약 85초</span><b>경주 · 응원</b><ul><li>한 바퀴 4,000m 서킷을 한 번 크게 돎 · 포로들이 알아서 달림</li><li>응원: 감정표현 키 — 응원 많은 포로가 중계에 자주 나옴</li><li>승부는 마지막 결승 직선</li></ul></div>
     <div class="st"><span class="tm">20초</span><b>결과 · 정산</b><ul><li>내 포로 순위에 따라 학회 기여 · 포인트</li><li>다크호스로 1등이면 +3점</li><li>광장 게시판 순위표에 반영</li></ul></div>
   </div>
@@ -370,7 +370,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
     <tr><th style="width:30%">상황</th><th>처리</th></tr>
     <tr><td>경주 중 큐가 잡힘</td><td>바로 떠남. 고른 포로는 남아 결과가 나오면 자동 정산, 게임이 끝난 뒤 알림.</td></tr>
     <tr><td>경주 중 접속이 끊김</td><td>위와 같음. 경주는 서버에서 계산하므로 결과에 영향 없음</td></tr>
-    <tr><td>출전표 60초 안에 안 고름</td><td>관전만. 보상 없음(참여 1점도 없음)</td></tr>
+    <tr><td>출전표 30초 안에 안 고름</td><td>관전만. 보상 없음(참여 1점도 없음)</td></tr>
     <tr><td>경주 중에 광장에 들어옴</td><td>관전만 가능, 다음 판 출전표부터 참여</td></tr>
     <tr><td>응원이 한 포로에 몰림</td><td>자동 중계의 응원 컷(일곱 장면 중 세 장면)만 그 포로를 자주 잡음. 선두 · 결승 직선 · 길막 탈출 같은 큰 장면은 응원과 상관없이 잡음</td></tr>
     <tr><td>동시 골인</td><td>0.1초 단위 기록. 같으면 공동 순위, 보상은 높은 순위 기준</td></tr>
@@ -532,7 +532,7 @@ document.getElementById('stat').innerHTML = [
   [rng2(sc.map(c => c.fastBack)) + '%', '결승 직선에서 가장 빠른 포로가 직선에 들어설 때 5~8위였던 판', '뒤에서 아끼던 포로가 마지막 직선의 주인공'],
   [rng2(sc.map(c => c.entryBack)) + '%', '결승 직선에 6~8위로 들어와 우승한 판', `꼴찌로 들어와 우승한 판도 ${rng2(sc.map(c => c.lastWin))}%`],
   [rng2(sc.map(c => c.climb)), '결승 직선에서 가장 많이 올라온 계단(판 평균)', `직선에 들어설 때 선두와 꼴찌 거리 ${rng2(sc.map(c => c.gapIn))}m`],
-  [rng2(sc.map(c => c.winTime)), '우승 기록(초)', '한 바퀴 4,000m · 출전표 60초 + 결과 20초를 더해 한 판 약 3분'],
+  [rng2(sc.map(c => c.winTime)), '우승 기록(초)', '한 바퀴 4,000m · 출전표 30초 + 결과 20초를 더해 한 판 약 2분 10초'],
   [rng2(sc.map(c => c.passes)), '경주당 추월(회)', `선두 교체 ${rng2(sc.map(c => c.leadChanges))}회`],
   [rng2(sc.map(c => c.blockSec)), '한 마리가 0.5초 넘게 막혀 있던 시간(초)', '추월은 바깥 줄로 나가서']
 ].map(([v, l, d]) => `<div class="card"><div class="v">${v}</div><div class="l">${l}</div><div class="l" style="margin-top:4px">${d}</div></div>`).join('');
