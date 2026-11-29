@@ -83,6 +83,7 @@ canvas{width:100%;display:block}
 .act:disabled{background:#AEB6C2;cursor:not-allowed}
 .act .cd{position:absolute;left:0;bottom:0;height:4px;background:rgba(255,255,255,.75)}
 .snack.ready{animation:pulse 1s infinite}
+.obBtn{margin-top:10px;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px;font-weight:800;font-size:13px;color:var(--ink)}.obBtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,119,6,.6)}50%{box-shadow:0 0 0 8px rgba(217,119,6,0)}}
 .log{font-size:13px;color:#334;max-height:120px;overflow:auto;display:flex;flex-direction:column-reverse;gap:3px}
 .log div{padding:3px 0;border-bottom:1px dashed #E6EAEF}
@@ -142,7 +143,7 @@ canvas{width:100%;display:block}
           <li><b>체력</b> — 경주 내내 닳기만 함. 앞에서 바람을 맞으며 달리면 많이, 다른 포로 뒤에 붙어 가면 적게 닳음. 결승 직전 남은 체력이 막판 스퍼트가 됨 — 뒤에 있는 포로는 힘을 아끼는 중</li>
           <li><b>적성</b> — 직진형은 직선에서 빠름, 코너형은 코너에서 빠르고 기운도 더 빨리 참</li>
           <li><b>각질</b> — 힘을 언제 쓰나: 깡총(처음부터 달아남 · 앞에서 잘 버팀) · 앞장(조금씩) · 눈치(중반부터 · 뒤에서 체력을 잘 아끼고 틈을 잘 봄) · 뒷심(끝까지 아꼈다가 결승 380m 전부터 몰아서)</li>
-          <li><b>경주 중에는 기운 · 체력이 보이지 않습니다.</b> 출전표만 보고 예상하세요. 누가 얼마나 남겼는지는 결과 화면에서 공개</li>
+          <li><b>경주 중에는 체력이 보이지 않고, 기운은 온보드 카메라에서만 보입니다</b>(F1 온보드의 배터리 잔량처럼). 출전표만 보고 예상하세요. 누가 얼마나 남겼는지는 결과 화면에서 공개</li>
           <li>직선이 긴 <b>고속 서킷</b>은 직진형 · 앞장 · 뒷심, 코너가 이어지는 <b>테크니컬 서킷</b>은 코너형 · 깡총 · 앞장이 유리. 막판 스퍼트할 직선이 짧을수록 앞에서 버틴 포로가 유리</li>
           <li><b>간식 🍪</b>은 기운(한 번, 가득) · <b>응원 📣</b>은 기세(언제든): 막혔을 땐 틈을 더 빨리 찾고, 선두면 맞바람을 덜 맞고, 뒤따를 땐 더 멀리서 슬립스트림. 뒤처질수록 크게</li>
           <li>고른 사람이 적은 4마리로 1등을 맞히면 <b>+3점</b></li>
@@ -169,7 +170,8 @@ canvas{width:100%;display:block}
           <button class="act cheer" id="cheerBtn">응원 📣<small>E 키 · 언제든, 뒤처질수록 크게</small><span class="cd" id="cheerCd"></span></button>
           <button class="act snack" id="snackBtn">간식 🍪<small>Q 키 · 한 판에 한 번</small></button>
         </div>
-        <div class="st" id="tipLine" style="margin-top:10px">간식은 내 포로가 숨차 보일 때(💦) 주세요. 힘이 남아 있을 때 주면 먹다 남겨요.</div>
+        <button class="obBtn" id="obBtn">📷 내 포로 온보드 보기</button>
+        <div class="st" id="tipLine" style="margin-top:10px">기운은 <b>온보드 카메라</b>에서만 보여요(F1의 배터리 잔량처럼). 내 포로 온보드에서 기운이 바닥일 때 간식을 주세요. 남아 있을 때 주면 먹다 남겨요.</div>
       </div>
       <div class="card"><b style="font-size:14px">실시간 순위</b><ul class="rank" id="rankList"></ul></div>
       <div class="card"><b style="font-size:14px">중계 자막</b><div class="log" id="log"></div></div>
@@ -274,8 +276,6 @@ function commentate() {
     p.blkT = p.blocked ? Math.max(0, p.blkT || 0) + P.dt : p.blkT > 1 ? -1.2 : p.blkT > 0 ? 0 : Math.min(0, (p.blkT || 0) + P.dt);   // 막혀 있던 시간 → 풀린 직후 잠깐 음수
     if (p.blocked && p.blkT > 2 && p.blkT < 2.15 && (i === mine || p.rank <= 4) && !logged['k' + i + Math.floor(race.t / 15)]) { logged['k' + i + Math.floor(race.t / 15)] = 1; caption(`${nm(p)}, 앞이 막혔습니다! 길이 좁아 옆으로 못 나갑니다`, 2.2); }
     if (p.blkT < 0 && p.boosting && (i === mine || p.rank <= 5) && !logged['o' + i + Math.floor(race.t / 10)]) { logged['o' + i + Math.floor(race.t / 10)] = 1; caption(`틈이 열렸다! ${nm(p)}, ` + (i === mine && p.cheerK > .15 ? '응원단의 기세를 업고 ' : '') + `막혀 있던 길을 빠져나옵니다!`, 2.4, '', i, 'break'); }
-    if (i === mine && p.e < 10 && !p.snacked && !logged['low']) { logged['low'] = 1; caption(`💦 내 포로 ${p.name}, 숨이 차 보입니다! 간식 타이밍`, 2.6, 'tired', i, 'tired'); }
-    if (i === mine && p.e > 30) logged['low'] = 0;
     const bk = 'b' + i + Math.floor(race.t / 12);
     if (p.rank >= 5 && p.boosting && !p.wasBoost && race.t > 8 && (i === mine || p.style === '뒷심') && !logged[bk]) { logged[bk] = 1; caption(`⚡ ${nm(p)}, 뒤에서 치고 나옵니다!`, 2.2, '', i, 'dash'); }
     if (p.sq > P.squeeze.time - P.dt * 1.5 && (i === mine || p.rank <= 5) && !logged['s' + i + Math.floor(race.t / 8)]) { logged['s' + i + Math.floor(race.t / 8)] = 1; caption(`${nm(p)}, 좁은 틈을 비집고 나갑니다!`, 2.2, '', i, 'break'); }
@@ -471,7 +471,6 @@ function tags(x, y, p) {
   if (p.i !== mine && p.i !== curTgt) return;
   cx.font = '800 12px Noto Sans KR'; cx.textAlign = 'left'; let tg = x;
   const t = (txt, col) => { const w = cx.measureText(txt).width + 10; cx.fillStyle = 'rgba(255,255,255,.88)'; cx.beginPath(); cx.roundRect(tg - 5, y - 12, w, 17, 8); cx.fill(); cx.fillStyle = col; cx.fillText(txt, tg, y + 1); tg += w + 3; };
-  if (p.i === mine && p.e < 10 && p.fin === null) t('💦', '#111');
   if (p.sq > 0 && p.fin === null) t('비집기!', '#7C3AED');
   else if (p.blocked && p.fin === null) t('길막!', '#D33A2C');
   else if (p.boosting) t('⚡가속', '#C98A00');
@@ -540,12 +539,26 @@ function draw(dtw) {
   race.poros.forEach(p => { if (p.pd !== undefined && p.fin === null) p.d = p.pd + (p.d - p.pd) * al; });
   try { drawFrame(dtw); } finally { race.poros.forEach((p, i) => p.d = real[i]); }
 }
+// 온보드 화면에만 뜨는 기운 잔량(F1 온보드의 배터리 표시처럼). 체력은 어디에도 안 보임
+function onboardGauge(W, H, p) {
+  const pct = Math.max(0, Math.min(100, p.e)), rh = Math.max(17, Math.min(22, H * .034)), w = 182, h = 12, x = 26, y = 80 + rh * 8 + 50 + 34;   // 순위판 바로 아래
+  cx.fillStyle = 'rgba(12,18,28,.8)'; cx.beginPath(); cx.roundRect(x - 14, y - 26, w + 28, h + 40, 12); cx.fill();
+  cx.fillStyle = '#fff'; cx.font = '900 12px Noto Sans KR'; cx.textAlign = 'left'; cx.fillText(`⚡ 기운 · ${p.i + 1}번 ${p.name}` + (p.i === mine ? ' ★' : ''), x, y - 8);
+  cx.textAlign = 'right'; cx.fillStyle = pct < 15 ? '#FF7A6B' : '#FFD84D'; cx.fillText(Math.round(pct) + '%', x + w, y - 8);
+  cx.fillStyle = 'rgba(255,255,255,.15)'; cx.beginPath(); cx.roundRect(x, y, w, h, 7); cx.fill();
+  const g = cx.createLinearGradient(x, 0, x + w, 0); if (pct < 15) { g.addColorStop(0, '#E36414'); g.addColorStop(1, '#FF7A6B'); } else { g.addColorStop(0, '#FFB020'); g.addColorStop(1, '#FFE066'); }
+  cx.fillStyle = g; cx.beginPath(); cx.roundRect(x, y, Math.max(h, w * pct / 100), h, 7); cx.fill();
+  for (let k = 1; k < 10; k++) { cx.fillStyle = 'rgba(12,18,28,.55)'; cx.fillRect(x + w * k / 10 - 1, y + 2, 2, h - 4); }
+  if (p.boosting) { cx.fillStyle = '#FFD84D'; cx.font = '900 11px Noto Sans KR'; cx.textAlign = 'center'; cx.fillText('DEPLOY ▶ 기운 쓰는 중', x + w / 2, y + h + 13); }
+  else if (E.segAt(course, p.d) === 'C') { cx.fillStyle = '#7FE0A8'; cx.font = '900 11px Noto Sans KR'; cx.textAlign = 'center'; cx.fillText('◀ CHARGE 코너에서 충전 중', x + w / 2, y + h + 13); }
+}
 function drawFrame(dtw) {
   lastDt = dtw;
   const [W, H] = fit(), ord = E.ranks(race), tot = race.total;
   director(ord);
   const angle = phase === 'gate' ? 'grid' : dir.angle, tgt = phase === 'gate' ? mine : tgtIdx(dir.tgt, ord); curTgt = tgt;
   render3D(W, H, tgt, ord, angle, false);
+  if (angle === 'onboard' && phase === 'run') onboardGauge(W, H, race.poros[tgt]);
   // 눈 내림
   cx.fillStyle = 'rgba(255,255,255,.85)'; snow.forEach(f => { f.y += f.v * (dtw || 0) * 3; f.x -= (dtw || 0) * .02; if (f.y > 1) { f.y = 0; f.x = Math.random(); } if (f.x < 0) f.x = 1; cx.beginPath(); cx.arc(f.x * W, f.y * H, f.r, 0, 7); cx.fill(); });
   // 컷 전환 번쩍
@@ -603,9 +616,9 @@ function setTarget(i) { dir.auto = false; dir.tgt = i; flash = 1; dir.cutAt = vt
 function setAngle(a) { if (a === 'auto') { dir.auto = true; dir.until = 0; dir.prio = 0; } else { dir.auto = false; dir.angle = a; flash = 1; dir.cutAt = vt; } syncCamUI(); }
 function syncCamUI() { document.querySelectorAll('.cam button').forEach(b => b.classList.toggle('on', dir.auto ? b.dataset.c === 'auto' : b.dataset.c === dir.angle)); document.querySelectorAll('.tgt button').forEach(b => b.classList.toggle('on', String(dir.tgt) === b.dataset.t)); }
 function hud() {
-  const p = race.poros[mine], seg = E.segAt(course, p.d), tired = p.e < 10;   // 경주 중엔 기운 · 체력 숫자를 보여 주지 않음 — 눈에 보이는 모습만
-  $('meState').textContent = phase === 'gate' ? '출발 대기 중' : `${p.rank}위 · ` + (p.fin !== null ? '골인!' : p.sq > 0 ? '틈을 비집고 나가는 중' : p.blocked ? '앞이 막혀 기다리는 중' : p.boosting ? '⚡ 치고 나가는 중' : p.drafting ? '🌬 앞 포로 뒤에 붙어 가는 중' : seg === 'C' ? '코너를 도는 중' : '달리는 중') + (tired && p.fin === null && phase !== 'gate' ? ' · 💦 숨이 차 보여요' : '') + (p.fin === null && phase !== 'gate' && p.cheerHelp ? ' · ' + CHEER_TXT[p.cheerHelp] : '');
-  $('snackBtn').classList.toggle('ready', !snackUsed && tired && p.fin === null);
+  const p = race.poros[mine], seg = E.segAt(course, p.d);   // 경주 중엔 기운 · 체력을 보여 주지 않음(기운은 온보드 화면에서만)
+  $('meState').textContent = phase === 'gate' ? '출발 대기 중' : `${p.rank}위 · ` + (p.fin !== null ? '골인!' : p.sq > 0 ? '틈을 비집고 나가는 중' : p.blocked ? '앞이 막혀 기다리는 중' : p.boosting ? '⚡ 치고 나가는 중' : p.drafting ? '🌬 앞 포로 뒤에 붙어 가는 중' : seg === 'C' ? '코너를 도는 중' : '달리는 중') + (p.fin === null && phase !== 'gate' && p.cheerHelp ? ' · ' + CHEER_TXT[p.cheerHelp] : '');
+  $('obBtn').classList.toggle('on', dir.angle === 'onboard' && curTgt === mine);
   $('cheerCd').style.width = Math.max(0, cheerCd / 3 * 100) + '%'; $('cheerBtn').disabled = p.fin !== null || phase === 'gate';
   const ord = E.ranks(race);
   $('rankList').innerHTML = ord.map((q, k) => `<li data-i="${q.i}" style="cursor:pointer" class="${q.i === mine ? 'mine' : ''}"><span class="n">${k + 1}</span><span class="tok" style="background:${entries[q.i].color}">${q.i + 1}</span>${q.name} <span class="st">${q.style}</span>${q.boosting ? ' ⚡' : ''}${q.drafting ? ' 🌬' : ''}<span class="gap">${k ? gapM(q.d - ord[0].d) : (q.fin !== null ? '골인' : '선두')}</span></li>`).join('');
@@ -617,9 +630,9 @@ function cheer() {
 function snack() {
   if (!race || snackUsed || race.done || phase !== 'run') return;
   snackUsed = true; const r = E.giveSnack(race, mine); $('snackBtn').disabled = true; $('snackBtn').classList.remove('ready'); snackRes = r.res;
-  if (r.res === 'ok') { say('🍪 간식 성공! 남김없이 먹고 힘이 넘쳐요'); $('tipLine').textContent = '숨찰 때 줘서 남김없이 먹었어요.'; caption(`🍪 ${entries[mine].name}, 간식을 싹 비웠습니다!`, 2.2); }
-  else if (r.res === 'half') { say('🍪 간식 — 반쯤 먹고 남겼어요'); $('tipLine').textContent = '아직 힘이 남아 있어 반쯤 남겼어요. 💦가 뜰 때가 가장 좋아요.'; }
-  else { say('🍪 간식 — 배가 불러 거의 남겼어요'); $('tipLine').textContent = '힘이 넘칠 때라 간식을 거의 남겼어요. 💦가 뜰 때 주세요.'; }
+  if (r.res === 'ok') { say('🍪 간식 성공! 남김없이 먹고 힘이 넘쳐요'); $('tipLine').textContent = '기운이 바닥일 때 줘서 남김없이 먹었어요.'; caption(`🍪 ${entries[mine].name}, 간식을 싹 비웠습니다!`, 2.2); }
+  else if (r.res === 'half') { say('🍪 간식 — 반쯤 먹고 남겼어요'); $('tipLine').textContent = '아직 기운이 남아 있어 반쯤 남겼어요. 온보드에서 기운이 바닥일 때가 가장 좋아요.'; }
+  else { say('🍪 간식 — 배가 불러 거의 남겼어요'); $('tipLine').textContent = '기운이 넘칠 때라 간식을 거의 남겼어요. 온보드에서 기운이 바닥일 때 주세요.'; }
 }
 function finish() {
   flags.gone = 1; cancelAnimationFrame(raf); setStep(3); phase = 'done';
@@ -639,7 +652,7 @@ function finish() {
       : `결승 380m 전 2위에서 체력 ${hp(w)}로 마지막에 앞 포로를 넘었어요.`;
     const mp = race.poros[mine], ma = at(mp);
     const meTxt = mine === w.i ? '' : ` <b>내 포로 ${mp.name}</b>는 380m 전 ${ma}위 · 체력 ${hp(mp)} → ${rank}등` + (mp.blockT > 8 ? `. 앞이 막혀 ${mp.blockT.toFixed(0)}초나 기다렸어요.` : hp(mp) < 25 ? '. 체력을 일찍 다 써서 막판에 힘이 없었어요.' : hp(mp) > 55 && rank > ma ? '. 힘을 남기고도 길이 막혀 다 못 썼어요.' : '.');
-    $('why').innerHTML = `<b>이번 판 해설</b> · ${fav} 우승은 ${w.name}(${w.apt}형 · ${w.style}) — ${story}${meTxt}` + (bonus ? ' <b>숨은 포로로 1등! +3점</b>' : '') + (snackRes === 'waste' || snackRes === 'half' ? ' 간식은 숨차 보일 때(💦) 줘야 남기지 않아요.' : '');
+    $('why').innerHTML = `<b>이번 판 해설</b> · ${fav} 우승은 ${w.name}(${w.apt}형 · ${w.style}) — ${story}${meTxt}` + (bonus ? ' <b>숨은 포로로 1등! +3점</b>' : '') + (snackRes === 'waste' || snackRes === 'half' ? ' 간식은 온보드에서 기운이 바닥일 때 줘야 남기지 않아요.' : '');
     $('recBody').innerHTML = race.finished.map((i, k) => { const q = race.poros[i], a = at(q), d = a - (k + 1), h = hp(q);
       return `<tr class="${i === mine ? 'mine' : ''}"><td><b>${k + 1}등</b></td><td><span class="tok" style="background:${entries[i].color};width:20px;height:20px;font-size:10px">${i + 1}</span> ${entries[i].name} <span class="st">${entries[i].apt}형 · ${entries[i].style}</span></td>`
         + `<td>${a}위 ${d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="dn">▼${-d}</span>` : ''}</td><td><span class="hpb"><i style="width:${h}%"></i></span>${h}</td>`
@@ -647,6 +660,7 @@ function finish() {
   })();
 }
 $('rankList').onclick = e => { const li = e.target.closest('li'); if (li) setTarget(+li.dataset.i); };
+$('obBtn').onclick = () => { if (!race || phase === 'done') return; dir.auto = false; dir.angle = 'onboard'; dir.tgt = 'mine'; flash = 1; dir.cutAt = vt; syncCamUI(); };
 $('goBtn').onclick = start; $('againBtn').onclick = newCard; $('cheerBtn').onclick = cheer; $('snackBtn').onclick = snack;
 addEventListener('keydown', e => { if (e.key === 'e' || e.key === 'E' || e.key === 'ㄷ') cheer(); if (e.key === 'q' || e.key === 'Q' || e.key === 'ㅂ') snack(); });
 document.querySelectorAll('.speed button[data-s]').forEach(b => b.onclick = () => { speed = +b.dataset.s; document.querySelectorAll('.speed button[data-s]').forEach(x => x.classList.toggle('on', x === b)); });
