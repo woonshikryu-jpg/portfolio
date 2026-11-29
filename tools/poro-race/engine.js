@@ -3,7 +3,7 @@
 (function (root) {
   const P = {
     L: 2000, laps: 2, seg: 8, v0: 48, dt: 0.1,   // 한 바퀴 2,000m · 2바퀴 · 기본 속도 초속 48m(맵을 2배로 키우고 속도도 2배 — 속도감)
-    apt: { up: 0.07, down: 0.03, home: 0.2 },  // 적성 = 어디서 속도를 더 내나: 직진형은 직선에서 +7% · 코너에서 −3%, 코너형은 반대
+    apt: { up: 0.07, down: 0.03, home: 0.2, side: 1.6 },  // 적성 = 어디서 속도를 더 내나: 직진형은 직선에서 +7% · 코너에서 −3%, 코너형은 반대
     vent: { charge: 12, min: 0.6, k: 1.2, max: 3, burst: 0.1, pass: 0.8 },   // 길막 보상: 막혀 있는 동안 기운이 초당 12씩 참 · 풀리면 막혀 있던 시간 ×1.2초(최대 3초) 동안 +10% 「치고 나가기」, 0.8초는 앞 포로 옆을 밀고 지나감
     energy: { cap: 100, start: 100, boost: 0.08, burst: 0.14, use: 22, charge: 9, cornerCharge: 1.6 },   // 기운: 쓰는 동안 +8%에 남은 기운만큼 최대 +14% 더 · 초당 22 소모 · 코너에서 초당 9 충전(코너형 ×1.6)
     slip: { gap: 20, bonus: 0.1, wind: 0.04 }, // 슬립스트림: 직선에서 같은 줄 앞 포로 12m 안쪽이면 +10% · 맨 앞은 맞바람 −4%
@@ -11,18 +11,18 @@
     track: { start: 24, narrow: 10, taper: [30, 160] },       // 길 폭: 출발선만 8마리가 나란히(24), 그 뒤로 서킷마다 3~4마리 폭으로 좁아짐
     body: { len: 3.4, wid: 2.4, side: 7 },                  // 포로 크기 · 옆으로 비키는 속도(초당)
     cheer: { hp: 0, cap: 1.6, front: 0.3, wind: 0, draft: 0, squeeze: 0, side: 0 },   // 응원은 경주 결과에 영향 없음(중계 카메라 출연 비중만 바꿈) — 값은 0
-    hp: { mixRank: 0.4, lap2up: 0, sprint: 0.45, boost: 0, start: 100, lap2: 0.08, lap2At: 0.5, burn: 1.0, far: 40, minPace: 0.05, curve: 1, low: 40, fade: 0.06, kick: 260, kickUse: 6,
-      style: { '선두': { pace: 0.65, front: 1, kick: 260, k: 0.8 }, '추격': { pace: 0.8, front: 1, kick: 260, k: 0.9 }, '중위': { pace: 0.45, front: 1, kick: 300, k: 1.2, sq: 1.2 }, '후미': { pace: 0.2, front: 1, kick: 380, k: 0.8 } } },
-    // 체력(100점, 회복 없음): 1초에 1.0 × 페이스 — 페이스 = 성격(선두 0.65 · 추격 0.8 · 중위 0.45 · 후미 0.2) 60% + 지금 순위(1위 1 → 8위 0.05) 40%
-    //   후반(경주 절반부터) 40점 아래면 최대 −8% 처짐 · 0이면 기운도 못 씀
-    //   결승 직선 = 막판 스퍼트: 속도 ×(1 + 0.45 × 성격 세기(선두 0.8 · 추격 0.9 · 중위 1.2 · 후미 0.8) × 그날 막판 컨디션(0.3~1.7) × 체력/100), 결승선에서 체력 0
+    hp: { wWind: 0.6, windIn: 0.3, windOut: 0.7, shelter: 14, shelterW: 3.5, fatHp: 45, sprint: 0.45, boost: 0.5, start: 100, lap2: 0.1, lap2At: 0.55, burn: 1.3, far: 40, minPace: 0.05, curve: 1, low: 40, fade: 0.06, kick: 260, kickUse: 6,
+      style: { '선두': { pace: 0.55, kick: 260, k: 1.15 }, '추격': { pace: 0.8, kick: 260, k: 0.85 }, '중위': { pace: 0.5, kick: 300, k: 1.2, sq: 1.2 }, '후미': { pace: 0.45, kick: 380, k: 0.85 } } },
+    // 체력(100점, 회복 없음): 1초에 1.3 × (바람 60% + 성격 페이스 40%) — 바람: 맨 앞 1 · 옆이 트인 자리 0.7 · 다른 포로 뒤에 붙음 0.3, 기운을 쓰면 바람만큼 더 닳음
+    //   성격 페이스: 선두 0.55 · 추격 0.8 · 중위 0.6 · 후미 0.45 · 후반(경주 55%부터) 체력 45점 아래면 최대 −10% 지침 · 0이면 기운도 못 씀
+    //   결승 직선 = 막판 스퍼트: 속도 ×(1 + 0.45 × 성격 세기 × 그날 막판 컨디션(0.3~1.7) × 체력/100), 결승선에서 체력 · 기운 0
     squeeze: { narrow: 0, kick: 2, nunchi: 0.6, base: 0.2, grow: 0.6, good: 1.6, bad: 0.6, cheer: 0, cost: 15, time: 1.1, slow: 0.04 },
     // 비집기: 막혀 있으면 초당 (0.2 + 막힌 시간×0.6) 확률로 앞 포로 옆을 비집고 나감 · 지금 구간이 적성(직선=직진형, 코너=코너형)이면 ×1.6, 아니면 ×0.6
     //         응원 기세 ×(1+0.6×기세) · 남은 기운이 많을수록 · 스퍼트 중 ×2 · 중위는 ×1.8(틈을 잘 봄), 대가도 ×0.6 · 대가는 기운 28(속도는 1.1초 동안 −4%만)
     snack: 30,                                             // (기획에서 뺀 기능 — 함수만 남겨 둠)
-    target: { '선두': 0, '추격': 12, '중위': 26, '후미': 40 }, luck: 0.7, pack: { k: 0.08, range: 20 }, final: 260, dash: { until: 0.08, k: 0.06 }, lane: { k: 1.6 },   // 결승 260m 전부터는 누구나 기운 · 체력을 결승선에서 0이 되게 다 쏟음 · 선두는 출발 8% 동안 +6% 대시 · 성격마다 좋아하는 자리로 옆 이동
-    form: 0.07, swing: 0.04, noise: 0.015,   // 그날 컨디션: 판마다 ±7%, 후반에 ±4% 한 번 더 — 출전표대로만 흘러가지 않게
-    backAt: 0.8, back: { follow: 80, keep: 30 }, nunchiE: 50
+    target: { '선두': 0, '추격': 5, '중위': 8, '후미': 16 }, luck: 0.7, pack: { k: 0.1, range: 6 }, final: 260, dash: { until: 0.08, k: 0.06 }, lane: { k: 1.6 },   // 결승 260m 전부터는 누구나 기운 · 체력을 결승선에서 0이 되게 다 쏟음 · 선두는 출발 8% 동안 +6% 대시 · 성격마다 좋아하는 자리로 옆 이동
+    form: 0.02, swing: 0.02, noise: 0.015,   // 같은 포로 종족이라 타고난 차이는 작게(판마다 ±2%, 후반 ±2%) — 승부는 바람 · 체력 · 결승 직선의 막판 컨디션
+    backAt: 0.8, back: { follow: 22, keep: 30 }, nunchiE: 50
   };
   // 성격 = 기운을 언제 쓰는가(경주 진행도 prog, 남은 기운 e)
   const STRAT = {
@@ -108,12 +108,13 @@
       if (zone && p.kickFrom === null) { p.kickFrom = p.rank; p.hpAtKick = p.hp; p.luck = 1 - P.luck + R() * 2 * P.luck; }   // 결승 직선 컨디션: 그날 막판에 힘이 얼마나 붙는지는 아무도 모름   // 스퍼트 구간에 들어설 때의 순위 · 체력
       if (p.kicking) {
         m *= 1 + H.sprint * HS.k * p.luck * p.hp / H.start; p.hp = Math.max(0, p.hp - p.hp / tLeft * dt); }   // 스퍼트 구간: 남은 체력을 결승선에서 딱 0이 되게 나눠 씀
-      else { const pace = (1 - H.mixRank) * HS.pace + H.mixRank * Math.max(H.minPace, 1 - (p.rank - 1) / (race.poros.length - 1) * (1 - H.minPace));   // 성격마다 페이스를 만드는 정도(선두 > 추격 > 중위 > 후미) + 지금 순위   // 앞 순위일수록 페이스를 만드느라 힘을 씀, 뒤 순위는 무리에 끌려가며 아낌   // 선두와 가까울수록 힘을 쓰며 달리는 중, 멀리 뒤처질수록 힘을 아끼는 중
-        const drain = H.burn * Math.pow(pace, H.curve) * (pace > .5 ? HS.front : (HS.save || 1));
-        p.hp = Math.max(0, p.hp - (drain + (p.boosting ? H.boost * (HS.bc ?? 1) : 0)) * (1 - P.cheer.hp * ck) * dt); }   // 응원 기세를 받으면 힘이 덜 듦
+      else { let shel = false; for (const q of live) { const g = q.d - p.d; if (q !== p && g > 0 && g < H.shelter && Math.abs(q.y - p.y) < H.shelterW) { shel = true; break; } }
+        const wind = p.rank === 1 ? 1 : shel ? H.windIn : H.windOut;   // 바람: 맨 앞 1 · 옆이 트인 자리 0.7 · 다른 포로 뒤에 붙음 0.3
+        p.wind = wind; const drain = H.burn * (H.wWind * wind + (1 - H.wWind) * HS.pace);
+        p.hp = Math.max(0, p.hp - (drain + (p.boosting ? H.boost * wind : 0)) * dt); }   // 기운을 써도 바람을 덜 맞는 뒤쪽은 체력이 덜 닳음
       const hpF = zone ? p.hpAtKick : p.hp; if (hpF < H.low) m *= 1 - H.fade * (1 - hpF / H.low);
       if (!zone && prog > .06) { const gp = Math.max(0, live[0].d - p.d), d = (gp - P.target[p.style]) / P.pack.range; m *= 1 + P.pack.k * Math.max(-1, Math.min(1, d)); }   // 결승 직선 전까지: 성격마다 좋아하는 자리(선두와 거리)를 지키며 무리를 이룸 — 선두 맨 앞 · 추격 바로 뒤 · 중위 무리 가운데 · 후미 맨 뒤에서 힘을 아낌   // 무리: 결승 직선 전까지는 뒤처진 포로가 무리에 끌려가 크게 벌어지지 않음 — 승부는 결승 직선에서
-      if (prog > H.lap2At && !zone) m *= 1 + H.lap2 * Math.min(0, p.hp - 50) / 50 + H.lap2up * Math.max(0, p.hp - 50) / 50;   // 후반: 힘을 다 쓴 포로는 처지고, 아낀 포로는 조금만 빨라짐(진짜 힘은 결승 직선에서)   // 2바퀴째: 힘을 아껴 둔 포로는 빨라지고, 다 쓴 포로는 느려짐 — 뒤처진 무리가 따라붙음   // 체력이 바닥나면 느려짐 · 스퍼트 구간에선 들어설 때 체력으로 정함(스퍼트에 다 쏟아도 더 느려지지 않음, 지쳐서 들어온 포로는 계속 처짐)
+      if (prog > H.lap2At && !zone) m *= 1 - H.lap2 * Math.max(0, H.fatHp - p.hp) / H.fatHp;   // 후반: 앞에서 바람을 맞느라 체력이 빠진 포로부터 지침   // 후반: 힘을 다 쓴 포로는 처지고, 아낀 포로는 조금만 빨라짐(진짜 힘은 결승 직선에서)   // 2바퀴째: 힘을 아껴 둔 포로는 빨라지고, 다 쓴 포로는 느려짐 — 뒤처진 무리가 따라붙음   // 체력이 바닥나면 느려짐 · 스퍼트 구간에선 들어설 때 체력으로 정함(스퍼트에 다 쏟아도 더 느려지지 않음, 지쳐서 들어온 포로는 계속 처짐)
       if (p.drafting) { m *= 1 + P.slip.bonus; if (ck > .05 && f.d - p.d > P.slip.gap) p.cheerHelp = '슬립'; }
       p.headwind = seg === 'S' && p.rank === 1;          // 맨 앞은 바람을 정면으로 맞음
       if (p.headwind) { m *= 1 - P.slip.wind * (1 - P.cheer.wind * ck); if (ck > .05) p.cheerHelp = '바람'; }
@@ -143,10 +144,11 @@
       if (!fr && p.sq <= 0 && p.burst <= 0) {   // 성격마다 좋아하는 자리: 선두 가운데(가장 빠른 길) · 추격 선두 바로 뒤 · 중위 틈을 찾아 좌우로 · 후미 바깥쪽(막판엔 바깥에서 몰아침)
         const ld = live[0]; let pref = 0;
         if (p.style === '추격') pref = ld !== p && ld.d - p.d < 25 ? ld.y : 0;
-        else if (p.style === '중위') { p.weaveT = (p.weaveT ?? 0) - dt; if (p.weaveT <= 0) { p.weave = (R() * 2 - 1) * hw * .85; p.weaveT = 1 + R() * 1.2; } pref = p.weave; }
+        else if (p.style === '중위') { p.weaveT = (p.weaveT ?? 0) - dt; if (p.weaveT <= 0) { p.weave = (R() * 2 - 1) * hw * .35; p.weaveT = 1 + R() * 1.2; } pref = p.weave; }
         else if (p.style === '후미') pref = hw * (prog < P.backAt ? .7 : .95);
         p.ty += (pref - p.ty) * Math.min(1, P.lane.k * dt); }
-      p.ty = Math.max(-hw, Math.min(hw, p.ty)); const dy = p.ty - p.y; const sv = B.side * (1 + P.cheer.side * ck); p.y += Math.max(-sv * dt, Math.min(sv * dt, dy)); p.y = Math.max(-hw, Math.min(hw, p.y));
+      p.ty = Math.max(-hw, Math.min(hw, p.ty)); const dy = p.ty - p.y; const sv = B.side * (1 + P.cheer.side * ck) * ((p.apt === '직진') === (seg === 'S') ? P.apt.side : 1);   // 적성 구간에선 옆으로도 빨리 비켜 추월이 쉬움
+      p.y += Math.max(-sv * dt, Math.min(sv * dt, dy)); p.y = Math.max(-hw, Math.min(hw, p.y));
       p.v = race.t === 0 ? tv * .5 : p.v + (tv - p.v) * P.accel; if (p.blocked) p.v = Math.min(p.v, tv);
     }
     for (const p of race.poros) {

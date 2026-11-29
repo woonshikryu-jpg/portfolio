@@ -247,7 +247,7 @@ canvas{width:100%;display:block}
     </div>
     <div class="why" id="why"></div>
     <div class="rec-cap"><b style="color:var(--ink)">경주 뒤 공개 · 포로들의 힘 운영</b> — 경주 중에는 보이지 않던 기록입니다. 모든 포로는 결승선에서 기운 · 체력을 0까지 다 쓰고 들어왔어요. 다음 판 성격을 읽는 힌트로 쓰세요.</div>
-    <table class="rec"><thead><tr><th>등수</th><th>포로</th><th>결승 380m 전 순위</th><th>막판에 쏟은 체력<small style="display:block;font-weight:700">380m 전 남아 있던 것</small></th><th class="n">경주 동안 쓴 기운<small style="display:block;font-weight:700">합계</small></th><th class="n">막혀 있던 시간</th><th class="n">비집기 · 탈출</th></tr></thead><tbody id="recBody"></tbody></table>
+    <table class="rec"><thead><tr><th>등수</th><th>포로</th><th>결승 직선에 들어설 때</th><th>결승 직선에 쏟은 체력<small style="display:block;font-weight:700">직선에 들어설 때 남아 있던 것</small></th><th class="n">경주 동안 쓴 기운<small style="display:block;font-weight:700">합계</small></th><th class="n">막혀 있던 시간</th><th class="n">비집기 · 탈출</th></tr></thead><tbody id="recBody"></tbody></table>
     <div class="pickbar"><button class="big" id="againBtn">다음 경주 (새 출전표)</button><span class="st">보상 규칙: 1등 5점 · 2~3등 2점 · 4~8등 1점 · 고른 사람이 적은 4마리로 1등이면 +3점 · 하루 20점까지</span></div>
   </div>
 </div>
@@ -361,7 +361,7 @@ function commentate() {
     if (p.style === '후미' && !logged['bk' + i] && p.d / race.total > P.backAt && p.rank >= 3 && p.fin === null) { logged['bk' + i] = 1; caption(`🔥 후미 ${nm(p)}, 바깥으로 빠져 몰아치기 시작!`, 2.4, '', i, 'dash'); }
     if (p.style === '중위' && !logged['nc'] && race.t > 15 && p.sq > 0) { logged['nc'] = 1; caption(`👀 중위 ${nm(p)}, 좌우로 틈을 살피다 파고듭니다!`, 2.2, '', i, 'break'); }
     if (p.style === '추격' && !logged['fw'] && race.t > 12 && p.rank === 2 && p.drafting) { logged['fw'] = 1; caption(`🛡️ 추격 ${nm(p)}, 선두 바로 뒤에 딱 붙어 바람을 피합니다`, 2.2, '', i, 'dash'); }
-    if (p.at380 === undefined && race.total - p.d < 380) { p.at380 = p.rank; p.hp380 = p.hp; }
+    if (p.at380 === undefined && race.total - p.d < course.home) { p.at380 = p.rank; p.hp380 = p.hp; }   // 결승 직선에 들어설 때의 순위 · 체력
     p.blkT = p.blocked ? Math.max(0, p.blkT || 0) + P.dt : p.blkT > 1 ? -1.2 : p.blkT > 0 ? 0 : Math.min(0, (p.blkT || 0) + P.dt);   // 막혀 있던 시간 → 풀린 직후 잠깐 음수
     if (p.blocked && p.blkT > 2 && p.blkT < 2.15 && (i === mine || p.rank <= 4) && !logged['k' + i + Math.floor(race.t / 15)]) { logged['k' + i + Math.floor(race.t / 15)] = 1; caption(`${nm(p)}, 앞이 막혔습니다! 길이 좁아 옆으로 못 나갑니다`, 2.2); }
     if (p.blkT < 0 && p.boosting && (i === mine || p.rank <= 5) && !logged['o' + i + Math.floor(race.t / 10)]) { logged['o' + i + Math.floor(race.t / 10)] = 1; caption(`틈이 열렸다! ${nm(p)}, ` + (i === mine && p.cheerK > .15 ? '응원단의 기세를 업고 ' : '') + `막혀 있던 길을 빠져나옵니다!`, 2.4, '', i, 'break'); }
@@ -757,11 +757,11 @@ function finish() {
     const byV = entries.map((e, i) => i).sort((a, b) => vol[b] - vol[a]); $('rwC').textContent = `응원 ${myCheers}번 · 중계 출연 ${Math.round(screenT[mine])}초`;
     const w = race.poros[race.finished[0]], fav = course.key === 'fast' ? '긴 직선이 많아 체력을 아껴 둔 후미와 앞에서 버티는 추격, 직진형이 유리한 서킷이었어요.' : course.key === 'tech' ? '코너가 이어져 막판 스퍼트할 직선이 짧으니, 앞에서 버틴 선두, 틈을 본 중위와 코너형이 유리했어요.' : '직선과 코너가 고루 있어 기운을 쓰는 타이밍과 체력 안배가 승부를 갈랐어요.';
     const at = q => q.at380 ?? q.rank, hp = q => Math.round(q.hp380 ?? q.hp), wa = at(w);
-    const story = wa >= 3 ? `결승 380m 전만 해도 ${wa}위였지만, 뒤에서 힘을 아껴 체력을 ${hp(w)} 남겨 둔 덕에 막판 스퍼트로 ${wa - 1}계단을 뛰어올랐어요.`
-      : wa === 1 ? `결승 380m 전부터 선두를 지켰어요. 앞에서 달리느라 체력은 ${hp(w)}만 남았지만 끝까지 버텼어요.`
-      : `결승 380m 전 2위에서 체력 ${hp(w)}로 마지막에 앞 포로를 넘었어요.`;
+    const story = wa >= 3 ? `결승 직선에 들어설 때만 해도 ${wa}위였지만, 뒤에서 바람을 피하며 체력을 ${hp(w)} 남겨 둔 덕에 직선에서 ${wa - 1}계단을 뛰어올랐어요.`
+      : wa === 1 ? `결승 직선에 1위로 들어와 끝까지 지켰어요. 앞에서 바람을 맞느라 체력은 ${hp(w)}만 남았지만 버텼어요.`
+      : `결승 직선에 2위로 들어와 체력 ${hp(w)}로 마지막에 앞 포로를 넘었어요.`;
     const mp = race.poros[mine], ma = at(mp);
-    const meTxt = mine === w.i ? '' : ` <b>내 포로 ${mp.name}</b>는 380m 전 ${ma}위 · 체력 ${hp(mp)} → ${rank}등` + (mp.blockT > 8 ? `. 앞이 막혀 ${mp.blockT.toFixed(0)}초나 기다렸어요.` : hp(mp) < 25 ? '. 체력을 일찍 다 써서 막판에 힘이 없었어요.' : hp(mp) > 55 && rank > ma ? '. 힘을 남기고도 길이 막혀 다 못 썼어요.' : '.');
+    const meTxt = mine === w.i ? '' : ` <b>내 포로 ${mp.name}</b>는 결승 직선에 ${ma}위로 들어와 → ${rank}등` + (mp.blockT > 8 ? `. 앞이 막혀 ${mp.blockT.toFixed(0)}초나 기다렸어요.` : hp(mp) < 25 ? '. 체력을 일찍 다 써서 막판에 힘이 없었어요.' : hp(mp) > 55 && rank > ma ? '. 힘을 남기고도 길이 막혀 다 못 썼어요.' : '.');
     $('why').innerHTML = `<b>이번 판 해설</b> · ${fav} 우승은 ${w.name}(${w.apt}형 · ${w.style}) — ${story}${meTxt}` + (bonus ? ' <b>🐎 다크호스로 1등! +3점</b>' : '');
     $('recBody').innerHTML = race.finished.map((i, k) => { const q = race.poros[i], a = at(q), d = a - (k + 1), h = hp(q);
       return `<tr class="${i === mine ? 'mine' : ''}"><td><b>${k + 1}등</b></td><td><span class="tok" style="background:${entries[i].color};width:20px;height:20px;font-size:10px">${i + 1}</span> ${entries[i].name} <span class="st">${entries[i].apt}형 · ${entries[i].style}</span></td>`
