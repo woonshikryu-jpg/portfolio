@@ -39,7 +39,8 @@ h2{margin:0 0 4px;font:800 21px/1.3 'Noto Sans KR'}
 .ctype{display:inline-block;font-weight:900;padding:4px 10px;border-radius:8px;background:#FFF4CC;margin-left:6px}
 /* 출전표 */
 table.rc{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:6px}
-.rc th{font-size:12px;color:var(--sub);text-align:left;font-weight:700;padding:0 10px}
+.rc th{font-size:12px;color:var(--sub);text-align:left;font-weight:700;padding:0 8px;white-space:nowrap}
+.rc td{white-space:nowrap}
 .rc td{background:#F7F9FB;padding:10px;border-top:1.5px solid transparent;border-bottom:1.5px solid transparent;font-weight:700}
 .rc td:first-child{border-left:1.5px solid transparent;border-radius:12px 0 0 12px}.rc td:last-child{border-right:1.5px solid transparent;border-radius:0 12px 12px 0}
 .rc tr.p{cursor:pointer}.rc tr.p:hover td{background:#EEF6F1}
@@ -48,6 +49,9 @@ table.rc{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:6px
 .tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
 .tag.S{background:#FFE9D1;color:#B35F0D}.tag.C{background:#DDF3E8;color:#16794A}
 .tag.st{background:#EEF0F4;color:#3B4453}
+.tag.dh{background:#2B1E10;color:#FFD27A;box-shadow:inset 0 0 0 1px #8A5A12}
+.fit{display:inline-flex;gap:1px;font-size:15px;letter-spacing:-1px}.fit i{font-style:normal;color:#E3E7ED}.fit i.on{color:#F5A400}
+.fitw{font-size:11px;color:var(--sub);font-weight:700;display:block;margin-top:1px}
 .f5{display:inline-flex;gap:5px;align-items:center;background:#FFF6E2;border:1px solid #F1E2BF;border-radius:11px;padding:4px 6px}
 .f5 i{font-style:normal;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font:900 13px/1 'Noto Sans KR';background:#fff;color:#6B7584;box-shadow:inset 0 0 0 1px #E6DCC6;font-variant-numeric:tabular-nums}
 .f5 i.r1{background:#F5C518;color:#4A3500;box-shadow:inset 0 0 0 1px #C99A00}.f5 i.r2{background:#C9D1DB;color:#2B3440;box-shadow:inset 0 0 0 1px #8F9BAB}.f5 i.r3{background:#E0A06B;color:#4A2A10;box-shadow:inset 0 0 0 1px #B8743C}
@@ -175,10 +179,10 @@ canvas{width:100%;display:block}
         <div class="g2c"><div><span class="tag S">직진형</span><br><b style="color:#B35F0D;font-size:16px">직선 +7%</b>코너에선 −3%</div><div><span class="tag C">코너형</span><br><b style="color:#16794A;font-size:16px">코너 +7%</b>직선에선 −3% · 기운도 빨리 참</div></div></div>
       <div class="gs" style="--c:#6C5CE7"><div class="t"><span class="no">3</span>성격 — 어떤 스타일로 달리길 좋아하나</div>
         <div class="gsty">
-          <div><span><b>깡총</b><small>도주</small></span><span>처음부터 달아나고, 앞에서 잘 버팀</span><span><span class="tl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></span></div>
-          <div><span><b>앞장</b><small>선행</small></span><span>선두 뒤에서 조금씩, 막판에도 힘이 남음</span><span><span class="tl"><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i></span></span></div>
-          <div><span><b>눈치</b><small>선입</small></span><span>무리 속에서 아끼다 틈을 비집음</span><span><span class="tl"><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span></div>
-          <div><span><b>뒷심</b><small>추입</small></span><span>선두 그룹 꼬리에 붙어 가다 결승 직전에 넘음</span><span><span class="tl"><i></i><i class="on"></i><i></i><i class="on2"></i><i class="on2"></i></span></span></div>
+          <div><span><b>깡총</b><small>도주</small></span><span>🐇 가운데 길로 출발 대시, 앞에서 잘 버팀</span><span><span class="tl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></span></div>
+          <div><span><b>앞장</b><small>선행</small></span><span>🛡️ 선두 바로 뒤에 붙어 바람을 피함</span><span><span class="tl"><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i></span></span></div>
+          <div><span><b>눈치</b><small>선입</small></span><span>👀 좌우로 틈을 살피며 비집고 나감</span><span><span class="tl"><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span></div>
+          <div><span><b>뒷심</b><small>추입</small></span><span>🔥 바깥쪽에서 꼬리를 따라가다 막판에 몰아침</span><span><span class="tl"><i></i><i class="on"></i><i></i><i class="on2"></i><i class="on2"></i></span></span></div>
         </div><div class="tlh" style="margin-left:auto;width:92px;margin-right:8px"><span>출발</span><span>결승</span></div></div>
       <div class="gs" style="--c:#E5484D"><div class="t"><span class="no">4</span>힘 두 가지</div>
         <div class="g2c"><div><b>⚡ 기운</b>직선에서 쓰면 빨라지고 코너에서 다시 참</div><div><b>❤️ 체력</b>선두 가까이 달릴수록 닳고 다시 차지 않음. 다 쓰면 기운도 못 씀</div></div></div>
@@ -188,12 +192,12 @@ canvas{width:100%;display:block}
         <div class="g2c"><div><b>🍪 간식</b>한 판에 한 번, 기운 가득. 온보드에서 바닥일 때</div><div><b>📣 응원</b>언제든. 막히면 틈을, 선두면 바람을 버티고 힘도 덜 듦. 뒤처질수록 크게</div></div></div>
       <div class="gs" style="--c:#7C3AED"><div class="t"><span class="no">7</span>길막은 손해가 아니다</div><p>막혀 있는 동안 <b>기운이 차고</b>, 풀려나면 막혀 있던 만큼 <b>속도 +10%</b>로 치고 나가 확실히 추월해요.</p></div>
       <div class="gwarn"><b>👀 경주 중엔 힘이 안 보여요</b>체력은 끝까지 비공개, 기운은 온보드 카메라에서만. 누가 얼마나 남겼는지는 결과 화면에서 공개</div>
-      <div class="gbonus"><b>+3</b>고른 사람이 적은 「숨은 포로」 4마리로 1등을 맞히면 추가 점수</div>
+      <div class="gbonus"><b>+3</b>고른 사람이 적은 4마리는 「🐎 다크호스」 — 다크호스로 1등을 맞히면 추가 점수</div>
     </div>
     <div class="card">
       <h2>출전표 <span id="raceNo" style="color:var(--sub);font-weight:700;font-size:15px"></span></h2>
       <div class="cbox"><div id="courseSvg"></div><div class="cinfo"><div class="hint" style="margin:0">오늘의 서킷 · 2바퀴(2,000m)</div><div id="ctype" class="ctype" style="margin:4px 0 8px"></div><div id="cstats" class="cnums"></div><div id="czones" class="czones"></div><div id="cfav" class="cfav"></div></div></div>
-      <table class="rc"><thead><tr><th>포로</th><th>적성<small style="display:block;font-weight:700">어디서 빠른가</small></th><th>성격<small style="display:block;font-weight:700">달리는 스타일</small></th><th>최근 5경기<div class="f5 hd" style="margin-top:4px"><i class="nw">최근</i><i>←</i><i></i><i>→</i><i>예전</i></div></th><th style="text-align:right">고른 사람</th></tr></thead><tbody id="rcBody"></tbody></table>
+      <table class="rc"><thead><tr><th>포로</th><th>적성<small style="display:block;font-weight:700">어디서 빠른가</small></th><th>성격<small style="display:block;font-weight:700">달리는 스타일</small></th><th>오늘 서킷 궁합<small style="display:block;font-weight:700">적성 · 성격이 맞는가</small></th><th>최근 5경기<div class="f5 hd" style="margin-top:4px"><i class="nw">최근</i><i>←</i><i></i><i>→</i><i>예전</i></div></th><th style="text-align:right">고른 사람</th></tr></thead><tbody id="rcBody"></tbody></table>
       <div class="pickbar"><button class="big g" id="goBtn" disabled>내 포로를 골라 주세요</button><span id="pickInfo" class="st"></span></div>
     </div>
   </div>
@@ -233,8 +237,8 @@ canvas{width:100%;display:block}
       <div><b id="rwC"></b><span>이번 판 내가 한 일</span></div>
     </div>
     <div class="why" id="why"></div>
-    <div class="rec-cap"><b style="color:var(--ink)">경주 뒤 공개 · 포로들의 힘 운영</b> — 경주 중에는 보이지 않던 기록입니다. 다음 판 성격을 읽는 힌트로 쓰세요.</div>
-    <table class="rec"><thead><tr><th>등수</th><th>포로</th><th>결승 380m 전 순위</th><th>그때 남은 체력</th><th class="n">쓴 기운</th><th class="n">막혀 있던 시간</th><th class="n">비집기 · 탈출</th></tr></thead><tbody id="recBody"></tbody></table>
+    <div class="rec-cap"><b style="color:var(--ink)">경주 뒤 공개 · 포로들의 힘 운영</b> — 경주 중에는 보이지 않던 기록입니다. 모든 포로는 결승선에서 기운 · 체력을 0까지 다 쓰고 들어왔어요. 다음 판 성격을 읽는 힌트로 쓰세요.</div>
+    <table class="rec"><thead><tr><th>등수</th><th>포로</th><th>결승 380m 전 순위</th><th>막판에 쏟은 체력<small style="display:block;font-weight:700">380m 전 남아 있던 것</small></th><th class="n">경주 동안 쓴 기운<small style="display:block;font-weight:700">합계</small></th><th class="n">막혀 있던 시간</th><th class="n">비집기 · 탈출</th></tr></thead><tbody id="recBody"></tbody></table>
     <div class="pickbar"><button class="big" id="againBtn">다음 경주 (새 출전표)</button><span class="st">보상 규칙: 1등 5점 · 2~3등 2점 · 4~8등 1점 · 고른 사람이 적은 4마리로 1등이면 +3점 · 하루 20점까지</span></div>
   </div>
 </div>
@@ -247,9 +251,10 @@ __ENGINE__
 const E = PoroEngine, P = E.P;
 const NAMES = ['눈송이', '솜뭉치', '털보', '콩떡', '찹쌀', '몽실', '뭉치', '보송'];
 const COLORS = ['#E5484D', '#F76B15', '#D4A106', '#30A46C', '#12A594', '#0090FF', '#6E56CF', '#D6409F'];
-const STY = ['깡총', '앞장', '눈치', '뒷심'], STYK = { '깡총': '도주', '앞장': '선행', '눈치': '선입', '뒷심': '추입' };
+const STY = ['깡총', '앞장', '눈치', '뒷심'], STYK = { '깡총': '도주', '앞장': '선행', '눈치': '선입', '뒷심': '추입' }, ICON = { '깡총': '🐇', '앞장': '🛡️', '눈치': '👀', '뒷심': '🔥' };
 
 const $ = id => document.getElementById(id);
+const FAV = { fast: ['직진형', '뒷심', '앞장'], mid: ['직진형', '뒷심', '눈치'], tech: ['코너형', '깡총', '눈치'] };   // 서킷별로 유리한 적성 · 성격(시뮬레이션 결과)
 let raceNo = 0, R, course, ctypeName, entries, crowd, mine = null, race, speed = 1, raf, last, acc = 0;
 let myBoost = 0, cheerCd = 0, snackUsed = false, snackRes = null, myCheers = 0, crowdDelay, lowAt, logged;
 
@@ -274,11 +279,11 @@ function newCard() {
   $('czones').innerHTML = `<div class="cz" style="--c:var(--st)"><b><svg width="22" height="10"><rect x="1" y="3" width="20" height="4" rx="2" fill="#E59A3C"/></svg>직선</b>기운을 써서 가속<br>앞 포로 뒤에 붙으면 슬립스트림</div>`
     + `<div class="cz" style="--c:var(--cv)"><b><svg width="16" height="16"><path d="M3,14 Q3,3 14,3" stroke="#2BA36B" stroke-width="4" fill="none" stroke-linecap="round"/></svg>코너</b>기운이 다시 참<br>코너형이 더 빠름</div>`
     + `<div class="cz" style="--c:#8E9BAD"><b><svg width="22" height="14"><path d="M1,1 L8,4 L21,4 M1,13 L8,10 L21,10" stroke="#5B6573" stroke-width="2" fill="none"/></svg>길 폭 ${course.width}m</b>출발선만 넓고 곧 ${lanes} 폭<br>막히면 기다리거나 비집고 나감</div>`;
-  const fav = { fast: ['직진형', '뒷심', '앞장'], mid: ['직진형', '뒷심', '앞장'], tech: ['코너형', '깡총', '눈치'] }[course.key];
+  const fav = FAV[course.key];
   $('cfav').innerHTML = `<span class="k">이 서킷에서 유리</span>` + fav.map(f => `<span class="tag ${f === '직진형' ? 'S' : f === '코너형' ? 'C' : 'st'}">${f}</span>`).join('') + `<span style="font-weight:600;color:#C9CFF5;font-size:12px">${course.key === 'tech' ? '· 스퍼트할 직선이 짧아 앞에서 버틴 포로가 유리' : '· 직선에서 뒤에 아껴 둔 포로가 따라잡기 좋음'}</span>`;
   $('courseSvg').innerHTML = circuitSvg(course);
   const rare = rareSet();
-  $('rcBody').innerHTML = entries.map((e, i) => `<tr class="p" data-i="${i}"><td><span class="tok" style="background:${e.color}">${i + 1}</span>${e.name}${rare.has(i) ? ' <span class="tag st" title="고른 사람이 적은 4마리">숨은 포로</span>' : ''}</td><td><span class="tag ${e.apt === '직진' ? 'S' : 'C'}">${e.apt}형</span></td><td><span class="tag st">${e.style}</span> <span class="st">${STYK[e.style]}</span></td><td><div class="f5" title="왼쪽(테두리)이 가장 최근 경기">${e.recent.map((r, k) => `<i class="${r <= 3 ? 'r' + r : ''}${k === 0 ? ' nw' : ''}${k >= 3 ? ' old' : ''}">${r}</i>`).join('')}</div></td><td style="text-align:right">${crowd[i]}명</td></tr>`).join('');
+  $('rcBody').innerHTML = entries.map((e, i) => `<tr class="p" data-i="${i}"><td><span class="tok" style="background:${e.color}">${i + 1}</span>${e.name}${rare.has(i) ? ' <span class="tag dh" title="고른 사람이 적은 4마리 · 1등이면 +3점">🐎 다크호스 +3</span>' : ''}</td><td><span class="tag ${e.apt === '직진' ? 'S' : 'C'}">${e.apt}형</span></td><td style="white-space:nowrap"><span class="tag st">${ICON[e.style]} ${e.style}</span></td><td>${fitHtml(e)}</td><td><div class="f5" title="왼쪽(테두리)이 가장 최근 경기">${e.recent.map((r, k) => `<i class="${r <= 3 ? 'r' + r : ''}${k === 0 ? ' nw' : ''}${k >= 3 ? ' old' : ''}">${r}</i>`).join('')}</div></td><td style="text-align:right">${crowd[i]}명</td></tr>`).join('');
   document.querySelectorAll('#rcBody tr').forEach(tr => tr.onclick = () => pick(+tr.dataset.i));
   $('goBtn').disabled = true; $('goBtn').textContent = '내 포로를 골라 주세요'; $('pickInfo').textContent = '';
   $('pickWrap').style.display = 'grid'; $('raceWrap').style.display = 'none'; $('resWrap').style.display = 'none'; setStep(1);
@@ -290,11 +295,14 @@ function circuitSvg(c) {
   const [sx, sy] = P2(0), [tx, ty] = P2(6), ang = Math.atan2(ty - sy, tx - sx) * 180 / Math.PI;
   return `<svg viewBox="0 0 220 ${Math.round(h * s + 28)}">${path}<g transform="translate(${sx},${sy}) rotate(${ang})"><rect x="-2" y="-9" width="4" height="18" fill="#111"/><path d="M8,-5 L16,0 L8,5" fill="#111"/></g></svg>`;
 }
+function fitOf(e) { const f = FAV[course.key]; let n = 1; if (f.includes(e.apt + '형')) n++; if (f.includes(e.style)) n++; return n; }
+function fitHtml(e) { const n = fitOf(e), f = FAV[course.key], why = [f.includes(e.apt + '형') ? '적성 ○' : '적성 ×', f.includes(e.style) ? '성격 ○' : '성격 ×'].join(' · ');
+  return `<span class="fit">${[1, 2, 3].map(k => `<i class="${k <= n ? 'on' : ''}">★</i>`).join('')}</span><span class="fitw">${why}</span>`; }
 function rareSet() { return new Set(crowd.map((c, i) => [c, i]).sort((a, b) => a[0] - b[0]).slice(0, 4).map(x => x[1])); }
 function pick(i) {
   mine = i; document.querySelectorAll('#rcBody tr').forEach(tr => tr.classList.toggle('pick', +tr.dataset.i === i));
   const e = entries[i]; $('goBtn').disabled = false; $('goBtn').textContent = `${e.name}(으)로 응원하기 →`;
-  $('pickInfo').textContent = `${e.apt}형 · ${e.style}` + (rareSet().has(i) ? ' · 숨은 포로라 1등이면 +3점' : '');
+  $('pickInfo').textContent = `${e.apt}형 · ${e.style}` + (rareSet().has(i) ? ' · 🐎 다크호스라 1등이면 +3점' : '');
 }
 // ───────── 경주: 경마 중계처럼 ─────────
 let phase = 'pick', countdown = 0, vt = 0, slow = false;
@@ -326,7 +334,16 @@ function commentate() {
   if (!flags.lap && a.d >= P.L) { flags.lap = 1; caption(`1바퀴 통과! 선두 ${a.name}, 2위 ${b.name}, 3위 ${c.name}. 이제 마지막 바퀴`, 3.5); }
   if (!flags.home && a.d >= tot - homeL) { flags.home = 1; const closer = ord.slice(1, 5).find(p => p.style === '뒷심'); caption(`마지막 직선! ${a.name} 앞, ${b.name} 따라붙습니다` + (closer ? ` — 바깥에서 뒷심 ${closer.name}!` : ''), 3.2); }
   if (!flags.f200 && a.d >= tot - 200 && flags.home) { flags.f200 = 1; caption(`결승까지 200m! ${a.name} · ${b.name} · ${c.name}`, 2.4); }
+  if (!flags.fin260 && ord[0].d > tot - P.final) { flags.fin260 = 1; caption(`결승 ${P.final}m! 모두 남은 기운과 체력을 남김없이 쏟아붓습니다!`, 2.6); }
   race.poros.forEach((p, i) => {
+    if (race.t - (p.rkT || 0) > 2) { p.rkOld = p.rkNow ?? p.rank; p.rkNow = p.rank; p.rkT = race.t; }
+    const gain = (p.rkOld ?? p.rank) - p.rank, segNow = E.segAt(course, p.d);
+    if (p.style === '깡총' && !logged['dash' + i] && race.t > 1.2 && race.t < 4 && p.rank <= 3) { logged['dash' + i] = 1; caption(`🐇 깡총 ${nm(p)}, 출발하자마자 튀어 나갑니다!`, 2.2, '', i, 'dash'); }
+    if (gain >= 1 && p.apt === '직진' && segNow === 'S' && !logged['ap' + Math.floor(race.t / 9)] && race.t > 8) { logged['ap' + Math.floor(race.t / 9)] = 1; caption(`직선에서 쭉 뻗는 직진형 ${nm(p)}! ${p.rank}위로`, 2.2, '', i, 'dash'); }
+    if (gain >= 1 && p.apt === '코너' && segNow === 'C' && !logged['ap' + Math.floor(race.t / 9)] && race.t > 8) { logged['ap' + Math.floor(race.t / 9)] = 1; caption(`코너에서 빨라지는 코너형 ${nm(p)}! ${p.rank}위로`, 2.2, '', i, 'dash'); }
+    if (p.style === '뒷심' && !logged['bk' + i] && p.d / race.total > P.backAt && p.rank >= 3 && p.fin === null) { logged['bk' + i] = 1; caption(`🔥 뒷심 ${nm(p)}, 바깥으로 빠져 몰아치기 시작!`, 2.4, '', i, 'dash'); }
+    if (p.style === '눈치' && !logged['nc'] && race.t > 15 && p.sq > 0) { logged['nc'] = 1; caption(`👀 눈치 ${nm(p)}, 좌우로 틈을 살피다 파고듭니다!`, 2.2, '', i, 'break'); }
+    if (p.style === '앞장' && !logged['fw'] && race.t > 12 && p.rank === 2 && p.drafting) { logged['fw'] = 1; caption(`🛡️ 앞장 ${nm(p)}, 선두 바로 뒤에 딱 붙어 바람을 피합니다`, 2.2, '', i, 'dash'); }
     if (p.at380 === undefined && race.total - p.d < 380) { p.at380 = p.rank; p.hp380 = p.hp; }
     p.blkT = p.blocked ? Math.max(0, p.blkT || 0) + P.dt : p.blkT > 1 ? -1.2 : p.blkT > 0 ? 0 : Math.min(0, (p.blkT || 0) + P.dt);   // 막혀 있던 시간 → 풀린 직후 잠깐 음수
     if (p.blocked && p.blkT > 2 && p.blkT < 2.15 && (i === mine || p.rank <= 4) && !logged['k' + i + Math.floor(race.t / 15)]) { logged['k' + i + Math.floor(race.t / 15)] = 1; caption(`${nm(p)}, 앞이 막혔습니다! 길이 좁아 옆으로 못 나갑니다`, 2.2); }
@@ -586,7 +603,7 @@ function render3D(W, H, tgt, ord, kind, small) {
     else { if (fx < 0) cx.scale(-1, 1); runnerSide(sv, i, p); }
     cx.restore();
     if (i === mine) { cx.strokeStyle = '#6C5CE7'; cx.lineWidth = 3; cx.beginPath(); cx.ellipse(x, y, 19 * sv, 7.5 * sv, 0, 0, 7); cx.stroke(); }
-    if (!small && sv > .3 && (i === mine || p.rank <= 3 || i === tgt)) { cx.font = '800 11px Noto Sans KR'; const t = `${p.rank}위 ${p.name}`, w = cx.measureText(t).width + 12; cx.fillStyle = i === mine ? '#6C5CE7' : 'rgba(12,18,28,.75)'; cx.beginPath(); cx.roundRect(x - w / 2, y - 34 * sv - 22, w, 18, 9); cx.fill(); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.fillText(t, x, y - 34 * sv - 9); }
+    if (!small && sv > .3) { cx.font = '800 11px Noto Sans KR'; const t = `${ICON[p.style]} ${p.rank}위 ${p.name}`, w = cx.measureText(t).width + 12; cx.fillStyle = i === mine ? '#6C5CE7' : 'rgba(12,18,28,.75)'; cx.beginPath(); cx.roundRect(x - w / 2, y - 34 * sv - 22, w, 18, 9); cx.fill(); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.fillText(t, x, y - 34 * sv - 9); }
     if (!small && sv > .25) tags(x + 16 * sv, y - 30 * sv, p);
   });
   // 온보드: 화면 아래 테두리 흔들림 · 속도선
@@ -710,7 +727,7 @@ function finish() {
       : `결승 380m 전 2위에서 체력 ${hp(w)}로 마지막에 앞 포로를 넘었어요.`;
     const mp = race.poros[mine], ma = at(mp);
     const meTxt = mine === w.i ? '' : ` <b>내 포로 ${mp.name}</b>는 380m 전 ${ma}위 · 체력 ${hp(mp)} → ${rank}등` + (mp.blockT > 8 ? `. 앞이 막혀 ${mp.blockT.toFixed(0)}초나 기다렸어요.` : hp(mp) < 25 ? '. 체력을 일찍 다 써서 막판에 힘이 없었어요.' : hp(mp) > 55 && rank > ma ? '. 힘을 남기고도 길이 막혀 다 못 썼어요.' : '.');
-    $('why').innerHTML = `<b>이번 판 해설</b> · ${fav} 우승은 ${w.name}(${w.apt}형 · ${w.style}) — ${story}${meTxt}` + (bonus ? ' <b>숨은 포로로 1등! +3점</b>' : '') + (snackRes === 'waste' || snackRes === 'half' ? ' 간식은 온보드에서 기운이 바닥일 때 줘야 남기지 않아요.' : '');
+    $('why').innerHTML = `<b>이번 판 해설</b> · ${fav} 우승은 ${w.name}(${w.apt}형 · ${w.style}) — ${story}${meTxt}` + (bonus ? ' <b>🐎 다크호스로 1등! +3점</b>' : '') + (snackRes === 'waste' || snackRes === 'half' ? ' 간식은 온보드에서 기운이 바닥일 때 줘야 남기지 않아요.' : '');
     $('recBody').innerHTML = race.finished.map((i, k) => { const q = race.poros[i], a = at(q), d = a - (k + 1), h = hp(q);
       return `<tr class="${i === mine ? 'mine' : ''}"><td><b>${k + 1}등</b></td><td><span class="tok" style="background:${entries[i].color};width:20px;height:20px;font-size:10px">${i + 1}</span> ${entries[i].name} <span class="st">${entries[i].apt}형 · ${entries[i].style}</span></td>`
         + `<td>${a}위 ${d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="dn">▼${-d}</span>` : ''}</td><td><span class="hpb"><i style="width:${h}%"></i></span>${h}</td>`
