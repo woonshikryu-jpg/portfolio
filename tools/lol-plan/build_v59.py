@@ -15,7 +15,6 @@ rep('<div class="end"><b>유운식 · 게임 기획</b><br>본 기획서는 라�
     <h2>유운식 · 게임 기획</h2>
     <div class="ct-list">
       <div class="ct-item"><span class="ct-l">이메일</span><a class="ct-v" href="mailto:wolf1205@naver.com">wolf1205@naver.com</a><div class="ct-act"><a class="ct-btn main" href="mailto:wolf1205@naver.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%5D%20%EC%88%A8%EC%96%B4%20%EC%82%AC%EB%8A%94%20%EC%86%8C%ED%99%98%EC%82%AC%EB%93%A4">메일 보내기</a><button class="ct-btn" type="button" data-copy="wolf1205@naver.com">복사</button></div></div>
-      <div class="ct-item"><span class="ct-l">전화</span><a class="ct-v" href="#"></a><div class="ct-act"><button class="ct-btn" type="button" data-copy="">복사</button></div></div>
     </div>
     <a class="ct-resume" href="resume.html">이력서 보기 →</a>
   </div>

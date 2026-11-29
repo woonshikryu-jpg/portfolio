@@ -8,8 +8,7 @@ pop = ('<div class="fn-ct"><button class="fn-ct-btn" type="button" aria-expanded
        '<div class="fn-ct-pop" role="dialog" aria-label="연락처"><b class="fc-name">유운식 · 게임 기획</b>'
        '<div class="fc-row"><span class="fc-l">이메일</span><a class="fc-v" href="mailto:wolf1205@naver.com">wolf1205@naver.com</a>'
        '<a class="fc-b main" href="' + mail + '">메일 보내기</a><button class="fc-b" type="button" data-copy="wolf1205@naver.com">복사</button></div>'
-       '<div class="fc-row"><span class="fc-l">전화</span><a class="fc-v" href="#"></a>'
-       '<button class="fc-b" type="button" data-copy="">복사</button></div></div></div>')
+       '</div></div>')
 old = '<div class="fn-end">'
 assert s.count(old) == 1
 s = s.replace(old, pop + old)
