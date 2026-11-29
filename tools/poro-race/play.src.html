@@ -284,10 +284,10 @@ function newCard() {
   mine = null; snackUsed = false; snackRes = null; myCheers = 0; myBoost = 0; cheerCd = 0;
   $('raceNo').textContent = '· ' + raceNo + '경기'; $('ctype').textContent = `${ctypeName} — ${course.desc.split(' · 길 폭')[0]}`;
   $('cstats').innerHTML = `<div><b>${course.corners}개</b><span>코너</span></div><div><b>${Math.round(course.curveRatio * 100)}%</b><span>코너 비율</span></div><div><b>${Math.round(course.home)}m</b><span>결승 직선</span></div><div><b>${course.fastCorners}개</b><span>고속 코너</span></div>`;
-  const lanes = course.width >= 15 ? '약 6마리' : course.width >= 13 ? '약 5마리' : '약 4마리';
+  const lanes = '8마리 나란히';
   $('czones').innerHTML = `<div class="cz" style="--c:var(--st)"><b><svg width="22" height="10"><rect x="1" y="3" width="20" height="4" rx="2" fill="#E59A3C"/></svg>직선</b>기운을 써서 가속 · 직진형이 빠름<br>앞 포로 뒤에 숨으면 바람을 덜 맞아 더 빠름</div>`
     + `<div class="cz" style="--c:var(--cv)"><b><svg width="16" height="16"><path d="M3,14 Q3,3 14,3" stroke="#2BA36B" stroke-width="4" fill="none" stroke-linecap="round"/></svg>코너 · <span style="color:#3A8FC7">고속 코너</span></b>코너형이 더 빠름 · 코너에선 기운이 참<br>안쪽(인코스)은 도는 길이 짧음</div>`
-    + `<div class="cz" style="--c:#8E9BAD"><b><svg width="22" height="14"><path d="M1,1 L8,4 L21,4 M1,13 L8,10 L21,10" stroke="#5B6573" stroke-width="2" fill="none"/></svg>길 폭 ${course.width}m</b>출발선만 넓고 곧 ${lanes} 폭<br>막히면 기다리거나 비집고 나감</div>`;
+    + `<div class="cz" style="--c:#8E9BAD"><b><svg width="22" height="14"><path d="M1,1 L8,4 L21,4 M1,13 L8,10 L21,10" stroke="#5B6573" stroke-width="2" fill="none"/></svg>길 폭 ${course.width}m</b>${lanes} 달릴 수 있는 폭<br>막히면 옆 줄로 옮겨 빠져나감</div>`;
   const fav = FAV[course.key];
   $('courseSvg').innerHTML = circuitSvg(course);
   const rare = rareSet();
