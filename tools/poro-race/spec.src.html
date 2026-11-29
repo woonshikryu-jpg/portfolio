@@ -21,10 +21,27 @@ a{color:inherit}
 .top .btns a{text-decoration:none;font-weight:800;font-size:14.5px;padding:11px 18px;border-radius:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4)}
 .top .btns a.play{background:#14AA48;border-color:#14AA48}
 .top .cr{position:absolute;right:12px;bottom:10px;font-size:11.5px;color:#cfd8e3;background:rgba(0,0,0,.35);padding:3px 9px;border-radius:999px}
-.toc{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.toc .in{max-width:1080px;margin:0 auto;padding:10px 24px;display:flex;gap:6px;overflow:auto}
-.toc a{flex:none;text-decoration:none;font-weight:700;font-size:13px;padding:6px 11px;border-radius:999px;color:var(--sub)}
-.toc a:hover{background:#EEF1F5;color:var(--ink)}
+.toc{position:sticky;top:0;z-index:20;background:#111318;border-bottom:1px solid #000;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.toc .in{max-width:1180px;margin:0 auto;padding:0 18px;height:58px;display:flex;align-items:center;gap:6px}
+.toc .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font:900 15px/1 'Noto Sans KR';margin-right:18px;white-space:nowrap}
+.toc .brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#14AA48,#0E7A34);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:15px}
+.toc .brand small{display:block;font-size:10.5px;font-weight:700;color:#8C95A3;margin-top:3px}
+.toc .tg{position:relative;border:0;padding:0;display:block}
+.toc .tg > button{background:none;border:0;color:#E6E9EE;font:800 14px/1 'Noto Sans KR';padding:10px 14px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.toc .tg > button::after{content:'';border:4px solid transparent;border-top-color:#8C95A3;margin-top:4px}
+.toc .tg > button:hover,.toc .tg.open > button{background:#2A2E36;color:#fff}
+.toc .tg.cur > button{color:#7FE0A8}
+.toc .tg.cur > button::before{content:'';position:absolute;left:14px;right:14px;bottom:-11px;height:3px;border-radius:2px;background:#14AA48}
+.toc .dd{position:absolute;top:calc(100% + 9px);left:0;min-width:220px;background:#24272E;border-top:4px solid #14AA48;border-radius:0 0 10px 10px;box-shadow:0 14px 30px rgba(0,0,0,.35);padding:8px 0;display:none}
+.toc .tg.open .dd{display:block}
+.toc .dd a{display:flex;align-items:center;gap:10px;padding:10px 18px;text-decoration:none;color:#C9CED6;font-weight:700;font-size:14px;white-space:nowrap}
+.toc .dd a b{width:22px;height:22px;border-radius:6px;background:#353A44;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px}
+.toc .dd a:hover{background:#2F333C;color:#fff}
+.toc .dd a.on{color:#fff}.toc .dd a.on b{background:#14AA48}
+.toc .sp{flex:1}
+.toc .cta{text-decoration:none;font:800 13.5px/1 'Noto Sans KR';padding:10px 16px;border-radius:9px;white-space:nowrap}
+.toc .cta.play{background:#14AA48;color:#fff}.toc .cta.back{color:#C9CED6;border:1px solid #3A3F49}
+@media(max-width:860px){.toc .brand small,.toc .cta.back{display:none}.toc .tg > button{padding:10px 8px;font-size:13px}}
 main{max-width:1080px;margin:0 auto;padding:10px 24px 80px}
 section{padding:46px 0 10px;border-bottom:1px solid var(--line)}
 section:last-child{border:0}
@@ -34,6 +51,7 @@ h2 em{font-style:normal;color:var(--g)}
 .lead{margin:0 0 18px;color:var(--sub);font-size:15px}
 h3{margin:22px 0 8px;font:800 18px/1.4 'Noto Sans KR'}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.spd{display:grid;grid-template-columns:34px 1fr 46px;gap:8px;align-items:center;margin:6px 0;font-size:12.5px;font-weight:800;color:var(--sub)}.spd i{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--w),#EEF1F4 var(--w))}.spd b{font-size:15px;color:var(--g);text-align:right}.spd b.m{color:#D33A2C}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -46,6 +64,17 @@ th{background:#F7F9FB;font-size:13px;color:var(--sub);font-weight:800}
 tr:last-child td{border-bottom:0}
 td b{font-weight:900}
 td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.numg{display:grid;gap:14px}
+.nc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.nc h4{margin:0;padding:12px 16px;font-size:16px;display:flex;align-items:center;gap:8px;background:#F7F9FB;border-bottom:1px solid var(--line)}
+.nc h4 i{font-style:normal;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:13px;background:var(--c,#141820)}
+.nc h4 span{font-size:12.5px;color:var(--sub);font-weight:700}
+.nc table{border:0;border-radius:0;table-layout:fixed}
+.nc th:nth-child(1),.nc td:nth-child(1){width:24%}.nc th:nth-child(2),.nc td:nth-child(2){width:42%}
+.nc td{word-break:keep-all}.nc td:nth-child(1){font-weight:800}
+.nc td:nth-child(2){font-variant-numeric:tabular-nums;color:#141820;font-weight:700}
+.nc td:nth-child(3){color:var(--sub);font-size:13.5px}
+.nc .u{display:inline-block;font-size:11.5px;font-weight:800;color:#0E7A34;background:#E6F6EC;border-radius:6px;padding:0 6px;margin-left:4px}
 .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:6px}
 .flow .st{position:relative;background:#fff;border:1px solid var(--line);padding:16px 18px 16px 22px}
 .flow .st:first-child{border-radius:16px 0 0 16px}.flow .st:last-child{border-radius:0 16px 16px 0}
@@ -127,7 +156,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   <p>제안서의 포로 경주를 개발자에게 넘길 수 있는 수준으로 정리했습니다. 규칙, 화면, 수치, 예외 처리, 그리고 수치가 의도대로 움직이는지 서킷마다 <b>4,000판씩 시뮬레이션</b>으로 확인한 결과입니다.</p>
   <div class="btns"><a class="play" href="play.html">▶ 프로토타입 해 보기 (약 1분 20초)</a><a href="../">← 제안서로 돌아가기</a></div>
 </div><span class="cr">이미지 출처: Riot Games</span></div>
-<nav class="toc"><div class="in"><a href="#goal">1 목표</a><a href="#flow">2 한 판 흐름</a><a href="#read">3 코스 · 적성 · 각질</a><a href="#rule">4 달리기 규칙</a><a href="#act">5 관객 · 보상</a><a href="#ui">6 중계 화면</a><a href="#num">7 수치</a><a href="#bal">8 밸런스 검증</a><a href="#exc">9 예외 처리</a><a href="#data">10 데이터 · 지표</a></div></nav>
+<nav class="toc"><div class="in"><a class="brand" href="#"><i>🏁</i><span>포로 경주<small>상세 기획서</small></span></a><div class="tg"><button type="button">개요</button><div class="dd"><a href="#goal"><b>1</b>목표</a><a href="#flow"><b>2</b>한 판 흐름</a></div></div><div class="tg"><button type="button">경주 규칙</button><div class="dd"><a href="#read"><b>3</b>출전표 읽기 · 서킷 · 적성 · 성격</a><a href="#rule"><b>4</b>달리기 규칙 · 기운 · 체력 · 길막</a></div></div><div class="tg"><button type="button">관객 · 화면</button><div class="dd"><a href="#act"><b>5</b>관객 · 보상</a><a href="#ui"><b>6</b>중계 화면</a></div></div><div class="tg"><button type="button">개발 자료</button><div class="dd"><a href="#num"><b>7</b>수치</a><a href="#bal"><b>8</b>밸런스 검증</a><a href="#exc"><b>9</b>예외 처리</a><a href="#data"><b>10</b>데이터 · 지표</a></div></div><span class="sp"></span><a class="cta back" href="../">제안서</a><a class="cta play" href="play.html">▶ 플레이해 보기</a></div></nav>
 <main>
 
 <section id="goal">
@@ -135,11 +164,11 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   <h2>보기만 해도 <em>내가 한 일</em>이 생기는 한 판</h2>
   <p class="lead">영상은 보기만 하고 끝납니다. 포로 경주는 고르고, 응원하고, 간식을 주는 세 번의 선택으로 관객을 참여자로 만듭니다.</p>
   <div class="g3">
-    <div class="card"><span class="k">읽는 재미</span><b class="t">출전표에 근거가 있다</b><p>오늘의 서킷과 포로의 적성 · 각질을 읽으면 맞힐 확률이 올라갑니다. 하지만 정답은 없습니다.</p></div>
+    <div class="card"><span class="k">읽는 재미</span><b class="t">출전표에 근거가 있다</b><p>오늘의 서킷과 포로의 적성 · 성격을 읽으면 맞힐 확률이 올라갑니다. 하지만 정답은 없습니다.</p></div>
     <div class="card"><span class="k">보는 재미</span><b class="t">막혔다가 뚫고 나온다</b><p>길이 좁아 3~4마리만 나란히 달립니다. 뒤에 갇힌 포로가 틈이 열리는 순간 아껴 둔 기운으로 튀어나오는 장면이 경주의 볼거리입니다.</p></div>
     <div class="card"><span class="k">같이 보는 재미</span><b class="t">처음 보는 사람과 한편</b><p>같은 포로를 고른 사람끼리 응원단이 됩니다. 경쟁 상대가 아니라서 부담 없이 말을 걸 수 있습니다.</p></div>
   </div>
-  <div class="band">지켜야 할 선: <em>응원과 간식이 결과를 정하면 안 된다.</em> 간식은 기운을, 응원은 기세를 보탤 뿐, 이긴다는 보장은 주지 않는다. (8장에서 숫자로 확인)</div>
+  <div class="band">지켜야 할 선: <em>응원과 간식이 결과를 정하면 안 된다.</em> 간식은 기운을, 응원은 기세를 보탤 뿐, 이긴다는 보장은 주지 않는다. (「8 · 밸런스 검증」에서 숫자로 확인)</div>
 </section>
 
 <section id="flow">
@@ -147,7 +176,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   <h2>5분마다 열리는 <em>약 3분</em>짜리 한 판</h2>
   <p class="lead">광장의 포로 서킷에서 5분 간격으로 열립니다. 큐를 기다리는 동안 한 판을 보기에 알맞은 길이입니다.</p>
   <div class="flow">
-    <div class="st"><span class="tm">60초</span><b>출전표 · 내 포로 고르기</b><ul><li>오늘의 서킷(3종 중 하나) 공개</li><li>포로 8마리의 적성 · 각질 · 최근 5경기 · 고른 사람 수</li><li>한 마리를 골라 응원단에 들어감(무료)</li></ul></div>
+    <div class="st"><span class="tm">60초</span><b>출전표 · 내 포로 고르기</b><ul><li>오늘의 서킷(3종 중 하나) 공개</li><li>포로 8마리의 적성 · 성격 · 최근 5경기 · 고른 사람 수</li><li>한 마리를 골라 응원단에 들어감(무료)</li></ul></div>
     <div class="st"><span class="tm">약 80초</span><b>경주 · 응원 · 간식</b><ul><li>서킷 2바퀴를 포로들이 알아서 달림</li><li>응원: 3초에 한 번, 순위와 상관없이 기세(뒤처질수록 크게)</li><li>간식: 한 판에 한 번, 기운을 가득 채움</li></ul></div>
     <div class="st"><span class="tm">20초</span><b>결과 · 정산</b><ul><li>내 포로 순위에 따라 학회 기여 · 포인트</li><li>숨은 포로로 1등이면 +3점</li><li>광장 게시판 순위표에 반영</li></ul></div>
   </div>
@@ -155,7 +184,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 
 <section id="read">
   <div class="no">3 · 출전표에서 읽는 세 가지</div>
-  <h2><em>코스 · 적성 · 각질</em></h2>
+  <h2><em>코스 · 적성 · 성격</em></h2>
   <p class="lead">관객이 출전표에서 볼 수 있는 정보는 이 세 가지뿐입니다. 셋이 서로 맞물려야 「읽으면 유리하다」가 성립합니다.</p>
 
   <h3><span class="sec-k">코스</span>서킷 3종 — 매 판 하나</h3>
@@ -174,30 +203,35 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
     <div class="cap">출발선만 8마리가 나란히 설 수 있게 넓고(24m), 출발 후 20~90m 구간에서 서킷 폭(8~11.5m)으로 좁아집니다. 첫 코너 전부터 자리싸움이 시작되고, 바깥에서 출발한 포로는 안쪽 무리에 막힙니다.</div>
   </div>
 
-  <h3><span class="sec-k">적성</span>어디서 강한가 — 2종</h3>
+  <h3><span class="sec-k">적성</span>어디서 속도를 더 내나 — 2종</h3>
+  <p style="margin:0 0 10px;color:#3B4453;font-size:14.5px">적성은 <b>서킷의 어느 구간에서 더 빨리 달리는지</b>를 알려 줍니다. 오늘 서킷에 직선이 많은지 코너가 많은지와 맞춰 보면 됩니다.</p>
   <div class="apt">
-    <div class="card"><div class="ic" style="background:#D9822B">직</div><div><b class="t" style="margin-top:0">직진형</b><p>직선에서 <b>+2%</b>, 코너에서 −2%. 긴 직선이 있는 고속 서킷에서 유리합니다.</p></div></div>
-    <div class="card"><div class="ic" style="background:#2BA36B">코</div><div><b class="t" style="margin-top:0">코너형</b><p>코너에서 <b>+2%</b>, 직선에서 −2%. 그리고 코너에서 <b>기운이 1.6배 빨리</b> 찹니다. 코너가 이어지는 테크니컬 서킷에서 유리합니다.</p></div></div>
+    <div class="card"><div class="ic" style="background:#D9822B">직</div><div><b class="t" style="margin-top:0">직진형 — 직선에서 빠르다</b>
+      <div class="spd"><span>직선</span><i style="--w:100%;--c:#D9822B"></i><b>+7%</b></div><div class="spd"><span>코너</span><i style="--w:56%;--c:#C9D1DB"></i><b class="m">−3%</b></div>
+      <p>긴 직선이 있는 고속 서킷에서 유리합니다.</p></div></div>
+    <div class="card"><div class="ic" style="background:#2BA36B">코</div><div><b class="t" style="margin-top:0">코너형 — 코너에서 빠르다</b>
+      <div class="spd"><span>코너</span><i style="--w:100%;--c:#2BA36B"></i><b>+7%</b></div><div class="spd"><span>직선</span><i style="--w:56%;--c:#C9D1DB"></i><b class="m">−3%</b></div>
+      <p>코너에서 <b>기운도 1.6배 빨리</b> 찹니다. 코너가 이어지는 테크니컬 서킷에서 유리합니다.</p></div></div>
   </div>
 
-  <h3><span class="sec-k">각질</span>힘을 언제 쓰나 — 4종</h3>
-  <p style="margin:0 0 10px;color:#3B4453;font-size:14.5px">경마의 도주 · 선행 · 선입 · 추입에서 가져왔습니다. 모든 포로는 똑같은 기운(최대 100)과 체력(100)을 갖고, <b>각질은 기운을 쓰는 때와 체력을 쓰는 체질</b>을 정합니다.</p>
+  <h3><span class="sec-k">성격</span>어떤 스타일로 달리기를 좋아하나 — 4종</h3>
+  <p style="margin:0 0 10px;color:#3B4453;font-size:14.5px">경마의 도주 · 선행 · 선입 · 추입에서 가져왔습니다. 모든 포로는 똑같은 기운(최대 100)과 체력(100)을 갖고, <b>성격은 기운을 쓰는 때와 체력을 쓰는 체질</b>을 정합니다.</p>
   <table class="sty">
-    <tr><th style="width:15%">각질</th><th>기운을 쓰는 규칙(직선에서)</th><th style="width:28%">체력 체질 · 막판 스퍼트</th><th style="width:24%">경주 모습</th></tr>
-    <tr><td><b><i class="dot" style="background:var(--s1)"></i>깡총</b> <span style="color:var(--sub)">도주</span></td><td>경주 절반까지는 있는 대로 다 씀. 그 뒤로는 50 넘게 남았을 때만</td><td>앞에서 바람을 맞아도 <b>×0.76</b>만 닳음 · 스퍼트 260m, 약함(+3%)</td><td>처음부터 앞으로 달아나 좁은 길에서 자리를 지킴</td></tr>
-    <tr><td><b><i class="dot" style="background:var(--s2)"></i>앞장</b> <span style="color:var(--sub)">선행</span></td><td>기운이 45 넘게 남아 있을 때만 씀 — 늘 반쯤 남김</td><td>앞에서 ×0.88 · 스퍼트 260m, +14%</td><td>선두 바로 뒤에서 슬립스트림을 타다 틈을 노림</td></tr>
-    <tr><td><b><i class="dot" style="background:var(--s3)"></i>눈치</b> <span style="color:var(--sub)">선입</span></td><td>경주 35%까지는 넘치는 만큼만, 그 뒤로는 50 넘게 남았을 때</td><td>다른 포로 뒤에서 <b>×0.37</b>만 닳음(가장 잘 아낌) · 막혔을 때 틈을 잘 봄(비집기 ×1.8, 대가 ×0.6) · 스퍼트 210m, +12%</td><td>무리 속에서 버티다 중반부터 올라옴</td></tr>
-    <tr><td><b><i class="dot" style="background:var(--s4)"></i>뒷심</b> <span style="color:var(--sub)">추입</span></td><td>경주 80%(결승 400m 전)까지 아꼈다가 남은 기운을 모두 씀</td><td>스퍼트를 <b>가장 일찍(380m) · 가장 세게(+21%)</b></td><td>후미에서 힘을 아끼다 결승 직전 선두 그룹을 한꺼번에 따라잡음</td></tr>
+    <tr><th style="width:15%">성격</th><th>기운을 쓰는 규칙(직선에서)</th><th style="width:28%">체력 체질 · 막판 스퍼트</th><th style="width:24%">경주 모습</th></tr>
+    <tr><td><b><i class="dot" style="background:var(--s1)"></i>깡총</b> <span style="color:var(--sub)">도주</span></td><td>경주 절반까지는 있는 대로 다 씀. 그 뒤로는 50 넘게 남았을 때만</td><td>앞쪽에서 달려도 <b>×0.66</b>만 닳고, 기운을 쓸 때 체력 소모도 절반(가장 잘 버팀) · 스퍼트 260m, 약함(+3%)</td><td>처음부터 앞으로 달아나 좁은 길에서 자리를 지킴</td></tr>
+    <tr><td><b><i class="dot" style="background:var(--s2)"></i>앞장</b> <span style="color:var(--sub)">선행</span></td><td>기운이 45 넘게 남아 있을 때만 씀 — 늘 반쯤 남김</td><td>앞쪽에서 ×0.76 · 스퍼트 260m, +12%</td><td>선두 바로 뒤에서 슬립스트림을 타다 틈을 노림</td></tr>
+    <tr><td><b><i class="dot" style="background:var(--s3)"></i>눈치</b> <span style="color:var(--sub)">선입</span></td><td>경주 35%까지는 넘치는 만큼만, 그 뒤로는 50 넘게 남았을 때</td><td>뒤쪽에서 <b>×0.3</b>만 닳음(가장 잘 아낌) · 막혔을 때 틈을 잘 봄(비집기 ×1.2, 대가 ×0.6) · 스퍼트 300m, 가장 셈(+20%)</td><td>무리 속에서 버티다 중반부터 올라옴</td></tr>
+    <tr><td><b><i class="dot" style="background:var(--s4)"></i>뒷심</b> <span style="color:var(--sub)">추입</span></td><td>경주 80%(결승 400m 전)까지 아꼈다가 남은 기운을 모두 씀</td><td>후미에서 아낀 체력으로 <b>2바퀴째 내내 올라옴</b> · 스퍼트는 가장 일찍(380m), 세기는 약함(+4%)</td><td>후미에서 힘을 아끼다 2바퀴째 선두 그룹을 따라잡고 결승 직전에 넘음</td></tr>
   </table>
   <div class="chart" id="ec" style="margin-top:14px"></div>
-  <div class="note"><b>공통:</b> 앞이 막혀 있다가 옆이 열리면 각질과 상관없이 기운이 25 넘게 남은 포로는 그 순간 기운을 씁니다. 「아껴 둔 기운으로 뚫고 나오는」 장면이 각질마다 다른 때에 나오는 이유입니다.</div>
+  <div class="note"><b>공통:</b> 앞이 막혀 있는 동안에는 기운이 차고, 옆이 열리면 성격과 상관없이 기운이 25점 넘게 남은 포로는 그 순간 기운을 씁니다. 「아껴 둔 기운으로 뚫고 나오는」 장면이 성격마다 다른 때에 나오는 이유입니다.</div>
 </section>
 
 <section id="rule">
   <div class="no">4 · 달리기 규칙</div>
   <h2>속도를 정하는 <em>다섯 가지</em></h2>
   <p class="lead">0.1초마다 포로의 목표 속도를 아래처럼 곱해서 정하고, 실제 속도는 목표를 부드럽게 따라갑니다(갑자기 빨라지거나 멈추지 않음).</p>
-  <div class="formula">속도 = 기본 24 × <i>적성 ±2%</i> × <i class="e">기운 가속 +8~22%</i> × <i class="s">슬립스트림 +10% · 맞바람 −2%</i> × <i>체력(바닥 −8% · 막판 스퍼트 +3~21%)</i> × <i>컨디션</i> → <i class="b">앞이 막히면 앞 포로 속도까지 — 오래 막힐수록 비집고 나갈 확률↑</i><br><span style="font-size:13.5px;color:var(--sub);font-weight:600">응원은 이 식에 직접 곱해지지 않고, 맞바람 · 슬립스트림 거리 · 길막에서 틈 찾기를 조금씩 바꿔 줍니다(5장)</span></div>
+  <div class="formula">속도(m/초) = 기본 <b>24m/초</b> × <i>적성: 맞는 구간 +7% · 안 맞는 구간 −3%</i> × <i class="e">기운 가속: 쓰는 동안 +8~22%</i> × <i class="s">슬립스트림 +10% · 1위 맞바람 −4%</i> × <i>체력: 2바퀴째 −13~+13% · 막판 스퍼트 +3~20%</i> × <i class="b">길막 탈출: +10%(최대 3초)</i> × <i>컨디션 ±3%</i><br><span style="font-size:13.5px;color:var(--sub);font-weight:600">%는 모두 <b>속도</b>에 곱하는 값 · 기운 · 체력은 0~100<b>점</b> · 앞이 막히면 앞 포로 속도(m/초)까지 · 응원은 이 식에 직접 곱해지지 않고 맞바람 · 슬립스트림 거리 · 틈 찾기 · 체력 소모를 조금씩 바꿔 줍니다(「5 · 관객 · 보상」)</span></div>
 
   <h3>① 기운 — 배터리처럼</h3>
   <div class="g2">
@@ -207,8 +241,8 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
         <path d="M190,62 L230,62" stroke="#8E9BAD" stroke-width="3" marker-end="url(#ar)"/>
         <rect x="240" y="40" width="170" height="44" rx="10" fill="#DDF3E6"/><text x="325" y="68" text-anchor="middle" font-size="15" font-weight="900" fill="#0E7A34">코너 · 기운 참</text>
         <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8E9BAD"/></marker></defs>
-        <text x="95" y="110" text-anchor="middle" font-size="13" fill="#3B4453">기운 초당 −22 · 속도 +8%</text><text x="95" y="128" text-anchor="middle" font-size="13" fill="#3B4453">남은 기운만큼 최대 +14% 더</text>
-        <text x="325" y="110" text-anchor="middle" font-size="13" fill="#3B4453">기운 초당 +9</text><text x="325" y="128" text-anchor="middle" font-size="13" fill="#3B4453">코너형은 기운 초당 +14.4</text>
+        <text x="95" y="110" text-anchor="middle" font-size="13" fill="#3B4453">기운 1초에 −22점 · 속도 +8%</text><text x="95" y="128" text-anchor="middle" font-size="13" fill="#3B4453">기운이 많을수록 속도 최대 +14% 더</text>
+        <text x="325" y="110" text-anchor="middle" font-size="13" fill="#3B4453">기운 1초에 +9점</text><text x="325" y="128" text-anchor="middle" font-size="13" fill="#3B4453">코너형은 1초에 +14.4점</text>
         <text x="210" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#5B6573">한 바퀴 안에서 쓰고 채우기를 되풀이</text>
       </svg>
     </div>
@@ -219,32 +253,33 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   <div class="g2">
     <div class="diag">
       <svg viewBox="0 0 420 170" aria-label="앞이 트여 있으면 체력이 많이 닳고, 다른 포로 뒤에 붙으면 적게 닳는다">
-        <text x="210" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#5B6573">바람을 누가 맞느냐 — 1초에 닳는 체력</text>
-        <rect x="10" y="38" width="124" height="60" rx="10" fill="#FBE1DF"/><text x="72" y="62" text-anchor="middle" font-size="14" font-weight="900" fill="#A4262C">앞이 트임</text><text x="72" y="84" text-anchor="middle" font-size="13" fill="#3B4453">−1.4 (1위 −1.5)</text>
-        <rect x="148" y="38" width="124" height="60" rx="10" fill="#FCEBD7"/><text x="210" y="62" text-anchor="middle" font-size="14" font-weight="900" fill="#9A5A12">한 마리 뒤</text><text x="210" y="84" text-anchor="middle" font-size="13" fill="#3B4453">−0.63</text>
-        <rect x="286" y="38" width="124" height="60" rx="10" fill="#DDF3E6"/><text x="348" y="62" text-anchor="middle" font-size="14" font-weight="900" fill="#0E7A34">무리 속</text><text x="348" y="84" text-anchor="middle" font-size="13" fill="#3B4453">−0.28</text>
-        <text x="210" y="126" text-anchor="middle" font-size="13" fill="#3B4453">기운을 쓰는 동안 +0.45 더 · 30 아래로 떨어지면 최대 −8% 느려짐</text>
-        <text x="210" y="150" text-anchor="middle" font-size="13" font-weight="800" fill="#3B4453">결승 직전: 남은 체력 → 막판 스퍼트(초당 6씩 씀)</text>
+        <text x="210" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#5B6573">선두와 얼마나 떨어져 있나 — 1초에 닳는 체력(점)</text>
+        <rect x="10" y="38" width="124" height="60" rx="10" fill="#FBE1DF"/><text x="72" y="62" text-anchor="middle" font-size="14" font-weight="900" fill="#A4262C">선두 그룹</text><text x="72" y="84" text-anchor="middle" font-size="13" fill="#3B4453">−1.6점/초</text>
+        <rect x="148" y="38" width="124" height="60" rx="10" fill="#FCEBD7"/><text x="210" y="62" text-anchor="middle" font-size="14" font-weight="900" fill="#9A5A12">선두와 20m</text><text x="210" y="84" text-anchor="middle" font-size="13" fill="#3B4453">−0.9점/초</text>
+        <rect x="286" y="38" width="124" height="60" rx="10" fill="#DDF3E6"/><text x="348" y="62" text-anchor="middle" font-size="14" font-weight="900" fill="#0E7A34">45m 넘게 뒤</text><text x="348" y="84" text-anchor="middle" font-size="13" fill="#3B4453">−0.24점/초</text>
+        <text x="210" y="126" text-anchor="middle" font-size="13" fill="#3B4453">기운을 쓰는 동안 1초에 0.45점 더 · 2바퀴째엔 남은 체력만큼 속도 ±13%</text>
+        <text x="210" y="150" text-anchor="middle" font-size="13" font-weight="800" fill="#3B4453">결승 직전: 남은 체력 → 막판 스퍼트(1초에 6점씩 씀)</text>
       </svg>
     </div>
-    <div class="card"><p style="font-size:14.5px"><b>뒤처진 포로는 지는 중이 아니라 힘을 아끼는 중입니다.</b> 체력은 100에서 시작해 회복되지 않습니다. 앞에서 바람을 맞으며 치고 나간 포로는 그만큼 체력을 쓰고, 후미 그룹은 앞 포로를 바람막이 삼아 아낍니다.<br><br>결승 직전, 남은 체력이 그대로 막판 스퍼트가 됩니다. 그래서 <b>뒷심 포로가 결승선 앞에서 선두 그룹을 한꺼번에 따라잡는 장면</b>이 나옵니다. 앞에서 달린 포로는 대가를 치르고 뒤에서 기다린 포로는 보상을 받으니, 누가 이겨도 납득이 됩니다.</p></div>
+    <div class="card"><p style="font-size:14.5px"><b>뒤처진 포로는 지는 중이 아니라 힘을 아끼는 중입니다.</b> 체력은 100에서 시작해 회복되지 않습니다. 선두 가까이에서 달리는 포로는 그만큼 체력을 쓰고, 멀리 뒤처진 후미는 거의 닳지 않습니다.<br><br><b>2바퀴째부터는 남은 체력이 그대로 속도 차이</b>가 됩니다. 힘을 다 쓴 선두 그룹은 느려지고, 아껴 둔 후미는 빨라져 <b>7 · 8위도 결승 앞에서 선두 그룹을 따라잡습니다.</b> 결승 직전에는 남은 체력으로 마지막 스퍼트. 앞에서 달린 포로는 대가를 치르고 뒤에서 기다린 포로는 보상을 받으니, 누가 이겨도 납득이 됩니다.</p></div>
   </div>
-  <div class="note"><b>경주 중에 체력은 어디에도 보이지 않고, 기운은 온보드 카메라에서만 보입니다.</b> F1 중계가 온보드 화면에서만 배터리 잔량을 보여 주는 것과 같습니다. 누가 얼마나 남겼는지 다 보이면 결과가 미리 읽혀 예상하고 응원하는 재미가 사라지므로, 관객은 출전표(적성 · 각질 · 최근 기록)로 예상하고, 남은 체력은 <b>경주가 끝난 뒤 결과 화면에서만</b> 공개합니다. 기운은 간식 타이밍을 잡는 데만 필요하니, 궁금하면 내 포로 온보드로 넘겨 확인하게 합니다.</div>
+  <div class="note"><b>경주 중에 체력은 어디에도 보이지 않고, 기운은 온보드 카메라에서만 보입니다.</b> F1 중계가 온보드 화면에서만 배터리 잔량을 보여 주는 것과 같습니다. 누가 얼마나 남겼는지 다 보이면 결과가 미리 읽혀 예상하고 응원하는 재미가 사라지므로, 관객은 출전표(적성 · 성격 · 최근 기록)로 예상하고, 남은 체력은 <b>경주가 끝난 뒤 결과 화면에서만</b> 공개합니다. 기운은 간식 타이밍을 잡는 데만 필요하니, 궁금하면 내 포로 온보드로 넘겨 확인하게 합니다.</div>
 
   <h3>③ 자리싸움 — 좁은 길과 길막</h3>
   <div class="diag">
     <svg viewBox="0 0 900 200" aria-label="앞이 막힌 포로가 기다리다 틈이 열리자 치고 나오는 세 장면">
       <g id="blk"></g>
     </svg>
-    <div class="cap">정해진 레인은 없습니다. 포로는 길 폭 안에서 옆으로 움직이며(초속 7m) 빈 쪽으로 비켜 추월합니다. 앞에 겹쳐 달리는 포로가 있고 양옆이 모두 막혀 있으면 <b>앞 포로 속도에 맞춰 기다려야 합니다(길막).</b> 다만 오래 갇혀 있지는 않습니다. 막혀 있을수록 <b>앞 포로 옆을 어깨로 비집고 나갈</b> 확률이 올라가고, 그 대가로 기운을 크게 씁니다.</div>
+    <div class="cap">정해진 레인은 없습니다. 포로는 길 폭 안에서 옆으로 움직이며(초속 7m) 빈 쪽으로 비켜 추월합니다. 앞에 겹쳐 달리는 포로가 있고 양옆이 모두 막혀 있으면 <b>앞 포로 속도에 맞춰 기다려야 합니다(길막).</b> 다만 손해만 보지 않습니다. <b>막혀 있는 동안 기운이 차고, 풀려나면 막혀 있던 만큼 속도를 올려 확실히 추월</b>합니다. 오래 막힐수록 앞 포로 옆을 비집고 나갈 확률도 올라갑니다.</div>
   </div>
   <table style="margin-top:14px">
     <tr><th style="width:20%">규칙</th><th>내용</th><th style="width:28%">왜</th></tr>
     <tr><td><b>길 폭</b></td><td>출발선 8마리 폭(24m) → 출발 후 20~90m 구간에서 서킷 폭으로 좁아짐. 고속 11.5m(약 4마리) · 균형 9.5m(3~4마리) · 테크니컬 8m(3마리)</td><td>넓은 서킷은 역전이, 좁은 서킷은 자리 지키기가 쉬움</td></tr>
     <tr><td><b>길막</b></td><td>바로 앞 5.4m 안(몸 길이 3.4m의 1.6배)에 옆으로 겹친 포로가 있으면 빈 쪽으로 비킴. 양옆이 막혔으면 앞 포로 속도로 따라감</td><td>뒤에 갇히는 긴장 → 뚫고 나오는 쾌감</td></tr>
-    <tr><td><b>비집기</b></td><td>막혀 있는 동안 1초에 <b>(0.08 + 막힌 시간 × 0.45)</b> 확률로 앞 포로 옆을 비집고 나감(1.1초 동안 −4%). <b>대가는 기운 28</b>(모자라면 모자란 만큼 체력). 지금 구간이 적성이면(직선=직진형, 코너=코너형) ×1.6, 아니면 ×0.6 · 남은 기운이 많을수록 · 막판 스퍼트 중 ×2 · 눈치 ×1.8(대가 ×0.6) · 응원 기세 ×(1 + 0.6k)</td><td>갇혀 있기만 하는 답답함을 줄임. 비집기에 기운을 쓴 포로는 다음 직선이 약해지는 선택</td></tr>
+    <tr><td><b>길막 보상</b></td><td>막혀 있는 동안 <b>기운이 1초에 12점씩</b> 찹니다. 풀려나면 막혀 있던 시간 × 1.2초(최대 3초) 동안 <b>속도 +10%</b>로 치고 나가고, 처음 0.8초는 앞 포로 옆을 밀고 지나가 <b>확실히 추월</b>합니다.</td><td>게임이니까 손해를 본 만큼 확실한 보상 — 답답함이 시원한 추월로 바뀜</td></tr>
+    <tr><td><b>비집기</b></td><td>막혀 있는 동안 1초에 <b>(0.2 + 막힌 시간 × 0.6)</b> 확률로 앞 포로 옆을 비집고 나감(1.1초 동안 속도 −4%). 대가는 기운 15점(모자라면 모자란 만큼의 40%를 체력). 지금 구간이 적성이면(직선=직진형, 코너=코너형) ×1.6, 아니면 ×0.6 · 막판 스퍼트 중 ×2 · 응원 기세 ×(1 + 0.6k)</td><td>오래 갇혀 있지 않게. 막힌 동안 모은 기운으로 대가를 치르고도 남음</td></tr>
     <tr><td><b>슬립스트림</b></td><td>직선에서 같은 줄 앞 포로와 12m 안쪽이면 +10%</td><td>뒤따르는 포로에게 추월 기회</td></tr>
-    <tr><td><b>맞바람</b></td><td>직선에서 1위는 −2%. 체력도 앞에서 더 닳음(②)</td><td>혼자 달아나기만 해서는 끝까지 못 버팀</td></tr>
+    <tr><td><b>맞바람</b></td><td>직선에서 1위는 −4%. 체력도 앞에서 더 닳음(②)</td><td>혼자 달아나기만 해서는 끝까지 못 버팀</td></tr>
     <tr><td><b>컨디션</b></td><td>판마다 포로별 ±3%(보이지 않음) · 0.1초마다 ±1.5% 흔들림</td><td>같은 출전표라도 결과가 달라짐</td></tr>
   </table>
   <div class="note">이전 안의 <b>미끄러짐 · 지침 · 인코스 보너스는 모두 뺐습니다.</b> 운으로 갑자기 무너지는 장면 대신, 자리 · 기운 · 체력 관리로 생기는 추월이 경주를 움직이도록 했습니다. 체력은 갑자기 지치는 「지침」과 달리, 앞에서 쓴 만큼 막판에 차근차근 무거워집니다.</div>
@@ -253,7 +288,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 <section id="act">
   <div class="no">5 · 관객이 할 수 있는 것 · 보상</div>
   <h2>간식은 <em>기운</em>, 응원은 <em>기세</em></h2>
-  <p class="lead">관객은 포로를 직접 조종하지 않습니다. 간식은 한 번에 기운을 가득 채우는 자원이고, 응원은 언제든 누를 수 있는 기세 — 포로가 처한 상황에 맞게 조금씩 거듭니다. 기운을 언제 쓸지는 여전히 포로의 각질이 정합니다.</p>
+  <p class="lead">관객은 포로를 직접 조종하지 않습니다. 간식은 한 번에 기운을 가득 채우는 자원이고, 응원은 언제든 누를 수 있는 기세 — 포로가 처한 상황에 맞게 조금씩 거듭니다. 기운을 언제 쓸지는 여전히 포로의 성격이 정합니다.</p>
   <table>
     <tr><th style="width:15%">행동</th><th>규칙</th><th style="width:28%">의도</th></tr>
     <tr><td><b>내 포로</b></td><td>출전표에서 한 마리를 고름. 무료, 한 판에 한 마리. 고르지 않으면 관전만</td><td>한 마리라 감정 이입이 쉬움</td></tr>
@@ -275,10 +310,10 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 <section id="ui">
   <div class="no">6 · 중계 화면</div>
   <h2>F1 중계처럼 <em>드론이 따라가며</em> 찍는다</h2>
-  <p class="lead">아래 그림은 모두 실제로 동작하는 프로토타입 화면입니다. 같은 엔진으로 8장의 시뮬레이션도 돌렸습니다.</p>
+  <p class="lead">아래 그림은 모두 실제로 동작하는 프로토타입 화면입니다. 같은 엔진으로 「8 · 밸런스 검증」의 시뮬레이션도 돌렸습니다.</p>
 
   <h3><span class="sec-k">①</span>출전표</h3>
-  <figure class="shot" style="margin-top:6px"><img src="__IMGDIR__../poro/ui-1-card.jpg" alt="출전표 화면: 오늘의 서킷 그림과 코너 수, 포로 8마리의 적성, 각질, 최근 5경기, 고른 사람 수" loading="lazy"><figcaption>왼쪽 위에 오늘의 서킷 그림과 코너 수 · 코너 비율 · 가장 긴 직선. 고른 사람이 적은 4마리는 「숨은 포로」. 오른쪽에 읽는 법을 늘 띄워 처음 보는 사람도 고를 수 있게 함.</figcaption></figure>
+  <figure class="shot" style="margin-top:6px"><img src="__IMGDIR__../poro/ui-1-card.jpg" alt="출전표 화면: 오늘의 서킷 그림과 코너 수, 포로 8마리의 적성, 성격, 최근 5경기, 고른 사람 수" loading="lazy"><figcaption>왼쪽 위에 오늘의 서킷 그림과 코너 수 · 코너 비율 · 가장 긴 직선. 고른 사람이 적은 4마리는 「숨은 포로」. 오른쪽에 읽는 법을 늘 띄워 처음 보는 사람도 고를 수 있게 함.</figcaption></figure>
 
   <h3><span class="sec-k">②</span>경주 중계 — 카메라 7대</h3>
   <p style="margin:0 0 12px;color:#3B4453;font-size:14.5px">모든 카메라가 같은 3D 서킷을 다른 자리에서 찍습니다. 실제 F1 중계의 추적 드론 · 헬기 · 코너 고정 카메라 · 온보드 구도를 참고했습니다. 대상은 <b>선두</b> 또는 <b>내 포로</b>, 왼쪽 순위판에서 다른 포로를 눌러 바꿀 수 있습니다.</p>
@@ -312,40 +347,8 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 <section id="num">
   <div class="no">7 · 수치</div>
   <h2>개발에 넘기는 <em>기본값</em></h2>
-  <p class="lead">0.1초마다 계산합니다. 아래 값은 8장의 시뮬레이션으로 조정한 결과입니다. 거리는 모두 m(미터), 한 바퀴 = 1,000m. 기운은 0~100 점수.</p>
-  <div class="g2">
-    <table>
-      <tr><th>항목</th><th>값</th></tr>
-      <tr><td>바퀴 · 바퀴 수</td><td class="num">1,000m · 2바퀴(2,000m)</td></tr>
-      <tr><td>기본 속도</td><td class="num">초속 24m (우승 기록 약 79초)</td></tr>
-      <tr><td>속도 변화</td><td class="num">0.1초마다 목표의 22%씩 따라감</td></tr>
-      <tr><td>적성</td><td class="num">맞는 곳 ×1.02 · 안 맞는 곳 ×0.98</td></tr>
-      <tr><td>슬립스트림 · 맞바람</td><td class="num">12m 안쪽 ×1.10 · 1위 ×0.98(직선만)</td></tr>
-      <tr><td>컨디션 · 흔들림</td><td class="num">판마다 ±3% · 0.1초마다 ±1.5%</td></tr>
-      <tr><td>포로 크기 · 옆 이동</td><td class="num">길이 3.4m · 폭 2.4m · 옆으로 초속 7m</td></tr>
-      <tr><td>길 폭</td><td class="num">출발 24m → 고속 11.5m · 균형 9.5m · 테크니컬 8m</td></tr>
-    </table>
-    <table>
-      <tr><th>기운</th><th>값</th></tr>
-      <tr><td>최대 · 시작</td><td class="num">100 · 100</td></tr>
-      <tr><td>쓸 때(직선)</td><td class="num">기운 초당 −22 · 속도 ×(1.08 + 0.14 × 기운/100)</td></tr>
-      <tr><td>찰 때(코너)</td><td class="num">기운 초당 +9 · 코너형 +14.4</td></tr>
-      <tr><td>막혔다 열릴 때</td><td class="num">기운 25 넘으면 각질과 상관없이 씀</td></tr>
-      <tr><td>비집기</td><td class="num">초당 (0.08 + 막힌 시간 × 0.45) × 적성(1.6 / 0.6) × (0.35 + 0.65 × 기운/100) × 스퍼트 중 2 × 눈치 1.8 × (1 + 0.6k) · 대가 기운 28(눈치 17, 모자라면 모자란 만큼의 40%를 체력으로) · 1.1초 동안 ×0.96</td></tr>
-      <tr><td>응원 기세 k</td><td class="num">min(받은 비율 × 8, 1.6) ÷ 1.6 × 순위 배수(1위 0.3 → 8위 1.0)</td></tr>
-      <tr><td>응원 효과</td><td class="num">막힘: 틈 판정 폭 ×(1 − 0.2k) · 옆 이동 ×(1 + 0.6k) · 선두 맞바람 ×(1 − 0.5k) · 슬립스트림 거리 ×(1 + 0.5k)</td></tr>
-      <tr><td>간식</td><td class="num">한 판 한 번 · 100까지 채움(넘치면 버려짐)</td></tr>
-    </table>
-  </div>
-  <table style="margin-top:12px">
-    <tr><th style="width:22%">체력</th><th>값</th></tr>
-    <tr><td>시작 · 회복</td><td class="num">100 · 회복 없음</td></tr>
-    <tr><td>닳는 속도(초당)</td><td class="num">앞이 트임 1.4(1위 ×1.1) · 15m 앞(옆 4m 안)에 한 마리 ×0.45 · 두 마리 넘게 ×0.2 · 기운을 쓰는 동안 +0.45</td></tr>
-    <tr><td>각질 체질</td><td class="num">깡총 앞에서 ×0.76 · 앞장 앞에서 ×0.88 · 눈치 뒤에서 ×0.37</td></tr>
-    <tr><td>바닥</td><td class="num">30 아래부터 속도 ×(1 − 0.08 × (1 − 체력/30)) · 스퍼트 구간에선 들어설 때 체력으로 고정(스퍼트에 다 쏟아도 더 느려지지 않음)</td></tr>
-    <tr><td>막판 스퍼트</td><td class="num">시작: 깡총 · 앞장 260m · 눈치 210m · 뒷심 380m 전 · 속도 ×(1 + 세기 × 체력/100), 세기 깡총 0.03 · 앞장 0.14 · 눈치 0.12 · 뒷심 0.21 · 초당 6씩 씀 · 이 구간에선 누구나 남은 기운도 다 씀</td></tr>
-    <tr><td>보여 주기</td><td class="num">경주 중 비공개 · 결과 화면에서 결승 380m 전 남은 체력만 공개</td></tr>
-  </table>
+  <p class="lead">0.1초마다 계산합니다. 아래 값은 「8 · 밸런스 검증」의 시뮬레이션으로 맞춘 값이며, 프로토타입 엔진에서 그대로 읽어 와 표시합니다. <b>거리 m(미터) · 시간 초 · 속도 m/초 · 기운과 체력은 0~100점 · %는 속도에 곱하는 값</b>입니다.</p>
+  <div id="numGroups" class="numg"></div>
 </section>
 
 <section id="bal">
@@ -363,7 +366,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
     <div class="chart" id="c4"></div>
   </div>
   <div class="note" id="actNote"></div>
-  <details><summary>시뮬레이션 조건 자세히</summary><p>서킷마다 4,000판. 포로 8마리의 적성 · 각질은 무작위, 관객 응원 비율도 무작위. 다른 응원단은 포로가 숨차 보이면(기운 20 아래) 0~3초 뒤에 간식을 줌. 간식 실험은 균형 서킷의 직진형 깡총, 응원 실험은 균형 서킷의 직진형 눈치 한 마리를 두고 조건만 바꿔 각 4,000판. 「추월」은 두 포로의 앞뒤가 2m 넘게 벌어지며 바뀐 횟수. 엔진 코드는 저장소 <code>tools/poro-race/engine.js</code>.</p></details>
+  <details><summary>시뮬레이션 조건 자세히</summary><p>서킷마다 4,000판. 포로 8마리의 적성 · 성격은 무작위, 관객 응원 비율도 무작위. 다른 응원단은 포로가 숨차 보이면(기운 20 아래) 0~3초 뒤에 간식을 줌. 간식 실험은 균형 서킷의 직진형 깡총, 응원 실험은 균형 서킷의 직진형 눈치 한 마리를 두고 조건만 바꿔 각 4,000판. 「추월」은 두 포로의 앞뒤가 2m 넘게 벌어지며 바뀐 횟수. 엔진 코드는 저장소 <code>tools/poro-race/engine.js</code>.</p></details>
 </section>
 
 <section id="exc">
@@ -392,7 +395,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
     <table>
       <tr><th>데이터</th><th>필드</th></tr>
       <tr><td><b>서킷</b></td><td>id · 이름 · 구간 목록(직선 길이 / 코너 각도 · 반지름) · 길 폭 · 출발선 위치</td></tr>
-      <tr><td><b>포로</b></td><td>id · 이름 · 털 색 · 적성 · 각질 · 최근 5경기</td></tr>
+      <tr><td><b>포로</b></td><td>id · 이름 · 털 색 · 적성 · 성격 · 최근 5경기</td></tr>
       <tr><td><b>경주</b></td><td>경주 id · 시작 시각 · 서킷 · 포로 8마리 · 컨디션 값 · 결과 순위 · 기록 · 추월 수 · 선두 교체 수</td></tr>
       <tr><td><b>참여</b></td><td>유저 id · 경주 id · 고른 포로 · 응원 횟수 · 간식 시각 · 간식으로 채운 기운 · 받은 점수</td></tr>
     </table>
@@ -400,7 +403,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
       <tr><th>지표</th><th>보는 이유 · 목표</th></tr>
       <tr><td>광장 인원 중 참여율</td><td>보기만 하던 사람이 고르는가</td></tr>
       <tr><td>간식으로 채운 기운 평균</td><td>타이밍을 배우는가(판이 쌓일수록 올라가야 함)</td></tr>
-      <tr><td>서킷별 · 각질별 1등 비율</td><td>8장의 예상과 같은가(한 각질이 25%를 넘으면 조정)</td></tr>
+      <tr><td>서킷별 · 성격별 1등 비율</td><td>「8 · 밸런스 검증」의 예상과 같은가(한 성격이 25%를 넘으면 조정)</td></tr>
       <tr><td>경주당 추월 · 선두 교체</td><td>보는 재미가 유지되는가(추월 20회 아래로 떨어지면 길 폭 조정)</td></tr>
       <tr><td>숨은 포로 선택 비율</td><td>출전표를 읽고 고르는가, 인기만 따라가는가</td></tr>
       <tr><td>큐 대기 중 이탈 감소</td><td>대기 시간을 즐겁게 바꿨는가(제안서 5-2 지표와 연결)</td></tr>
@@ -413,6 +416,59 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 <script>__ENGINE__</script>
 <script>
 const SIM = __SIM__, E = PoroEngine;
+
+// ── 7장 수치: 엔진 값을 그대로 읽어 표로 만듦(밑으로만 읽히게 한 줄씩)
+(() => { const P = E.P, H = P.hp, S = P.squeeze, V = P.vent, C = P.cheer, EN = P.energy, u = t => `<span class="u">${t}</span>`, pc = x => Math.round(x * 100) + '%';
+  const HS = H.style, rule = { '깡총': '경주 절반까지 있는 대로 다 씀 → 그 뒤엔 50점 넘을 때만', '앞장': '45점 넘을 때만 씀(늘 반쯤 남김)', '눈치': `경주 35%까지는 넘칠 때만 → 그 뒤엔 ${P.nunchiE}점 넘을 때`, '뒷심': `경주 ${pc(P.backAt)}(결승 ${Math.round((1 - P.backAt) * 2000)}m 전)까지 아낌 → 그 뒤 모두 씀` };
+  const G = [
+    ['경주 · 서킷', '#141820', '길과 몸', [
+      ['한 바퀴 · 바퀴 수', `1,000 ${u('m')} × 2바퀴 = 2,000 ${u('m')}`, '서킷 3종 중 하나가 매 판 공개'],
+      ['기본 속도', `${P.v0} ${u('m/초')}`, '우승 기록 약 80초'],
+      ['속도 변화', `0.1초마다 목표의 ${pc(P.accel)}씩 따라감`, '갑자기 빨라지거나 멈추지 않게'],
+      ['길 폭', `출발 ${P.track.start} ${u('m')} → 고속 11.5 · 균형 9.5 · 테크니컬 8 ${u('m')}`, `출발 뒤 ${P.track.taper[0]}~${P.track.taper[1]}m 구간에서 좁아짐`],
+      ['포로 크기 · 옆 이동', `길이 ${P.body.len} · 폭 ${P.body.wid} ${u('m')} · 옆으로 ${P.body.side} ${u('m/초')}`, '정해진 레인 없음'],
+      ['컨디션 · 흔들림', `판마다 ±${pc(P.form)} · 0.1초마다 ±${(P.noise * 100).toFixed(1)}% ${u('속도')}`, '같은 출전표라도 결과가 달라짐']]],
+    ['적성', '#D9822B', '어디서 속도를 더 내나', [
+      ['맞는 구간', `+${pc(P.apt.up)} ${u('속도')}`, '직진형 = 직선, 코너형 = 코너'],
+      ['안 맞는 구간', `−${pc(P.apt.down)} ${u('속도')}`, '직진형 = 코너, 코너형 = 직선'],
+      ['코너형 기운 충전', `×${EN.cornerCharge} (1초에 ${(EN.charge * EN.cornerCharge).toFixed(1)}점)`, '코너가 이어질수록 유리']]],
+    ['기운', '#F59E0B', '0~100점 · 직선에서 쓰고 코너에서 참', [
+      ['시작 · 최대', `100 ${u('점')} · 100 ${u('점')}`, '넘치는 만큼은 버려짐'],
+      ['쓸 때(직선)', `1초에 −${EN.use} ${u('점')} · 속도 +${pc(EN.boost)} + 최대 ${pc(EN.burst)} × 기운/100`, '많이 남았을수록 세게 나감'],
+      ['찰 때(코너)', `1초에 +${EN.charge} ${u('점')}`, '코너형은 ×' + EN.cornerCharge],
+      ['막혔다 열릴 때', `25 ${u('점')} 넘으면 성격과 상관없이 씀`, '틈이 열리는 순간 치고 나감'],
+      ['결승 직전', `결승 ${H.kick} ${u('m')} 전부터 누구나 다 씀`, '아껴 둘 이유가 없음'],
+      ...Object.keys(rule).map(k => [`성격 · ${k}`, rule[k], '언제 기운을 쓰나'])]],
+    ['체력', '#E5484D', '0~100점 · 경주 내내 닳기만 함', [
+      ['시작 · 회복', `100 ${u('점')} · 회복 없음`, '경주 중엔 비공개, 결과 화면에서 공개'],
+      ['닳는 속도', `1초에 ${H.burn} × max(${H.minPace}, 1 − 선두와의 거리 ÷ ${H.far}) ${u('점')}`, `선두 그룹 −${H.burn}점 · ${H.far}m 넘게 뒤처지면 −${(H.burn * H.minPace).toFixed(2)}점`],
+      ['기운을 쓰는 동안', `1초에 +${H.boost} ${u('점')} 더 닳음`, '세게 달리면 힘이 듦'],
+      ['응원 기세', `닳는 양 ×(1 − ${C.hp} × 기세 k)`, '응원을 받으면 힘이 덜 듦'],
+      ['2바퀴째 속도', `×(1 + ${H.lap2} × (체력 − 50) ÷ 50) ${u('속도')}`, `체력 100점 +${pc(H.lap2)} · 0점 −${pc(H.lap2)} — 아껴 둔 후미가 따라붙음`],
+      ['바닥', `${H.low} ${u('점')} 아래면 추가 ×(1 − ${H.fade} × (1 − 체력 ÷ ${H.low}))`, '힘을 다 쓴 포로가 처짐'],
+      ...Object.keys(HS).map(k => [`성격 · ${k}`, `${HS[k].front !== 1 ? `앞쪽에서 ×${HS[k].front} · ` : ''}${HS[k].save ? `뒤쪽에서 ×${HS[k].save} · ` : ''}스퍼트 ${HS[k].kick} ${u('m')} 전부터 +${pc(HS[k].k)} × 체력/100`, '체질 · 막판 스퍼트(1초에 ' + H.kickUse + '점씩 씀)'])]],
+    ['길막 · 비집기 · 보상', '#7C3AED', '막히면 손해만 보지 않게', [
+      ['길막 판정', `앞 ${(P.body.len * 1.6).toFixed(1)} ${u('m')} 안에 겹친 포로 + 양옆이 막힘`, '앞 포로 속도로 따라감'],
+      ['막혀 있는 동안', `기운 1초에 +${V.charge} ${u('점')}`, '답답한 만큼 힘이 모임'],
+      ['풀려난 직후', `막힌 시간 × ${V.k}초(최대 ${V.max}초) 동안 +${pc(V.burst)} ${u('속도')} · ${V.pass}초는 앞 포로 옆을 밀고 지나감`, '참았던 만큼 확실히 추월'],
+      ['비집기 확률', `1초에 (${S.base} + 막힌 시간 × ${S.grow}) × 적성 구간 ${S.good} / 아니면 ${S.bad} × 스퍼트 중 ${S.kick}`, '오래 막힐수록 잘 뚫음'],
+      ['비집기 대가', `기운 −${S.cost} ${u('점')} · ${S.time}초 동안 −${pc(S.slow)} ${u('속도')}`, '모자라면 모자란 만큼의 40%를 체력으로']]],
+    ['응원 · 간식', '#2563EB', '관객이 할 수 있는 것', [
+      ['응원 기세 k', `min(받은 비율 × 8, ${C.cap}) ÷ ${C.cap} × 순위 배수(1위 ${C.front} → 8위 1.0)`, '0~1 · 뒤처질수록 큼 · 3초에 한 번'],
+      ['응원 효과', `틈 판정 폭 ×(1 − ${C.squeeze}k) · 옆 이동 ×(1 + ${C.side}k) · 선두 맞바람 ×(1 − ${C.wind}k) · 슬립스트림 거리 ×(1 + ${C.draft}k) · 체력 소모 ×(1 − ${C.hp}k)`, '상황에 맞게 조금씩'],
+      ['간식', `한 판에 한 번 · 기운을 ${P.snack} ${u('점')}까지 채움`, '온보드에서 기운이 바닥일 때가 타이밍']]]
+  ];
+  document.getElementById('numGroups').innerHTML = G.map(([t, c, d, rows], gi) => `<div class="nc" style="--c:${c}"><h4><i>${gi + 1}</i>${t}<span>${d}</span></h4><table><tr><th>항목</th><th>값</th><th>뜻</th></tr>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div>`).join('');
+})();
+
+// 상단 메뉴: 큰 묶음을 누르거나 올리면 아래로 목록이 펼쳐짐 · 지금 보고 있는 장 표시
+(() => { const grps = [...document.querySelectorAll('.toc .tg')], links = [...document.querySelectorAll('.toc .dd a')], secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const close = () => grps.forEach(g => g.classList.remove('open'));
+  grps.forEach(g => { g.querySelector('button').onclick = e => { e.stopPropagation(); const o = g.classList.contains('open'); close(); if (!o) g.classList.add('open'); };
+    g.onmouseenter = () => { if (matchMedia('(hover:hover)').matches) { close(); g.classList.add('open'); } }; g.onmouseleave = () => g.classList.remove('open'); });
+  links.forEach(a => a.addEventListener('click', close)); document.addEventListener('click', close);
+  const on = () => { let k = 0; secs.forEach((sc, i) => { if (sc && sc.getBoundingClientRect().top < 140) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k)); grps.forEach(g => g.classList.toggle('cur', g.contains(links[k]))); };
+  addEventListener('scroll', on, { passive: true }); on(); })();
 const C = { s1: '#257de0', s2: '#f47230', s3: '#00b894', s4: '#f2a600' }, STY = ['깡총', '앞장', '눈치', '뒷심'], SC = [C.s1, C.s2, C.s3, C.s4];
 const tip = document.getElementById('tip');
 function showTip(e, t) { tip.innerHTML = t; tip.style.opacity = 1; tip.style.left = e.clientX + 12 + 'px'; tip.style.top = e.clientY + 12 + 'px'; }
@@ -436,7 +492,7 @@ function circSvg(c) {
 const favOf = sim => { const st = STY.map(k => [k, sim.win[k]]).sort((a, b) => b[1] - a[1]), ap = ['직진', '코너'].map(k => [k, sim.win[k]]).sort((a, b) => b[1] - a[1]); return { st, ap }; };
 document.getElementById('circs').innerHTML = E.CIRCUITS.map((c, i) => { const sim = SIM.circuits[i], f = favOf(sim), side = Math.round(c.width / 2.4 * 10) / 10;
   return `<div class="circ">${circSvg(c)}<div class="nm">${c.name}</div><div class="ds">${c.desc}</div><div class="chips"><span class="hi">나란히 약 ${side < 3.6 ? '3' : side < 4.2 ? '3~4' : '4'}마리</span><span>코너 ${c.corners}개</span><span>코너 비율 ${Math.round(c.curveRatio * 100)}%</span><span>가장 긴 직선 ${Math.round(c.longest)}m</span></div>
-  <div class="fav">유리: <b>${f.ap[0][0]}형</b>(${f.ap[0][1]}%) · <b>${f.st[0][0]}</b>(${f.st[0][1]}%) · <b>${f.st[1][0]}</b>(${f.st[1][1]}%)<br><span style="color:var(--sub)">불리: ${f.st[3][0]}(${f.st[3][1]}%) — 1등 확률, 8장</span></div></div>`; }).join('');
+  <div class="fav">유리: <b>${f.ap[0][0]}형</b>(${f.ap[0][1]}%) · <b>${f.st[0][0]}</b>(${f.st[0][1]}%) · <b>${f.st[1][0]}</b>(${f.st[1][1]}%)<br><span style="color:var(--sub)">불리: ${f.st[3][0]}(${f.st[3][1]}%) — 서킷마다 4,000판 돌린 1등 확률(<a href="#bal">8 · 밸런스 검증</a>)</span></div></div>`; }).join('');
 // 출발 그리드 점
 document.getElementById('gridDots').innerHTML = Array.from({ length: 8 }, (_, k) => `<circle cx="${150 - (k % 2) * 14}" cy="${21 + k * 15.4}" r="6" fill="#fff" stroke="#8E9BAD" stroke-width="1.5"/>`).join('') + [[420, 60], [420, 75], [420, 90], [470, 68], [470, 84], [515, 75], [560, 60], [560, 90]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#8E9BAD" stroke-width="1.5"/>`).join('');
 // 길막 세 장면
@@ -449,10 +505,10 @@ document.getElementById('gridDots').innerHTML = Array.from({ length: 8 }, (_, k)
   [0, 315, 630].forEach(x => h += lane(x, 10) + `<text x="${x + 262}" y="30" text-anchor="end" font-size="11" font-weight="800" fill="#8E9BAD">진행 방향 →</text>`);
   h += poro(130, 70, B, 2) + poro(135, 40, G, 3) + poro(135, 100, Y, 4) + poro(95, 70, A, 1) + `<text x="95" y="102" text-anchor="middle" font-size="12" font-weight="900" fill="#D33A2C">길막!</text>` + t(0, '① 막힘', '앞 · 양옆이 다 차서 2번 속도로 따라감');
   h += poro(445, 70, B, 2) + poro(470, 40, G, 3) + poro(392, 104, Y, 4) + poro(412, 70, A, 1) + `<path d="M416,84 Q426,96 444,102" stroke="#257de0" stroke-width="2" fill="none" stroke-dasharray="4 3"/>` + t(315, '② 틈', '4번이 처지며 아래쪽이 비어 감');
-  h += poro(760, 70, B, 2) + poro(785, 40, G, 3) + poro(715, 104, Y, 4) + poro(800, 96, A, 1, true) + `<path d="M735,82 L790,96" stroke="#257de0" stroke-width="2.5" marker-end="url(#ar2)"/><defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#257de0"/></marker></defs>` + t(630, '③ 치고 나옴', '아껴 둔 기운을 쓰며 빈 쪽으로 추월');
+  h += poro(760, 70, B, 2) + poro(785, 40, G, 3) + poro(715, 104, Y, 4) + poro(800, 96, A, 1, true) + `<path d="M735,82 L790,96" stroke="#257de0" stroke-width="2.5" marker-end="url(#ar2)"/><defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#257de0"/></marker></defs>` + t(630, '③ 치고 나옴', '막혀서 모은 기운 + 속도 +10%로 확실히 추월');
   document.getElementById('blk').innerHTML = h;
 })();
-// ── 각질별 기운 그래프: 균형 서킷에서 각질마다 2마리씩, 100판 평균
+// ── 성격별 기운 그래프: 균형 서킷에서 성격마다 2마리씩, 100판 평균
 (function () {
   const B = 50, sum = STY.map(() => new Array(B).fill(0)), cnt = STY.map(() => new Array(B).fill(0));
   for (let s = 0; s < 100; s++) {
@@ -471,14 +527,14 @@ document.getElementById('gridDots').innerHTML = Array.from({ length: 8 }, (_, k)
   ends.forEach(({ k, y: yy }) => g += `<text x="${W - Rr + 8}" y="${yy + 4}" font-size="12" font-weight="800" fill="#3B4453">${STY[k]}</text>`);
   g += `<line id="ecx" x1="0" x2="0" y1="${T}" y2="${H - Bt}" stroke="#141820" stroke-width="1" opacity="0"/><rect id="ech" x="${L}" y="${T}" width="${W - L - Rr}" height="${H - T - Bt}" fill="transparent"/>`;
   const el = document.getElementById('ec');
-  el.innerHTML = `<div class="ttl">각질별 남은 기운 — 경주 진행에 따라</div><div class="sub">균형 서킷 · 100판 평균 · 세로 = 남은 기운(0~100), 가로 = 경주 진행</div><div class="legend">${STY.map((s, k) => `<span><i style="background:${SC[k]}"></i>${s}</span>`).join('')}</div><svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  el.innerHTML = `<div class="ttl">성격별 남은 기운 — 경주 진행에 따라</div><div class="sub">균형 서킷 · 100판 평균 · 세로 = 남은 기운(0~100), 가로 = 경주 진행</div><div class="legend">${STY.map((s, k) => `<span><i style="background:${SC[k]}"></i>${s}</span>`).join('')}</div><svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
   const sv = el.querySelector('svg'), ln = el.querySelector('#ecx');
   el.querySelector('#ech').onmousemove = e => { const r = sv.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W, b = Math.max(0, Math.min(B - 1, Math.floor((px - L) / (W - L - Rr) * B))); ln.setAttribute('x1', x(b)); ln.setAttribute('x2', x(b)); ln.setAttribute('opacity', .35); showTip(e, `경주 ${Math.round((b + .5) / B * 100)}% 지점<br>` + STY.map((s, k) => `${s} ${Math.round(avg[k][b])}`).join(' · ')); };
   el.querySelector('#ech').onmouseleave = () => { tip.style.opacity = 0; ln.setAttribute('opacity', 0); };
 })();
 // ── 밸런스 차트
 const CN = SIM.circuits.map(c => c.name);
-bars(document.getElementById('c1'), '서킷별 · 각질별 1등 확률', '포로 한 마리 기준', SIM.circuits.map(c => ({ n: c.name, v: STY.map(s => c.win[s]) })),
+bars(document.getElementById('c1'), '서킷별 · 성격별 1등 확률', '포로 한 마리 기준', SIM.circuits.map(c => ({ n: c.name, v: STY.map(s => c.win[s]) })),
   [{ n: '깡총(도주)', c: C.s1 }, { n: '앞장(선행)', c: C.s2 }, { n: '눈치(선입)', c: C.s3 }, { n: '뒷심(추입)', c: C.s4 }], 25, 12.5, '평균 12.5%');
 bars(document.getElementById('c2'), '서킷별 · 적성별 1등 확률', '포로 한 마리 기준', SIM.circuits.map(c => ({ n: c.name, v: ['직진', '코너'].map(s => c.win[s]) })),
   [{ n: '직진형', c: C.s1 }, { n: '코너형', c: C.s2 }], 25, 12.5, '평균 12.5%');
@@ -499,7 +555,7 @@ document.getElementById('stat').innerHTML = [
 ].map(([v, l, d]) => `<div class="card"><div class="v">${v}</div><div class="l">${l}</div><div class="l" style="margin-top:4px">${d}</div></div>`).join('');
 const best = sc.map(c => { const f = favOf(c); return `${c.name}은 <b>${f.ap[0][0]}형 · ${f.st[0][0]}</b>`; }).join(', ');
 const topW = Math.max(...sc.flatMap(c => Object.entries(c.win).filter(([k]) => k.includes('·')).map(([, v]) => v)));
-document.getElementById('balNote').innerHTML = `<b>읽힌다:</b> ${best}가 1등을 가장 자주 합니다. 직선이 긴 고속 · 균형 서킷에서는 체력을 아껴 둔 뒷심과 앞에서 버티는 앞장이, 코너가 이어져 스퍼트할 직선이 짧은 테크니컬 서킷에서는 앞에서 버티는 깡총 · 앞장이 앞섭니다. 서킷마다 유리한 각질이 달라 출전표를 읽을 이유가 생깁니다. <b>정해지지는 않는다:</b> 가장 유리한 적성 · 각질 조합도 1등 확률은 <b>${topW}%</b> — 4~5판에 1번 정도라, 읽은 사람이 유리하지만 결과는 끝까지 모릅니다.`;
+document.getElementById('balNote').innerHTML = `<b>읽힌다:</b> ${best}가 1등을 가장 자주 합니다. 직선이 긴 고속 · 균형 서킷에서는 체력을 아껴 둔 뒷심과 앞에서 버티는 앞장이, 코너가 이어져 스퍼트할 직선이 짧은 테크니컬 서킷에서는 앞에서 버티는 깡총과 무리 속에서 틈을 보는 눈치가 앞섭니다. 서킷마다 유리한 성격이 달라 출전표를 읽을 이유가 생깁니다. <b>정해지지는 않는다:</b> 가장 유리한 적성 · 성격 조합도 1등 확률은 <b>${topW}%</b> — 4~5판에 1번 정도라, 읽은 사람이 유리하지만 결과는 끝까지 모릅니다.`;
 const sn = SIM.snack, ch = SIM.cheer, sk = Object.keys(sn), ck = Object.keys(ch);
 document.getElementById('actNote').innerHTML = `<b>간식:</b> 기운이 바닥이거나 절반일 때 주면 1등 확률이 ${sn[sk[3]].win} → ${sn[sk[0]].win} · ${sn[sk[1]].win}로 오르지만, 거의 가득일 때 주면 넘쳐서 버려져 ${sn[sk[2]].win} — 안 준 것과 비슷합니다. 이기게 해 주는 아이템이 아니라 몇 %p를 보태는 타이밍 놀이입니다. <b>응원:</b> 고르게 받을 때(12.5%)에서 70%를 몰아받아도 1등 확률은 ${ch[ck[1]].win} → ${ch[ck[3]].win}로 조금 오를 뿐이지만, 꼴찌 확률은 하나도 못 받을 때 ${ch[ck[0]].last}에서 ${ch[ck[3]].last}까지 줄어듭니다. 뒤처질수록 효과가 커서, 응원은 막히고 처진 포로를 구할 뿐 1등을 만들어 주지 않습니다.`;
 </script>
