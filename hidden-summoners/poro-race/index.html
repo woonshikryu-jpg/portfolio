@@ -192,15 +192,15 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   <div class="g3" id="circs"></div>
 
   <div class="diag" style="margin-top:14px">
-    <svg viewBox="0 0 900 150" aria-label="출발선은 8마리 폭, 그 뒤로 4~6마리 폭으로 좁아지는 주로">
+    <svg viewBox="0 0 900 150" aria-label="출발선은 8마리 폭, 그 뒤로도 8마리가 나란히 달릴 수 있는 주로">
       <path d="M20,10 L170,10 Q300,10 360,45 L880,45 L880,105 L360,105 Q300,140 170,140 L20,140 Z" fill="#E6ECF4" stroke="#8E9BAD" stroke-width="2"/>
       <line x1="170" y1="10" x2="170" y2="140" stroke="#111" stroke-width="4"/>
       <g id="gridDots"></g>
       <text x="40" y="78" font-size="13" font-weight="800" fill="#5B6573">출발선</text>
       <text x="218" y="82" font-size="13" font-weight="800" fill="#5B6573">출발 후 30~160m에서 좁아짐 →</text>
-      <text x="610" y="130" font-size="13" font-weight="800" fill="#5B6573">여기부터 끝까지 4~6마리 폭(12~16m)</text>
+      <text x="610" y="130" font-size="13" font-weight="800" fill="#5B6573">여기부터 끝까지 8마리 폭(22~26m)</text>
     </svg>
-    <div class="cap">출발선만 8마리가 나란히 설 수 있게 넓고(28m), 출발 후 30~160m 구간에서 서킷 폭(12~16m)으로 좁아집니다. 첫 코너 전부터 자리싸움이 시작되고, 바깥에서 출발한 포로는 안쪽 무리에 막힙니다.</div>
+    <div class="cap">출발선만 8마리가 나란히 설 수 있게 넓고(30m), 출발 후 30~160m 구간에서 서킷 폭(22~26m)으로 조금 좁아집니다. 서킷 폭도 8마리가 나란히 설 수 있어, 막히면 옆 줄로 옮겨 빠져나옵니다. 첫 코너 전부터 자리싸움이 시작되고, 바깥에서 출발한 포로는 안쪽 무리에 막힙니다.</div>
   </div>
 
   <h3><span class="sec-k">적성</span>어디서 속도를 더 내나 — 2종</h3>
@@ -219,9 +219,9 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   <table class="sty">
     <tr><th style="width:15%">성격</th><th>기운을 쓰는 규칙(직선에서)</th><th style="width:28%">체력을 쓰는 페이스 · 결승 직선</th><th style="width:24%">경주 모습 · 좋아하는 자리</th></tr>
     <tr><td><b><i class="dot" style="background:var(--s1)"></i>선두</b> <span style="color:var(--sub)">도주</span></td><td>경주 절반까지는 있는 대로 다 씀. 그 뒤로는 50 넘게 남았을 때만</td><td>페이스 <b>0.55</b> · 맨 앞에서 맞바람을 혼자 맞아 체력이 가장 빨리 닳음 · 결승 직선 세기 1.2</td><td>🐇 출발 직후 8% 동안 +6% 대시, <b>가운데 길</b>로 앞을 지킴 · 맨 앞(선두와 0m)</td></tr>
-    <tr><td><b><i class="dot" style="background:var(--s2)"></i>추격</b> <span style="color:var(--sub)">선행</span></td><td>기운이 45 넘게 남아 있을 때만 씀 · 늘 반쯤 남김</td><td>페이스 <b>0.8</b> · 선두를 놓치지 않으려 가장 세게 달림 · 결승 직선 세기 0.95</td><td>🛡️ <b>선두 바로 뒤 같은 줄</b>에 붙어 바람을 피하다 틈을 노림 · 선두와 약 5m</td></tr>
-    <tr><td><b><i class="dot" style="background:var(--s3)"></i>중위</b> <span style="color:var(--sub)">선입</span></td><td>경주 35%까지는 넘치는 만큼만, 그 뒤로는 50 넘게 남았을 때</td><td>페이스 <b>0.5</b> · 무리 가운데서 바람을 피함 · 결승 직선 세기 <b>1.15</b> · 막혔을 때 틈을 잘 봄(×1.2)</td><td>👀 1~2초마다 <b>좌우로 자리를 바꾸며</b> 틈을 찾아 비집고 나감 · 선두와 약 8m</td></tr>
-    <tr><td><b><i class="dot" style="background:var(--s4)"></i>후미</b> <span style="color:var(--sub)">추입</span></td><td>선두와 22m 넘게 벌어지면 기운 30점 넘는 만큼 써서 무리 꼬리를 놓치지 않음 · 경주 80%부터 남은 기운을 모두 씀</td><td>페이스 <b>0.45</b> · 무리 맨 뒤에서 바람을 가장 적게 맞아 체력이 가장 많이 남음 · 결승 직선 세기 0.8</td><td>🔥 <b>무리 꼬리</b>(선두와 약 16m)에 붙어 아끼다, 결승 직선에서 <b>바깥으로</b> 몰아침</td></tr>
+    <tr><td><b><i class="dot" style="background:var(--s2)"></i>추격</b> <span style="color:var(--sub)">선행</span></td><td>기운이 45 넘게 남아 있을 때만 씀 · 늘 반쯤 남김</td><td>페이스 <b>0.8</b> · 선두를 놓치지 않으려 가장 세게 달림 · 결승 직선 세기 1.1</td><td>🛡️ <b>선두 바로 뒤</b>에서 반 마리쯤 비켜 붙어 바람을 피하다 틈을 노림 · 선두와 약 5m</td></tr>
+    <tr><td><b><i class="dot" style="background:var(--s3)"></i>중위</b> <span style="color:var(--sub)">선입</span></td><td>경주 35%까지는 넘치는 만큼만, 그 뒤로는 50 넘게 남았을 때</td><td>페이스 <b>0.5</b> · 무리 가운데서 바람을 피함 · 결승 직선 세기 1.05 · 막혔을 때 틈을 잘 봄(×1.2)</td><td>👀 1~2초마다 <b>좌우로 자리를 바꾸며</b> 틈을 찾아 비집고 나감 · 선두와 약 8m</td></tr>
+    <tr><td><b><i class="dot" style="background:var(--s4)"></i>후미</b> <span style="color:var(--sub)">추입</span></td><td>선두와 22m 넘게 벌어지면 기운 30점 넘는 만큼 써서 무리 꼬리를 놓치지 않음 · 경주 80%부터 남은 기운을 모두 씀</td><td>페이스 <b>0.45</b> · 무리 맨 뒤에서 바람을 가장 적게 맞아 체력이 가장 많이 남음 · 결승 직선 세기 0.85</td><td>🔥 <b>무리 꼬리</b>(선두와 약 16m)에 붙어 아끼다, 결승 직선에서 <b>바깥으로</b> 몰아침</td></tr>
   </table>
   <div class="chart" id="ec" style="margin-top:14px"></div>
   <div class="note"><b>공통:</b> 앞이 막혀 있는 동안에는 기운이 차고, 옆이 열리면 성격과 상관없이 기운이 25점 넘게 남은 포로는 그 순간 기운을 씁니다. 「아껴 둔 기운으로 뚫고 나오는」 장면이 성격마다 다른 때에 나오는 이유입니다.</div>
@@ -270,12 +270,12 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
     <svg viewBox="0 0 900 200" aria-label="앞이 막힌 포로가 기다리다 틈이 열리자 치고 나오는 세 장면">
       <g id="blk"></g>
     </svg>
-    <div class="cap">정해진 레인은 없습니다. 포로는 길 폭 안에서 옆으로 움직이며(초속 7m) 빈 쪽으로 비켜 추월합니다. 앞에 겹쳐 달리는 포로가 있고 양옆이 모두 막혀 있으면 <b>앞 포로 속도에 맞춰 기다려야 합니다(길막).</b> 다만 손해만 보지 않습니다. <b>막혀 있는 동안 기운이 차고, 풀려나면 막혀 있던 만큼 속도를 올려 확실히 추월</b>합니다. 오래 막힐수록 앞 포로 옆을 비집고 나갈 확률도 올라갑니다.</div>
+    <div class="cap">정해진 레인은 없습니다. 포로는 길 폭 안에서 옆으로 움직이며(초속 7m) 빈 쪽으로 비켜 추월합니다. 앞에 겹쳐 달리는 포로가 있고 옆으로 두세 줄까지 모두 막혀 있으면 <b>앞 포로 속도에 맞춰 기다려야 합니다(길막).</b> 다만 손해만 보지 않습니다. <b>막혀 있는 동안 기운이 차고, 풀려나면 막혀 있던 만큼 속도를 올려 확실히 추월</b>합니다. 오래 막힐수록 앞 포로 옆을 비집고 나갈 확률도 올라갑니다.</div>
   </div>
   <table style="margin-top:14px">
     <tr><th style="width:20%">규칙</th><th>내용</th><th style="width:28%">왜</th></tr>
-    <tr><td><b>길 폭</b></td><td>출발선 8마리 폭(28m) → 출발 후 30~160m 구간에서 서킷 폭으로 좁아짐. 고속 16m(약 6마리) · 균형 14m(약 5마리) · 테크니컬 12m(약 4마리)</td><td>넓은 서킷은 역전이, 좁은 서킷은 자리 지키기가 쉬움</td></tr>
-    <tr><td><b>길막</b></td><td>바로 앞 5.4m 안(몸 길이 3.4m의 1.6배)에 옆으로 겹친 포로가 있으면 빈 쪽으로 비킴. 양옆이 막혔으면 앞 포로 속도로 따라감</td><td>뒤에 갇히는 긴장 → 뚫고 나오는 쾌감</td></tr>
+    <tr><td><b>길 폭</b></td><td>출발선 30m → 출발 후 30~160m 구간에서 서킷 폭으로 좁아짐. 고속 26m · 균형 24m · 테크니컬 22m — 모두 8마리가 나란히 달릴 수 있음</td><td>막혀도 옆 줄로 빠져나올 수 있어 오래 갇히지 않음</td></tr>
+    <tr><td><b>길막</b></td><td>바로 앞 5.4m 안(몸 길이 3.4m의 1.6배)에 옆으로 겹친 포로가 있으면 빈 쪽으로 비킴. 바로 옆이 막혀도 두세 줄 옆까지 빈 줄을 찾아 옮겨 감. 빈 줄이 하나도 없을 때만 앞 포로 속도로 따라감 — 한 번 막히는 시간은 대부분 0.6초 안</td><td>뒤에 갇히는 긴장 → 뚫고 나오는 쾌감</td></tr>
     <tr><td><b>길막 보상</b></td><td>막혀 있는 동안 <b>기운이 1초에 12점씩</b> 찹니다. 풀려나면 막혀 있던 시간 × 1.2초(최대 3초) 동안 <b>속도 +10%</b>로 치고 나가고, 처음 0.8초는 앞 포로 옆을 밀고 지나가 <b>확실히 추월</b>합니다.</td><td>게임이니까 손해를 본 만큼 확실한 보상 — 답답함이 시원한 추월로 바뀜</td></tr>
     <tr><td><b>비집기</b></td><td>막혀 있는 동안 1초에 <b>(0.2 + 막힌 시간 × 0.6)</b> 확률로 앞 포로 옆을 비집고 나감(1.1초 동안 속도 −4%). 대가는 기운 15점(모자라면 모자란 만큼의 40%를 체력). 지금 구간이 적성이면(직선=직진형, 코너=코너형) ×1.6, 아니면 ×0.6 · 결승 직선 스퍼트 중 ×2</td><td>오래 갇혀 있지 않게. 막힌 동안 모은 기운으로 대가를 치르고도 남음</td></tr>
     <tr><td><b>슬립스트림</b></td><td>직선에서 앞 포로 뒤(25m 안, 옆으로 4.8m 안)에 붙으면 가까울수록 +7~12%. 직선에서는 바람만큼 느려져(1위 −8%, 무리 뒤 −2.4%) <b>코너를 빠져나온 뒤 뒷주자가 따라붙음</b></td><td>뒤따르는 포로에게 추월 기회</td></tr>
@@ -416,11 +416,11 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
     energy: { cap: 100, start: 100, boost: 0.08, burst: 0.14, use: 22, charge: 9, cornerCharge: 1.6 },   // 기운: 쓰는 동안 +8%에 남은 기운만큼 최대 +14% 더 · 초당 22 소모 · 코너에서 초당 9 충전(코너형 ×1.6)
     slip: { gap: 25, bonus: 0.12, wind: 0.02, side: 2, windV: 0.08 },   // 직선 바람: 맞는 바람만큼 속도 −(8% × 바람) — 1위 −8% · 바깥 혼자 −5.6% · 무리 뒤 −2.4%(뒤에 숨은 포로가 직선에서 더 빠름) // 슬립스트림: 직선에서 같은 줄 앞 포로 12m 안쪽이면 +10% · 맨 앞은 맞바람 −4%
     accel: 0.22,                                            // 속도 변화는 부드럽게
-    track: { start: 28, narrow: 14, taper: [30, 160] },       // 길 폭: 출발선만 8마리가 나란히(24), 그 뒤로 서킷마다 3~4마리 폭으로 좁아짐
+    track: { start: 30, narrow: 14, taper: [30, 160] },       // 길 폭: 출발선만 8마리가 나란히(24), 그 뒤로 서킷마다 3~4마리 폭으로 좁아짐
     body: { len: 3.4, wid: 2.4, side: 7 },                  // 포로 크기 · 옆으로 비키는 속도(초당)
     cheer: { hp: 0, cap: 1.6, front: 0.3, wind: 0, draft: 0, squeeze: 0, side: 0 },   // 응원은 경주 결과에 영향 없음(중계 카메라 출연 비중만 바꿈) — 값은 0
     hp: { tire: 0.4, tireHp: 60, wWind: 0.6, windIn: 0.3, windOut: 0.7, shelter: 14, shelterW: 3.5, fatHp: 45, sprint: 0.6, boost: 0.5, start: 100, lap2: 0.1, lap2At: 0.55, burn: 1.3, far: 40, minPace: 0.05, curve: 1, low: 40, fade: 0.06, kick: 260, kickUse: 6,
-      style: { '선두': { pace: 0.55, kick: 260, k: 1.2 }, '추격': { pace: 0.8, kick: 260, k: 0.95 }, '중위': { pace: 0.5, kick: 300, k: 1.15, sq: 1.2 }, '후미': { pace: 0.45, kick: 380, k: 0.8 } } },
+      style: { '선두': { pace: 0.55, kick: 260, k: 1.2 }, '추격': { pace: 0.8, kick: 260, k: 1.1 }, '중위': { pace: 0.5, kick: 300, k: 1.05, sq: 1.2 }, '후미': { pace: 0.45, kick: 380, k: 0.85 } } },
     // 체력(100점, 회복 없음): 1초에 1.3 × (바람 60% + 성격 페이스 40%) — 바람: 맨 앞 1 · 옆이 트인 자리 0.7 · 다른 포로 뒤에 붙음 0.3, 기운을 쓰면 바람만큼 더 닳음
     //   성격 페이스: 선두 0.55 · 추격 0.8 · 중위 0.6 · 후미 0.45 · 후반(경주 55%부터) 체력 45점 아래면 최대 −10% 지침 · 0이면 기운도 못 씀
     //   결승 직선 = 막판 스퍼트: 속도 ×(1 + 0.45 × 성격 세기 × 그날 막판 컨디션(0.3~1.7) × 체력/100), 결승선에서 체력 · 기운 0
@@ -442,9 +442,9 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   };
   // ── 서킷: 직선(S 길이) · 코너(C 각도°, 반지름, +왼쪽 −오른쪽). 표시(1)한 두 직선 길이를 풀어 정확히 닫음
   const CIRCUITS = [
-    { key: 'fast', name: '고속 서킷', desc: '아주 긴 결승 직선, 크게 휘어 도는 고속 코너 둘 · 길 폭 16m(약 6마리)', width: 16, segs: [['S', 4.487], ['C', -110, 2.4], ['S', 1.447, 1], ['C', -70, 1.1], ['S', 2.667], ['C', 50, 1.2], ['C', -100, 1.0], ['S', 2.767, 1], ['C', -130, 2.2]] },
-    { key: 'mid', name: '균형 서킷', desc: '크게 꺾이는 헤어핀 하나, 고속 코너 하나, 직선과 코너가 고루 · 길 폭 14m(약 5마리)', width: 14, segs: [['S', 4.215], ['C', -90, 1.2], ['S', 3.826, 1], ['C', -150, 0.9], ['S', 0.368, 1], ['C', 80, 1.1], ['C', -110, 2.4], ['S', 1.418], ['C', -90, 1.0]] },
-    { key: 'tech', name: '테크니컬 서킷', desc: '좌우로 크게 꺾이는 좁은 코너가 이어지고 고속 코너 하나, 긴 결승 직선 · 길 폭 12m(약 4마리)', width: 12, segs: [['S', 8.129], ['C', -100, 0.9], ['C', 80, 0.9], ['S', 5.924], ['C', -150, 0.85], ['S', 2.839], ['C', 110, 0.9], ['C', -120, 0.9], ['S', 5.967, 1], ['C', -60, 2.2], ['S', 7.452, 1], ['C', -120, 0.9]] }
+    { key: 'fast', name: '고속 서킷', desc: '아주 긴 결승 직선, 크게 휘어 도는 고속 코너 둘 · 길 폭 26m(8마리 나란히)', width: 26, segs: [['S', 4.487], ['C', -110, 2.4], ['S', 1.447, 1], ['C', -70, 1.1], ['S', 2.667], ['C', 50, 1.2], ['C', -100, 1.0], ['S', 2.767, 1], ['C', -130, 2.2]] },
+    { key: 'mid', name: '균형 서킷', desc: '크게 꺾이는 헤어핀 하나, 고속 코너 하나, 직선과 코너가 고루 · 길 폭 24m(8마리 나란히)', width: 24, segs: [['S', 4.215], ['C', -90, 1.2], ['S', 3.826, 1], ['C', -150, 0.9], ['S', 0.368, 1], ['C', 80, 1.1], ['C', -110, 2.4], ['S', 1.418], ['C', -90, 1.0]] },
+    { key: 'tech', name: '테크니컬 서킷', desc: '좌우로 크게 꺾이는 좁은 코너가 이어지고 고속 코너 하나, 긴 결승 직선 · 길 폭 22m(8마리 나란히)', width: 22, segs: [['S', 8.129], ['C', -100, 0.9], ['C', 80, 0.9], ['S', 5.924], ['C', -150, 0.85], ['S', 2.839], ['C', 110, 0.9], ['C', -120, 0.9], ['S', 5.967, 1], ['C', -60, 2.2], ['S', 7.452, 1], ['C', -120, 0.9]] }
   ];
   function walk(segs, extra) {
     let x = 0, y = 0, a = 0; const pts = [], kinds = [], sgn = [], hs = [];
@@ -543,7 +543,8 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
       if (p.sq > 0) { p.sq -= dt; tv *= 1 - P.squeeze.slow; fr = null; }   // 비집고 나가는 중: 앞 포로 옆을 어깨로 밀며 지나감
       if (fr && tv > fr.v * .98) {
         const tol = B.wid * .95 * (1 - P.cheer.squeeze * ck), clear = y => y >= -hw && y <= hw && !live.some(q => q !== p && Math.abs(q.y - y) < tol && q.d - p.d > -B.len * .6 && q.d - p.d < B.len * 1.2);
-        const c1 = p.y + B.wid * 1.05, c2 = p.y - B.wid * 1.05, o1 = clear(c1), o2 = clear(c2);
+        let c1 = p.y + B.wid * 1.05, c2 = p.y - B.wid * 1.05, o1 = clear(c1), o2 = clear(c2);
+        for (let k = 2; k <= 4 && !o1 && !o2; k++) { c1 = p.y + B.wid * 1.05 * k; c2 = p.y - B.wid * 1.05 * k; o1 = clear(c1); o2 = clear(c2); }   // 바로 옆이 막혀도 두세 줄 옆까지 빈 줄을 찾아 옮겨 감(길 폭 8마리)
         const kc = kapAt(race.course, Math.max(0, p.d)), inSide = Math.sign(kc) || (R() < .5 ? 1 : -1), want = Math.abs(kc) > P.inside.minK && p.apt === '코너' ? -inSide : inSide;   // 코너에서: 코너형은 바깥으로, 나머지는 안쪽으로 비켜 감
         if (o1 || o2) p.ty = o1 && o2 ? (want > 0 ? c1 : c2) : o1 ? c1 : c2;
         p.chance = !!(o1 || o2); if (ck > .05) p.cheerHelp = '길막';
@@ -563,7 +564,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
         const ld = live[0]; let pref = 0; const ka = kapAhead(race.course, Math.max(0, p.d), P.inside.look), corner = Math.abs(ka) > P.inside.minK;
         if (p.style === '중위') { p.weaveT = (p.weaveT ?? 0) - dt; if (p.weaveT <= 0) { p.weave = (R() * 2 - 1) * hw * .35; p.weaveT = 1 + R() * 1.2; } }
         if (corner) pref = Math.sign(ka) * hw * P.inside.w[p.style] + (p.style === '중위' ? p.weave * .4 : 0);   // 코너가 다가오면 안쪽으로 파고듦(선두가 가장 깊게, 후미는 조금 바깥의 넓은 라인)
-        else if (p.style === '추격') pref = ld !== p && ld.d - p.d < 25 ? ld.y : 0;
+        else if (p.style === '추격') pref = ld !== p && ld.d - p.d < 25 ? ld.y + (ld.y > 0 ? -1 : 1) * B.wid * .6 : 0;   // 선두 바로 뒤, 반 마리쯤 안쪽으로 비켜 — 바람은 피하고 언제든 옆으로 나갈 수 있게
         else if (p.style === '중위') pref = p.weave;
         else if (p.style === '후미') pref = hw * (prog < P.backAt ? .7 : .95);
         p.ty += (pref - p.ty) * Math.min(1, P.lane.k * dt); }
@@ -598,7 +599,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 })(this);
 </script>
 <script>
-const SIM = {"circuits": [{"key": "fast", "name": "고속 서킷", "curve": 17, "corners": 2, "fastCorners": 2, "home": 705, "win": {"중위": 10.8, "직진": 12.8, "직진·중위": 9.3, "선두": 5.8, "직진·선두": 5, "후미": 20.4, "직진·후미": 22.2, "추격": 12.9, "직진·추격": 14.6, "코너": 12.2, "코너·중위": 12.3, "코너·추격": 11.1, "코너·선두": 6.6, "코너·후미": 18.5}, "winTime": 72.7, "passes": 166.1, "leadChanges": 16, "blockSec": 17, "squeezes": 57.2, "entryBack": 37.5, "lastWin": 14, "fastBack": 75, "climb": 4.9, "gapIn": 14}, {"key": "mid", "name": "균형 서킷", "curve": 34, "corners": 4, "fastCorners": 1, "home": 765, "win": {"중위": 11.1, "코너": 10.5, "코너·중위": 7.9, "직진": 14.5, "직진·중위": 14.3, "선두": 12.6, "직진·선두": 13.9, "추격": 11.2, "코너·추격": 9.4, "직진·추격": 13.1, "코너·선두": 11.4, "후미": 15, "코너·후미": 13.4, "직진·후미": 16.6}, "winTime": 72.1, "passes": 133, "leadChanges": 12.8, "blockSec": 15, "squeezes": 54.4, "entryBack": 41.1, "lastWin": 14.1, "fastBack": 78, "climb": 5, "gapIn": 21}, {"key": "tech", "name": "테크니컬 서킷", "curve": 25, "corners": 4, "fastCorners": 1, "home": 745, "win": {"선두": 11.2, "코너": 15.7, "코너·선두": 16, "직진": 9.3, "직진·선두": 6.4, "중위": 10.3, "코너·중위": 16.8, "후미": 18.1, "직진·후미": 18.7, "코너·후미": 17.5, "추격": 10.4, "직진·추격": 8.5, "직진·중위": 3.5, "코너·추격": 12.3}, "winTime": 71.9, "passes": 162.2, "leadChanges": 15.5, "blockSec": 16.7, "squeezes": 62, "entryBack": 41.1, "lastWin": 14.2, "fastBack": 77, "climb": 5, "gapIn": 21}]}, E = PoroEngine;
+const SIM = {"circuits": [{"key": "fast", "name": "고속 서킷", "curve": 17, "corners": 2, "fastCorners": 2, "home": 705, "win": {"중위": 11.7, "직진": 14.6, "직진·중위": 12.2, "선두": 8.9, "직진·선두": 11.1, "후미": 15.8, "직진·후미": 18.8, "추격": 13.5, "직진·추격": 16, "코너": 10.4, "코너·중위": 11.3, "코너·추격": 10.9, "코너·선두": 6.7, "코너·후미": 12.8}, "winTime": 73.1, "passes": 137.5, "leadChanges": 11.5, "blockSec": 13.4, "squeezes": 30.6, "entryBack": 41.5, "lastWin": 14.2, "fastBack": 83, "climb": 5, "gapIn": 11}, {"key": "mid", "name": "균형 서킷", "curve": 34, "corners": 4, "fastCorners": 1, "home": 765, "win": {"중위": 12.3, "코너": 10.1, "코너·중위": 9.1, "직진": 14.9, "직진·중위": 15.5, "선두": 12.9, "직진·선두": 15.8, "추격": 12.9, "코너·추격": 10.7, "직진·추격": 14.9, "코너·선두": 10, "후미": 11.9, "코너·후미": 10.6, "직진·후미": 13.2}, "winTime": 72.1, "passes": 109.8, "leadChanges": 9.4, "blockSec": 11.4, "squeezes": 28.9, "entryBack": 37, "lastWin": 11.3, "fastBack": 75, "climb": 4.7, "gapIn": 22}, {"key": "tech", "name": "테크니컬 서킷", "curve": 25, "corners": 4, "fastCorners": 1, "home": 745, "win": {"선두": 11.6, "코너": 15.2, "코너·선두": 14.5, "직진": 9.8, "직진·선두": 8.7, "중위": 12.5, "코너·중위": 16.7, "후미": 12.8, "직진·후미": 12.6, "코너·후미": 13, "추격": 13.1, "직진·추격": 9.6, "직진·중위": 8.1, "코너·추격": 16.8}, "winTime": 71.8, "passes": 141.2, "leadChanges": 11.8, "blockSec": 12.3, "squeezes": 29.5, "entryBack": 34.4, "lastWin": 10.4, "fastBack": 73, "climb": 4.7, "gapIn": 22}]}, E = PoroEngine;
 
 // ── 7장 수치: 엔진 값을 그대로 읽어 표로 만듦(밑으로만 읽히게 한 줄씩)
 (() => { const P = E.P, H = P.hp, S = P.squeeze, V = P.vent, C = P.cheer, EN = P.energy, u = t => `<span class="u">${t}</span>`, pc = x => Math.round(x * 100) + '%';
@@ -608,7 +609,7 @@ const SIM = {"circuits": [{"key": "fast", "name": "고속 서킷", "curve": 17, 
       ['한 바퀴 · 바퀴 수', `${P.L.toLocaleString()} ${u('m')} × ${P.laps}바퀴`, '서킷 3종 중 하나가 매 판 공개 · 코너가 크게 꺾임'],
       ['기본 속도', `${P.v0} ${u('m/초')}`, '우승 기록 약 80초'],
       ['속도 변화', `0.1초마다 목표의 ${pc(P.accel)}씩 따라감`, '갑자기 빨라지거나 멈추지 않게'],
-      ['길 폭', `출발 ${P.track.start} ${u('m')} → 고속 16 · 균형 14 · 테크니컬 12 ${u('m')}`, `출발 뒤 ${P.track.taper[0]}~${P.track.taper[1]}m 구간에서 좁아짐`],
+      ['길 폭', `출발 ${P.track.start} ${u('m')} → 고속 26 · 균형 24 · 테크니컬 22 ${u('m')} (8마리 나란히)`, `출발 뒤 ${P.track.taper[0]}~${P.track.taper[1]}m 구간에서 좁아짐`],
       ['포로 크기 · 옆 이동', `길이 ${P.body.len} · 폭 ${P.body.wid} ${u('m')} · 옆으로 ${P.body.side} ${u('m/초')}`, '정해진 레인 없음'],
       ['컨디션 · 흔들림', `판마다 ±${pc(P.form)} · 0.1초마다 ±${(P.noise * 100).toFixed(1)}% ${u('속도')}`, '같은 출전표라도 결과가 달라짐']]],
     ['적성', '#D9822B', '어디서 속도를 더 내나', [

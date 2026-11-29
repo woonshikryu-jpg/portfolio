@@ -8,11 +8,11 @@
     energy: { cap: 100, start: 100, boost: 0.08, burst: 0.14, use: 22, charge: 9, cornerCharge: 1.6 },   // 기운: 쓰는 동안 +8%에 남은 기운만큼 최대 +14% 더 · 초당 22 소모 · 코너에서 초당 9 충전(코너형 ×1.6)
     slip: { gap: 25, bonus: 0.12, wind: 0.02, side: 2, windV: 0.08 },   // 직선 바람: 맞는 바람만큼 속도 −(8% × 바람) — 1위 −8% · 바깥 혼자 −5.6% · 무리 뒤 −2.4%(뒤에 숨은 포로가 직선에서 더 빠름) // 슬립스트림: 직선에서 같은 줄 앞 포로 12m 안쪽이면 +10% · 맨 앞은 맞바람 −4%
     accel: 0.22,                                            // 속도 변화는 부드럽게
-    track: { start: 28, narrow: 14, taper: [30, 160] },       // 길 폭: 출발선만 8마리가 나란히(24), 그 뒤로 서킷마다 3~4마리 폭으로 좁아짐
+    track: { start: 30, narrow: 14, taper: [30, 160] },       // 길 폭: 출발선만 8마리가 나란히(24), 그 뒤로 서킷마다 3~4마리 폭으로 좁아짐
     body: { len: 3.4, wid: 2.4, side: 7 },                  // 포로 크기 · 옆으로 비키는 속도(초당)
     cheer: { hp: 0, cap: 1.6, front: 0.3, wind: 0, draft: 0, squeeze: 0, side: 0 },   // 응원은 경주 결과에 영향 없음(중계 카메라 출연 비중만 바꿈) — 값은 0
     hp: { tire: 0.4, tireHp: 60, wWind: 0.6, windIn: 0.3, windOut: 0.7, shelter: 14, shelterW: 3.5, fatHp: 45, sprint: 0.6, boost: 0.5, start: 100, lap2: 0.1, lap2At: 0.55, burn: 1.3, far: 40, minPace: 0.05, curve: 1, low: 40, fade: 0.06, kick: 260, kickUse: 6,
-      style: { '선두': { pace: 0.55, kick: 260, k: 1.2 }, '추격': { pace: 0.8, kick: 260, k: 0.95 }, '중위': { pace: 0.5, kick: 300, k: 1.15, sq: 1.2 }, '후미': { pace: 0.45, kick: 380, k: 0.8 } } },
+      style: { '선두': { pace: 0.55, kick: 260, k: 1.2 }, '추격': { pace: 0.8, kick: 260, k: 1.1 }, '중위': { pace: 0.5, kick: 300, k: 1.05, sq: 1.2 }, '후미': { pace: 0.45, kick: 380, k: 0.85 } } },
     // 체력(100점, 회복 없음): 1초에 1.3 × (바람 60% + 성격 페이스 40%) — 바람: 맨 앞 1 · 옆이 트인 자리 0.7 · 다른 포로 뒤에 붙음 0.3, 기운을 쓰면 바람만큼 더 닳음
     //   성격 페이스: 선두 0.55 · 추격 0.8 · 중위 0.6 · 후미 0.45 · 후반(경주 55%부터) 체력 45점 아래면 최대 −10% 지침 · 0이면 기운도 못 씀
     //   결승 직선 = 막판 스퍼트: 속도 ×(1 + 0.45 × 성격 세기 × 그날 막판 컨디션(0.3~1.7) × 체력/100), 결승선에서 체력 · 기운 0
@@ -34,9 +34,9 @@
   };
   // ── 서킷: 직선(S 길이) · 코너(C 각도°, 반지름, +왼쪽 −오른쪽). 표시(1)한 두 직선 길이를 풀어 정확히 닫음
   const CIRCUITS = [
-    { key: 'fast', name: '고속 서킷', desc: '아주 긴 결승 직선, 크게 휘어 도는 고속 코너 둘 · 길 폭 16m(약 6마리)', width: 16, segs: [['S', 4.487], ['C', -110, 2.4], ['S', 1.447, 1], ['C', -70, 1.1], ['S', 2.667], ['C', 50, 1.2], ['C', -100, 1.0], ['S', 2.767, 1], ['C', -130, 2.2]] },
-    { key: 'mid', name: '균형 서킷', desc: '크게 꺾이는 헤어핀 하나, 고속 코너 하나, 직선과 코너가 고루 · 길 폭 14m(약 5마리)', width: 14, segs: [['S', 4.215], ['C', -90, 1.2], ['S', 3.826, 1], ['C', -150, 0.9], ['S', 0.368, 1], ['C', 80, 1.1], ['C', -110, 2.4], ['S', 1.418], ['C', -90, 1.0]] },
-    { key: 'tech', name: '테크니컬 서킷', desc: '좌우로 크게 꺾이는 좁은 코너가 이어지고 고속 코너 하나, 긴 결승 직선 · 길 폭 12m(약 4마리)', width: 12, segs: [['S', 8.129], ['C', -100, 0.9], ['C', 80, 0.9], ['S', 5.924], ['C', -150, 0.85], ['S', 2.839], ['C', 110, 0.9], ['C', -120, 0.9], ['S', 5.967, 1], ['C', -60, 2.2], ['S', 7.452, 1], ['C', -120, 0.9]] }
+    { key: 'fast', name: '고속 서킷', desc: '아주 긴 결승 직선, 크게 휘어 도는 고속 코너 둘 · 길 폭 26m(8마리 나란히)', width: 26, segs: [['S', 4.487], ['C', -110, 2.4], ['S', 1.447, 1], ['C', -70, 1.1], ['S', 2.667], ['C', 50, 1.2], ['C', -100, 1.0], ['S', 2.767, 1], ['C', -130, 2.2]] },
+    { key: 'mid', name: '균형 서킷', desc: '크게 꺾이는 헤어핀 하나, 고속 코너 하나, 직선과 코너가 고루 · 길 폭 24m(8마리 나란히)', width: 24, segs: [['S', 4.215], ['C', -90, 1.2], ['S', 3.826, 1], ['C', -150, 0.9], ['S', 0.368, 1], ['C', 80, 1.1], ['C', -110, 2.4], ['S', 1.418], ['C', -90, 1.0]] },
+    { key: 'tech', name: '테크니컬 서킷', desc: '좌우로 크게 꺾이는 좁은 코너가 이어지고 고속 코너 하나, 긴 결승 직선 · 길 폭 22m(8마리 나란히)', width: 22, segs: [['S', 8.129], ['C', -100, 0.9], ['C', 80, 0.9], ['S', 5.924], ['C', -150, 0.85], ['S', 2.839], ['C', 110, 0.9], ['C', -120, 0.9], ['S', 5.967, 1], ['C', -60, 2.2], ['S', 7.452, 1], ['C', -120, 0.9]] }
   ];
   function walk(segs, extra) {
     let x = 0, y = 0, a = 0; const pts = [], kinds = [], sgn = [], hs = [];
@@ -135,7 +135,8 @@
       if (p.sq > 0) { p.sq -= dt; tv *= 1 - P.squeeze.slow; fr = null; }   // 비집고 나가는 중: 앞 포로 옆을 어깨로 밀며 지나감
       if (fr && tv > fr.v * .98) {
         const tol = B.wid * .95 * (1 - P.cheer.squeeze * ck), clear = y => y >= -hw && y <= hw && !live.some(q => q !== p && Math.abs(q.y - y) < tol && q.d - p.d > -B.len * .6 && q.d - p.d < B.len * 1.2);
-        const c1 = p.y + B.wid * 1.05, c2 = p.y - B.wid * 1.05, o1 = clear(c1), o2 = clear(c2);
+        let c1 = p.y + B.wid * 1.05, c2 = p.y - B.wid * 1.05, o1 = clear(c1), o2 = clear(c2);
+        for (let k = 2; k <= 4 && !o1 && !o2; k++) { c1 = p.y + B.wid * 1.05 * k; c2 = p.y - B.wid * 1.05 * k; o1 = clear(c1); o2 = clear(c2); }   // 바로 옆이 막혀도 두세 줄 옆까지 빈 줄을 찾아 옮겨 감(길 폭 8마리)
         const kc = kapAt(race.course, Math.max(0, p.d)), inSide = Math.sign(kc) || (R() < .5 ? 1 : -1), want = Math.abs(kc) > P.inside.minK && p.apt === '코너' ? -inSide : inSide;   // 코너에서: 코너형은 바깥으로, 나머지는 안쪽으로 비켜 감
         if (o1 || o2) p.ty = o1 && o2 ? (want > 0 ? c1 : c2) : o1 ? c1 : c2;
         p.chance = !!(o1 || o2); if (ck > .05) p.cheerHelp = '길막';
@@ -155,7 +156,7 @@
         const ld = live[0]; let pref = 0; const ka = kapAhead(race.course, Math.max(0, p.d), P.inside.look), corner = Math.abs(ka) > P.inside.minK;
         if (p.style === '중위') { p.weaveT = (p.weaveT ?? 0) - dt; if (p.weaveT <= 0) { p.weave = (R() * 2 - 1) * hw * .35; p.weaveT = 1 + R() * 1.2; } }
         if (corner) pref = Math.sign(ka) * hw * P.inside.w[p.style] + (p.style === '중위' ? p.weave * .4 : 0);   // 코너가 다가오면 안쪽으로 파고듦(선두가 가장 깊게, 후미는 조금 바깥의 넓은 라인)
-        else if (p.style === '추격') pref = ld !== p && ld.d - p.d < 25 ? ld.y : 0;
+        else if (p.style === '추격') pref = ld !== p && ld.d - p.d < 25 ? ld.y + (ld.y > 0 ? -1 : 1) * B.wid * .6 : 0;   // 선두 바로 뒤, 반 마리쯤 안쪽으로 비켜 — 바람은 피하고 언제든 옆으로 나갈 수 있게
         else if (p.style === '중위') pref = p.weave;
         else if (p.style === '후미') pref = hw * (prog < P.backAt ? .7 : .95);
         p.ty += (pref - p.ty) * Math.min(1, P.lane.k * dt); }
