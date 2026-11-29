@@ -48,12 +48,13 @@ table.rc{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:6px
 .tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
 .tag.S{background:#FFE9D1;color:#B35F0D}.tag.C{background:#DDF3E8;color:#16794A}
 .tag.st{background:#EEF0F4;color:#3B4453}
-.f5{display:flex;gap:5px;align-items:center}
-.f5 i{font-style:normal;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font:900 13px/1 'Noto Sans KR';background:#E9EDF2;color:#6B7584;font-variant-numeric:tabular-nums}
-.f5 i.r1{background:#F5C518;color:#4A3500}.f5 i.r2{background:#C9D1DB;color:#2B3440}.f5 i.r3{background:#E0A06B;color:#4A2A10}
+.f5{display:inline-flex;gap:5px;align-items:center;background:#FFF6E2;border:1px solid #F1E2BF;border-radius:11px;padding:4px 6px}
+.f5 i{font-style:normal;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font:900 13px/1 'Noto Sans KR';background:#fff;color:#6B7584;box-shadow:inset 0 0 0 1px #E6DCC6;font-variant-numeric:tabular-nums}
+.f5 i.r1{background:#F5C518;color:#4A3500;box-shadow:inset 0 0 0 1px #C99A00}.f5 i.r2{background:#C9D1DB;color:#2B3440;box-shadow:inset 0 0 0 1px #8F9BAB}.f5 i.r3{background:#E0A06B;color:#4A2A10;box-shadow:inset 0 0 0 1px #B8743C}
 .f5 i.nw{outline:2.5px solid var(--ink);outline-offset:1.5px}
-.f5 i.old{opacity:.55}
-.f5.hd i{background:none;height:auto;font:800 10.5px/1 'Noto Sans KR';color:var(--sub);opacity:1}
+.f5 i.old:not(.r1):not(.r2):not(.r3){color:#A8AFB9}
+.f5.hd{display:flex;background:none;border:0;padding:0 7px}
+.f5.hd i{background:none;box-shadow:none;height:auto;font:800 10.5px/1 'Noto Sans KR';color:var(--sub);opacity:1}
 .f5.hd i.nw{outline:none;color:var(--ink)}
 .f5.hd .ln{position:relative}
 .pickbar{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
@@ -73,8 +74,8 @@ table.rc{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:6px
 .cfav .k{font-size:11px;font-weight:900;letter-spacing:.06em;color:#FFD84D}
 .cfav .tag{font-size:12px}
 /* 출전표 읽는 법 */
-.guide{background:#fff;border-radius:18px;padding:0 0 12px;overflow:hidden;box-shadow:0 10px 30px rgba(20,24,32,.12);border:2px solid #141820}
-.guide .gh{background:linear-gradient(135deg,#141820,#2B2F6B);color:#fff;padding:14px 16px}
+.guide{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;background:#fff;border-radius:18px;padding:0 0 12px;box-shadow:0 10px 30px rgba(20,24,32,.12);border:2px solid #141820}
+.guide .gh{position:sticky;top:0;z-index:2;background:linear-gradient(135deg,#141820,#2B2F6B);color:#fff;padding:14px 16px}
 .guide .gh b{display:block;font:900 19px/1.2 'Noto Sans KR'}.guide .gh span{font-size:12.5px;color:#C9CFF5;font-weight:700}
 .gs{margin:10px 12px 0;border-radius:14px;background:#F7F9FB;padding:10px 12px;border-left:5px solid var(--c,#141820)}
 .gs .t{display:flex;align-items:center;gap:8px;font-weight:900;font-size:14.5px;margin-bottom:6px}
@@ -150,7 +151,7 @@ canvas{width:100%;display:block}
 .rec tr.mine td{font-weight:900;color:var(--me)}.rec .up{color:#14AA48;font-weight:900}.rec .dn{color:#D33A2C}
 .hpb{display:inline-block;width:54px;height:7px;border-radius:4px;background:#E8ECF1;vertical-align:middle;margin-right:6px;overflow:hidden}.hpb i{display:block;height:100%;background:#30A46C}
 .rec-cap{font-size:13px;color:var(--sub);margin-top:14px}
-@media(max-width:900px){.row{grid-template-columns:1fr}.top h1{font-size:26px}.top .links{position:static;margin-top:10px}.reward{grid-template-columns:1fr}}
+@media(max-width:900px){.guide{position:static;max-height:none}.row{grid-template-columns:1fr}.top h1{font-size:26px}.top .links{position:static;margin-top:10px}.reward{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
