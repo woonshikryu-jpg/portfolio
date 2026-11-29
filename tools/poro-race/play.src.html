@@ -106,6 +106,12 @@ canvas{width:100%;display:block}
 .why b{color:#8A5A00}
 .fin{list-style:none;margin:8px 0 0;padding:0;columns:2;font-size:14px}
 .fin li{padding:4px 0;break-inside:avoid}
+.rec{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}
+.rec th{font-size:12px;color:var(--sub);font-weight:800;text-align:left;padding:6px 8px;border-bottom:2px solid var(--line)}
+.rec td{padding:6px 8px;border-bottom:1px solid #F0F2F5}.rec td.n{text-align:right;font-variant-numeric:tabular-nums}
+.rec tr.mine td{font-weight:900;color:var(--me)}.rec .up{color:#14AA48;font-weight:900}.rec .dn{color:#D33A2C}
+.hpb{display:inline-block;width:54px;height:7px;border-radius:4px;background:#E8ECF1;vertical-align:middle;margin-right:6px;overflow:hidden}.hpb i{display:block;height:100%;background:#30A46C}
+.rec-cap{font-size:13px;color:var(--sub);margin-top:14px}
 @media(max-width:900px){.row{grid-template-columns:1fr}.top h1{font-size:26px}.top .links{position:static;margin-top:10px}.reward{grid-template-columns:1fr}}
 </style>
 </head>
@@ -132,10 +138,12 @@ canvas{width:100%;display:block}
     <div class="hud">
       <div class="card tipbox"><b>출전표 읽는 법</b>
         <ul>
-          <li><b>기운 ⚡</b> — 배터리처럼 직선에서 쓰면 빨라지고, 코너에서 다시 참. 지치지 않음</li>
+          <li><b>기운 ⚡</b> — 배터리처럼 직선에서 쓰면 빨라지고, 코너에서 다시 참</li>
+          <li><b>체력</b> — 경주 내내 닳기만 함. 앞에서 바람을 맞으며 달리면 많이, 다른 포로 뒤에 붙어 가면 적게 닳음. 결승 직전 남은 체력이 막판 스퍼트가 됨 — 뒤에 있는 포로는 힘을 아끼는 중</li>
           <li><b>적성</b> — 직진형은 직선에서 빠름, 코너형은 코너에서 빠르고 기운도 더 빨리 참</li>
-          <li><b>각질</b> — 기운을 언제 쓰나: 깡총(처음부터) · 앞장(조금씩) · 눈치(중반부터) · 뒷심(마지막 바퀴에 몰아서)</li>
-          <li>직선이 긴 <b>고속 서킷</b>은 직진형 · 뒷심, 코너가 이어지는 <b>테크니컬 서킷</b>은 코너형 · 깡총 · 앞장이 유리. 길이 좁을수록 앞자리를 잡은 포로가 유리</li>
+          <li><b>각질</b> — 힘을 언제 쓰나: 깡총(처음부터 달아남 · 앞에서 잘 버팀) · 앞장(조금씩) · 눈치(중반부터 · 뒤에서 체력을 잘 아끼고 틈을 잘 봄) · 뒷심(끝까지 아꼈다가 결승 380m 전부터 몰아서)</li>
+          <li><b>경주 중에는 기운 · 체력이 보이지 않습니다.</b> 출전표만 보고 예상하세요. 누가 얼마나 남겼는지는 결과 화면에서 공개</li>
+          <li>직선이 긴 <b>고속 서킷</b>은 직진형 · 앞장 · 뒷심, 코너가 이어지는 <b>테크니컬 서킷</b>은 코너형 · 깡총 · 앞장이 유리. 막판 스퍼트할 직선이 짧을수록 앞에서 버틴 포로가 유리</li>
           <li><b>간식 🍪</b>은 기운(한 번, 가득) · <b>응원 📣</b>은 기세(언제든): 막혔을 땐 틈을 더 빨리 찾고, 선두면 맞바람을 덜 맞고, 뒤따를 땐 더 멀리서 슬립스트림. 뒤처질수록 크게</li>
           <li>고른 사람이 적은 4마리로 1등을 맞히면 <b>+3점</b></li>
         </ul>
@@ -156,13 +164,12 @@ canvas{width:100%;display:block}
     <div class="under">
       <div class="card me">
         <div class="nm" id="meName"></div>
-        <div class="bar" id="stBar"><i style="width:100%"></i></div>
-        <div class="st" id="meState">기운</div>
+        <div class="st" id="meState" style="margin-top:6px">출발 대기 중</div>
         <div class="acts" style="margin-top:12px">
           <button class="act cheer" id="cheerBtn">응원 📣<small>E 키 · 언제든, 뒤처질수록 크게</small><span class="cd" id="cheerCd"></span></button>
-          <button class="act snack" id="snackBtn">간식 🍪<small>Q 키 · 한 번, 기운 가득</small></button>
+          <button class="act snack" id="snackBtn">간식 🍪<small>Q 키 · 한 판에 한 번</small></button>
         </div>
-        <div class="st" id="tipLine" style="margin-top:10px">간식은 기운이 바닥났을 때(🪫) 줘야 손해가 없어요. 남아 있으면 넘치는 만큼 버려져요.</div>
+        <div class="st" id="tipLine" style="margin-top:10px">간식은 내 포로가 숨차 보일 때(💦) 주세요. 힘이 남아 있을 때 주면 먹다 남겨요.</div>
       </div>
       <div class="card"><b style="font-size:14px">실시간 순위</b><ul class="rank" id="rankList"></ul></div>
       <div class="card"><b style="font-size:14px">중계 자막</b><div class="log" id="log"></div></div>
@@ -178,7 +185,8 @@ canvas{width:100%;display:block}
       <div><b id="rwC"></b><span>이번 판 내가 한 일</span></div>
     </div>
     <div class="why" id="why"></div>
-    <ul class="fin" id="finList"></ul>
+    <div class="rec-cap"><b style="color:var(--ink)">경주 뒤 공개 · 포로들의 힘 운영</b> — 경주 중에는 보이지 않던 기록입니다. 다음 판 각질을 읽는 힌트로 쓰세요.</div>
+    <table class="rec"><thead><tr><th>등수</th><th>포로</th><th>결승 380m 전 순위</th><th>그때 남은 체력</th><th class="n">쓴 기운</th><th class="n">막혀 있던 시간</th><th class="n">비집기</th></tr></thead><tbody id="recBody"></tbody></table>
     <div class="pickbar"><button class="big" id="againBtn">다음 경주 (새 출전표)</button><span class="st">보상 규칙: 1등 5점 · 2~3등 2점 · 4~8등 1점 · 고른 사람이 적은 4마리로 1등이면 +3점 · 하루 20점까지</span></div>
   </div>
 </div>
@@ -257,18 +265,21 @@ const nm = p => `${p.i + 1}번 ${p.name}`;
 function commentate() {
   const ord = E.ranks(race), a = ord[0], b = ord[1], c = ord[2], tot = race.total, homeL = P.L - course.runs[course.runs.length - 1].from;
   if (!flags.open && race.t > 2.5) { flags.open = 1; caption(`${nm(a)}(${a.style}) 좋은 출발! 선두로 나섭니다. 2위 ${b.name}, 3위 ${c.name}`, 3.5); prevLead = a.i; leadAt = race.t; }
-  if (flags.open && race.leadEvent !== undefined && race.leadEvent !== prevLead && race.t - leadAt > 3 && a.fin === null) { prevLead = race.leadEvent; leadAt = race.t; const q = race.poros[prevLead]; caption(`선두가 바뀝니다! ${nm(q)}` + (q.drafting ? ', 슬립스트림을 타고 추월!' : q.boosting ? ', 기운을 쏟아 앞으로!' : ' 앞으로 나옵니다'), 2.6, '', q.i, 'lead'); }
+  if (flags.open && race.leadEvent !== undefined && race.leadEvent !== prevLead && race.t - leadAt > 3 && a.fin === null) { prevLead = race.leadEvent; leadAt = race.t; const q = race.poros[prevLead]; caption(`선두가 바뀝니다! ${nm(q)}` + (q.drafting ? ', 슬립스트림을 타고 추월!' : q.boosting ? ', 힘을 쏟아 앞으로!' : ' 앞으로 나옵니다'), 2.6, '', q.i, 'lead'); }
   if (!flags.lap && a.d >= P.L) { flags.lap = 1; caption(`1바퀴 통과! 선두 ${a.name}, 2위 ${b.name}, 3위 ${c.name}. 이제 마지막 바퀴`, 3.5); }
   if (!flags.home && a.d >= tot - homeL) { flags.home = 1; const closer = ord.slice(1, 5).find(p => p.style === '뒷심'); caption(`마지막 직선! ${a.name} 앞, ${b.name} 따라붙습니다` + (closer ? ` — 바깥에서 뒷심 ${closer.name}!` : ''), 3.2); }
   if (!flags.f200 && a.d >= tot - 200 && flags.home) { flags.f200 = 1; caption(`결승까지 200m! ${a.name} · ${b.name} · ${c.name}`, 2.4); }
   race.poros.forEach((p, i) => {
+    if (p.at380 === undefined && race.total - p.d < 380) { p.at380 = p.rank; p.hp380 = p.hp; }
     p.blkT = p.blocked ? Math.max(0, p.blkT || 0) + P.dt : p.blkT > 1 ? -1.2 : p.blkT > 0 ? 0 : Math.min(0, (p.blkT || 0) + P.dt);   // 막혀 있던 시간 → 풀린 직후 잠깐 음수
     if (p.blocked && p.blkT > 2 && p.blkT < 2.15 && (i === mine || p.rank <= 4) && !logged['k' + i + Math.floor(race.t / 15)]) { logged['k' + i + Math.floor(race.t / 15)] = 1; caption(`${nm(p)}, 앞이 막혔습니다! 길이 좁아 옆으로 못 나갑니다`, 2.2); }
-    if (p.blkT < 0 && p.boosting && (i === mine || p.rank <= 5) && !logged['o' + i + Math.floor(race.t / 10)]) { logged['o' + i + Math.floor(race.t / 10)] = 1; caption(`틈이 열렸다! ${nm(p)}, ` + (i === mine && p.cheerK > .15 ? '응원단의 기세를 업고 ' : '') + `막혀 있던 길을 뚫고 치고 나옵니다!`, 2.4, '', i, 'break'); }
-    if (i === mine && p.e < 10 && !p.snacked && !logged['low']) { logged['low'] = 1; caption(`🪫 내 포로 ${p.name} 기운이 바닥! 지금 간식이면 가득 채워요`, 2.6, 'tired', i, 'tired'); }
+    if (p.blkT < 0 && p.boosting && (i === mine || p.rank <= 5) && !logged['o' + i + Math.floor(race.t / 10)]) { logged['o' + i + Math.floor(race.t / 10)] = 1; caption(`틈이 열렸다! ${nm(p)}, ` + (i === mine && p.cheerK > .15 ? '응원단의 기세를 업고 ' : '') + `막혀 있던 길을 빠져나옵니다!`, 2.4, '', i, 'break'); }
+    if (i === mine && p.e < 10 && !p.snacked && !logged['low']) { logged['low'] = 1; caption(`💦 내 포로 ${p.name}, 숨이 차 보입니다! 간식 타이밍`, 2.6, 'tired', i, 'tired'); }
     if (i === mine && p.e > 30) logged['low'] = 0;
     const bk = 'b' + i + Math.floor(race.t / 12);
-    if (p.rank >= 5 && p.boosting && !p.wasBoost && race.t > 8 && (i === mine || p.style === '뒷심') && !logged[bk]) { logged[bk] = 1; caption(`⚡ ${nm(p)}, 아껴 둔 기운으로 뒤에서 치고 나옵니다!`, 2.2, '', i, 'dash'); }
+    if (p.rank >= 5 && p.boosting && !p.wasBoost && race.t > 8 && (i === mine || p.style === '뒷심') && !logged[bk]) { logged[bk] = 1; caption(`⚡ ${nm(p)}, 뒤에서 치고 나옵니다!`, 2.2, '', i, 'dash'); }
+    if (p.sq > P.squeeze.time - P.dt * 1.5 && (i === mine || p.rank <= 5) && !logged['s' + i + Math.floor(race.t / 8)]) { logged['s' + i + Math.floor(race.t / 8)] = 1; caption(`${nm(p)}, 좁은 틈을 비집고 나갑니다!`, 2.2, '', i, 'break'); }
+    if (p.kicking && p.kickFrom !== null && p.kickFrom - p.rank >= 2 && p.rank <= 4 && !logged['kk' + i]) { logged['kk' + i] = 1; caption(`${p.kickFrom}위에 있던 ${nm(p)}, 엄청난 기세로 올라옵니다! 벌써 ${p.rank}위!`, 2.8, '', i, 'dash'); }
     p.wasBoost = p.boosting;
   });
   if (race.finished.length >= 1 && !flags.win) {
@@ -460,8 +471,9 @@ function tags(x, y, p) {
   if (p.i !== mine && p.i !== curTgt) return;
   cx.font = '800 12px Noto Sans KR'; cx.textAlign = 'left'; let tg = x;
   const t = (txt, col) => { const w = cx.measureText(txt).width + 10; cx.fillStyle = 'rgba(255,255,255,.88)'; cx.beginPath(); cx.roundRect(tg - 5, y - 12, w, 17, 8); cx.fill(); cx.fillStyle = col; cx.fillText(txt, tg, y + 1); tg += w + 3; };
-  if (p.e < 10 && p.fin === null) t('🪫', '#111');
-  if (p.blocked && p.fin === null) t('길막!', '#D33A2C');
+  if (p.i === mine && p.e < 10 && p.fin === null) t('💦', '#111');
+  if (p.sq > 0 && p.fin === null) t('비집기!', '#7C3AED');
+  else if (p.blocked && p.fin === null) t('길막!', '#D33A2C');
   else if (p.boosting) t('⚡가속', '#C98A00');
   if (p.drafting) t('슬립스트림', '#2563EB');
   if (p.i === mine && p.cheerHelp && p.fin === null) t('📣', '#2563EB');
@@ -591,13 +603,12 @@ function setTarget(i) { dir.auto = false; dir.tgt = i; flash = 1; dir.cutAt = vt
 function setAngle(a) { if (a === 'auto') { dir.auto = true; dir.until = 0; dir.prio = 0; } else { dir.auto = false; dir.angle = a; flash = 1; dir.cutAt = vt; } syncCamUI(); }
 function syncCamUI() { document.querySelectorAll('.cam button').forEach(b => b.classList.toggle('on', dir.auto ? b.dataset.c === 'auto' : b.dataset.c === dir.angle)); document.querySelectorAll('.tgt button').forEach(b => b.classList.toggle('on', String(dir.tgt) === b.dataset.t)); }
 function hud() {
-  const p = race.poros[mine], pct = Math.max(0, p.e) / P.energy.cap * 100, seg = E.segAt(course, p.d);
-  $('stBar').querySelector('i').style.width = pct + '%'; $('stBar').classList.toggle('low', pct < 20); $('stBar').classList.toggle('boost', !!p.boosting);
-  $('meState').textContent = phase === 'gate' ? '출발 대기 중 · 기운 가득' : `${p.rank}위 · 기운 ${Math.round(pct)} · ` + (p.fin !== null ? '골인!' : p.blocked ? '앞이 막혀 기다리는 중' : p.boosting ? '⚡ 기운을 쓰며 가속 중' : seg === 'C' ? '코너에서 기운 충전 중' : p.drafting ? '🌬 슬립스트림 타는 중' : '기운 아끼는 중') + (p.fin === null && phase !== 'gate' && p.cheerHelp ? ' · ' + CHEER_TXT[p.cheerHelp] : '');
-  $('snackBtn').classList.toggle('ready', !snackUsed && pct < 15 && p.fin === null);
+  const p = race.poros[mine], seg = E.segAt(course, p.d), tired = p.e < 10;   // 경주 중엔 기운 · 체력 숫자를 보여 주지 않음 — 눈에 보이는 모습만
+  $('meState').textContent = phase === 'gate' ? '출발 대기 중' : `${p.rank}위 · ` + (p.fin !== null ? '골인!' : p.sq > 0 ? '틈을 비집고 나가는 중' : p.blocked ? '앞이 막혀 기다리는 중' : p.boosting ? '⚡ 치고 나가는 중' : p.drafting ? '🌬 앞 포로 뒤에 붙어 가는 중' : seg === 'C' ? '코너를 도는 중' : '달리는 중') + (tired && p.fin === null && phase !== 'gate' ? ' · 💦 숨이 차 보여요' : '') + (p.fin === null && phase !== 'gate' && p.cheerHelp ? ' · ' + CHEER_TXT[p.cheerHelp] : '');
+  $('snackBtn').classList.toggle('ready', !snackUsed && tired && p.fin === null);
   $('cheerCd').style.width = Math.max(0, cheerCd / 3 * 100) + '%'; $('cheerBtn').disabled = p.fin !== null || phase === 'gate';
   const ord = E.ranks(race);
-  $('rankList').innerHTML = ord.map((q, k) => `<li data-i="${q.i}" style="cursor:pointer" class="${q.i === mine ? 'mine' : ''}"><span class="n">${k + 1}</span><span class="tok" style="background:${entries[q.i].color}">${q.i + 1}</span>${q.name} <span class="st">${q.style}</span>${q.boosting ? ' ⚡' : ''}${q.drafting ? ' 🌬' : ''}${q.e < 10 ? ' 🪫' : ''}<span class="gap">${k ? gapM(q.d - ord[0].d) : (q.fin !== null ? '골인' : '선두')}</span></li>`).join('');
+  $('rankList').innerHTML = ord.map((q, k) => `<li data-i="${q.i}" style="cursor:pointer" class="${q.i === mine ? 'mine' : ''}"><span class="n">${k + 1}</span><span class="tok" style="background:${entries[q.i].color}">${q.i + 1}</span>${q.name} <span class="st">${q.style}</span>${q.boosting ? ' ⚡' : ''}${q.drafting ? ' 🌬' : ''}<span class="gap">${k ? gapM(q.d - ord[0].d) : (q.fin !== null ? '골인' : '선두')}</span></li>`).join('');
 }
 function cheer() {
   if (!race || race.done || phase !== 'run' || cheerCd > 0 || race.poros[mine].fin !== null) return;
@@ -606,9 +617,9 @@ function cheer() {
 function snack() {
   if (!race || snackUsed || race.done || phase !== 'run') return;
   snackUsed = true; const r = E.giveSnack(race, mine); $('snackBtn').disabled = true; $('snackBtn').classList.remove('ready'); snackRes = r.res;
-  if (r.res === 'ok') { say(`🍪 간식 성공! 기운 +${Math.round(r.gain)}, 가득 찼어요`); $('tipLine').textContent = '기운이 바닥일 때 줘서 손해 없이 가득 채웠어요.'; caption(`🍪 ${entries[mine].name}, 간식 먹고 기운 가득!`, 2.2); }
-  else if (r.res === 'half') { say(`🍪 간식 — 기운 +${Math.round(r.gain)} (남아 있던 만큼은 넘쳐서 버려짐)`); $('tipLine').textContent = '기운이 절반쯤 남아 있어 일부가 버려졌어요. 🪫가 뜰 때가 가장 좋아요.'; }
-  else { say(`🍪 간식 — 기운 +${Math.round(r.gain)}뿐 (거의 가득이라 대부분 버려짐)`); $('tipLine').textContent = '기운이 거의 가득이라 간식이 대부분 버려졌어요. 🪫가 뜰 때 주세요.'; }
+  if (r.res === 'ok') { say('🍪 간식 성공! 남김없이 먹고 힘이 넘쳐요'); $('tipLine').textContent = '숨찰 때 줘서 남김없이 먹었어요.'; caption(`🍪 ${entries[mine].name}, 간식을 싹 비웠습니다!`, 2.2); }
+  else if (r.res === 'half') { say('🍪 간식 — 반쯤 먹고 남겼어요'); $('tipLine').textContent = '아직 힘이 남아 있어 반쯤 남겼어요. 💦가 뜰 때가 가장 좋아요.'; }
+  else { say('🍪 간식 — 배가 불러 거의 남겼어요'); $('tipLine').textContent = '힘이 넘칠 때라 간식을 거의 남겼어요. 💦가 뜰 때 주세요.'; }
 }
 function finish() {
   flags.gone = 1; cancelAnimationFrame(raf); setStep(3); phase = 'done';
@@ -621,9 +632,18 @@ function finish() {
     $('resSub').textContent = `${ctypeName} · 우승 기록 ${race.poros[race.finished[0]].fin.toFixed(1)}초`;
     $('rwA').textContent = '+' + (pts + bonus) + '점'; $('rwB').textContent = '+' + (pts + bonus);
     $('rwC').textContent = `응원 ${myCheers}번 · ` + ({ ok: '간식 가득 충전', half: '간식 반만 효과', waste: '간식 거의 버려짐' }[snackRes] || '간식 안 줌');
-    const w = race.poros[race.finished[0]], fav = course.key === 'fast' ? '긴 직선이 많아 기운을 아껴 둔 뒷심과 직진형이 유리한 서킷이었어요.' : course.key === 'tech' ? '코너가 이어져 추월할 직선이 짧으니, 앞에서 버틴 깡총 · 앞장과 코너형이 유리했어요.' : '직선과 코너가 고루 있어 기운을 쓰는 타이밍과 슬립스트림이 승부를 갈랐어요.';
-    $('why').innerHTML = `<b>이번 판 해설</b> · ${fav} 우승은 ${w.name}(${w.apt}형 · ${w.style}).` + (bonus ? ' <b>숨은 포로로 1등! +3점</b>' : '') + (snackRes === 'waste' || snackRes === 'half' ? ' 간식은 기운이 바닥(🪫)일 때 줘야 넘쳐서 버려지는 게 없어요.' : '');
-    $('finList').innerHTML = race.finished.map((i, k) => `<li><b>${k + 1}등</b> <span class="tok" style="background:${entries[i].color};width:20px;height:20px;font-size:10px">${i + 1}</span>${entries[i].name} <span class="st">${entries[i].apt}형 · ${entries[i].style}</span></li>`).join('');
+    const w = race.poros[race.finished[0]], fav = course.key === 'fast' ? '긴 직선이 많아 체력을 아껴 둔 뒷심과 앞에서 버티는 앞장, 직진형이 유리한 서킷이었어요.' : course.key === 'tech' ? '코너가 이어져 막판 스퍼트할 직선이 짧으니, 앞에서 버틴 깡총 · 앞장과 코너형이 유리했어요.' : '직선과 코너가 고루 있어 기운을 쓰는 타이밍과 체력 안배가 승부를 갈랐어요.';
+    const at = q => q.at380 ?? q.rank, hp = q => Math.round(q.hp380 ?? q.hp), wa = at(w);
+    const story = wa >= 3 ? `결승 380m 전만 해도 ${wa}위였지만, 그때까지 뒤에서 바람을 피하며 체력을 ${hp(w)} 남겨 둔 덕에 막판 스퍼트로 ${wa - 1}계단을 뛰어올랐어요.`
+      : wa === 1 ? `결승 380m 전부터 선두를 지켰어요. 앞에서 바람을 맞느라 체력은 ${hp(w)}만 남았지만 끝까지 버텼어요.`
+      : `결승 380m 전 2위에서 체력 ${hp(w)}로 마지막에 앞 포로를 넘었어요.`;
+    const mp = race.poros[mine], ma = at(mp);
+    const meTxt = mine === w.i ? '' : ` <b>내 포로 ${mp.name}</b>는 380m 전 ${ma}위 · 체력 ${hp(mp)} → ${rank}등` + (mp.blockT > 8 ? `. 앞이 막혀 ${mp.blockT.toFixed(0)}초나 기다렸어요.` : hp(mp) < 25 ? '. 체력을 일찍 다 써서 막판에 힘이 없었어요.' : hp(mp) > 55 && rank > ma ? '. 힘을 남기고도 길이 막혀 다 못 썼어요.' : '.');
+    $('why').innerHTML = `<b>이번 판 해설</b> · ${fav} 우승은 ${w.name}(${w.apt}형 · ${w.style}) — ${story}${meTxt}` + (bonus ? ' <b>숨은 포로로 1등! +3점</b>' : '') + (snackRes === 'waste' || snackRes === 'half' ? ' 간식은 숨차 보일 때(💦) 줘야 남기지 않아요.' : '');
+    $('recBody').innerHTML = race.finished.map((i, k) => { const q = race.poros[i], a = at(q), d = a - (k + 1), h = hp(q);
+      return `<tr class="${i === mine ? 'mine' : ''}"><td><b>${k + 1}등</b></td><td><span class="tok" style="background:${entries[i].color};width:20px;height:20px;font-size:10px">${i + 1}</span> ${entries[i].name} <span class="st">${entries[i].apt}형 · ${entries[i].style}</span></td>`
+        + `<td>${a}위 ${d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="dn">▼${-d}</span>` : ''}</td><td><span class="hpb"><i style="width:${h}%"></i></span>${h}</td>`
+        + `<td class="n">${Math.round(q.eSpent)}</td><td class="n">${q.blockT.toFixed(1)}초</td><td class="n">${q.squeezes}번</td></tr>`; }).join('');
   })();
 }
 $('rankList').onclick = e => { const li = e.target.closest('li'); if (li) setTarget(+li.dataset.i); };
