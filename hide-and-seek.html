@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>크레이지 파크 · 숨바꼭질</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#8fd3ff; --mint:#c9f2df; --pink:#ff6fa8; --plum:#3b2a55; --sun:#ffc93c; --ice:#7fd8ff;
+  --panel:#fff8ea; --ink:#3b2a55; --ink-soft:#6b5a86; --line:#3b2a55; --danger:#ff4d6d; --go:#3cc47c;
+  --font:'Jua','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --panel:#2c2142; --ink:#fff1d6; --ink-soft:#c9b8e6; --line:#120b1f; } }
+:root[data-theme="dark"]{ --panel:#2c2142; --ink:#fff1d6; --ink-soft:#c9b8e6; --line:#120b1f; }
+html{ height:100%; scroll-padding-top:env(safe-area-inset-top,0px); }
+*,*::before,*::after{ box-sizing:border-box; }
+body{ margin:0; height:100%; overflow:hidden; background:var(--sky); font-family:var(--font); color:var(--ink); user-select:none; -webkit-user-select:none; }
+#game{ position:fixed; inset:0; }
+#game canvas{ display:block; width:100%; height:100%; }
+body.playing.locked #game canvas{ cursor:none; }
+#lockHint{ position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom,0px) + 70px); transform:translateX(-50%); padding:6px 14px; font-size:15px; pointer-events:none; display:none; }
+body.playing:not(.locked):not(.touch) #lockHint{ display:block; }
+.sensRow{ display:flex; align-items:center; gap:10px; justify-content:center; margin:12px 0 0; font-size:16px; }
+.sensRow input{ width:200px; accent-color:var(--pink); }
+#cross{ position:fixed; left:50%; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px; pointer-events:none; display:none; }
+#cross::before,#cross::after{ content:''; position:absolute; background:#fff; box-shadow:0 0 0 2px var(--plum); border-radius:2px; }
+#cross::before{ left:10px; top:2px; width:2px; height:18px; }
+#cross::after{ top:10px; left:2px; height:2px; width:18px; }
+body.playing #cross{ display:block; }
+.sticker{ background:var(--panel); border:3px solid var(--line); border-radius:16px; box-shadow:4px 5px 0 var(--line); }
+#fx{ position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+.plate{ position:absolute; transform:translate(-50%,-100%); text-align:center; font-size:15px; color:#fff; -webkit-text-stroke:4px var(--plum); paint-order:stroke fill; white-space:nowrap; }
+.plate.seek{ color:#ffd0d8; }
+.plate .st{ font-size:13px; color:#c9f1ff; }
+.plate .g{ width:54px; height:7px; margin:3px auto 0; background:var(--plum); border-radius:6px; overflow:hidden; border:2px solid var(--plum); display:none; }
+.plate .g i{ display:block; height:100%; width:0; background:var(--sun); }
+#topbar{ position:fixed; top:calc(env(safe-area-inset-top,0px) + 12px); left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none; }
+#timer{ font-size:34px; padding:2px 20px; font-variant-numeric:tabular-nums; }
+#phase{ font-size:16px; padding:4px 14px; text-align:center; }
+#phase small{ display:block; font-size:13px; color:var(--ink-soft); }
+#roster{ position:fixed; top:calc(env(safe-area-inset-top,0px) + 12px); left:12px; padding:10px 12px; width:190px; pointer-events:none; font-size:15px; }
+#roster .row{ display:flex; align-items:center; gap:8px; margin:3px 0; }
+#roster .dot{ width:14px; height:14px; border-radius:50%; border:2px solid var(--line); flex:none; }
+#roster .nm{ flex:1; }
+#roster .tag{ font-size:13px; padding:0 7px; border-radius:8px; border:2px solid var(--line); }
+#roster .tag.free{ background:var(--mint); } #roster .tag.ice{ background:var(--ice); } #roster .tag.out{ background:#d6d0e0; color:#6b5a86; }
+#mini{ position:fixed; top:calc(env(safe-area-inset-top,0px) + 12px); right:12px; width:180px; height:180px; padding:0; overflow:hidden; pointer-events:none; }
+#mini canvas{ width:100%; height:100%; display:block; }
+#toast{ position:fixed; left:50%; top:22%; transform:translate(-50%,-50%) scale(.6); font-size:40px; color:#fff; -webkit-text-stroke:7px var(--plum); paint-order:stroke fill; text-shadow:0 5px 0 var(--plum); opacity:0; pointer-events:none; transition:opacity .2s, transform .25s cubic-bezier(.3,1.6,.5,1); white-space:nowrap; }
+#toast.show{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+#feed{ position:fixed; right:12px; top:calc(env(safe-area-inset-top,0px) + 206px); display:flex; flex-direction:column; align-items:flex-end; gap:6px; pointer-events:none; max-width:min(320px,44vw); }
+#feed div{ font-size:14px; padding:5px 12px; animation:feedIn .25s ease-out; }
+@keyframes feedIn{ from{ transform:translateX(30px); opacity:0; } to{ transform:none; opacity:1; } }
+#bottom{ position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom,0px) + 14px); transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; pointer-events:none; }
+#meter{ display:flex; gap:10px; padding:8px 14px; align-items:center; font-size:15px; }
+#meter .bar{ width:170px; height:14px; border:2px solid var(--line); border-radius:8px; overflow:hidden; background:rgba(59,42,85,.15); }
+#meter .bar i{ display:block; height:100%; width:0; background:var(--sun); }
+#meter.hot .bar i{ background:var(--danger); }
+#center{ position:fixed; left:50%; top:60%; transform:translate(-50%,-50%); display:none; padding:10px 20px; pointer-events:none; font-size:20px; text-align:center; }
+#center small{ display:block; font-size:14px; color:var(--ink-soft); }
+#vignette{ position:fixed; inset:0; pointer-events:none; box-shadow:inset 0 0 160px 50px rgba(110,210,255,.85); opacity:0; transition:opacity .2s; }
+#blind{ position:fixed; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(25,15,40,.93); color:#fff; pointer-events:none; }
+#blind b{ font-size:110px; font-weight:normal; line-height:1; -webkit-text-stroke:8px var(--plum); paint-order:stroke fill; }
+#blind span{ font-size:22px; }
+#help{ position:fixed; left:12px; bottom:calc(env(safe-area-inset-bottom,0px) + 14px); padding:10px 14px; font-size:13px; line-height:1.6; pointer-events:none; max-width:250px; }
+#help kbd, .ctrl kbd{ font-family:var(--font); background:var(--sun); color:var(--plum); border:2px solid var(--line); border-radius:6px; padding:0 5px; font-size:12px; }
+.overlay{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(59,42,85,.35); padding:16px; }
+.card{ width:min(660px,100%); max-height:94vh; overflow-y:auto; padding:22px 26px; }
+.card h1{ margin:0; font-size:48px; font-weight:normal; line-height:1.05; color:#fff; -webkit-text-stroke:8px var(--plum); paint-order:stroke fill; text-shadow:0 6px 0 var(--plum); }
+.card .sub{ margin:10px 0 12px; color:var(--ink-soft); font-size:16px; }
+.card p{ margin:6px 0; font-size:15px; line-height:1.5; }
+.rules{ background:var(--mint); color:var(--plum); border:2px solid var(--line); border-radius:12px; padding:10px 14px; margin:12px 0; font-size:14.5px; line-height:1.6; }
+.rules b{ font-weight:normal; color:#c23a60; }
+.ctrl{ display:grid; grid-template-columns:auto 1fr; gap:5px 14px; font-size:15px; margin:10px 0; }
+.ctrl kbd{ font-size:14px; padding:1px 7px; white-space:nowrap; justify-self:start; border-radius:7px; }
+.btns{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:14px; }
+button.big{ font-family:var(--font); font-size:21px; color:var(--plum); background:var(--pink); border:3px solid var(--line); border-radius:14px; box-shadow:3px 4px 0 var(--line); padding:8px 22px; cursor:pointer; }
+button.big small{ display:block; font-size:13px; opacity:.85; }
+button.big.alt{ background:var(--mint); }
+button.big.blue{ background:var(--ice); }
+button.big:active{ transform:translateY(3px); box-shadow:1px 1px 0 var(--line); }
+button:focus-visible{ outline:3px solid var(--sun); outline-offset:3px; }
+a.back{ display:inline-block; margin-bottom:8px; color:var(--ink-soft); font-size:15px; text-decoration:none; }
+.warn{ font-size:13px; color:var(--ink-soft); }
+.hide{ display:none !important; }
+#touch{ position:fixed; inset:0; pointer-events:none; }
+#joy{ position:fixed; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; border:3px solid rgba(255,255,255,.7); display:none; pointer-events:none; }
+#joy i{ position:absolute; left:50%; top:50%; width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%; background:rgba(255,255,255,.8); }
+.tbtn{ position:fixed; pointer-events:auto; width:68px; height:68px; border-radius:50%; font-family:var(--font); font-size:17px; color:var(--plum); background:rgba(255,248,234,.85); border:3px solid var(--line); }
+.tbtn.on{ background:var(--sun); }
+#err{ position:fixed; inset:auto 12px 12px 12px; padding:10px; display:none; }
+@media (max-width:760px){ #help{ display:none; } #roster{ width:150px; font-size:13px; } #mini{ width:120px; height:120px; } .card h1{ font-size:38px; } #feed{ top:calc(env(safe-area-inset-top,0px) + 146px); } }
+@media (prefers-reduced-motion: reduce){ #toast{ transition:none; } #feed div{ animation:none; } }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="vignette"></div>
+<div id="cross"></div>
+<div id="lockHint" class="sticker">화면을 한 번 클릭하면 마우스가 게임에 고정돼요 · 커서를 화면 끝에 두면 그쪽으로 돌아요</div>
+<div id="fx"></div>
+<div id="roster" class="sticker hide"></div>
+<div id="topbar" class="hide"><div id="timer" class="sticker">0:12</div><div id="phase" class="sticker">숨는 시간</div></div>
+<div id="mini" class="sticker hide"><canvas id="miniC" width="360" height="360"></canvas></div>
+<div id="feed"></div>
+<div id="toast"></div>
+<div id="center" class="sticker"></div>
+<div id="bottom" class="hide"><div id="meter" class="sticker">들킴 게이지<div class="bar"><i id="meterFill"></i></div></div></div>
+<div id="blind"><b id="blindN">12</b><span>눈 감고 숫자 세는 중… 친구들이 숨고 있어요</span></div>
+<div id="help" class="sticker hide"><kbd>마우스</kbd> 시선 (캐릭터도 같은 방향)<br><kbd>WASD</kbd> 이동 · <kbd>Shift</kbd> 달리기<br><kbd>A</kbd>/<kbd>D</kbd>+<kbd>Space</kbd> 옆구르기 (연속 가능)<br>구르는 중 <kbd>W</kbd> 앞으로 점프 캔슬<br>구르는 중 <kbd>Space</kbd>만 누르면 점프<br><kbd>ESC</kbd> 일시정지<br>벽·나무 쪽으로 계속 걸으면 타고 올라가요</div>
+<div id="touch" class="hide"><div id="joy"><i></i></div>
+  <button class="tbtn" id="tRun" style="right:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 110px)">달리기</button>
+  <button class="tbtn" id="tJump" style="right:104px;bottom:calc(env(safe-area-inset-bottom,0px) + 40px)">점프</button>
+  <button class="tbtn" id="tRoll" style="right:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 190px)">구르기</button>
+  <button class="tbtn" id="tLeap" style="right:104px;bottom:calc(env(safe-area-inset-bottom,0px) + 120px)">앞 점프</button>
+</div>
+
+<div id="start" class="overlay">
+  <div class="card sticker">
+    <a class="back" href="crazy-splash.html">← 크레이지 파크 기획서로</a>
+    <h1>숨바꼭질<br>보이면 얼음!</h1>
+    <div class="sub">붐힐마을 골목에서 하는 숨바꼭질. 술래 눈에 걸리면 그 자리에서 꽁꽁 얼어요.</div>
+    <div class="rules">
+      ① 숨는 시간 12초, 찾는 시간 2분 30초<br>
+      ② 술래 시야에 머물면 들킴 게이지가 차고, 가득 차면 <b>얼음</b><br>
+      ③ 얼음이 굳는 1.5초 뒤부터 술래가 터치하면 <b>잡힘</b><br>
+      ④ 숨은 친구가 얼음에 닿으면 <b>땡!</b> 하고 풀려나요<br>
+      ⑤ 덤불 속은 바깥에서 안 보여요. 술래가 아주 가까이 와야 들켜요<br>⑥ 지붕과 나무 위에도 올라갈 수 있어요. 대신 밖에서 훤히 보여요<br>
+      ⑦ 얼음 옆을 오래 지키는 술래는 느려져요
+    </div>
+    <div class="ctrl">
+      <kbd>마우스</kbd><span>움직이는 방향으로 시선이 돌아가요. 캐릭터도 항상 화면과 같은 방향을 봐요 (클릭 필요 없음)</span>
+      <kbd>WASD</kbd><span>앞뒤 이동과 옆걸음 · <kbd>Shift</kbd> 또는 <kbd>W</kbd> 두 번이면 달리기</span>
+      <kbd>A/D+Space</kbd><span>옆으로 구르기. 쿨타임 없이 이어서 연속 구르기</span>
+      <kbd>구르는 중 W</kbd><span>앞으로 점프하며 구르기 캔슬</span>
+      <kbd>Space</kbd><span>점프 · 구르는 중에 Space만 눌러도 점프</span>
+      <kbd>벽·나무로 W</kbd><span>집 벽이나 나무줄기 쪽으로 계속 걸으면 타고 올라가요. 지붕·나무 위는 떨어지지 않지만 밖에서 다 보여요</span>
+      <kbd>ESC</kbd><span>일시정지</span>
+    </div>
+    <p class="warn hide" id="touchNote">모바일: 왼쪽을 끌어 이동, 오른쪽을 끌어 시점 회전. 구르기 버튼은 조이스틱 좌우 방향으로 구르고, 구르는 중 앞 점프 버튼으로 캔슬</p>
+    <div class="btns">
+      <button class="big blue" id="btnHider">숨는 사람<small>숨고, 얼어붙은 친구 구하기</small></button>
+      <button class="big" id="btnSeeker">술래<small>시야로 얼리고 터치해서 잡기</small></button>
+    </div>
+  </div>
+</div>
+<div id="pause" class="overlay hide"><div class="card sticker" style="text-align:center"><h1>잠깐 쉬는 중</h1><div class="sub">ESC를 한 번 더 누르거나 계속하기를 누르면 이어서 놀아요</div><div class="sensRow">마우스 감도 <input type="range" id="sens" min="0.3" max="2.5" step="0.1" value="1"> <span id="sensV">1.0</span></div><div class="btns"><button class="big" id="btnResume">계속하기</button><button class="big alt" id="btnMenu">역할 다시 고르기</button></div></div></div>
+<div id="result" class="overlay hide"><div class="card sticker" style="text-align:center"><h1 id="resTitle">결과</h1><div class="sub" id="resSub"></div><p id="resStat"></p><div class="btns"><button class="big blue" id="btnAgainH">숨는 사람으로 한 판 더</button><button class="big" id="btnAgainS">술래로 한 판 더</button></div></div></div>
+<div id="err" class="sticker"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+if (typeof THREE === 'undefined'){ const e = document.getElementById('err'); e.style.display = 'block'; e.textContent = '3D 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'; return; }
+const $ = s => document.querySelector(s);
+
+/* ================= 튜닝 수치 ================= */
+const P = {
+  walkSpeed:6.2, runSpeed:10, rollSpeed:9.5, rollTime:0.55, rollChain:0.4, leapSpeed:2.4, leapVy:6.4, leapTime:0.35, accel:70, airAccel:26, turn:16, jumpVel:11, gravity:26,
+  hideTime:12, seekTime:150,
+  range:24, half:0.6, near:2.4, bushSee:4.2, iceSet:1.5, touch:1.4, grace:1.6,
+  campR:9, campT:3, campSlow:0.5, seekerMul:1.05,
+  climbSpeed:4.8, mouseSens:0.0024, pitchMin:-0.35, pitchMax:0.95, camDist:4.6, shoulder:0.75,
+};
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const hlen = v => Math.hypot(v.x, v.z);
+const hdist = (a,b) => Math.hypot(a.x-b.x, a.z-b.z);
+const yawOf = v => Math.atan2(v.x, v.z);
+function angDiff(a,b){ let d = a-b; while (d > Math.PI) d -= 2*Math.PI; while (d < -Math.PI) d += 2*Math.PI; return d; }
+function lerpAngle(a,b,t){ return a + angDiff(b,a)*t; }
+function approach(v, target, maxD){ const dx = target.x-v.x, dz = target.z-v.z, d = Math.hypot(dx,dz); if (d <= maxD || d < 1e-6){ v.x = target.x; v.z = target.z; } else { v.x += dx/d*maxD; v.z += dz/d*maxD; } }
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = rng(20261129);
+const rr = (a,b) => a + R()*(b-a);
+
+/* ================= 렌더러 / 씬 ================= */
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+$('#game').appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const SKY = new THREE.Color(0x8fd3ff);
+scene.background = SKY.clone(); scene.fog = new THREE.Fog(SKY.clone(), 55, 150);
+const camera = new THREE.PerspectiveCamera(62, window.innerWidth/window.innerHeight, 0.1, 400);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9ab07a, 0.8));
+const sun = new THREE.DirectionalLight(0xffffff, 0.72);
+sun.castShadow = true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera, { left:-32, right:32, top:32, bottom:-32, near:1, far:120 });
+sun.shadow.bias = -0.0008; scene.add(sun); scene.add(sun.target);
+
+/* ================= 붐힐마을 맵 (96m × 96m) ================= */
+const HALF = 48, ROAD = 3.6, PLAZA = 9;
+const SOLIDS = [];   // 막히는 것: 집, 담장, 상자, 나무, 술래 기둥
+const BUSHES = [];   // 들어갈 수 있는 덤불: 긴 산울타리, 큰 덤불
+function overlaps(x,z,hw,hd,m){
+  for (const s of SOLIDS) if (Math.abs(x-s.x) < hw+s.hw+m && Math.abs(z-s.z) < hd+s.hd+m) return true;
+  for (const b of BUSHES) if (Math.abs(x-b.x) < hw+b.hw+m && Math.abs(z-b.z) < hd+b.hd+m) return true;
+  return false;
+}
+function okSpot(x,z,hw,hd,m){
+  if (Math.abs(x)+hw > HALF-2.5 || Math.abs(z)+hd > HALF-2.5) return false;
+  if (Math.abs(x) < hw+ROAD+0.8 || Math.abs(z) < hd+ROAD+0.8) return false;          // 큰길 비우기
+  if (Math.hypot(x,z) < PLAZA+Math.max(hw,hd)+2) return false;                       // 광장 비우기
+  return !overlaps(x,z,hw,hd,m);
+}
+function place(n, make, m, tries=4000){
+  let k = 0; for (let t=0; t<tries && k<n; t++){ const o = make(); if (okSpot(o.x,o.z,o.hw,o.hd,m)){ (o.bush ? BUSHES : SOLIDS).push(o); k++; } } return k;
+}
+const HOUSE_COL = [[0xff9fb8,0xd9546f],[0x8ab6ff,0x3f6fd1],[0xffd27a,0xd99a1e],[0xb9a6f2,0x7458c9],[0x9fe0c0,0x2e9c68],[0xffb0a8,0xd5675c],[0xffe7b3,0xc98b3c]];
+SOLIDS.push({ kind:'pillar', x:0, z:0, hw:0.45, hd:0.45, h:3.2, sight:false });
+// 광장 바로 옆 덤불 (술래 기둥 근처 숨을 곳)
+[[13,-6.5,4,1.3],[-13,6.5,4,1.3],[6.5,13,1.3,4],[-6.5,-13,1.3,4]].forEach(([x,z,hw,hd])=>{ if (!false) BUSHES.push({ bush:true, x, z, hw, hd, h:2.05 }); });
+place(15, ()=>{ const c = HOUSE_COL[Math.floor(R()*HOUSE_COL.length)]; return { kind:'house', x:rr(-42,42), z:rr(-42,42), hw:rr(3.6,6.2), hd:rr(3,4.8), h:rr(3.2,4.2), sight:true, col:c[0], roof:c[1] }; }, 4.2);
+place(12, ()=>{ const along = R() < 0.5, L = rr(4,7); return { kind:'wall', x:rr(-43,43), z:rr(-43,43), hw:along?L:0.3, hd:along?0.3:L, h:2.1, sight:true }; }, 3);
+place(20, ()=>{ const along = R() < 0.5, L = rr(4,8); return { bush:true, x:rr(-43,43), z:rr(-43,43), hw:along?L:1.35, hd:along?1.35:L, h:2.05 }; }, 2.6);
+place(14, ()=>{ const r = rr(2.1,2.9); return { bush:true, round:true, x:rr(-43,43), z:rr(-43,43), hw:r, hd:r, r, h:2.3 }; }, 2.0, 8000);
+place(16, ()=>{ const s = rr(0.75,1.1); return { kind:'crate', x:rr(-44,44), z:rr(-44,44), hw:s, hd:s, h:rr(1.05,1.3), sight:false }; }, 2);
+place(18, ()=>({ kind:'tree', x:rr(-44,44), z:rr(-44,44), hw:0.45, hd:0.45, h:4.25, crown:4.25, cr:1.55, sight:false }), 2.6);
+// 집 지붕 모양 (박공지붕) 미리 계산
+SOLIDS.forEach(s=>{ if (s.kind !== 'house') return; s.alongX = s.hw >= s.hd; s.halfSpan = (s.alongX ? s.hd : s.hw) + 0.4; s.rh = s.halfSpan*2*0.42; s.top = s.h + s.rh; });
+function roofH(s,x,z){ const c = s.alongX ? Math.abs(z-s.z) : Math.abs(x-s.x); return s.h + s.rh*Math.max(0, 1 - c/s.halfSpan); }
+// 올라설 수 있는 높이: 지붕은 경사, 나무는 수관 위, 나머지는 윗면
+function surfaceAt(s,x,z){
+  if (s.kind === 'house') return inRect(s,x,z,0.4) ? roofH(s,x,z) : -1;
+  if (s.kind === 'tree') return Math.hypot(x-s.x,z-s.z) < s.cr ? s.crown : -1;
+  return inRect(s,x,z,0.15) ? s.h : -1;
+}
+
+const inRect = (o,x,z,m=0) => Math.abs(x-o.x) <= o.hw+m && Math.abs(z-o.z) <= o.hd+m;
+function bushAt(x,z,y=0){ if (y > 1.2) return null; for (const b of BUSHES){ if (b.round ? Math.hypot(x-b.x,z-b.z) < b.r-0.15 : inRect(b,x,z,-0.15)) return b; } return null; }
+function groundAt(x,z,y){ let g = 0; for (const s of SOLIDS){ const h = surfaceAt(s,x,z); if (h > 0 && y >= h-0.6) g = Math.max(g, h); } return g; }
+function solidAt(p){ for (const s of SOLIDS){ if (s.kind === 'tree') continue; if (inRect(s,p.x,p.z,0.25) && p.y < (s.kind === 'house' ? roofH(s,p.x,p.z) : s.h)+0.3) return true; } return p.y < 0.3; }
+function segT(x1,z1,x2,z2,o,pad=0){
+  let t0 = 0, t1 = 1; const dx = x2-x1, dz = z2-z1;
+  const p = [-dx,dx,-dz,dz], q = [x1-(o.x-o.hw-pad), (o.x+o.hw+pad)-x1, z1-(o.z-o.hd-pad), (o.z+o.hd+pad)-z1];
+  for (let i=0;i<4;i++){ if (p[i] === 0){ if (q[i] < 0) return null; } else { const t = q[i]/p[i]; if (p[i] < 0){ if (t > t1) return null; if (t > t0) t0 = t; } else { if (t < t0) return null; if (t < t1) t1 = t; } } }
+  return t0;
+}
+function segTT(x1,z1,x2,z2,o,pad=0){
+  let t0 = 0, t1 = 1; const dx = x2-x1, dz = z2-z1;
+  const p = [-dx,dx,-dz,dz], q = [x1-(o.x-o.hw-pad), (o.x+o.hw+pad)-x1, z1-(o.z-o.hd-pad), (o.z+o.hd+pad)-z1];
+  for (let i=0;i<4;i++){ if (p[i] === 0){ if (q[i] < 0) return null; } else { const t = q[i]/p[i]; if (p[i] < 0){ if (t > t1) return null; if (t > t0) t0 = t; } else { if (t < t0) return null; if (t < t1) t1 = t; } } }
+  return [t0,t1];
+}
+// 시야: 집(지붕 높이까지)·담장·덤불이 가린다. 높이를 따져서 지붕·나무 위에 올라간 사람은 보인다.
+// 대상이나 술래가 들어가 있는 덤불은 제외
+function clearSight(a, b, skipA, skipB){
+  const ay = (a.y||0) + 1.2, by = (b.y||0) + 0.9;
+  for (const s of SOLIDS){
+    if (!s.sight) continue; const tt = segTT(a.x,a.z,b.x,b.z,s); if (!tt) continue;
+    for (let k=0;k<=4;k++){ const t = tt[0] + (tt[1]-tt[0])*k/4; if (t >= 0.999) continue; const px = a.x+(b.x-a.x)*t, pz = a.z+(b.z-a.z)*t, y = ay+(by-ay)*t;
+      if (y < (s.kind === 'house' ? roofH(s,px,pz) : s.h) - 0.05) return false; }
+  }
+  for (const bu of BUSHES){ if (bu === skipA || bu === skipB) continue; const m = bu.round ? -bu.r*0.25 : -0.2; const tt = segTT(a.x,a.z,b.x,b.z,bu,m); if (!tt) continue;
+    const y = ay+(by-ay)*((tt[0]+tt[1])/2); if (y < bu.h) return false; }
+  return true;
+}
+const walkClear = (a,b) => SOLIDS.every(s => segT(a.x,a.z,b.x,b.z,s,0.75) === null);
+
+/* --- 텍스처 --- */
+function canvasTex(w,h,draw,rep){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'),w,h); const t = new THREE.CanvasTexture(c); t.anisotropy = 4; if (rep){ t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0],rep[1]); } return t; }
+const grassTex = canvasTex(512,512,(g,w,h)=>{ for (let i=0;i<8;i++){ g.fillStyle = i%2 ? '#9be08a' : '#8fd67e'; g.fillRect(0,i*h/8,w,h/8); } for (let i=0;i<600;i++){ g.fillStyle = R()<0.5 ? 'rgba(255,255,255,.12)' : 'rgba(40,120,40,.12)'; g.fillRect(R()*w,R()*h,3,6); } }, [6,6]);
+const roadTex = canvasTex(256,256,(g,w,h)=>{ g.fillStyle = '#ecd3a0'; g.fillRect(0,0,w,h); for (let i=0;i<700;i++){ g.fillStyle = R()<0.5 ? 'rgba(255,255,255,.3)' : 'rgba(170,120,60,.2)'; g.fillRect(R()*w,R()*h,3,3); } }, [1,12]);
+const plankTex = canvasTex(256,64,(g,w,h)=>{ g.fillStyle = '#d9a066'; g.fillRect(0,0,w,h); g.strokeStyle = '#a8703c'; g.lineWidth = 4; for (let i=0;i<=8;i++){ g.beginPath(); g.moveTo(i*w/8,0); g.lineTo(i*w/8,h); g.stroke(); } }, [1,1]);
+const stoneTex = canvasTex(256,128,(g,w,h)=>{ g.fillStyle = '#e4d6bb'; g.fillRect(0,0,w,h); g.strokeStyle = '#b8a582'; g.lineWidth = 3; for (let y=0;y<4;y++){ g.beginPath(); g.moveTo(0,y*h/4); g.lineTo(w,y*h/4); g.stroke(); for (let x=0;x<5;x++){ const xx = (x + (y%2)*0.5)*w/5; g.beginPath(); g.moveTo(xx,y*h/4); g.lineTo(xx,(y+1)*h/4); g.stroke(); } } }, [3,1]);
+const stdMat = o => new THREE.MeshStandardMaterial(Object.assign({ roughness:0.75 }, o));
+const shadowy = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+
+/* --- 바닥, 길, 광장 --- */
+{ const g = new THREE.Mesh(new THREE.PlaneGeometry(HALF*2, HALF*2), stdMat({ map:grassTex })); g.rotation.x = -Math.PI/2; g.receiveShadow = true; scene.add(g);
+  const o = new THREE.Mesh(new THREE.PlaneGeometry(500,500), stdMat({ color:0x7cc56c })); o.rotation.x = -Math.PI/2; o.position.y = -0.03; scene.add(o);
+  const rm = stdMat({ map:roadTex });
+  const r1 = new THREE.Mesh(new THREE.PlaneGeometry(ROAD*2, HALF*2), rm); r1.rotation.x = -Math.PI/2; r1.position.y = 0.01; r1.receiveShadow = true; scene.add(r1);
+  const r2 = r1.clone(); r2.rotation.z = Math.PI/2; r2.position.y = 0.012; scene.add(r2);
+  const pl = new THREE.Mesh(new THREE.CircleGeometry(PLAZA,48), stdMat({ color:0xe2c48c })); pl.rotation.x = -Math.PI/2; pl.position.y = 0.02; pl.receiveShadow = true; scene.add(pl);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(PLAZA-0.5, PLAZA, 64), stdMat({ color:0xd9b77a })); ring.rotation.x = -Math.PI/2; ring.position.y = 0.025; scene.add(ring);
+}
+/* --- 울타리 --- */
+{ const postGeo = new THREE.CylinderGeometry(0.18,0.18,1.3,8), capGeo = new THREE.SphereGeometry(0.24,10,8), cols = [0xff6fa8,0xffc93c,0x4aa8ff,0x5ed68a], railM = stdMat({ color:0xfff4d6 }); let k = 0;
+  const pm = cols.map(c=>stdMat({ color:c }));
+  for (let i=-HALF;i<=HALF;i+=3) for (const [x,z] of [[i,-HALF],[i,HALF],[-HALF,i],[HALF,i]]){ const m = pm[k++%4]; const p = new THREE.Mesh(postGeo,m); p.position.set(x,0.65,z); scene.add(p); const c = new THREE.Mesh(capGeo,m); c.position.set(x,1.35,z); scene.add(c); }
+  for (const [x,z,sx,sz] of [[0,-HALF,HALF*2,0.12],[0,HALF,HALF*2,0.12],[-HALF,0,0.12,HALF*2],[HALF,0,0.12,HALF*2]]) for (const y of [0.5,1.05]){ const r = new THREE.Mesh(new THREE.BoxGeometry(sx,0.14,sz), railM); r.position.set(x,y,z); scene.add(r); }
+}
+/* --- 집, 담장, 상자, 나무, 기둥 --- */
+const PILLAR_MATS = [];
+const doorM = stdMat({ color:0x6b4426 }), winM = stdMat({ color:0xcfeeff, emissive:0x335577, emissiveIntensity:0.15 }), frameM = stdMat({ color:0xffffff });
+const trunkM = stdMat({ color:0x9a6a3c }), leafMs = [stdMat({ color:0x4fb35e }), stdMat({ color:0x63c46f }), stdMat({ color:0x3fa152 })];
+SOLIDS.forEach(s=>{
+  if (s.kind === 'pillar'){
+    const p = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.42,s.h,14), stdMat({ color:0xa8703c, transparent:true }))); p.position.set(0,s.h/2,0); scene.add(p);
+    const top = shadowy(new THREE.Mesh(new THREE.ConeGeometry(0.6,0.7,14), stdMat({ color:0xff4d6d, transparent:true }))); top.position.set(0,s.h+0.35,0); scene.add(top);
+    PILLAR_MATS.push(p.material, top.material);
+    const sign = new THREE.Mesh(new THREE.BoxGeometry(1.4,0.5,0.08), stdMat({ map:canvasTex(256,96,(g,w,h)=>{ g.fillStyle = '#fff8ea'; g.fillRect(0,0,w,h); g.fillStyle = '#3b2a55'; g.font = '56px Jua, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('술래 기둥', w/2, h/2+4); }) }));
+    sign.position.set(0,1.9,0.46); scene.add(sign); sign.material.transparent = true; PILLAR_MATS.push(sign.material); return;
+  }
+  if (s.kind === 'tree'){
+    const t = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.42,s.crown-0.3,10), trunkM)); t.position.set(s.x,(s.crown-0.3)/2,s.z); scene.add(t);
+    const main = shadowy(new THREE.Mesh(new THREE.SphereGeometry(1,18,12), leafMs[0])); main.scale.set(s.cr+0.25, 0.75, s.cr+0.25); main.position.set(s.x, s.crown-0.72, s.z); scene.add(main);
+    for (let i=0;i<5;i++){ const a = i/5*Math.PI*2 + rr(0,1), l = shadowy(new THREE.Mesh(new THREE.SphereGeometry(1,12,10), leafMs[1+i%2])); const k = rr(0.6,0.85); l.scale.set(k,k*0.7,k); l.position.set(s.x+Math.cos(a)*s.cr*0.85, s.crown-0.75, s.z+Math.sin(a)*s.cr*0.85); scene.add(l); }
+    return;
+  }
+  if (s.kind === 'crate'){
+    const c = shadowy(new THREE.Mesh(new THREE.BoxGeometry(s.hw*2,s.h,s.hd*2), stdMat({ map:plankTex }))); c.position.set(s.x,s.h/2,s.z); scene.add(c); return;
+  }
+  if (s.kind === 'wall'){
+    const w = shadowy(new THREE.Mesh(new THREE.BoxGeometry(s.hw*2,s.h,s.hd*2), stdMat({ map:stoneTex }))); w.position.set(s.x,s.h/2,s.z); scene.add(w);
+    const cap = shadowy(new THREE.Mesh(new THREE.BoxGeometry(s.hw*2+0.2,0.2,s.hd*2+0.2), stdMat({ color:0xc9b58f }))); cap.position.set(s.x,s.h+0.1,s.z); scene.add(cap); return;
+  }
+  // 집
+  const body = shadowy(new THREE.Mesh(new THREE.BoxGeometry(s.hw*2,s.h,s.hd*2), stdMat({ color:s.col }))); body.position.set(s.x,s.h/2,s.z); scene.add(body);
+  const alongX = s.hw >= s.hd, span = alongX ? s.hd*2+0.8 : s.hw*2+0.8, len = alongX ? s.hw*2+0.8 : s.hd*2+0.8, rh = span*0.42;
+  const sh = new THREE.Shape(); sh.moveTo(-span/2,0); sh.lineTo(span/2,0); sh.lineTo(0,rh); sh.lineTo(-span/2,0);
+  const rg = new THREE.ExtrudeGeometry(sh, { depth:len, bevelEnabled:false }); rg.translate(0,0,-len/2);
+  const roof = shadowy(new THREE.Mesh(rg, stdMat({ color:s.roof }))); roof.position.set(s.x,s.h,s.z); if (alongX) roof.rotation.y = Math.PI/2; scene.add(roof);
+  s.top = s.h + rh;
+  for (const side of [-1,1]){
+    const fz = s.z + side*(s.hd+0.03);
+    const door = new THREE.Mesh(new THREE.BoxGeometry(1.1,1.9,0.08), doorM); door.position.set(s.x + (side>0 ? -s.hw*0.35 : s.hw*0.35), 0.95, fz); scene.add(door);
+    for (const k of [-1,1]){ if (s.hw < 4 && k*side > 0) continue; const win = new THREE.Mesh(new THREE.BoxGeometry(1.1,0.9,0.08), winM); win.position.set(s.x + k*s.hw*0.5, s.h*0.6, fz); scene.add(win); const fr = new THREE.Mesh(new THREE.BoxGeometry(1.3,0.12,0.1), frameM); fr.position.set(win.position.x, s.h*0.6-0.5, fz); scene.add(fr); }
+  }
+});
+/* --- 덤불 (들어가면 안 보임) --- */
+const bushGeo = new THREE.SphereGeometry(1,16,12);
+BUSHES.forEach(b=>{
+  const g = new THREE.Group(), m1 = stdMat({ color:0x3e9b52, transparent:true }), m2 = stdMat({ color:0x5ec46b, transparent:true }), m3 = stdMat({ color:0x2f8a45, transparent:true });
+  b.mats = [m1,m2,m3]; b.op = 1;
+  if (b.round){
+    const main = shadowy(new THREE.Mesh(bushGeo, m1)); main.scale.set(b.r, b.h*0.55, b.r); main.position.y = b.h*0.5; g.add(main);
+    for (let i=0;i<5;i++){ const a = i/5*Math.PI*2 + rr(0,1); const s = new THREE.Mesh(bushGeo, i%2 ? m2 : m3); const k = b.r*rr(0.45,0.6); s.scale.set(k,k*0.85,k); s.position.set(Math.cos(a)*b.r*0.55, b.h*rr(0.55,0.85), Math.sin(a)*b.r*0.55); s.castShadow = true; g.add(s); }
+  } else {
+    const alongX = b.hw > b.hd, L = (alongX ? b.hw : b.hd)*2, W = (alongX ? b.hd : b.hw)*2, n = Math.ceil(L/1.6);
+    for (let i=0;i<n;i++){
+      const t = n===1 ? 0 : (i/(n-1)-0.5)*(L-W*0.8);
+      const s = shadowy(new THREE.Mesh(bushGeo, m1)); s.scale.set(W*0.62, b.h*0.55, W*0.62); s.position.set(alongX ? t : 0, b.h*0.5, alongX ? 0 : t); g.add(s);
+      const tp = new THREE.Mesh(bushGeo, i%2 ? m2 : m3); const k = W*rr(0.3,0.42); tp.scale.set(k,k*0.8,k); tp.position.set((alongX ? t : 0)+rr(-0.3,0.3), b.h*rr(0.8,0.95), (alongX ? 0 : t)+rr(-0.3,0.3)); tp.castShadow = true; g.add(tp);
+    }
+  }
+  g.position.set(b.x,0,b.z); scene.add(g); b.group = g;
+});
+/* --- 구름 --- */
+{ const cm = stdMat({ color:0xffffff, roughness:1 }); for (let i=0;i<12;i++){ const c = new THREE.Group(), a = i/12*Math.PI*2, d = rr(110,150); for (let k=0;k<4;k++){ const s = new THREE.Mesh(new THREE.SphereGeometry(rr(4,7),12,10), cm); s.position.set(k*5-7.5, rr(-1,1.2), rr(-1.5,1.5)); c.add(s); } c.position.set(Math.sin(a)*d, rr(26,40), Math.cos(a)*d); c.rotation.y = a; scene.add(c); } }
+
+/* --- 숨을 자리 후보 (AI용) --- */
+const SPOTS = [];
+BUSHES.forEach(b=>{ if (b.round) SPOTS.push({ x:b.x, z:b.z, bush:b }); else { const alongX = b.hw > b.hd, L = alongX ? b.hw : b.hd; for (let t=-L+1.2; t<=L-1.2; t+=2.4) SPOTS.push({ x:b.x+(alongX?t:0), z:b.z+(alongX?0:t), bush:b }); } });
+SOLIDS.filter(s=>s.kind==='house').forEach(s=>{ for (const [dx,dz] of [[-1,-1],[1,-1],[-1,1],[1,1]]){ const x = s.x+dx*(s.hw+1.1), z = s.z+dz*(s.hd+1.1); if (Math.abs(x) < HALF-2 && Math.abs(z) < HALF-2 && !SOLIDS.some(o=>o!==s && inRect(o,x,z,0.9))) SPOTS.push({ x, z, bush:null }); } });
+
+/* --- 길찾기 격자 (2m) --- */
+const CELL = 2, GN = HALF*2/CELL;
+const blocked = new Uint8Array(GN*GN);
+for (let r=0;r<GN;r++) for (let c=0;c<GN;c++){ const x = -HALF + c*CELL + CELL/2, z = -HALF + r*CELL + CELL/2; blocked[r*GN+c] = (Math.abs(x) > HALF-1.2 || Math.abs(z) > HALF-1.2 || SOLIDS.some(s=>inRect(s,x,z,0.9))) ? 1 : 0; }
+const cellOf = p => ({ c:clamp(Math.floor((p.x+HALF)/CELL),0,GN-1), r:clamp(Math.floor((p.z+HALF)/CELL),0,GN-1) });
+function nearFree(cl){ if (!blocked[cl.r*GN+cl.c]) return cl; for (let k=1;k<5;k++) for (let dr=-k;dr<=k;dr++) for (let dc=-k;dc<=k;dc++){ const r = cl.r+dr, c = cl.c+dc; if (r>=0 && c>=0 && r<GN && c<GN && !blocked[r*GN+c]) return { r, c }; } return cl; }
+function findPath(a,b){
+  const s = nearFree(cellOf(a)), g = nearFree(cellOf(b)), N = GN*GN;
+  const gs = new Float32Array(N).fill(1e9), came = new Int32Array(N).fill(-1), closed = new Uint8Array(N);
+  const heap = []; const push = (f,i)=>{ heap.push([f,i]); let k = heap.length-1; while (k > 0){ const p = (k-1)>>1; if (heap[p][0] <= heap[k][0]) break; [heap[p],heap[k]] = [heap[k],heap[p]]; k = p; } };
+  const pop = ()=>{ const top = heap[0], last = heap.pop(); if (heap.length){ heap[0] = last; let k = 0; for (;;){ const l = 2*k+1, r = l+1; let m = k; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === k) break; [heap[m],heap[k]] = [heap[k],heap[m]]; k = m; } } return top; };
+  const si = s.r*GN+s.c, gi = g.r*GN+g.c; gs[si] = 0; push(0, si);
+  while (heap.length){
+    const [,ci] = pop(); if (closed[ci]) continue; closed[ci] = 1;
+    if (ci === gi){ const out = []; let k = ci; while (k !== -1){ out.unshift({ x:-HALF+(k%GN)*CELL+CELL/2, z:-HALF+Math.floor(k/GN)*CELL+CELL/2 }); k = came[k]; } out.push({ x:b.x, z:b.z }); return out; }
+    const cr = Math.floor(ci/GN), cc = ci%GN;
+    for (let dr=-1;dr<=1;dr++) for (let dc=-1;dc<=1;dc++){
+      if (!dr && !dc) continue; const r = cr+dr, c = cc+dc; if (r<0||c<0||r>=GN||c>=GN) continue; const ni = r*GN+c; if (blocked[ni] || closed[ni]) continue;
+      if (dr && dc && (blocked[cr*GN+c] || blocked[r*GN+cc])) continue;
+      const ng = gs[ci] + (dr && dc ? 1.414 : 1); if (ng < gs[ni]){ gs[ni] = ng; came[ni] = ci; push(ng + Math.hypot(g.r-r, g.c-c), ni); }
+    }
+  }
+  return [{ x:b.x, z:b.z }];
+}
+
+/* ================= 캐릭터 (말랑 대난투 모델 기반) ================= */
+function buildCharacter(color, seeker){
+  const root = new THREE.Group();
+  const tilt = new THREE.Group(); tilt.position.y = 0.75; root.add(tilt);
+  const inner = new THREE.Group(); inner.position.y = -0.75; tilt.add(inner);
+  const body = new THREE.Group(); inner.add(body);
+  const mats = [];
+  const M = o => { const m = new THREE.MeshStandardMaterial(Object.assign({ roughness:0.55 }, o)); mats.push(m); return m; };
+  const mat = M({ color }), white = M({ color:0xffffff }), belly = M({ color:0xfff4e6 });
+  const black = new THREE.MeshBasicMaterial({ color:0x2a1d3a }), blush = new THREE.MeshBasicMaterial({ color:0xff8fb0 }); mats.push(black, blush);
+  const add = (parent, geo, m, x,y,z, sx=1,sy=1,sz=1) => { const o = new THREE.Mesh(geo, m); o.position.set(x,y,z); o.scale.set(sx,sy,sz); o.castShadow = true; parent.add(o); return o; };
+  add(body, new THREE.SphereGeometry(0.6,24,18), mat, 0,0.8,0, 1,1.12,0.95);
+  add(body, new THREE.SphereGeometry(0.42,18,14), belly, 0,0.68,0.33, 1,1.05,0.55);
+  add(body, new THREE.SphereGeometry(0.18,12,10), mat, -0.3,1.42,0, 0.8,1.4,0.6);
+  add(body, new THREE.SphereGeometry(0.18,12,10), mat,  0.3,1.42,0, 0.8,1.4,0.6);
+  add(body, new THREE.SphereGeometry(0.13,12,10), white, -0.2,1.05,0.47);
+  add(body, new THREE.SphereGeometry(0.13,12,10), white,  0.2,1.05,0.47);
+  add(body, new THREE.SphereGeometry(0.07,10,8), black, -0.2,1.05,0.58);
+  add(body, new THREE.SphereGeometry(0.07,10,8), black,  0.2,1.05,0.58);
+  add(body, new THREE.SphereGeometry(0.08,10,8), blush, -0.37,0.9,0.45, 1,0.5,0.4);
+  add(body, new THREE.SphereGeometry(0.08,10,8), blush,  0.37,0.9,0.45, 1,0.5,0.4);
+  if (seeker){ const band = add(body, new THREE.TorusGeometry(0.58,0.07,8,28), M({ color:0xffffff }), 0,1.18,0, 1,1,0.92); band.rotation.x = Math.PI/2;
+    add(body, new THREE.SphereGeometry(0.1,10,8), M({ color:0xff4d6d }), 0,1.2,-0.56); }
+  const armGeo = new THREE.SphereGeometry(0.15,12,10);
+  const armL = new THREE.Group(); armL.position.set(-0.58,0.86,0); body.add(armL);
+  const armR = new THREE.Group(); armR.position.set( 0.58,0.86,0); body.add(armR);
+  add(armL, armGeo, mat, 0,-0.22,0, 0.9,1.7,0.9);
+  add(armR, armGeo, mat, 0,-0.22,0, 0.9,1.7,0.9);
+  const footGeo = new THREE.SphereGeometry(0.19,12,10);
+  const fl = add(inner, footGeo, mat, -0.24,0.11,0.05, 1,0.6,1.4);
+  const fr = add(inner, footGeo, mat,  0.24,0.11,0.05, 1,0.6,1.4);
+  const ice = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1,1), new THREE.MeshStandardMaterial({ color:0xbdefff, transparent:true, opacity:0.5, roughness:0.08, metalness:0.1, emissive:0x3aa0d0, emissiveIntensity:0.25, flatShading:true, depthWrite:false }));
+  ice.position.y = 0.85; ice.visible = false; root.add(ice);
+  mats.forEach(m=>{ m.transparent = true; });
+  return { root, tilt, inner, body, armL, armR, feet:[fl,fr], ice, mats };
+}
+
+class Actor {
+  constructor(name, color, css, isPlayer, seeker){
+    this.name = name; this.color = color; this.css = css; this.isPlayer = isPlayer; this.seeker = seeker;
+    this.pos = new THREE.Vector3(); this.mv = new THREE.Vector3(); this.vy = 0; this.facing = 0; this.grounded = true;
+    this.climbing = false; this.climbN = null; this.climbS = null; this.canClimb = isPlayer; this.inDir = new THREE.Vector3();
+    this.roll = 0; this.rollWin = 0; this.rollSide = 1; this.leap = 0; this.rollDir = new THREE.Vector3(0,0,1);
+    this.state = 'free'; this.gauge = 0; this.iceT = 0; this.grace = 0; this.lookOff = 0;
+    this.path = []; this.goal = null; this.mode = ''; this.think = 0; this.stuckT = 0; this.lastP = new THREE.Vector3();
+    this.anim = { phase:0, sq:1, sqv:0, tx:0, tz:0, tvx:0, tvz:0 };
+    this.v = buildCharacter(color, seeker); scene.add(this.v.root);
+    this.plate = document.createElement('div'); this.plate.className = 'plate' + (seeker ? ' seek' : '');
+    this.plate.innerHTML = `<div class="nm"></div><div class="st"></div><div class="g"><i></i></div>`;
+    $('#fx').appendChild(this.plate);
+  }
+  fwd(){ return new THREE.Vector3(Math.sin(this.facing), 0, Math.cos(this.facing)); }
+}
+const CAST = [['배찌',0xff7a45,'#ff7a45'],['다오',0x4aa8ff,'#4aa8ff'],['우니',0xb28dff,'#b28dff'],['디지니',0x5ed68a,'#5ed68a'],['케피',0xffc93c,'#ffc93c']];
+let hiders = [], seeker = null, actors = [], player = null, role = 'hider';
+function makeCast(r){
+  actors.forEach(a=>{ scene.remove(a.v.root); a.plate.remove(); });
+  role = r;
+  hiders = CAST.map(([n,c,css],i)=>new Actor(r==='hider' && i===0 ? '배찌 (나)' : n, c, css, r==='hider' && i===0, false));
+  seeker = new Actor(r==='seeker' ? '나 (술래)' : '술래', 0xff4d6d, '#ff4d6d', r==='seeker', true);
+  actors = [...hiders, seeker]; player = actors.find(a=>a.isPlayer);
+}
+
+/* ================= 이동 / 물리 (말랑 대난투 방식) ================= */
+const tgt = new THREE.Vector3(), inDirV = new THREE.Vector3();
+let campSlow = false;
+function startRoll(a, dir, side){
+  a.roll = P.rollTime; a.rollWin = 0; a.rollSide = side; a.rollDir.copy(dir).setY(0).normalize();
+  a.mv.copy(a.rollDir).multiplyScalar(P.rollSpeed);
+  a.anim.sq = 0.8; a.anim.sqv = 0;
+}
+function updateActor(a, I, dt){
+  if (a.state === 'out'){ a.mv.set(0,0,0); a.roll = a.rollWin = a.leap = 0; return; }
+  const frozen = a.state === 'ice' || (a.seeker && phase === 'hide');
+  if (frozen){ a.roll = a.rollWin = a.leap = 0; }
+  const inDir = inDirV.set(frozen ? 0 : I.mx, 0, frozen ? 0 : I.mz); const hasIn = inDir.lengthSq() > 0.01;
+  if (hasIn) inDir.normalize();
+  // 구르기: 쿨타임 없음. A/D+Space = 옆으로 구르기, 구르는 중 A/D+Space = 연속 구르기,
+  // 구르는 중 Space만 = 점프, 구르는 중 W = 앞으로 점프하며 캔슬
+  if (a.roll > 0){ a.roll -= dt; if (a.roll <= 0){ a.roll = 0; a.rollWin = P.rollChain; } }
+  else if (a.rollWin > 0) a.rollWin = Math.max(0, a.rollWin - dt);
+  if (a.leap > 0) a.leap = Math.max(0, a.leap - dt);
+  const rolling = a.roll > 0 || a.rollWin > 0;
+  if (!frozen){
+    if (I.cancel && rolling){
+      a.roll = 0; a.rollWin = 0; a.leap = P.leapTime;
+      a.mv.set(I.fx, 0, I.fz).normalize().multiplyScalar(P.leapSpeed); a.vy = P.leapVy; a.grounded = false; a.anim.sq = 1.3; a.anim.sqv = 0;
+    }
+    else if (I.jump && I.side && a.grounded) startRoll(a, new THREE.Vector3(I.sx, 0, I.sz), I.side);
+    else if (I.jump && a.grounded){ a.roll = 0; a.rollWin = 0; a.vy = P.jumpVel; a.grounded = false; a.anim.sq = 1.25; a.anim.sqv = 0; }
+  }
+  let speed = I.run ? P.runSpeed : P.walkSpeed;
+  if (a.seeker){ speed *= P.seekerMul; if (campSlow) speed *= P.campSlow; }
+  if (a.roll > 0){
+    tgt.copy(a.rollDir).multiplyScalar(P.rollSpeed * (a.seeker && campSlow ? P.campSlow : 1));
+    approach(a.mv, tgt, 220*dt);
+  } else if (a.leap <= 0){
+    tgt.copy(inDir).multiplyScalar(hasIn ? speed : 0);
+    approach(a.mv, tgt, (a.grounded ? P.accel : P.airAccel)*dt*(frozen ? 3 : 1));
+  }
+  // 바라보는 방향: 플레이어는 항상 화면(카메라)과 같은 방향, AI는 움직이는 방향
+  if (!frozen){
+    if (I.faceYaw !== null && I.faceYaw !== undefined) a.facing = a.isPlayer ? I.faceYaw : lerpAngle(a.facing, I.faceYaw, 1 - Math.exp(-24*dt));
+    else if (hasIn && a.roll <= 0) a.facing = lerpAngle(a.facing, yawOf(inDir), 1 - Math.exp(-P.turn*dt));
+  }
+  a.inDir.copy(hasIn ? inDir : inDirV.set(0,0,0));
+  if (a.climbing && !frozen){
+    // 벽·나무 타기: 그쪽으로 계속 밀면 올라가고, 꼭대기에 닿으면 위로 올라선다
+    a.vy = P.climbSpeed; a.mv.set(0,0,0); a.roll = a.rollWin = 0;
+    const ix = a.pos.x - a.climbN.x*0.8, iz = a.pos.z - a.climbN.z*0.8, top = surfaceAt(a.climbS, ix, iz);
+    if (top > 0 && a.pos.y >= top - 0.25){ a.pos.x = ix; a.pos.z = iz; a.pos.y = top; a.vy = 0; a.climbing = false; a.grounded = true; a.anim.sq = 0.8; a.anim.sqv = 0; }
+  } else a.vy -= P.gravity*dt;
+  a.pos.x += a.mv.x*dt; a.pos.z += a.mv.z*dt; a.pos.y += a.vy*dt;
+  collideWorld(a);
+}
+function collideWorld(a){
+  const rad = 0.55; let climb = null;
+  for (const s of SOLIDS){
+    const cx = clamp(a.pos.x, s.x-s.hw, s.x+s.hw), cz = clamp(a.pos.z, s.z-s.hd, s.z+s.hd);
+    const inside = cx === a.pos.x && cz === a.pos.z;
+    const topH = s.kind === 'house' ? roofH(s,cx,cz) : s.h;
+    if (a.pos.y >= topH - (inside ? 0.6 : 0.05)) continue;          // 위에 올라서 있으면 막지 않음 (지붕 경사 포함)
+    const dx = a.pos.x-cx, dz = a.pos.z-cz, d2 = dx*dx+dz*dz;
+    const climbable = a.canClimb && a.state === 'free' && (s.kind === 'house' || s.kind === 'tree');
+    if (climbable && d2 < (rad+0.25)*(rad+0.25) && d2 > 1e-8){
+      const d = Math.sqrt(d2), nx = dx/d, nz = dz/d;
+      if ((a.inDir.x*nx + a.inDir.z*nz) < -0.5) climb = { s, n:{ x:nx, z:nz } };
+    }
+    if (d2 >= rad*rad) continue;
+    let nx, nz, d;
+    if (d2 > 1e-8){ d = Math.sqrt(d2); nx = dx/d; nz = dz/d; }
+    else { const px = s.hw-Math.abs(a.pos.x-s.x), pz = s.hd-Math.abs(a.pos.z-s.z); if (px < pz){ nx = Math.sign(a.pos.x-s.x)||1; nz = 0; d = -px; } else { nz = Math.sign(a.pos.z-s.z)||1; nx = 0; d = -pz; } }
+    a.pos.x += nx*(rad-d); a.pos.z += nz*(rad-d);
+    const vn = a.mv.x*nx + a.mv.z*nz; if (vn < 0){ a.mv.x -= vn*nx; a.mv.z -= vn*nz; }
+  }
+  if (climb){ a.climbing = true; a.climbS = climb.s; a.climbN = climb.n; } else a.climbing = false;
+  const lim = HALF - rad;
+  a.pos.x = clamp(a.pos.x, -lim, lim); a.pos.z = clamp(a.pos.z, -lim, lim);
+  const g = groundAt(a.pos.x, a.pos.z, a.pos.y);
+  if (!a.climbing && a.vy <= 0 && a.pos.y <= g + (a.grounded ? 0.45 : 0) && a.pos.y > g-0.9){
+    if (!a.grounded && a.vy < -7){ a.anim.sq = 0.72; a.anim.sqv = 0; }
+    a.pos.y = g; a.vy = 0; a.grounded = true;
+  } else a.grounded = false;
+  if (a.pos.y < -3){ a.pos.y = 2; a.vy = 0; }
+}
+
+/* ================= 숨바꼭질 규칙 ================= */
+let phase = 'menu', paused = false, left = 0, gameTime = 0, campT = 0, stats = { ice:0, save:0 };
+let camYaw = 0, camPitch = 0.22;
+const camFwdYaw = () => camYaw + Math.PI;
+const lookYaw = s => s.isPlayer ? camFwdYaw() : s.facing + s.lookOff;
+function sees(h){
+  const s = seeker; if (phase !== 'seek' || h.state === 'out') return false;
+  const dx = h.pos.x-s.pos.x, dz = h.pos.z-s.pos.z, d = Math.hypot(dx,dz);
+  if (d > P.range) return false;
+  if (d > P.near && Math.abs(angDiff(Math.atan2(dx,dz), lookYaw(s))) > P.half) return false;
+  const hb = bushAt(h.pos.x,h.pos.z,h.pos.y); if (hb && d > P.bushSee) return false;
+  return clearSight(s.pos, h.pos, hb, bushAt(s.pos.x,s.pos.z,s.pos.y));
+}
+const BENCH = i => ({ x:Math.sin(i/5*Math.PI*2)*3.2, z:Math.cos(i/5*Math.PI*2)*3.2 });
+function rules(dt){
+  const s = seeker;
+  hiders.forEach(h=>{
+    if (h.grace > 0) h.grace -= dt;
+    if (h.state !== 'free') return;
+    if (h.grace <= 0 && sees(h)){
+      const d = hdist(s.pos,h.pos);
+      h.gauge += (d < P.near ? 3 : 0.42 + 1.1*(1 - d/P.range))*dt;
+      if (h.gauge >= 1){ h.gauge = 1; h.state = 'ice'; h.iceT = 0; h.path = []; h.mode = ''; stats.ice++; feed(`<b>${h.name}</b> 얼음!`); if (h === player) toast('얼음!'); else if (s === player) toast('얼었다!'); }
+    } else h.gauge = Math.max(0, h.gauge - 0.3*dt);
+  });
+  hiders.forEach((h,i)=>{
+    if (h.state !== 'ice') return;
+    h.iceT += dt;
+    if (h.iceT > P.iceSet && hdist(s.pos,h.pos) < P.touch && Math.abs(s.pos.y-h.pos.y) < 1.4){
+      h.state = 'out'; const b = BENCH(i); h.pos.set(b.x,0,b.z); h.facing = Math.atan2(b.x,b.z); h.mv.set(0,0,0);
+      feed(`술래가 <b>${h.name}</b> 잡음`); toast(h === player ? '잡혔다…' : s === player ? '잡았다!' : `${h.name.replace(' (나)','')} 잡힘`); return;
+    }
+    const saver = hiders.find(o=>o !== h && o.state === 'free' && hdist(o.pos,h.pos) < P.touch && Math.abs(o.pos.y-h.pos.y) < 1.4);
+    if (saver){ h.state = 'free'; h.gauge = 0; h.grace = P.grace; stats.save++; feed(`<b>${saver.name}</b> → <b>${h.name}</b> 땡!`); toast('땡!'); h.anim.sq = 1.35; h.anim.sqv = 0; }
+  });
+  const near = hiders.some(h=>h.state === 'ice' && hdist(h.pos,s.pos) < P.campR);
+  campT = near ? campT + dt : Math.max(0, campT - dt*1.5);
+  const was = campSlow; campSlow = campT > P.campT;
+  if (campSlow && !was && s === player) feed('얼음 옆을 오래 지켜서 느려졌어요');
+}
+
+/* ================= AI ================= */
+const blank = () => ({ mx:0, mz:0, run:false, jump:false, side:0, sx:0, sz:0, cancel:false, fx:0, fz:1, faceYaw:null });
+function goTo(a, p, mode){ a.path = findPath(a.pos, p); a.goal = p; a.mode = mode; a.stuckT = 0; }
+function follow(a, I, run){
+  while (a.path.length > 1 && walkClear(a.pos, a.path[1])) a.path.shift();
+  const p = a.path[0]; if (!p) return false;
+  const dx = p.x-a.pos.x, dz = p.z-a.pos.z, d = Math.hypot(dx,dz);
+  if (d < 0.7){ a.path.shift(); return a.path.length > 0; }
+  if (a.climbing){ I.mx = -a.climbN.x; I.mz = -a.climbN.z; return true; }
+  I.mx = dx/d; I.mz = dz/d; I.run = run;
+  if (hlen(a.mv) < 1.2 && a.grounded){ a.stuckT += 1/60; if (a.stuckT > 0.7){ a.stuckT = 0; I.jump = true; if (a.goal) a.path = findPath(a.pos, a.goal); } } else a.stuckT = 0;
+  return true;
+}
+const spotHidden = (p, s) => p.bush ? hdist(p, s.pos) > P.bushSee+1 : !clearSight(s.pos, p, null, bushAt(s.pos.x,s.pos.z,s.pos.y));
+function hiderAI(h, dt){
+  const I = blank(); if (h.state !== 'free') return I;
+  h.think -= dt; const s = seeker;
+  if (phase === 'hide'){
+    if (!h.goal){
+      const taken = hiders.filter(o=>o !== h && o.goal).map(o=>o.goal);
+      const pool = SPOTS.filter(p=>Math.hypot(p.x,p.z) > 14 && taken.every(t=>hdist(t,p) > 8));
+      const pref = pool.filter(p=>p.bush && R() < 0.85 || !p.bush);
+      const pickFrom = pref.length ? pref : pool;
+      goTo(h, pickFrom[Math.floor(Math.random()*pickFrom.length)], 'hide');
+    }
+    follow(h, I, true); return I;
+  }
+  const seen = sees(h);
+  if (h.think <= 0){
+    h.think = 0.3 + Math.random()*0.25;
+    if (seen || h.gauge > 0.08){
+      if (h.mode !== 'flee'){
+        const safe = SPOTS.filter(p=>hdist(p,s.pos) > 12 && hdist(p,h.pos) < 34 && spotHidden(p,s)).sort((a,b)=>hdist(a,h.pos)-hdist(b,h.pos));
+        if (safe.length) goTo(h, safe[Math.floor(Math.random()*Math.min(3,safe.length))], 'flee');
+      }
+    } else {
+      const ice = hiders.filter(o=>o.state === 'ice');
+      const target = ice.find(o=>{ const ds = hdist(o.pos,s.pos), facing = Math.abs(angDiff(Math.atan2(o.pos.x-s.pos.x,o.pos.z-s.pos.z), lookYaw(s))); return ds > 9 && (hdist(h.pos,o.pos) < ds*0.9 || facing > 1.1 || ds > 26); });
+      const best = target ? hiders.filter(o=>o.state === 'free' && !o.isPlayer).sort((a,b)=>hdist(a.pos,target.pos)-hdist(b.pos,target.pos))[0] : null;
+      if (target && best === h){ if (h.mode !== 'rescue' || !h.goal || hdist(h.goal,target.pos) > 1) goTo(h, { x:target.pos.x, z:target.pos.z }, 'rescue'); }
+      else if (h.mode === 'rescue'){ h.mode = ''; h.path = []; }
+      else if (!h.path.length && hdist(s.pos,h.pos) < 12 && Math.random() < 0.3){
+        const far = SPOTS.filter(p=>hdist(p,s.pos) > 24 && hdist(p,h.pos) < 36 && spotHidden(p,s)); if (far.length) goTo(h, far[Math.floor(Math.random()*far.length)], 'move');
+      }
+    }
+  }
+  if (!follow(h, I, h.mode === 'flee' || h.mode === 'rescue') && h.mode !== 'rescue') h.mode = '';
+  return I;
+}
+function seekerAI(s, dt){
+  const I = blank(); if (phase !== 'seek') return I;
+  const vis = hiders.filter(h=>h.state === 'free' && sees(h)).sort((a,b)=>hdist(a.pos,s.pos)-hdist(b.pos,s.pos));
+  s.lookOff *= Math.exp(-3*dt);
+  const iceT = hiders.filter(h=>h.state === 'ice').sort((a,b)=>hdist(a.pos,s.pos)-hdist(b.pos,s.pos))[0];
+  s.canClimb = (vis.length && vis[0].pos.y > 1.3) || (!vis.length && iceT && iceT.pos.y > 1.3);
+  if (vis.length){
+    const v = vis[0]; const dx = v.pos.x-s.pos.x, dz = v.pos.z-s.pos.z, d = Math.hypot(dx,dz);
+    if (walkClear(s.pos, v.pos)){ s.path = []; I.mx = dx/d; I.mz = dz/d; I.run = true; }
+    else { if (s.mode !== 'chase' || !s.path.length) goTo(s, { x:v.pos.x, z:v.pos.z }, 'chase'); follow(s, I, true); }
+    s.mode = 'chase'; return I;
+  }
+  const ice = hiders.filter(h=>h.state === 'ice').sort((a,b)=>hdist(a.pos,s.pos)-hdist(b.pos,s.pos))[0];
+  if (ice){ if (s.mode !== 'catch' || !s.goal || hdist(s.goal,ice.pos) > 1) goTo(s, { x:ice.pos.x, z:ice.pos.z }, 'catch'); follow(s, I, true); return I; }
+  if (!s.path.length || s.mode !== 'patrol'){
+    const near = SPOTS.filter(p=>hdist(p,s.pos) > 6 && hdist(p,s.pos) < 30);
+    const pool = near.length ? near : SPOTS;
+    goTo(s, pool[Math.floor(Math.random()*pool.length)], 'patrol');
+  }
+  s.lookOff = Math.sin(gameTime*1.6)*0.75;
+  follow(s, I, false);
+  return I;
+}
+
+/* ================= 입력 (말랑 대난투 방식) ================= */
+const keys = {}; let pressed = {}; let runLatch = false; const lastTap = {};
+let locked = false, lockFailed = false, wasLocked = false;
+const touchMode = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+const playing = () => (phase === 'hide' || phase === 'seek') && !paused;
+window.addEventListener('keydown', e=>{
+  if (playing() && ['Space','ShiftLeft','ShiftRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(e.code)) e.preventDefault();
+  if (e.repeat) return;
+  keys[e.code] = true; pressed[e.code] = true;
+  if (['KeyW','KeyA','KeyS','KeyD'].includes(e.code)) pressed.dir = true;
+  if (e.code === 'KeyW'){ const now = performance.now(); if (now - (lastTap.W||0) < 300) runLatch = true; lastTap.W = now; }
+});
+window.addEventListener('keyup', e=>{ keys[e.code] = false; });
+window.addEventListener('blur', ()=>{ for (const k in keys) keys[k] = false; });
+renderer.domElement.addEventListener('contextmenu', e=>e.preventDefault());
+renderer.domElement.addEventListener('mousedown', ()=>{ if (playing() && !locked && !touchMode) requestLock(); });
+// 마우스를 움직이는 만큼 시선이 돈다. 마우스는 게임 화면에 고정(포인터 잠금)되어 커서가 화면 밖으로 나가지 않는다.
+// 잠금이 막힌 환경에서는 커서 이동량으로 돌리고, 커서를 화면 가장자리에 두면 그 방향으로 계속 돈다.
+const mouse = { x:0.5, y:0.5, inside:false }; let skipMove = 0, sensMul = 1;
+try { const v = parseFloat(localStorage.getItem('cp-hs-sens')); if (v > 0) sensMul = v; } catch(e){}
+window.addEventListener('mousemove', e=>{
+  mouse.x = e.clientX/window.innerWidth; mouse.y = e.clientY/window.innerHeight; mouse.inside = true;
+  if (!playing() || touchMode) return;
+  if (skipMove > 0){ skipMove--; return; }
+  let mx = e.movementX||0, my = e.movementY||0;
+  if (Math.abs(mx) > 240 || Math.abs(my) > 240) return;   // 일부 브라우저의 튀는 값 무시
+  camYaw -= mx*P.mouseSens*sensMul;
+  camPitch = clamp(camPitch + my*P.mouseSens*0.85*sensMul, P.pitchMin, P.pitchMax);
+});
+document.addEventListener('mouseleave', ()=>{ mouse.inside = false; });
+function edgeTurn(dt){
+  if (locked || touchMode || !mouse.inside) return;
+  const E = 0.07;
+  if (mouse.x < E) camYaw += (E-mouse.x)/E*2.6*dt*sensMul;
+  else if (mouse.x > 1-E) camYaw -= (mouse.x-(1-E))/E*2.6*dt*sensMul;
+}
+function requestLock(){
+  const el = renderer.domElement;
+  try {
+    let r = el.requestPointerLock({ unadjustedMovement:true });
+    if (r && r.catch) r.catch(()=>{ try { const r2 = el.requestPointerLock(); if (r2 && r2.catch) r2.catch(()=>{ lockFailed = true; }); } catch(err){ lockFailed = true; } });
+  } catch(err){ try { el.requestPointerLock(); } catch(e2){ lockFailed = true; } }
+}
+document.addEventListener('pointerlockchange', ()=>{
+  locked = document.pointerLockElement === renderer.domElement; skipMove = 2;
+  document.body.classList.toggle('locked', locked);
+  if (locked){ wasLocked = true; lockFailed = false; }
+  else if (wasLocked && playing()) setPause(true);
+});
+document.addEventListener('pointerlockerror', ()=>{ lockFailed = true; });
+// ESC: 일시정지 / 이어하기
+window.addEventListener('keydown', e=>{
+  if (e.code !== 'Escape') return;
+  if (playing()){ setPause(true); if (document.exitPointerLock && document.pointerLockElement) document.exitPointerLock(); }
+  else if (paused) setPause(false);
+});
+// 터치: 왼쪽 조이스틱, 오른쪽 시점
+const joy = { id:null, sx:0, sy:0, x:0, y:0 }, lookT = { id:null, lx:0, ly:0 }; let touchRun = false, touchJump = false, touchRoll = false;
+const cv = renderer.domElement;
+cv.addEventListener('pointerdown', e=>{
+  if (e.pointerType === 'mouse' || !playing()) return;
+  if (e.clientX < window.innerWidth/2 && joy.id === null){ joy.id = e.pointerId; joy.sx = e.clientX; joy.sy = e.clientY; joy.x = joy.y = 0; const j = $('#joy'); j.style.display = 'block'; j.style.left = e.clientX+'px'; j.style.top = e.clientY+'px'; }
+  else if (lookT.id === null){ lookT.id = e.pointerId; lookT.lx = e.clientX; lookT.ly = e.clientY; }
+  cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointermove', e=>{
+  if (e.pointerId === joy.id){ let jx = (e.clientX-joy.sx)/55, jy = (e.clientY-joy.sy)/55; const m = Math.hypot(jx,jy); if (m > 1){ jx /= m; jy /= m; } joy.x = jx; joy.y = jy; $('#joy i').style.transform = `translate(${jx*37}px,${jy*37}px)`; }
+  if (e.pointerId === lookT.id){ camYaw -= (e.clientX-lookT.lx)*0.0065; camPitch = clamp(camPitch + (e.clientY-lookT.ly)*0.004, P.pitchMin, P.pitchMax); lookT.lx = e.clientX; lookT.ly = e.clientY; }
+});
+const rel = e=>{ if (e.pointerId === joy.id){ joy.id = null; joy.x = joy.y = 0; $('#joy').style.display = 'none'; $('#joy i').style.transform = ''; } if (e.pointerId === lookT.id) lookT.id = null; };
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t, rel));
+$('#tRun').addEventListener('pointerdown', e=>{ e.preventDefault(); touchRun = !touchRun; $('#tRun').classList.toggle('on', touchRun); });
+$('#tJump').addEventListener('pointerdown', e=>{ e.preventDefault(); touchJump = true; });
+$('#tRoll').addEventListener('pointerdown', e=>{ e.preventDefault(); touchRoll = true; });
+let touchCancel = false; $('#tLeap').addEventListener('pointerdown', e=>{ e.preventDefault(); touchCancel = true; });
+function playerIntent(){
+  const I = blank();
+  if (keys.ArrowLeft) camYaw += 0.04; if (keys.ArrowRight) camYaw -= 0.04;
+  let ix = (keys.KeyD?1:0) - (keys.KeyA?1:0), iz = (keys.KeyW?1:0) - (keys.KeyS?1:0);
+  if (joy.id !== null){ ix = joy.x; iz = -joy.y; }
+  if (!keys.KeyW) runLatch = false;
+  const fx = -Math.sin(camYaw), fz = -Math.cos(camYaw), rx = Math.cos(camYaw), rz = -Math.sin(camYaw);
+  let mx = rx*ix + fx*iz, mz = rz*ix + fz*iz; const m = Math.hypot(mx,mz);
+  if (m > 1){ mx /= m; mz /= m; }
+  I.mx = mx; I.mz = mz; I.fx = fx; I.fz = fz;
+  I.run = runLatch || keys.ShiftLeft || keys.ShiftRight || touchRun || (joy.id !== null && Math.hypot(joy.x,joy.y) > 0.95);
+  I.jump = !!pressed.Space || touchJump || touchRoll;
+  // 옆구르기: A 또는 D를 누른 채 Space (터치는 구르기 버튼 + 조이스틱 좌우)
+  const side = touchRoll ? (joy.x < -0.2 ? -1 : 1) : (keys.KeyD && !keys.KeyA ? 1 : keys.KeyA && !keys.KeyD ? -1 : 0);
+  if (side){ I.side = side; I.sx = rx*side; I.sz = rz*side; }
+  // 구르기 캔슬: 구르는 중 W를 누르면 앞으로 점프
+  I.cancel = !!pressed.KeyW || touchCancel;
+  touchJump = touchRoll = touchCancel = false;
+  I.faceYaw = Math.atan2(fx, fz);   // 캐릭터는 항상 화면과 같은 방향을 본다
+  return I;
+}
+
+/* ================= 진행 ================= */
+function start(r){
+  makeCast(r); stats = { ice:0, save:0 }; campT = 0; campSlow = false; gameTime = 0;
+  hiders.forEach((h,i)=>{ const a = i/5*Math.PI*2 + 0.3; h.pos.set(Math.sin(a)*4.5, 0, Math.cos(a)*4.5); h.facing = a; h.lastP.copy(h.pos); });
+  seeker.pos.set(0,0,1.4); seeker.facing = Math.PI;
+  phase = 'hide'; left = P.hideTime; paused = false;
+  camYaw = player.facing + Math.PI; if (player.seeker) camYaw = Math.PI; camPitch = 0.22; camInit = false;
+  ['#start','#result','#pause'].forEach(s=>$(s).classList.add('hide')); document.body.classList.add('playing');
+  ['#roster','#topbar','#mini'].forEach(s=>$(s).classList.remove('hide'));
+  $('#bottom').classList.toggle('hide', role !== 'hider');
+  $('#help').classList.toggle('hide', touchMode); $('#touch').classList.toggle('hide', !touchMode);
+  $('#feed').innerHTML = '';
+  buildRoster();
+  if (!touchMode) requestLock();
+  toast(role === 'hider' ? '12초 안에 숨어요!' : '눈 감고 열둘까지!');
+}
+function endGame(seekerWon){
+  document.body.classList.remove('playing');
+  phase = 'over'; if (document.exitPointerLock && document.pointerLockElement) document.exitPointerLock(); wasLocked = false;
+  const out = hiders.filter(h=>h.state === 'out').length, youWon = (role === 'seeker') === seekerWon;
+  $('#resTitle').textContent = youWon ? (role === 'seeker' ? '다 찾았다!' : '끝까지 숨었다!') : (role === 'seeker' ? '못 찾았다…' : '다 들켰다…');
+  $('#resSub').textContent = seekerWon ? '술래가 모두 찾아냈어요' : `${5-out}명이 끝까지 숨어 있었어요`;
+  $('#resStat').textContent = `얼음 ${stats.ice}번 · 땡 ${stats.save}번 · 잡힘 ${out}명`;
+  $('#result').classList.remove('hide'); $('#touch').classList.add('hide'); $('#blind').style.display = 'none';
+}
+function setPause(p){
+  if (p && playing()){ paused = true; $('#pause').classList.remove('hide'); document.body.classList.remove('playing'); }
+  else if (!p && paused){ paused = false; $('#pause').classList.add('hide'); document.body.classList.add('playing'); if (!touchMode) requestLock(); }
+}
+function toMenu(){ document.body.classList.remove('playing'); phase = 'menu'; paused = false; ['#pause','#result','#roster','#topbar','#mini','#bottom','#help','#touch','#center'].forEach(s=>$(s).classList.add('hide')); $('#center').style.display = 'none'; $('#start').classList.remove('hide'); $('#blind').style.display = 'none'; }
+$('#btnHider').addEventListener('click', ()=>start('hider'));
+$('#btnSeeker').addEventListener('click', ()=>start('seeker'));
+$('#btnAgainH').addEventListener('click', ()=>start('hider'));
+$('#btnAgainS').addEventListener('click', ()=>start('seeker'));
+$('#btnResume').addEventListener('click', ()=>setPause(false));
+$('#pause').addEventListener('click', e=>{ if (e.target.id === 'pause') setPause(false); });
+$('#btnMenu').addEventListener('click', toMenu);
+$('#sens').value = sensMul; $('#sensV').textContent = sensMul.toFixed(1);
+$('#sens').addEventListener('input', e=>{ sensMul = parseFloat(e.target.value); $('#sensV').textContent = sensMul.toFixed(1); try { localStorage.setItem('cp-hs-sens', String(sensMul)); } catch(err){} });
+$('#pause .card').addEventListener('click', e=>e.stopPropagation());
+if (touchMode){ $('#touchNote').classList.remove('hide'); document.body.classList.add('touch'); }
+
+function step(dt){
+  gameTime += dt; left -= dt; edgeTurn(dt);
+  if (phase === 'hide' && left <= 0){ phase = 'seek'; left = P.seekTime; hiders.forEach(h=>{ if (!h.isPlayer){ h.goal = null; h.mode = ''; } }); toast(role === 'hider' ? '술래가 찾기 시작!' : '찾는다!'); if (role === 'seeker'){ camYaw = Math.PI; } }
+  const intents = actors.map(a => a.isPlayer ? playerIntent() : a.seeker ? seekerAI(a,dt) : hiderAI(a,dt));
+  pressed = {};
+  actors.forEach((a,i)=>updateActor(a, intents[i], dt));
+  if (phase === 'seek'){ rules(dt); const out = hiders.filter(h=>h.state === 'out').length; if (out === hiders.length) endGame(true); else if (left <= 0) endGame(false); }
+}
+
+/* ================= 카메라 (말랑 대난투 방식) ================= */
+const camPivot = new THREE.Vector3(); let camDist = 4.6, camInit = false; const camTry = new THREE.Vector3(), camAim = new THREE.Vector3(), piv = new THREE.Vector3();
+// 버블파이터식 숄더뷰: 캐릭터 오른쪽 어깨 너머에서 화면 가운데(조준점)를 본다. 캐릭터는 항상 화면과 같은 방향.
+function updateCamera(dt){
+  if (phase === 'menu'){
+    camYaw += dt*0.12; const r = 30;
+    camera.position.set(Math.sin(camYaw)*r, 17, Math.cos(camYaw)*r); camera.lookAt(0,1,0); return;
+  }
+  const f = player, rx = Math.cos(camYaw), rz = -Math.sin(camYaw);
+  // 캐릭터 위치만 부드럽게 따라가고, 어깨 위치와 회전은 마우스에 바로 반응
+  const target = new THREE.Vector3(f.pos.x, f.pos.y + 1.55, f.pos.z);
+  if (!camInit){ camPivot.copy(target); camInit = true; }
+  camPivot.lerp(target, 1 - Math.exp(-20*dt));
+  piv.set(camPivot.x + rx*P.shoulder, camPivot.y, camPivot.z + rz*P.shoulder);
+  const cp = Math.cos(camPitch), dX = Math.sin(camYaw)*cp, dY = Math.sin(camPitch), dZ = Math.cos(camYaw)*cp;
+  let allowed = P.camDist;
+  for (let i=1;i<=16;i++){ const d = P.camDist*i/16; camTry.set(piv.x+dX*d, piv.y+dY*d, piv.z+dZ*d); if (solidAt(camTry) && camTry.y > 0.3){ allowed = Math.max(1.2, d-0.35); break; } }
+  camDist += (allowed - camDist) * (allowed < camDist ? Math.min(1, dt*25) : Math.min(1, dt*4));
+  camera.position.set(piv.x+dX*camDist, Math.max(0.35, piv.y+dY*camDist), piv.z+dZ*camDist);
+  camAim.set(piv.x-dX*20, piv.y-dY*20, piv.z-dZ*20);
+  camera.lookAt(camAim);
+  const pil = SOLIDS[0], hidePil = segT(camera.position.x, camera.position.z, f.pos.x, f.pos.z, pil, 0.5) !== null;
+  PILLAR_MATS.forEach(m=>{ m.opacity = hidePil ? 0.2 : 1; m.depthWrite = !hidePil; });
+  sun.position.set(f.pos.x+18, 34, f.pos.z+14); sun.target.position.set(f.pos.x, 0, f.pos.z);
+}
+
+/* ================= 술래 시야 부채꼴 ================= */
+const CN = 48, coneGeo = new THREE.BufferGeometry();
+coneGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((CN+2)*3), 3));
+{ const idx = []; for (let i=1;i<=CN;i++) idx.push(0,i,i+1); coneGeo.setIndex(idx); }
+const coneMat = new THREE.MeshBasicMaterial({ color:0xffd646, transparent:true, opacity:0.28, depthWrite:false, side:THREE.DoubleSide });
+const coneMesh = new THREE.Mesh(coneGeo, coneMat); coneMesh.renderOrder = 2; coneMesh.frustumCulled = false; scene.add(coneMesh);
+const sightBlockers = SOLIDS.filter(s=>s.sight);
+function coneRays(){
+  const s = seeker, y = lookYaw(s), pts = [[s.pos.x, s.pos.z]];
+  for (let i=0;i<=CN;i++){
+    const a = y - P.half + 2*P.half*i/CN, ex = s.pos.x + Math.sin(a)*P.range, ez = s.pos.z + Math.cos(a)*P.range;
+    let t = 1; for (const o of sightBlockers){ const tt = segT(s.pos.x,s.pos.z,ex,ez,o); if (tt !== null && tt < t) t = tt; }
+    pts.push([s.pos.x+(ex-s.pos.x)*t, s.pos.z+(ez-s.pos.z)*t]);
+  }
+  return pts;
+}
+function updateCone(){
+  coneMesh.visible = phase === 'seek';
+  if (!coneMesh.visible) return;
+  const arr = coneGeo.attributes.position.array, pts = coneRays();
+  pts.forEach((p,i)=>{ arr[i*3] = p[0]; arr[i*3+1] = 0.07; arr[i*3+2] = p[1]; });
+  coneGeo.attributes.position.needsUpdate = true;
+  coneMat.color.set(campSlow ? 0x9aaec8 : 0xffd646);
+}
+
+/* ================= 캐릭터 애니메이션 ================= */
+const projV = new THREE.Vector3();
+function project(p, yOff){ projV.set(p.x, p.y+yOff, p.z).project(camera); return { x:(projV.x+1)/2*window.innerWidth, y:(1-projV.y)/2*window.innerHeight, ok:projV.z < 1 && Math.abs(projV.x) < 1.1 && Math.abs(projV.y) < 1.1 }; }
+function visibleToPlayer(a){
+  if (phase === 'menu') return true;
+  if (role === 'seeker' && !a.seeker){
+    if (phase === 'hide') return false;
+    if (a.state === 'free' && bushAt(a.pos.x,a.pos.z,a.pos.y) && hdist(a.pos,seeker.pos) > P.bushSee) return false;
+  }
+  return true;
+}
+function plateVisible(a){
+  if (a.isPlayer) return false;
+  if (role === 'hider'){ if (!a.seeker) return true; return clearSight(player.pos, a.pos, bushAt(player.pos.x,player.pos.z,player.pos.y), null) && hdist(player.pos,a.pos) < 40; }
+  if (phase === 'hide') return false;
+  return a.state !== 'free' || sees(a) || hdist(a.pos,seeker.pos) < P.near;
+}
+function animate(a, dt){
+  const v = a.v, A = a.anim;
+  v.root.visible = visibleToPlayer(a);
+  v.root.position.copy(a.pos); v.root.rotation.y = a.facing;
+  A.sqv += ((1-A.sq)*190 - A.sqv*11)*dt; A.sq += A.sqv*dt;
+  const s = clamp(A.sq, 0.5, 1.55); v.body.scale.set(1/Math.sqrt(s), s, 1/Math.sqrt(s));
+  const sn = Math.sin(a.facing), c = Math.cos(a.facing), mlz = a.mv.x*sn + a.mv.z*c, mlx = a.mv.x*c - a.mv.z*sn;
+  const txT = clamp(mlz*0.03, -0.5, 0.5), tzT = clamp(-mlx*0.03, -0.4, 0.4);
+  A.tvx += ((txT-A.tx)*95 - A.tvx*8.5)*dt; A.tx += A.tvx*dt;
+  A.tvz += ((tzT-A.tz)*95 - A.tvz*8.5)*dt; A.tz += A.tvz*dt;
+  const ru = a.roll > 0 ? 1 - a.roll/P.rollTime : 0, ease = ru < 0.5 ? 2*ru*ru : 1 - Math.pow(-2*ru+2, 2)/2;
+  v.tilt.rotation.z = a.roll > 0 ? -a.rollSide*ease*Math.PI*2 : A.tz;
+  v.tilt.rotation.x = a.leap > 0 ? -0.25 : A.tx;
+  const frozen = a.state === 'ice', out = a.state === 'out';
+  const sp = frozen ? 0 : hlen(a.mv);
+  if (!frozen) A.phase += dt*(4 + sp*1.6);
+  const k = Math.min(1, sp/6) * (a.grounded ? 1 : 0.3);
+  v.feet[0].position.z = 0.05 + Math.sin(A.phase)*0.2*k; v.feet[0].position.y = 0.11 + Math.max(0, Math.cos(A.phase))*0.12*k;
+  v.feet[1].position.z = 0.05 - Math.sin(A.phase)*0.2*k; v.feet[1].position.y = 0.11 + Math.max(0, -Math.cos(A.phase))*0.12*k;
+  v.body.position.y = Math.abs(Math.sin(A.phase))*0.07*k;
+  let aL = Math.sin(A.phase)*0.7*k, aR = -Math.sin(A.phase)*0.7*k;
+  if (a.roll > 0){ aL = aR = -2.6; }
+  if (a.leap > 0){ aL = aR = -1.6; }
+  if (!a.grounded && a.roll <= 0){ aL = aR = -2.4; }
+  if (a.climbing){ aL = -2.8 + Math.sin(gameTime*14)*0.4; aR = -2.8 - Math.sin(gameTime*14)*0.4; }
+  if (frozen){ aL = -2.9; aR = -2.7; }
+  if (out){ aL = Math.sin(gameTime*3)*0.4 - 0.3; aR = -aL; }
+  v.armL.rotation.x += (aL - v.armL.rotation.x)*Math.min(1, dt*22);
+  v.armR.rotation.x += (aR - v.armR.rotation.x)*Math.min(1, dt*22);
+  v.armL.rotation.z = -0.15; v.armR.rotation.z = 0.15;
+  v.ice.visible = frozen;
+  if (frozen){ const g = Math.min(1, a.iceT/P.iceSet); v.ice.scale.setScalar(0.7 + 0.3*g); v.ice.material.opacity = 0.3 + 0.25*g; v.ice.rotation.y += dt*0.3; }
+  const op = out ? 0.42 : 1;
+  v.mats.forEach(m=>{ m.opacity = op; m.depthWrite = !out; });
+  // 이름표
+  const pl = a.plate;
+  if (phase === 'menu' || !plateVisible(a) || !v.root.visible){ pl.style.display = 'none'; return; }
+  const pr = project(a.pos, frozen ? 2.5 : 2.15);
+  if (!pr.ok){ pl.style.display = 'none'; return; }
+  pl.style.display = 'block'; pl.style.left = pr.x+'px'; pl.style.top = pr.y+'px';
+  pl.querySelector('.nm').textContent = a.name;
+  pl.querySelector('.st').textContent = frozen ? (a.iceT < P.iceSet ? '얼음 굳는 중' : '얼음! 땡 해 줘') : out ? '잡힘' : '';
+  const g = pl.querySelector('.g'); const showG = !a.seeker && a.state === 'free' && a.gauge > 0.02;
+  g.style.display = showG ? 'block' : 'none'; if (showG) g.firstChild.style.width = (a.gauge*100)+'%';
+}
+function updateBushes(){
+  BUSHES.forEach(b=>{
+    let op = 1;
+    if (phase !== 'menu' && player){
+      const inside = bushAt(player.pos.x,player.pos.z,player.pos.y) === b;
+      if (inside) op = 0.35;
+      else if (role === 'seeker' && phase === 'seek'){
+        const dx = Math.max(0, Math.abs(player.pos.x-b.x)-b.hw), dz = Math.max(0, Math.abs(player.pos.z-b.z)-b.hd);
+        if (Math.hypot(dx,dz) < P.bushSee-1) op = 0.5;
+      }
+    }
+    if (op !== b.op){ b.op = op; b.mats.forEach(m=>{ m.opacity = op; m.depthWrite = op === 1; }); }
+  });
+}
+
+/* ================= HUD ================= */
+let toastTO = 0;
+function toast(t){ const b = $('#toast'); b.textContent = t; b.classList.add('show'); clearTimeout(toastTO); toastTO = setTimeout(()=>b.classList.remove('show'), 1500); }
+function feed(html){ const el = document.createElement('div'); el.className = 'sticker'; el.innerHTML = html; const f = $('#feed'); f.prepend(el); while (f.children.length > 4) f.lastChild.remove(); setTimeout(()=>el.remove(), 5000); }
+function buildRoster(){
+  $('#roster').innerHTML = `<div style="margin-bottom:4px">${role === 'hider' ? '우리 팀 (숨는 사람)' : '숨은 친구들'}</div>` + hiders.map((h,i)=>`<div class="row"><span class="dot" style="background:${h.css}"></span><span class="nm">${h.name}</span><span class="tag" id="rt${i}"></span></div>`).join('');
+}
+const TAG = { free:['숨는 중','free'], ice:['얼음','ice'], out:['잡힘','out'] };
+const miniC = $('#miniC'), mctx = miniC.getContext('2d');
+function drawMini(){
+  const W = miniC.width, k = W/(HALF*2), X = x => (x+HALF)*k, Z = z => (z+HALF)*k;
+  mctx.fillStyle = '#a5dc95'; mctx.fillRect(0,0,W,W);
+  mctx.fillStyle = '#ecd3a0'; mctx.fillRect(X(-ROAD),0,ROAD*2*k,W); mctx.fillRect(0,Z(-ROAD),W,ROAD*2*k);
+  mctx.beginPath(); mctx.arc(X(0),Z(0),PLAZA*k,0,7); mctx.fill();
+  BUSHES.forEach(b=>{ mctx.fillStyle = '#3e9b52'; if (b.round){ mctx.beginPath(); mctx.arc(X(b.x),Z(b.z),b.r*k,0,7); mctx.fill(); } else mctx.fillRect(X(b.x-b.hw),Z(b.z-b.hd),b.hw*2*k,b.hd*2*k); });
+  SOLIDS.forEach(s=>{ if (s.kind === 'tree') return; mctx.fillStyle = s.kind === 'house' ? '#8d7fa8' : s.kind === 'wall' ? '#b8a582' : s.kind === 'crate' ? '#c98b4a' : '#a8703c'; mctx.fillRect(X(s.x-s.hw),Z(s.z-s.hd),Math.max(3,s.hw*2*k),Math.max(3,s.hd*2*k)); });
+  if (phase === 'seek' && role === 'seeker'){ const pts = coneRays(); mctx.fillStyle = 'rgba(255,214,70,.55)'; mctx.beginPath(); mctx.moveTo(X(pts[0][0]),Z(pts[0][1])); pts.forEach(p=>mctx.lineTo(X(p[0]),Z(p[1]))); mctx.closePath(); mctx.fill(); }
+  const dot = (a, col, r) => { mctx.fillStyle = '#3b2a55'; mctx.beginPath(); mctx.arc(X(a.pos.x),Z(a.pos.z),r+2.5,0,7); mctx.fill(); mctx.fillStyle = col; mctx.beginPath(); mctx.arc(X(a.pos.x),Z(a.pos.z),r,0,7); mctx.fill(); };
+  hiders.forEach(h=>{ if (h.isPlayer) return; if (role === 'hider') dot(h, h.state === 'ice' ? '#7fd8ff' : h.state === 'out' ? '#cfc6dc' : h.css, 6); else if (h.state !== 'free') dot(h, h.state === 'ice' ? '#7fd8ff' : '#cfc6dc', 6); });
+  // 내 위치와 바라보는 방향
+  const p = player, fy = camFwdYaw();
+  mctx.save(); mctx.translate(X(p.pos.x), Z(p.pos.z)); mctx.rotate(-fy + Math.PI);
+  mctx.fillStyle = '#fff'; mctx.strokeStyle = '#3b2a55'; mctx.lineWidth = 3; mctx.beginPath(); mctx.moveTo(0,-14); mctx.lineTo(10,10); mctx.lineTo(0,5); mctx.lineTo(-10,10); mctx.closePath(); mctx.fill(); mctx.stroke();
+  mctx.restore();
+}
+function updateHUD(){
+  const t = Math.max(0, Math.ceil(left)); $('#timer').textContent = `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+  const free = hiders.filter(h=>h.state === 'free').length, ice = hiders.filter(h=>h.state === 'ice').length, out = hiders.filter(h=>h.state === 'out').length;
+  $('#phase').innerHTML = (phase === 'hide' ? (role === 'hider' ? '숨는 시간! 덤불 속으로' : '눈 감고 숫자 세는 중') : (role === 'hider' ? '술래가 찾는 중' : '찾는 시간')) + `<small>숨은 ${free} · 얼음 ${ice} · 잡힘 ${out}</small>`;
+  hiders.forEach((h,i)=>{ const el = $('#rt'+i); if (!el) return; const [txt,cls] = TAG[h.state]; el.textContent = txt; el.className = 'tag ' + cls; });
+  const p = player, ce = $('#center');
+  let msg = '';
+  if (p.state === 'ice') msg = '얼음! 꼼짝 마<small>숨은 친구가 터치해 주면 풀려요</small>';
+  else if (p.state === 'out') msg = '잡혔어요<small>술래 기둥에서 친구들을 응원해요</small>';
+  else if (p.seeker && campSlow) msg = '느려졌어요<small>얼음 옆을 너무 오래 지키고 있어요</small>';
+  else if (!p.seeker && phase === 'seek' && p.pos.y > 2.5 && p.grounded) msg = '높은 곳에 올라왔어요<small>떨어지지는 않지만 밖에서 훤히 보여요</small>';
+  else if (!p.seeker && phase === 'seek' && bushAt(p.pos.x,p.pos.z,p.pos.y)) msg = '덤불 속에 숨었어요<small>술래가 아주 가까이 오지 않으면 안 보여요</small>';
+  ce.style.display = msg ? 'block' : 'none'; if (msg) ce.innerHTML = msg;
+  if (role === 'hider'){ $('#meterFill').style.width = (p.state === 'free' ? p.gauge*100 : 100)+'%'; $('#meter').classList.toggle('hot', p.gauge > 0.6 || p.state === 'ice'); }
+  $('#vignette').style.opacity = !p.seeker && (p.state === 'ice' || p.gauge > 0.35) ? (p.state === 'ice' ? '0.9' : String(p.gauge*0.8)) : '0';
+  const blind = role === 'seeker' && phase === 'hide';
+  $('#blind').style.display = blind ? 'flex' : 'none'; if (blind) $('#blindN').textContent = Math.max(1, Math.ceil(left));
+  drawMini();
+}
+
+/* ================= 메인 루프 ================= */
+let last = performance.now();
+function frame(dt){
+  if (playing()) step(dt);
+  updateCamera(dt); updateCone(); updateBushes();
+  actors.forEach(a=>animate(a, dt));
+  if (phase !== 'menu' && player) updateHUD();
+  renderer.render(scene, camera);
+}
+function loop(now){ requestAnimationFrame(loop); const dt = Math.min(0.05, (now-last)/1000); last = now; frame(dt); }
+window.addEventListener('resize', ()=>{ camera.aspect = window.innerWidth/window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+makeCast('hider'); actors.forEach((a,i)=>{ const ang = i/6*Math.PI*2; a.pos.set(Math.sin(ang)*5, 0, Math.cos(ang)*5); a.facing = ang; a.plate.style.display = 'none'; });
+requestAnimationFrame(loop);
+window.__game = { solidsList:()=>SOLIDS, forceSeek(){ phase='seek'; left=100; }, seesP:()=>sees(player), P, start, get phase(){ return phase; }, get hiders(){ return hiders; }, get seeker(){ return seeker; }, get player(){ return player; }, stats:()=>stats, counts:()=>({ kinds:SOLIDS.reduce((o,s)=>(o[s.kind]=(o[s.kind]||0)+1,o),{}), hedges:BUSHES.filter(b=>!b.round).length, round:BUSHES.filter(b=>b.round).length, spots:SPOTS.length }),
+  sim(sec){ for (let t=0;t<sec && (phase==='hide'||phase==='seek');t+=1/60) step(1/60); frame(1/60); }, frame, setCam(y,p){ camYaw = y; if (p !== undefined) camPitch = p; } };
+})();
+</script>
+</body>
+</html>
