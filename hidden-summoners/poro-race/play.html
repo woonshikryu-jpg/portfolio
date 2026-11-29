@@ -174,7 +174,7 @@ canvas{width:100%;display:block}
     <div class="guide">
       <div class="gh"><b>📋 출전표 읽는 법</b><span>이 순서대로 보면 1등이 보입니다</span></div>
       <div class="gs" style="--c:#E59A3C"><div class="t"><span class="no">1</span>오늘의 서킷부터</div>
-        <div class="g2c"><div><b style="color:#B35F0D">직선이 길다 →</b>직진형 · 뒷심 · 앞장</div><div><b style="color:#16794A">코너가 이어진다 →</b>코너형 · 깡총 · 눈치</div></div></div>
+        <p>직선이 얼마나 긴지, 코너가 얼마나 이어지는지, 길이 얼마나 좁은지 보세요. 어떤 포로가 잘 달릴지는 직접 판단하는 몫이에요.</p></div>
       <div class="gs" style="--c:#2BA36B"><div class="t"><span class="no">2</span>적성 — 어디서 속도를 더 내나</div>
         <div class="g2c"><div><span class="tag S">직진형</span><br><b style="color:#B35F0D;font-size:16px">직선 +7%</b>코너에선 −3%</div><div><span class="tag C">코너형</span><br><b style="color:#16794A;font-size:16px">코너 +7%</b>직선에선 −3% · 기운도 빨리 참</div></div></div>
       <div class="gs" style="--c:#6C5CE7"><div class="t"><span class="no">3</span>성격 — 어떤 스타일로 달리길 좋아하나</div>
@@ -192,12 +192,11 @@ canvas{width:100%;display:block}
         <div class="g2c"><div><b>🍪 간식</b>한 판에 한 번, 기운 가득. 온보드에서 바닥일 때</div><div><b>📣 응원</b>언제든. 막히면 틈을, 선두면 바람을 버티고 힘도 덜 듦. 뒤처질수록 크게</div></div></div>
       <div class="gs" style="--c:#7C3AED"><div class="t"><span class="no">7</span>길막은 손해가 아니다</div><p>막혀 있는 동안 <b>기운이 차고</b>, 풀려나면 막혀 있던 만큼 <b>속도 +10%</b>로 치고 나가 확실히 추월해요.</p></div>
       <div class="gwarn"><b>👀 경주 중엔 힘이 안 보여요</b>체력은 끝까지 비공개, 기운은 온보드 카메라에서만. 누가 얼마나 남겼는지는 결과 화면에서 공개</div>
-      <div class="gbonus"><b>+3</b>고른 사람이 적은 4마리는 「🐎 다크호스」 — 다크호스로 1등을 맞히면 추가 점수</div>
     </div>
     <div class="card">
       <h2>출전표 <span id="raceNo" style="color:var(--sub);font-weight:700;font-size:15px"></span></h2>
-      <div class="cbox"><div id="courseSvg"></div><div class="cinfo"><div class="hint" style="margin:0">오늘의 서킷 · 2바퀴(2,000m)</div><div id="ctype" class="ctype" style="margin:4px 0 8px"></div><div id="cstats" class="cnums"></div><div id="czones" class="czones"></div><div id="cfav" class="cfav"></div></div></div>
-      <table class="rc"><thead><tr><th>포로</th><th>적성<small style="display:block;font-weight:700">어디서 빠른가</small></th><th>성격<small style="display:block;font-weight:700">달리는 스타일</small></th><th>오늘 서킷 궁합<small style="display:block;font-weight:700">적성 · 성격이 맞는가</small></th><th>최근 5경기<div class="f5 hd" style="margin-top:4px"><i class="nw">최근</i><i>←</i><i></i><i>→</i><i>예전</i></div></th><th style="text-align:right">고른 사람</th></tr></thead><tbody id="rcBody"></tbody></table>
+      <div class="cbox"><div id="courseSvg"></div><div class="cinfo"><div class="hint" style="margin:0">오늘의 서킷 · 2바퀴(2,000m)</div><div id="ctype" class="ctype" style="margin:4px 0 8px"></div><div id="cstats" class="cnums"></div><div id="czones" class="czones"></div></div></div>
+      <table class="rc"><thead><tr><th>포로</th><th>적성<small style="display:block;font-weight:700">어디서 빠른가</small></th><th>성격<small style="display:block;font-weight:700">달리는 스타일</small></th><th>최근 5경기<div class="f5 hd" style="margin-top:4px"><i class="nw">최근</i><i>←</i><i></i><i>→</i><i>예전</i></div></th><th style="text-align:right">고른 사람</th></tr></thead><tbody id="rcBody"></tbody></table>
       <div class="pickbar"><button class="big g" id="goBtn" disabled>내 포로를 골라 주세요</button><span id="pickInfo" class="st"></span></div>
     </div>
   </div>
@@ -454,10 +453,9 @@ function newCard() {
     + `<div class="cz" style="--c:var(--cv)"><b><svg width="16" height="16"><path d="M3,14 Q3,3 14,3" stroke="#2BA36B" stroke-width="4" fill="none" stroke-linecap="round"/></svg>코너</b>기운이 다시 참<br>코너형이 더 빠름</div>`
     + `<div class="cz" style="--c:#8E9BAD"><b><svg width="22" height="14"><path d="M1,1 L8,4 L21,4 M1,13 L8,10 L21,10" stroke="#5B6573" stroke-width="2" fill="none"/></svg>길 폭 ${course.width}m</b>출발선만 넓고 곧 ${lanes} 폭<br>막히면 기다리거나 비집고 나감</div>`;
   const fav = FAV[course.key];
-  $('cfav').innerHTML = `<span class="k">이 서킷에서 유리</span>` + fav.map(f => `<span class="tag ${f === '직진형' ? 'S' : f === '코너형' ? 'C' : 'st'}">${f}</span>`).join('') + `<span style="font-weight:600;color:#C9CFF5;font-size:12px">${course.key === 'tech' ? '· 스퍼트할 직선이 짧아 앞에서 버틴 포로가 유리' : '· 직선에서 뒤에 아껴 둔 포로가 따라잡기 좋음'}</span>`;
   $('courseSvg').innerHTML = circuitSvg(course);
   const rare = rareSet();
-  $('rcBody').innerHTML = entries.map((e, i) => `<tr class="p" data-i="${i}"><td><span class="tok" style="background:${e.color}">${i + 1}</span>${e.name}${rare.has(i) ? ' <span class="tag dh" title="고른 사람이 적은 4마리 · 1등이면 +3점">🐎 다크호스 +3</span>' : ''}</td><td><span class="tag ${e.apt === '직진' ? 'S' : 'C'}">${e.apt}형</span></td><td style="white-space:nowrap"><span class="tag st">${ICON[e.style]} ${e.style}</span></td><td>${fitHtml(e)}</td><td><div class="f5" title="왼쪽(테두리)이 가장 최근 경기">${e.recent.map((r, k) => `<i class="${r <= 3 ? 'r' + r : ''}${k === 0 ? ' nw' : ''}${k >= 3 ? ' old' : ''}">${r}</i>`).join('')}</div></td><td style="text-align:right">${crowd[i]}명</td></tr>`).join('');
+  $('rcBody').innerHTML = entries.map((e, i) => `<tr class="p" data-i="${i}"><td><span class="tok" style="background:${e.color}">${i + 1}</span>${e.name}${rare.has(i) ? ' <span class="tag dh" title="고른 사람이 적은 포로">🐎 다크호스</span>' : ''}</td><td><span class="tag ${e.apt === '직진' ? 'S' : 'C'}">${e.apt}형</span></td><td style="white-space:nowrap"><span class="tag st">${ICON[e.style]} ${e.style}</span></td><td><div class="f5" title="왼쪽(테두리)이 가장 최근 경기">${e.recent.map((r, k) => `<i class="${r <= 3 ? 'r' + r : ''}${k === 0 ? ' nw' : ''}${k >= 3 ? ' old' : ''}">${r}</i>`).join('')}</div></td><td style="text-align:right">${crowd[i]}명</td></tr>`).join('');
   document.querySelectorAll('#rcBody tr').forEach(tr => tr.onclick = () => pick(+tr.dataset.i));
   $('goBtn').disabled = true; $('goBtn').textContent = '내 포로를 골라 주세요'; $('pickInfo').textContent = '';
   $('pickWrap').style.display = 'grid'; $('raceWrap').style.display = 'none'; $('resWrap').style.display = 'none'; setStep(1);
@@ -469,14 +467,11 @@ function circuitSvg(c) {
   const [sx, sy] = P2(0), [tx, ty] = P2(6), ang = Math.atan2(ty - sy, tx - sx) * 180 / Math.PI;
   return `<svg viewBox="0 0 220 ${Math.round(h * s + 28)}">${path}<g transform="translate(${sx},${sy}) rotate(${ang})"><rect x="-2" y="-9" width="4" height="18" fill="#111"/><path d="M8,-5 L16,0 L8,5" fill="#111"/></g></svg>`;
 }
-function fitOf(e) { const f = FAV[course.key]; let n = 1; if (f.includes(e.apt + '형')) n++; if (f.includes(e.style)) n++; return n; }
-function fitHtml(e) { const n = fitOf(e), f = FAV[course.key], why = [f.includes(e.apt + '형') ? '적성 ○' : '적성 ×', f.includes(e.style) ? '성격 ○' : '성격 ×'].join(' · ');
-  return `<span class="fit">${[1, 2, 3].map(k => `<i class="${k <= n ? 'on' : ''}">★</i>`).join('')}</span><span class="fitw">${why}</span>`; }
 function rareSet() { return new Set(crowd.map((c, i) => [c, i]).sort((a, b) => a[0] - b[0]).slice(0, 4).map(x => x[1])); }
 function pick(i) {
   mine = i; document.querySelectorAll('#rcBody tr').forEach(tr => tr.classList.toggle('pick', +tr.dataset.i === i));
   const e = entries[i]; $('goBtn').disabled = false; $('goBtn').textContent = `${e.name}(으)로 응원하기 →`;
-  $('pickInfo').textContent = `${e.apt}형 · ${e.style}` + (rareSet().has(i) ? ' · 🐎 다크호스라 1등이면 +3점' : '');
+  $('pickInfo').textContent = `${e.apt}형 · ${e.style}` + (rareSet().has(i) ? ' · 🐎 다크호스' : '');
 }
 // ───────── 경주: 경마 중계처럼 ─────────
 let phase = 'pick', countdown = 0, vt = 0, slow = false;
