@@ -1,5 +1,5 @@
 // 무리 간격 점검: 꼴찌가 선두에서 얼마나 떨어지는지 · 선두 그룹이 지치는지
-const E = require('./engine.js'); const STY = ['깡총','앞장','눈치','뒷심'], APT = ['직진','코너'];
+const E = require('./engine.js'); const STY = ['선두','추격','중위','후미'], APT = ['직진','코너'];
 const over = JSON.parse(process.argv[3] || '{}'); for (const k in over) { const p = k.split('.'); let o = E.P; while (p.length > 1) o = o[p.shift()]; o[p[0]] = over[k]; }
 const N = +process.argv[2] || 300, out = {};
 E.CIRCUITS.forEach((c, ci) => { const g = { 25: 0, 50: 0, 75: 0, 90: 0 }, hpTop = { 50: 0, 90: 0 }, hpBot = { 50: 0, 90: 0 }; let fin = 0, top3hp = 0, win = {}, cnt = {}, back = 0;

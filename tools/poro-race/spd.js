@@ -1,5 +1,5 @@
 // 구간별 평균 속도(m/초): 1바퀴 끝(50%) 기준 앞 3마리 vs 뒤 3마리
-const E = require('./engine.js'); const STY = ['깡총','앞장','눈치','뒷심'], APT = ['직진','코너'];
+const E = require('./engine.js'); const STY = ['선두','추격','중위','후미'], APT = ['직진','코너'];
 const over = JSON.parse(process.argv[3] || '{}'); for (const k in over) { const p = k.split('.'); let o = E.P; while (p.length > 1) o = o[p.shift()]; o[p[0]] = over[k]; }
 const N = +process.argv[2] || 150, B = [0, .25, .5, .75, .9, 1];
 E.CIRCUITS.forEach((c, ci) => { const acc = B.slice(1).map(() => ({ f: 0, fn: 0, b: 0, bn: 0, hf: 0, hb: 0 }));

@@ -1,5 +1,5 @@
 // 1바퀴 끝(50%)에 7 · 8위였던 포로가 이후 어떻게 되나
-const E = require('./engine.js'); const STY = ['깡총','앞장','눈치','뒷심'], APT = ['직진','코너'];
+const E = require('./engine.js'); const STY = ['선두','추격','중위','후미'], APT = ['직진','코너'];
 const over = JSON.parse(process.argv[3] || '{}'); for (const k in over) { const p = k.split('.'); let o = E.P; while (p.length > 1) o = o[p.shift()]; o[p[0]] = over[k]; }
 const N = +process.argv[2] || 200, out = {};
 E.CIRCUITS.forEach((c, ci) => { let w25 = 0, t25 = 0, n25 = 0, g50 = 0, g90 = 0, fr = 0, top3 = 0, n = 0, lastAt90 = 0, w = {}, cnt = {};

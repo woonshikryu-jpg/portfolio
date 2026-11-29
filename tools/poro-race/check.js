@@ -1,6 +1,6 @@
 // 밸런스 점검: 각질별 우승률 · 길막 시간 · 비집기 · 막판 역전
 const E = require('./engine.js');
-const STY = ['깡총', '앞장', '눈치', '뒷심'], APT = ['직진', '코너'];
+const STY = ['선두', '추격', '중위', '후미'], APT = ['직진', '코너'];
 const over = JSON.parse(process.argv[3] || '{}'); for (const k in over) { const path = k.split('.'); let o = E.P; while (path.length > 1) o = o[path.shift()]; o[path[0]] = over[k]; }
 const N = +process.argv[2] || 600, res = {};
 E.CIRCUITS.forEach((c, ci) => {
@@ -21,10 +21,10 @@ E.CIRCUITS.forEach((c, ci) => {
     if (leadAt250 !== w) late++; if (race.poros.some(p => at380[p.i] - (race.finished.indexOf(p.i) + 1) >= 3)) big++;
     if (rankAt75[w] >= 4) back++;
     en.forEach((e, i) => { for (const k of [e.style, e.apt]) { cnt[k] = (cnt[k] || 0) + 1; if (w === i) win[k] = (win[k] || 0) + 1; } });
-    race.poros.forEach(p => { blk += p.blockT / 8; sq += p.squeezes; if (p.style === '뒷심') { kickN++; kickGain += p.kickFrom - (race.finished.indexOf(p.i) + 1); } });
+    race.poros.forEach(p => { blk += p.blockT / 8; sq += p.squeezes; if (p.style === '후미') { kickN++; kickGain += p.kickFrom - (race.finished.indexOf(p.i) + 1); } });
     T += race.poros[w].fin; passes += race.passes; lc += race.leadChanges;
   }
-  const r = { T: +(T / N).toFixed(1), 추월: +(passes / N).toFixed(1), 선두교체: +(lc / N).toFixed(1), 길막초: +(blk / N).toFixed(1), 비집기: +(sq / N).toFixed(1), '막판250m역전%': +(late / N * 100).toFixed(0), '75%지점4위이하우승%': +(back / N * 100).toFixed(0), 뒷심스퍼트순위상승: +(kickGain / kickN).toFixed(2), '380m안에3계단이상역주행판%': +(big / N * 100).toFixed(0) };
+  const r = { T: +(T / N).toFixed(1), 추월: +(passes / N).toFixed(1), 선두교체: +(lc / N).toFixed(1), 길막초: +(blk / N).toFixed(1), 비집기: +(sq / N).toFixed(1), '막판250m역전%': +(late / N * 100).toFixed(0), '75%지점4위이하우승%': +(back / N * 100).toFixed(0), 후미스퍼트순위상승: +(kickGain / kickN).toFixed(2), '380m안에3계단이상역주행판%': +(big / N * 100).toFixed(0) };
   for (const k of [...STY, ...APT]) r[k] = +((win[k] || 0) / cnt[k] * 100).toFixed(1);
   res[c.name] = r;
 });

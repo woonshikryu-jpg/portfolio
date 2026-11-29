@@ -67,7 +67,7 @@ table.rc{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:6px
 .big.g{background:var(--g)}
 .tipbox{background:#F4F8FC;border:1px dashed #C9D6E3;border-radius:14px;padding:12px 14px;font-size:13.5px;color:#334}
 /* 서킷 정보 */
-.cnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 10px}
+.cnums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 10px}
 .cnums div{background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 1px 0 rgba(20,24,32,.06)}
 .cnums b{display:block;font:900 22px/1.1 'Noto Sans KR';font-variant-numeric:tabular-nums}.cnums span{font-size:11.5px;color:var(--sub);font-weight:700}
 .czones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -118,7 +118,7 @@ canvas{width:100%;display:block}
 .bar.low i{background:linear-gradient(90deg,#F4A021,#E36414)}
 .bar.boost i{background:linear-gradient(90deg,#FFD84D,#FFB020)}
 .st{font-size:13px;color:var(--sub)}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:grid;grid-template-columns:1fr;gap:10px}
 .act{border:0;border-radius:14px;padding:13px 8px;font-weight:900;font-size:15px;color:#fff;position:relative;overflow:hidden}
 .act small{display:block;font-weight:700;font-size:11.5px;opacity:.9;margin-top:2px}
 .act.cheer{background:#2563EB}.act.snack{background:#D97706}
@@ -130,6 +130,17 @@ canvas{width:100%;display:block}
 .log{font-size:13px;color:#334;max-height:120px;overflow:auto;display:flex;flex-direction:column-reverse;gap:3px}
 .log div{padding:3px 0;border-bottom:1px dashed #E6EAEF}
 .rank{list-style:none;margin:0;padding:0;font-size:13.5px}
+.cwh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.cwh b{font-size:15px}
+.cwl{list-style:none;margin:0;padding:0}
+.cwl li{display:grid;grid-template-columns:22px 70px 1fr 40px;gap:6px;align-items:center;padding:3px 0;font-size:12.5px;font-weight:800;cursor:pointer}
+.cwl li .bar{height:12px;border-radius:6px;background:#EEF1F5;overflow:hidden;position:relative}
+.cwl li .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transition:width .15s}
+.cwl li .db{font-size:11px;color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}
+.cwl li.mine{background:#F2EFFF;border-radius:8px}.cwl li.mine .nm{color:var(--me)}
+.cwl li.cwtop .nm::after{content:' 👑';}
+.cwl .tok{width:20px;height:20px;font-size:10px;margin:0}
+.cwme{margin-top:8px;font-size:12.5px;font-weight:700;color:#3B4453;background:#FFF6E2;border-radius:10px;padding:7px 10px}
+.act.cheer.hit{transform:scale(.96)}
 .rank li{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid #F0F2F5}
 .rank li.mine{font-weight:900;color:var(--me)}
 .rank .n{width:22px;font-weight:900;color:var(--sub)}
@@ -162,40 +173,40 @@ canvas{width:100%;display:block}
 <div class="top"><img src="../../versions/img/lol/poro-hq.jpg" alt=""><div class="in">
   <div class="k">숨어 사는 소환사들 · 포로 경주</div>
   <h1>포로 경주 · 플레이 프로토타입</h1>
-  <p>출전표를 읽고 내 포로 한 마리를 고른 뒤, 중계로 지켜보며 간식으로 기운을 채우고, 응원으로 기세를 실어 주세요. 약 1분 20초.</p>
+  <p>출전표를 읽고 내 포로 한 마리를 고른 뒤, 중계로 지켜보며 응원하세요. 승부는 마지막 결승 직선에서 납니다. 약 1분 20초.</p>
   <div class="links"><a href="./">상세 기획서</a><a href="../">제안서로</a></div>
 </div><span class="cr">이미지 출처: Riot Games</span></div>
 
 <div class="wrap">
-  <div class="steps"><span id="s1" class="on">1 출전표 읽기</span><span id="s2">2 경주 · 응원 · 간식</span><span id="s3">3 결과 · 보상</span></div>
+  <div class="steps"><span id="s1" class="on">1 출전표 읽기</span><span id="s2">2 경주 · 응원</span><span id="s3">3 결과 · 보상</span></div>
 
   <!-- 1. 출전표 -->
   <div id="pickWrap" class="row">
     <div class="guide">
-      <div class="gh"><b>📋 출전표 읽는 법</b><span>이 순서대로 보면 1등이 보입니다</span></div>
+      <div class="gh"><b>📋 출전표 읽는 법</b><span>근거는 있지만 정답은 없어요 — 그날 컨디션이 판마다 달라요</span></div>
       <div class="gs" style="--c:#E59A3C"><div class="t"><span class="no">1</span>오늘의 서킷부터</div>
         <p>직선이 얼마나 긴지, 코너가 얼마나 이어지는지, 길이 얼마나 좁은지 보세요. 어떤 포로가 잘 달릴지는 직접 판단하는 몫이에요.</p></div>
       <div class="gs" style="--c:#2BA36B"><div class="t"><span class="no">2</span>적성 — 어디서 속도를 더 내나</div>
         <div class="g2c"><div><span class="tag S">직진형</span><br><b style="color:#B35F0D;font-size:16px">직선 +7%</b>코너에선 −3%</div><div><span class="tag C">코너형</span><br><b style="color:#16794A;font-size:16px">코너 +7%</b>직선에선 −3% · 기운도 빨리 참</div></div></div>
       <div class="gs" style="--c:#6C5CE7"><div class="t"><span class="no">3</span>성격 — 어떤 스타일로 달리길 좋아하나</div>
         <div class="gsty">
-          <div><span><b>깡총</b><small>도주</small></span><span>🐇 가운데 길로 출발 대시, 앞에서 잘 버팀</span><span><span class="tl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></span></div>
-          <div><span><b>앞장</b><small>선행</small></span><span>🛡️ 선두 바로 뒤에 붙어 바람을 피함</span><span><span class="tl"><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i></span></span></div>
-          <div><span><b>눈치</b><small>선입</small></span><span>👀 좌우로 틈을 살피며 비집고 나감</span><span><span class="tl"><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span></div>
-          <div><span><b>뒷심</b><small>추입</small></span><span>🔥 바깥쪽에서 꼬리를 따라가다 막판에 몰아침</span><span><span class="tl"><i></i><i class="on"></i><i></i><i class="on2"></i><i class="on2"></i></span></span></div>
+          <div><span><b>선두</b><small>도주</small></span><span>🐇 가운데 길로 출발 대시, 앞에서 잘 버팀</span><span><span class="tl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></span></div>
+          <div><span><b>추격</b><small>선행</small></span><span>🛡️ 선두 바로 뒤에 붙어 바람을 피함</span><span><span class="tl"><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i></span></span></div>
+          <div><span><b>중위</b><small>선입</small></span><span>👀 좌우로 틈을 살피며 비집고 나감</span><span><span class="tl"><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span></div>
+          <div><span><b>후미</b><small>추입</small></span><span>🔥 바깥쪽에서 꼬리를 따라가다 막판에 몰아침</span><span><span class="tl"><i></i><i class="on"></i><i></i><i class="on2"></i><i class="on2"></i></span></span></div>
         </div><div class="tlh" style="margin-left:auto;width:92px;margin-right:8px"><span>출발</span><span>결승</span></div></div>
       <div class="gs" style="--c:#E5484D"><div class="t"><span class="no">4</span>힘 두 가지</div>
         <div class="g2c"><div><b>⚡ 기운</b>직선에서 쓰면 빨라지고 코너에서 다시 참</div><div><b>❤️ 체력</b>선두 가까이 달릴수록 닳고 다시 차지 않음. 다 쓰면 기운도 못 씀</div></div></div>
       <div class="gs" style="--c:#D4A106"><div class="t"><span class="no">5</span>최근 5경기</div>
         <div style="display:flex;align-items:center;gap:10px"><div class="f5"><i class="r1 nw">1</i><i class="r3">3</i><i>6</i><i class="old">4</i><i class="old r2">2</i></div><p>테두리가 <b>가장 최근</b>, 오른쪽일수록 예전</p></div></div>
       <div class="gs" style="--c:#2563EB"><div class="t"><span class="no">6</span>경주 중 내가 할 일</div>
-        <div class="g2c"><div><b>🍪 간식</b>한 판에 한 번, 기운 가득. 온보드에서 바닥일 때</div><div><b>📣 응원</b>언제든. 막히면 틈을, 선두면 바람을 버티고 힘도 덜 듦. 뒤처질수록 크게</div></div></div>
+        <p><b>📣 응원</b>은 경주 결과를 바꾸지 않아요. 대신 응원을 많이 받는 포로일수록 <b>중계 화면에 더 자주 나와요</b>. 우리 포로를 큰 화면에 띄워 보세요.</p></div>
       <div class="gs" style="--c:#7C3AED"><div class="t"><span class="no">7</span>길막은 손해가 아니다</div><p>막혀 있는 동안 <b>기운이 차고</b>, 풀려나면 막혀 있던 만큼 <b>속도 +10%</b>로 치고 나가 확실히 추월해요.</p></div>
       <div class="gwarn"><b>👀 경주 중엔 힘이 안 보여요</b>체력은 끝까지 비공개, 기운은 온보드 카메라에서만. 누가 얼마나 남겼는지는 결과 화면에서 공개</div>
     </div>
     <div class="card">
       <h2>출전표 <span id="raceNo" style="color:var(--sub);font-weight:700;font-size:15px"></span></h2>
-      <div class="cbox"><div id="courseSvg"></div><div class="cinfo"><div class="hint" style="margin:0">오늘의 서킷 · 2바퀴(2,000m)</div><div id="ctype" class="ctype" style="margin:4px 0 8px"></div><div id="cstats" class="cnums"></div><div id="czones" class="czones"></div></div></div>
+      <div class="cbox"><div id="courseSvg"></div><div class="cinfo"><div class="hint" style="margin:0">오늘의 서킷 · 2바퀴(4,000m)</div><div id="ctype" class="ctype" style="margin:4px 0 8px"></div><div id="cstats" class="cnums"></div><div id="czones" class="czones"></div></div></div>
       <table class="rc"><thead><tr><th>포로</th><th>적성<small style="display:block;font-weight:700">어디서 빠른가</small></th><th>성격<small style="display:block;font-weight:700">달리는 스타일</small></th><th>최근 5경기<div class="f5 hd" style="margin-top:4px"><i class="nw">최근</i><i>←</i><i></i><i>→</i><i>예전</i></div></th><th style="text-align:right">고른 사람</th></tr></thead><tbody id="rcBody"></tbody></table>
       <div class="pickbar"><button class="big g" id="goBtn" disabled>내 포로를 골라 주세요</button><span id="pickInfo" class="st"></span></div>
     </div>
@@ -216,13 +227,12 @@ canvas{width:100%;display:block}
         <div class="nm" id="meName"></div>
         <div class="st" id="meState" style="margin-top:6px">출발 대기 중</div>
         <div class="acts" style="margin-top:12px">
-          <button class="act cheer" id="cheerBtn">응원 📣<small>E 키 · 언제든, 뒤처질수록 크게</small><span class="cd" id="cheerCd"></span></button>
-          <button class="act snack" id="snackBtn">간식 🍪<small>Q 키 · 한 판에 한 번</small></button>
+          <button class="act cheer" id="cheerBtn">응원 📣<small>E 키 · 응원을 많이 받을수록 중계 화면에 자주 나와요</small><span class="cd" id="cheerCd"></span></button>
         </div>
         <button class="obBtn" id="obBtn">📷 내 포로 온보드 보기</button>
-        <div class="st" id="tipLine" style="margin-top:10px">기운은 <b>온보드 카메라</b>에서만 보여요(F1의 배터리 잔량처럼). 내 포로 온보드에서 기운이 바닥일 때 간식을 주세요. 남아 있을 때 주면 먹다 남겨요.</div>
+        <div class="st" id="tipLine" style="margin-top:10px">기운은 <b>온보드 카메라</b>에서만 보여요(F1의 배터리 잔량처럼).</div>
       </div>
-      <div class="card"><b style="font-size:14px">실시간 순위</b><ul class="rank" id="rankList"></ul></div>
+      <div class="card cw"><div class="cwh"><b>📣 응원 · 중계 출연</b><span id="cwTop" class="st"></span></div><ul class="cwl" id="rankList"></ul><div id="cwMe" class="cwme"></div></div>
       <div class="card"><b style="font-size:14px">중계 자막</b><div class="log" id="log"></div></div>
     </div>
   </div>
@@ -233,7 +243,7 @@ canvas{width:100%;display:block}
     <div class="reward">
       <div><b id="rwA"></b><span>학회 기여</span></div>
       <div><b id="rwB"></b><span>포로 경주 포인트</span></div>
-      <div><b id="rwC"></b><span>이번 판 내가 한 일</span></div>
+      <div><b id="rwC"></b><span>내 응원 · 내 포로가 중계에 나온 시간</span></div>
     </div>
     <div class="why" id="why"></div>
     <div class="rec-cap"><b style="color:var(--ink)">경주 뒤 공개 · 포로들의 힘 운영</b> — 경주 중에는 보이지 않던 기록입니다. 모든 포로는 결승선에서 기운 · 체력을 0까지 다 쓰고 들어왔어요. 다음 판 성격을 읽는 힌트로 쓰세요.</div>
@@ -247,48 +257,48 @@ canvas{width:100%;display:block}
 // 핵심: 기운(배터리처럼 생각) — 직선에서 쓰면 빨라지고 코너에서 찬다. 체력 — 레이스 내내 닳기만 함. 앞에서 바람을 맞으면 많이, 뒤에 붙어 가면 적게 닳고, 결승 직전 남은 체력이 막판 스퍼트가 됨
 (function (root) {
   const P = {
-    L: 1000, laps: 2, seg: 8, v0: 24, dt: 0.1,
-    apt: { up: 0.07, down: 0.03 },  // 적성 = 어디서 속도를 더 내나: 직진형은 직선에서 +7% · 코너에서 −3%, 코너형은 반대
+    L: 2000, laps: 2, seg: 8, v0: 48, dt: 0.1,   // 한 바퀴 2,000m · 2바퀴 · 기본 속도 초속 48m(맵을 2배로 키우고 속도도 2배 — 속도감)
+    apt: { up: 0.07, down: 0.03, home: 0.2 },  // 적성 = 어디서 속도를 더 내나: 직진형은 직선에서 +7% · 코너에서 −3%, 코너형은 반대
     vent: { charge: 12, min: 0.6, k: 1.2, max: 3, burst: 0.1, pass: 0.8 },   // 길막 보상: 막혀 있는 동안 기운이 초당 12씩 참 · 풀리면 막혀 있던 시간 ×1.2초(최대 3초) 동안 +10% 「치고 나가기」, 0.8초는 앞 포로 옆을 밀고 지나감
     energy: { cap: 100, start: 100, boost: 0.08, burst: 0.14, use: 22, charge: 9, cornerCharge: 1.6 },   // 기운: 쓰는 동안 +8%에 남은 기운만큼 최대 +14% 더 · 초당 22 소모 · 코너에서 초당 9 충전(코너형 ×1.6)
-    slip: { gap: 12, bonus: 0.1, wind: 0.04 }, // 슬립스트림: 직선에서 같은 줄 앞 포로 12m 안쪽이면 +10% · 맨 앞은 맞바람 −4%
+    slip: { gap: 20, bonus: 0.1, wind: 0.04 }, // 슬립스트림: 직선에서 같은 줄 앞 포로 12m 안쪽이면 +10% · 맨 앞은 맞바람 −4%
     accel: 0.22,                                            // 속도 변화는 부드럽게
-    track: { start: 24, narrow: 10, taper: [20, 90] },       // 길 폭: 출발선만 8마리가 나란히(24), 그 뒤로 서킷마다 3~4마리 폭으로 좁아짐
+    track: { start: 24, narrow: 10, taper: [30, 160] },       // 길 폭: 출발선만 8마리가 나란히(24), 그 뒤로 서킷마다 3~4마리 폭으로 좁아짐
     body: { len: 3.4, wid: 2.4, side: 7 },                  // 포로 크기 · 옆으로 비키는 속도(초당)
-    cheer: { hp: 0.25, cap: 1.6, front: 0.3, wind: 0.5, draft: 0.5, squeeze: 0.2, side: 0.6 },   // 응원 = 기세(기운은 안 채움). 순위와 상관없이 상황에 따라: 선두면 맞바람 덜 · 뒤따르면 슬립스트림 거리 늘어남 · 막히면 틈을 더 잘 찾음. 효과 크기 = 받은 응원 비율(×8, 최대 1.6)/1.6 × 순위 배수(1위 0.3 → 8위 1.0)
-    hp: { start: 100, lap2: 0.2, lap2At: 0.5, burn: 1.6, far: 40, minPace: 0.15, curve: 1, boost: 0.45, low: 40, fade: 0.06, kick: 260, kickUse: 6,
-      style: { '깡총': { front: 0.45, bc: 0.5, kick: 260, k: 0.15 }, '앞장': { front: 0.66, kick: 260, k: 0.12 }, '눈치': { front: 1, kick: 300, k: 0.26, save: 0.3, sq: 1.2 }, '뒷심': { front: 1, kick: 380, k: 0.04 } } },
-    // 체력(100에서 출발, 회복 없음): 선두와 가까울수록 힘을 쓰며 달리는 중 — 선두는 초당 1.6, 선두에서 40m 넘게 뒤처지면 ×0.15만 닳음(사실상 힘을 아끼는 중) · 기운을 쓰는 동안 +0.45
-    //   2바퀴째(경주 50% 뒤): 속도 ×(1 + 0.2 × (체력 − 50)/50) — 아껴 둔 후미는 빨라지고 힘을 다 쓴 선두 그룹은 느려져 따라잡힘 · 40 아래로 떨어지면 추가로 최대 −6%
-    //   성격별: 앞쪽에서 깡총 ×0.45(기운을 써도 체력 소모 절반), 앞장 ×0.66만 닳음(앞에서 버티는 체질) · 눈치는 뒤쪽에서 ×0.3만 닳음(아끼는 체질) · 체력이 0이면 기운도 못 씀(길막으로만 자리를 지킴)
-    //   결승 직전(깡총 · 앞장 260m, 눈치 300m, 뒷심 380m)부터 남은 체력을 결승선에서 0이 되게 나눠 쓰며 스퍼트(체력 100 기준 깡총 +15% · 앞장 +12% · 눈치 +26% · 뒷심 +4%) · 응원 기세를 받으면 체력 소모 ×(1 − 0.25k)
-    squeeze: { narrow: 0, kick: 2, nunchi: 0.6, base: 0.2, grow: 0.6, good: 1.6, bad: 0.6, cheer: 0.6, cost: 15, time: 1.1, slow: 0.04 },
+    cheer: { hp: 0, cap: 1.6, front: 0.3, wind: 0, draft: 0, squeeze: 0, side: 0 },   // 응원은 경주 결과에 영향 없음(중계 카메라 출연 비중만 바꿈) — 값은 0
+    hp: { mixRank: 0.4, lap2up: 0, sprint: 0.45, boost: 0, start: 100, lap2: 0.08, lap2At: 0.5, burn: 1.0, far: 40, minPace: 0.05, curve: 1, low: 40, fade: 0.06, kick: 260, kickUse: 6,
+      style: { '선두': { pace: 0.65, front: 1, kick: 260, k: 0.8 }, '추격': { pace: 0.8, front: 1, kick: 260, k: 0.9 }, '중위': { pace: 0.45, front: 1, kick: 300, k: 1.2, sq: 1.2 }, '후미': { pace: 0.2, front: 1, kick: 380, k: 0.8 } } },
+    // 체력(100점, 회복 없음): 1초에 1.0 × 페이스 — 페이스 = 성격(선두 0.65 · 추격 0.8 · 중위 0.45 · 후미 0.2) 60% + 지금 순위(1위 1 → 8위 0.05) 40%
+    //   후반(경주 절반부터) 40점 아래면 최대 −8% 처짐 · 0이면 기운도 못 씀
+    //   결승 직선 = 막판 스퍼트: 속도 ×(1 + 0.45 × 성격 세기(선두 0.8 · 추격 0.9 · 중위 1.2 · 후미 0.8) × 그날 막판 컨디션(0.3~1.7) × 체력/100), 결승선에서 체력 0
+    squeeze: { narrow: 0, kick: 2, nunchi: 0.6, base: 0.2, grow: 0.6, good: 1.6, bad: 0.6, cheer: 0, cost: 15, time: 1.1, slow: 0.04 },
     // 비집기: 막혀 있으면 초당 (0.2 + 막힌 시간×0.6) 확률로 앞 포로 옆을 비집고 나감 · 지금 구간이 적성(직선=직진형, 코너=코너형)이면 ×1.6, 아니면 ×0.6
-    //         응원 기세 ×(1+0.6×기세) · 남은 기운이 많을수록 · 스퍼트 중 ×2 · 눈치는 ×1.8(틈을 잘 봄), 대가도 ×0.6 · 대가는 기운 28(속도는 1.1초 동안 −4%만)
-    snack: 100,                                             // 간식: 기운을 가득(100) 충전(최대 100 — 넘치는 만큼은 버려짐)
-    final: 260, dash: { until: 0.08, k: 0.06 }, lane: { k: 1.6 },   // 결승 260m 전부터는 누구나 기운 · 체력을 결승선에서 0이 되게 다 쏟음 · 깡총은 출발 8% 동안 +6% 대시 · 성격마다 좋아하는 자리로 옆 이동
-    form: 0.03, noise: 0.015, backAt: 0.8, back: { follow: 40, keep: 30 }, nunchiE: 50
+    //         응원 기세 ×(1+0.6×기세) · 남은 기운이 많을수록 · 스퍼트 중 ×2 · 중위는 ×1.8(틈을 잘 봄), 대가도 ×0.6 · 대가는 기운 28(속도는 1.1초 동안 −4%만)
+    snack: 30,                                             // (기획에서 뺀 기능 — 함수만 남겨 둠)
+    target: { '선두': 0, '추격': 12, '중위': 26, '후미': 40 }, luck: 0.7, pack: { k: 0.08, range: 20 }, final: 260, dash: { until: 0.08, k: 0.06 }, lane: { k: 1.6 },   // 결승 260m 전부터는 누구나 기운 · 체력을 결승선에서 0이 되게 다 쏟음 · 선두는 출발 8% 동안 +6% 대시 · 성격마다 좋아하는 자리로 옆 이동
+    form: 0.07, swing: 0.04, noise: 0.015,   // 그날 컨디션: 판마다 ±7%, 후반에 ±4% 한 번 더 — 출전표대로만 흘러가지 않게
+    backAt: 0.8, back: { follow: 80, keep: 30 }, nunchiE: 50
   };
   // 성격 = 기운을 언제 쓰는가(경주 진행도 prog, 남은 기운 e)
   const STRAT = {
-    '깡총': (prog, e) => prog < .5 ? e > 0 : e > 50,         // 처음부터 다 쓰며 달아남
-    '앞장': (prog, e) => e > 45,                              // 직선마다 조금씩, 늘 반쯤 남김
-    '눈치': (prog, e) => prog < .35 ? e >= 99 : e > P.nunchiE, // 초반엔 넘치는 만큼만, 중반부터 남는 만큼 씀
-    '뒷심': (prog, e, gap) => prog >= P.backAt ? e > 0 : gap > P.back.follow ? e > P.back.keep : e >= 99   // 선두 그룹 꼬리(선두와 40m 안)는 놓치지 않게 따라가고, 나머지는 아꼈다가 결승 직전에 몰아 씀
+    '선두': (prog, e) => prog < .5 ? e > 0 : e > 50,         // 처음부터 다 쓰며 달아남
+    '추격': (prog, e) => e > 45,                              // 직선마다 조금씩, 늘 반쯤 남김
+    '중위': (prog, e) => prog < .35 ? e >= 99 : e > P.nunchiE, // 초반엔 넘치는 만큼만, 중반부터 남는 만큼 씀
+    '후미': (prog, e, gap) => prog >= P.backAt ? e > 0 : gap > P.back.follow ? e > P.back.keep : e >= 99   // 선두 그룹 꼬리(선두와 40m 안)는 놓치지 않게 따라가고, 나머지는 아꼈다가 결승 직전에 몰아 씀
   };
   // ── 서킷: 직선(S 길이) · 코너(C 각도°, 반지름, +왼쪽 −오른쪽). 표시(1)한 두 직선 길이를 풀어 정확히 닫음
   const CIRCUITS = [
-    { key: 'fast', name: '고속 서킷', desc: '긴 직선 둘, 시케인 둘 · 길 폭 11.5m(4마리)', width: 11.5, segs: [['S', 8, 1], ['C', -90, 1.0], ['S', 3, 1], ['C', -30, .8], ['C', 30, .8], ['S', 2], ['C', -90, .9], ['S', 7], ['C', -90, 1.0], ['S', 1.5], ['C', 40, .6], ['C', -40, .6], ['S', 1], ['C', -90, .9]] },
-    { key: 'mid', name: '균형 서킷', desc: '헤어핀 하나, 직선과 코너가 고루 · 길 폭 9.5m(3~4마리)', width: 9.5, segs: [['S', 6, 1], ['C', -90, .8], ['S', 2.5, 1], ['C', -60, 1.0], ['S', 1.5], ['C', 80, .8], ['C', -150, .6], ['S', 3.5], ['C', -50, 1.3], ['S', 2], ['C', -60, .8], ['S', 2.5], ['C', 70, 1.0], ['C', -100, 1.1]] },
-    { key: 'tech', name: '테크니컬 서킷', desc: '좌우 코너가 쉬지 않고 이어짐 · 길 폭 8m(3마리)', width: 8, segs: [['S', 4.5, 1], ['C', -100, .55], ['C', 70, .55], ['S', 1, 1], ['C', -90, .55], ['C', -60, .6], ['S', 1.5], ['C', 100, .5], ['C', -120, .55], ['S', 1.2], ['C', -80, .6], ['C', 60, .6], ['C', -90, .6], ['S', 1.4], ['C', -60, .6], ['S', .8], ['C', 40, .7], ['C', -30, .7]] }
+    { key: 'fast', name: '고속 서킷', desc: '아주 긴 결승 직선, 고속 코너 둘, 시케인 둘 · 길 폭 11.5m(4마리)', width: 11.5, segs: [['S', 13], ['C', -90, 2.6], ['S', 3, 1], ['C', -30, .8], ['C', 30, .8], ['S', 2], ['C', -90, .9], ['S', 7, 1], ['C', -90, 2.4], ['S', 1.5], ['C', 40, .6], ['C', -40, .6], ['S', 1], ['C', -90, .9]] },
+    { key: 'mid', name: '균형 서킷', desc: '헤어핀 하나, 고속 코너 둘, 직선과 코너가 고루 · 길 폭 9.5m(3~4마리)', width: 9.5, segs: [['S', 7], ['C', -90, .8], ['S', 2.5, 1], ['C', -60, 2.6], ['S', 1.5], ['C', 80, .8], ['C', -150, .6], ['S', 3.5, 1], ['C', -50, 2.8], ['S', 2], ['C', -60, .8], ['S', 2.5], ['C', 70, 1.0], ['C', -100, 1.1]] },
+    { key: 'tech', name: '테크니컬 서킷', desc: '좌우 코너가 쉬지 않고 이어지다 고속 코너 하나, 긴 결승 직선 · 길 폭 8m(3마리)', width: 8, segs: [['S', 6], ['C', -100, .55], ['C', 70, .55], ['S', 1, 1], ['C', -90, .55], ['C', -60, .6], ['S', 1.5, 1], ['C', 100, .5], ['C', -120, .55], ['S', 1.2], ['C', -80, .6], ['C', 60, .6], ['C', -90, .6], ['S', 1.4], ['C', -60, 2.2], ['S', .8], ['C', 40, .7], ['C', -30, .7]] }
   ];
   function walk(segs, extra) {
-    let x = 0, y = 0, a = 0; const pts = [], kinds = [], sgn = [];
+    let x = 0, y = 0, a = 0; const pts = [], kinds = [], sgn = [], hs = [];
     segs.forEach(([t, v, r], i) => {
-      if (t === 'S') { const L = v + (extra[i] || 0), n = Math.max(2, Math.round(L * 40)); for (let k = 0; k < n; k++) { pts.push([x, y]); kinds.push('S'); sgn.push(0); x += Math.cos(a) * L / n; y += Math.sin(a) * L / n; } }
-      else { const ang = v * Math.PI / 180, L = Math.abs(ang) * r, n = Math.max(3, Math.round(L * 40)); for (let k = 0; k < n; k++) { pts.push([x, y]); kinds.push('C'); sgn.push(Math.sign(v)); a += ang / n * .5; x += Math.cos(a) * L / n; y += Math.sin(a) * L / n; a += ang / n * .5; } }
+      if (t === 'S') { const L = v + (extra[i] || 0), n = Math.max(2, Math.round(L * 40)); for (let k = 0; k < n; k++) { pts.push([x, y]); kinds.push('S'); hs.push(false); sgn.push(0); x += Math.cos(a) * L / n; y += Math.sin(a) * L / n; } }
+      else { const ang = v * Math.PI / 180, L = Math.abs(ang) * r, n = Math.max(3, Math.round(L * 40)), fast = r >= 2; for (let k = 0; k < n; k++) { pts.push([x, y]); kinds.push(fast ? 'F' : 'C'); hs.push(fast); sgn.push(Math.sign(v)); a += ang / n * .5; x += Math.cos(a) * L / n; y += Math.sin(a) * L / n; a += ang / n * .5; } }
     });
-    return { pts, kinds, sgn, end: [x, y] };
+    return { pts, kinds, sgn, hs, end: [x, y] };
   }
   const N = 480;
   function buildCircuit(c) {
@@ -298,17 +308,17 @@ canvas{width:100%;display:block}
     const u = (-b.end[0] * by + b.end[1] * bx) / det, v = (-ax * b.end[1] + ay * b.end[0]) / det;
     const w = walk(c.segs, { [adj[0]]: u, [adj[1]]: v }), Pp = w.pts, cum = [0];
     for (let i = 1; i <= Pp.length; i++) { const a = Pp[i - 1], q = Pp[i % Pp.length]; cum.push(cum[i - 1] + Math.hypot(q[0] - a[0], q[1] - a[1])); }
-    const Lt = cum[Pp.length]; let pts = [], kinds = [], sgn = [], j = 0;
-    for (let k = 0; k < N; k++) { const t = k / N * Lt; while (cum[j + 1] < t) j++; const a = Pp[j], q = Pp[(j + 1) % Pp.length], f = (t - cum[j]) / (cum[j + 1] - cum[j] || 1); pts.push([(a[0] + (q[0] - a[0]) * f) / Lt * 8, (a[1] + (q[1] - a[1]) * f) / Lt * 8]); kinds.push(w.kinds[j]); sgn.push(w.sgn[j]); }
-    // 출발 · 결승선을 가장 긴 직선의 3/4 지점에 둠(결승 앞에 긴 직선)
+    const Lt = cum[Pp.length]; let pts = [], kinds = [], sgn = [], hs = [], j = 0;
+    for (let k = 0; k < N; k++) { const t = k / N * Lt; while (cum[j + 1] < t) j++; const a = Pp[j], q = Pp[(j + 1) % Pp.length], f = (t - cum[j]) / (cum[j + 1] - cum[j] || 1); pts.push([(a[0] + (q[0] - a[0]) * f) / Lt * 8, (a[1] + (q[1] - a[1]) * f) / Lt * 8]); kinds.push(w.kinds[j]); sgn.push(w.sgn[j]); hs.push(w.hs[j]); }
+    // 출발 · 결승선을 가장 긴 직선의 끝(다음 코너 바로 앞)에 둠 — 결승 앞 직선 전체가 마지막 추격 구간
     const runs = []; for (let k = 0; k < N; k++) if (kinds[k] !== kinds[(k - 1 + N) % N]) runs.push(k);
     let best = { len: 0, s: 0 }; runs.forEach((s, r) => { const e = runs[(r + 1) % runs.length], len = ((e - s) + N) % N; if (kinds[s] === 'S' && len > best.len) best = { len, s }; });
-    const sh = (best.s + Math.round(best.len * .75)) % N, rot = arr => arr.slice(sh).concat(arr.slice(0, sh));
-    pts = rot(pts); kinds = rot(kinds); sgn = rot(sgn);
+    const sh = (best.s + best.len - 2) % N, rot = arr => arr.slice(sh).concat(arr.slice(0, sh));
+    pts = rot(pts); kinds = rot(kinds); sgn = rot(sgn); hs = rot(hs);
     const rr = []; for (let k = 0; k < N; k++) if (k === 0 || kinds[k] !== kinds[k - 1]) rr.push({ from: k / N * P.L, k: kinds[k], sgn: sgn[k] });
     rr.forEach((r, i) => r.to = i + 1 < rr.length ? rr[i + 1].from : P.L);
     const longest = Math.max(...rr.filter(r => r.k === 'S').map(r => r.to - r.from));
-    return { key: c.key, name: c.name, desc: c.desc, width: c.width, pts, kinds, sgn, runs: rr, curveRatio: kinds.filter(k => k === 'C').length / N, corners: rr.filter(r => r.k === 'C').length, longest };
+    return { key: c.key, name: c.name, desc: c.desc, width: c.width, pts, kinds, sgn, hs, fastCorners: c.segs.filter(s => s[0] === 'C' && s[2] >= 2).length, runs: rr, curveRatio: kinds.filter(k => k === 'C').length / N, corners: rr.filter(r => r.k === 'C').length, longest, home: rr[rr.length - 1].to - rr[rr.length - 1].from };
   }
   const BUILT = CIRCUITS.map(buildCircuit);
   function rng(seed) { let s = (Math.imul(seed >>> 0 ^ 0x9E3779B9, 0x85EBCA6B) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let k = 0; k < 8; k++) f(); return f; }
@@ -318,7 +328,7 @@ canvas{width:100%;display:block}
     const R = rng(seed);
     return { R, course, t: 0, done: false, total: P.L * P.laps, finished: [], passes: 0, leadChanges: 0, lastLead: -1,
       poros: entries.map((e, i) => ({ i, name: e.name, apt: e.apt, style: e.style, d: 0, y: (i - 3.5) * 2.8, ty: (i - 3.5) * 2.8 * .3, blocked: false, passWait: 0, rage: 0, burst: 0, bursts: 0, sq: 0, squeezes: 0, blockT: 0, hp: P.hp.start, kicking: false, kickFrom: null, hpAtKick: null, eSpent: 0, e: P.energy.start, boosting: false, drafting: false, snacked: false,
-        fin: null, v: 0, nz: 0, form: 1 + (R() * 2 - 1) * P.form, cheerK: 0, cheerHelp: null, snackAt: null, snackGain: 0, rank: i + 1 })) };
+        fin: null, v: 0, nz: 0, form: 1 + (R() * 2 - 1) * P.form, swung: false, cheerK: 0, cheerHelp: null, snackAt: null, snackGain: 0, rank: i + 1 })) };
   }
   function halfW(d, course) { const T = P.track, n = course ? course.width : T.narrow, k = Math.max(0, Math.min(1, (d - T.taper[0]) / (T.taper[1] - T.taper[0]))); return (T.start + (n - T.start) * k) / 2; }
   function ranks(race) { return race.poros.slice().sort((a, b) => (a.fin ?? 1e9) - (b.fin ?? 1e9) || b.d - a.d); }
@@ -330,13 +340,14 @@ canvas{width:100%;display:block}
     const live = race.poros.filter(p => p.fin === null).sort((a, b) => b.d - a.d);
     for (const p of race.poros) {
       if (p.fin !== null) continue;
-      const prog = Math.max(0, p.d) / race.total, seg = segAt(race.course, p.d);
+      const prog = Math.max(0, p.d) / race.total, seg0 = segAt(race.course, p.d), seg = seg0 === 'F' ? 'S' : seg0;   // 고속 코너(F)는 전속력 구간 — 직선처럼 달림
       p.nz += ((R() * 2 - 1) - p.nz) * .15;
+      if (!p.swung && prog > .5) { p.swung = true; p.form *= 1 + (R() * 2 - 1) * P.swing; }   // 그날 컨디션은 후반에 한 번 더 출렁임
       let m = p.form * (1 + p.nz * P.noise * 2);
-      m *= (p.apt === '직진') === (seg === 'S') ? 1 + P.apt.up : 1 - P.apt.down;
+      const inHome = race.total - p.d < race.course.home; m *= (p.apt === '직진') === (seg === 'S') ? 1 + P.apt.up * (inHome ? P.apt.home : 1) : 1 - P.apt.down * (inHome ? P.apt.home : 1);   // 결승 직선에선 적성 차이가 줄고 남은 힘이 승부를 가름
       if (p.burst > 0) { m *= 1 + P.vent.burst; p.burst -= dt; }
-      if (p.style === '깡총' && prog < P.dash.until) m *= 1 + P.dash.k;   // 깡총: 출발하자마자 튀어 나감
-      const left = race.total - p.d, allOut = left < P.final, tLeft = Math.max(.4, left / Math.max(8, p.v || P.v0));   // 결승선까지 남은 시간(초)   // 길막에서 풀려난 직후: 참았던 만큼 치고 나감
+      if (p.style === '선두' && prog < P.dash.until) m *= 1 + P.dash.k;   // 선두: 출발하자마자 튀어 나감
+      const left = race.total - p.d, allOut = left < race.course.home, tLeft = Math.max(.4, left / Math.max(8, p.v || P.v0));   // 결승선까지 남은 시간(초)   // 길막에서 풀려난 직후: 참았던 만큼 치고 나감
       const ck = cheerShare ? Math.min(P.cheer.cap, (cheerShare[p.i] || 0) * race.poros.length) / P.cheer.cap * (P.cheer.front + (1 - P.cheer.front) * (p.rank - 1) / (race.poros.length - 1)) : 0; p.cheerK = ck; p.cheerHelp = null;   // 응원 기세 0~1
       // 기운: 직선에서 성격 전략대로 쓰면 빨라지고, 코너에서 찬다
       p.boosting = p.e > 0 && p.hp > 0 && (allOut || seg === 'S' && (STRAT[p.style](prog, p.e, Math.max(0, live[0].d - p.d)) || (p.chance && p.e > 25)));   // 결승 직전엔 누구나 남은 기운을 다 씀   // 앞이 막혔다가 옆이 열리면 아껴 둔 기운으로 치고 나감
@@ -347,16 +358,17 @@ canvas{width:100%;display:block}
       let f = null; for (const q of live) { const g = q.d - p.d; if (q !== p && g > 0 && g < P.slip.gap * (1 + P.cheer.draft * ck) && Math.abs(q.y - p.y) < P.body.wid * 1.3 && (!f || g < f.d - p.d)) f = q; }
       p.drafting = seg === 'S' && !!f;
       // 체력: 바람을 맞는 만큼 닳음. 결승 직전에는 남은 체력을 스퍼트로 씀
-      const H = P.hp, HS = H.style[p.style], kd = HS.kick;
+      const H = P.hp, HS = H.style[p.style], kd = race.course.home;   // 막판 스퍼트 = 결승 앞 직선 전체
       const zone = left < kd; p.kicking = zone && p.hp > 0;
-      if (zone && p.kickFrom === null) { p.kickFrom = p.rank; p.hpAtKick = p.hp; }   // 스퍼트 구간에 들어설 때의 순위 · 체력
+      if (zone && p.kickFrom === null) { p.kickFrom = p.rank; p.hpAtKick = p.hp; p.luck = 1 - P.luck + R() * 2 * P.luck; }   // 결승 직선 컨디션: 그날 막판에 힘이 얼마나 붙는지는 아무도 모름   // 스퍼트 구간에 들어설 때의 순위 · 체력
       if (p.kicking) {
-        m *= 1 + HS.k * p.hp / H.start; p.hp = Math.max(0, p.hp - p.hp / tLeft * dt); }   // 스퍼트 구간: 남은 체력을 결승선에서 딱 0이 되게 나눠 씀
-      else { const gap = Math.max(0, live[0].d - p.d), pace = Math.max(H.minPace, 1 - gap / H.far);   // 선두와 가까울수록 힘을 쓰며 달리는 중, 멀리 뒤처질수록 힘을 아끼는 중
+        m *= 1 + H.sprint * HS.k * p.luck * p.hp / H.start; p.hp = Math.max(0, p.hp - p.hp / tLeft * dt); }   // 스퍼트 구간: 남은 체력을 결승선에서 딱 0이 되게 나눠 씀
+      else { const pace = (1 - H.mixRank) * HS.pace + H.mixRank * Math.max(H.minPace, 1 - (p.rank - 1) / (race.poros.length - 1) * (1 - H.minPace));   // 성격마다 페이스를 만드는 정도(선두 > 추격 > 중위 > 후미) + 지금 순위   // 앞 순위일수록 페이스를 만드느라 힘을 씀, 뒤 순위는 무리에 끌려가며 아낌   // 선두와 가까울수록 힘을 쓰며 달리는 중, 멀리 뒤처질수록 힘을 아끼는 중
         const drain = H.burn * Math.pow(pace, H.curve) * (pace > .5 ? HS.front : (HS.save || 1));
         p.hp = Math.max(0, p.hp - (drain + (p.boosting ? H.boost * (HS.bc ?? 1) : 0)) * (1 - P.cheer.hp * ck) * dt); }   // 응원 기세를 받으면 힘이 덜 듦
       const hpF = zone ? p.hpAtKick : p.hp; if (hpF < H.low) m *= 1 - H.fade * (1 - hpF / H.low);
-      if (prog > H.lap2At && !zone) m *= 1 + H.lap2 * (p.hp - 50) / 50;   // 2바퀴째: 힘을 아껴 둔 포로는 빨라지고, 다 쓴 포로는 느려짐 — 뒤처진 무리가 따라붙음   // 체력이 바닥나면 느려짐 · 스퍼트 구간에선 들어설 때 체력으로 정함(스퍼트에 다 쏟아도 더 느려지지 않음, 지쳐서 들어온 포로는 계속 처짐)
+      if (!zone && prog > .06) { const gp = Math.max(0, live[0].d - p.d), d = (gp - P.target[p.style]) / P.pack.range; m *= 1 + P.pack.k * Math.max(-1, Math.min(1, d)); }   // 결승 직선 전까지: 성격마다 좋아하는 자리(선두와 거리)를 지키며 무리를 이룸 — 선두 맨 앞 · 추격 바로 뒤 · 중위 무리 가운데 · 후미 맨 뒤에서 힘을 아낌   // 무리: 결승 직선 전까지는 뒤처진 포로가 무리에 끌려가 크게 벌어지지 않음 — 승부는 결승 직선에서
+      if (prog > H.lap2At && !zone) m *= 1 + H.lap2 * Math.min(0, p.hp - 50) / 50 + H.lap2up * Math.max(0, p.hp - 50) / 50;   // 후반: 힘을 다 쓴 포로는 처지고, 아낀 포로는 조금만 빨라짐(진짜 힘은 결승 직선에서)   // 2바퀴째: 힘을 아껴 둔 포로는 빨라지고, 다 쓴 포로는 느려짐 — 뒤처진 무리가 따라붙음   // 체력이 바닥나면 느려짐 · 스퍼트 구간에선 들어설 때 체력으로 정함(스퍼트에 다 쏟아도 더 느려지지 않음, 지쳐서 들어온 포로는 계속 처짐)
       if (p.drafting) { m *= 1 + P.slip.bonus; if (ck > .05 && f.d - p.d > P.slip.gap) p.cheerHelp = '슬립'; }
       p.headwind = seg === 'S' && p.rank === 1;          // 맨 앞은 바람을 정면으로 맞음
       if (p.headwind) { m *= 1 - P.slip.wind * (1 - P.cheer.wind * ck); if (ck > .05) p.cheerHelp = '바람'; }
@@ -374,20 +386,20 @@ canvas{width:100%;display:block}
         if (fr.d - p.d < B.len * 1.15 && Math.abs(p.ty - p.y) > .2 ? true : fr.d - p.d < B.len * 1.15) { tv = Math.min(tv, fr.v); p.blocked = true; }
       }
       if (p.blocked) { p.passWait += dt; p.blockT += dt;
-        const S = P.squeeze, fit = ((p.apt === '직진') === (seg === 'S') ? S.good : S.bad) * (p.kicking ? S.kick : 1) * (P.hp.style[p.style].sq || 1);   // 눈치는 틈을 잘 봄
+        const S = P.squeeze, fit = ((p.apt === '직진') === (seg === 'S') ? S.good : S.bad) * (p.kicking ? S.kick : 1) * (P.hp.style[p.style].sq || 1);   // 중위는 틈을 잘 봄
         const ch = (S.base + S.grow * p.passWait) * fit * Math.pow(11.5 / race.course.width, S.narrow) * (1 + S.cheer * ck) * (.35 + .65 * p.e / E.cap) * dt;
-        if (R() < ch) { p.sq = S.time; p.squeezes++; p.passWait = 0; p.blocked = false; tv = P.v0 * m * (1 - S.slow); const c = Math.min(p.e, S.cost * (p.style === '눈치' ? S.nunchi : 1)); p.e -= c; p.eSpent += c; if (c < S.cost) p.hp = Math.max(0, p.hp - (S.cost - c) * .4);   // 기운이 모자라면 모자란 만큼 체력으로 냄 race.squeezeEvent = p.i;
+        if (R() < ch) { p.sq = S.time; p.squeezes++; p.passWait = 0; p.blocked = false; tv = P.v0 * m * (1 - S.slow); const c = Math.min(p.e, S.cost * (p.style === '중위' ? S.nunchi : 1)); p.e -= c; p.eSpent += c; if (c < S.cost) p.hp = Math.max(0, p.hp - (S.cost - c) * .4);   // 기운이 모자라면 모자란 만큼 체력으로 냄 race.squeezeEvent = p.i;
           p.ty = Math.max(-hw, Math.min(hw, p.y + (fr.y >= p.y ? -1 : 1) * B.wid * .55)); if (ck > .05) p.cheerHelp = '길막'; } }
       else p.passWait = Math.max(0, p.passWait - dt * 2);
       const V = P.vent;   // 길막 보상: 막힌 동안 답답함이 기운이 되고, 풀리면 확실히 치고 나감
       if (p.blocked) { p.rage += dt; const g = Math.min(E.cap - p.e, V.charge * dt); p.e += g; p.eVent = (p.eVent || 0) + g; }
       else if (p.rage >= V.min) { p.burst = Math.min(V.max, p.rage * V.k); p.sq = Math.max(p.sq, V.pass); p.bursts++; p.rage = 0; race.burstEvent = p.i; }
       else p.rage = Math.max(0, p.rage - dt);
-      if (!fr && p.sq <= 0 && p.burst <= 0) {   // 성격마다 좋아하는 자리: 깡총 가운데(가장 빠른 길) · 앞장 선두 바로 뒤 · 눈치 틈을 찾아 좌우로 · 뒷심 바깥쪽(막판엔 바깥에서 몰아침)
+      if (!fr && p.sq <= 0 && p.burst <= 0) {   // 성격마다 좋아하는 자리: 선두 가운데(가장 빠른 길) · 추격 선두 바로 뒤 · 중위 틈을 찾아 좌우로 · 후미 바깥쪽(막판엔 바깥에서 몰아침)
         const ld = live[0]; let pref = 0;
-        if (p.style === '앞장') pref = ld !== p && ld.d - p.d < 25 ? ld.y : 0;
-        else if (p.style === '눈치') { p.weaveT = (p.weaveT ?? 0) - dt; if (p.weaveT <= 0) { p.weave = (R() * 2 - 1) * hw * .85; p.weaveT = 1 + R() * 1.2; } pref = p.weave; }
-        else if (p.style === '뒷심') pref = hw * (prog < P.backAt ? .7 : .95);
+        if (p.style === '추격') pref = ld !== p && ld.d - p.d < 25 ? ld.y : 0;
+        else if (p.style === '중위') { p.weaveT = (p.weaveT ?? 0) - dt; if (p.weaveT <= 0) { p.weave = (R() * 2 - 1) * hw * .85; p.weaveT = 1 + R() * 1.2; } pref = p.weave; }
+        else if (p.style === '후미') pref = hw * (prog < P.backAt ? .7 : .95);
         p.ty += (pref - p.ty) * Math.min(1, P.lane.k * dt); }
       p.ty = Math.max(-hw, Math.min(hw, p.ty)); const dy = p.ty - p.y; const sv = B.side * (1 + P.cheer.side * ck); p.y += Math.max(-sv * dt, Math.min(sv * dt, dy)); p.y = Math.max(-hw, Math.min(hw, p.y));
       p.v = race.t === 0 ? tv * .5 : p.v + (tv - p.v) * P.accel; if (p.blocked) p.v = Math.min(p.v, tv);
@@ -424,12 +436,12 @@ canvas{width:100%;display:block}
 const E = PoroEngine, P = E.P;
 const NAMES = ['눈송이', '솜뭉치', '털보', '콩떡', '찹쌀', '몽실', '뭉치', '보송'];
 const COLORS = ['#E5484D', '#F76B15', '#D4A106', '#30A46C', '#12A594', '#0090FF', '#6E56CF', '#D6409F'];
-const STY = ['깡총', '앞장', '눈치', '뒷심'], STYK = { '깡총': '도주', '앞장': '선행', '눈치': '선입', '뒷심': '추입' }, ICON = { '깡총': '🐇', '앞장': '🛡️', '눈치': '👀', '뒷심': '🔥' };
+const STY = ['선두', '추격', '중위', '후미'], STYK = { '선두': '도주', '추격': '선행', '중위': '선입', '후미': '추입' }, ICON = { '선두': '🐇', '추격': '🛡️', '중위': '👀', '후미': '🔥' };
 
 const $ = id => document.getElementById(id);
-const FAV = { fast: ['직진형', '뒷심', '앞장'], mid: ['직진형', '뒷심', '눈치'], tech: ['코너형', '깡총', '눈치'] };   // 서킷별로 유리한 적성 · 성격(시뮬레이션 결과)
+const FAV = { fast: ['직진형', '후미', '추격'], mid: ['직진형', '후미', '중위'], tech: ['코너형', '선두', '중위'] };   // 서킷별로 유리한 적성 · 성격(시뮬레이션 결과)
 let raceNo = 0, R, course, ctypeName, entries, crowd, mine = null, race, speed = 1, raf, last, acc = 0;
-let myBoost = 0, cheerCd = 0, snackUsed = false, snackRes = null, myCheers = 0, crowdDelay, lowAt, logged;
+let screenT = [], vol = [], pops = [], cwLead = -1, cwNudge = -99, myPeak = 0, myBoost = 0, cheerCd = 0, snackUsed = false, snackRes = null, myCheers = 0, crowdDelay, lowAt, logged;
 
 function setStep(n) { [1, 2, 3].forEach(k => $('s' + k).classList.toggle('on', k === n)); }
 function newCard() {
@@ -443,13 +455,13 @@ function newCard() {
   const power = entries.map(() => R());
   for (let k = 0; k < 5; k++) entries.map((e, i) => [i, power[i] + R() * 2.2]).sort((a, b) => b[1] - a[1]).forEach(([i], r) => entries[i].recent[k] = r + 1);
   // 관객 48명이 고른 포로(인기는 최근 성적과 코스 궁합을 대충 따라감)
-  const w = entries.map(e => { const fit = (cr > .5 ? (e.apt === '코너') : cr < .5 ? (e.apt === '직진') : .5) * 1 + (cr > .5 ? ['깡총', '앞장'].includes(e.style) : cr < .5 ? e.style === '뒷심' : 0) * .8; const avg = e.recent.reduce((a, b) => a + b) / 5; return Math.pow(Math.max(.2, 1 + fit + (4.5 - avg) * .35 + R() * .8), 2.2); });
+  const w = entries.map(e => { const fit = (cr > .5 ? (e.apt === '코너') : cr < .5 ? (e.apt === '직진') : .5) * 1 + (cr > .5 ? ['선두', '추격'].includes(e.style) : cr < .5 ? e.style === '후미' : 0) * .8; const avg = e.recent.reduce((a, b) => a + b) / 5; return Math.pow(Math.max(.2, 1 + fit + (4.5 - avg) * .35 + R() * .8), 2.2); });
   const sw = w.reduce((a, b) => a + b); crowd = w.map(x => Math.max(1, Math.round(x / sw * 48)));
   mine = null; snackUsed = false; snackRes = null; myCheers = 0; myBoost = 0; cheerCd = 0;
   $('raceNo').textContent = '· ' + raceNo + '경기'; $('ctype').textContent = `${ctypeName} — ${course.desc.split(' · 길 폭')[0]}`;
-  $('cstats').innerHTML = `<div><b>${course.corners}개</b><span>코너</span></div><div><b>${Math.round(course.curveRatio * 100)}%</b><span>코너 비율</span></div><div><b>${Math.round(course.longest)}m</b><span>가장 긴 직선</span></div>`;
+  $('cstats').innerHTML = `<div><b>${course.corners}개</b><span>코너</span></div><div><b>${Math.round(course.curveRatio * 100)}%</b><span>코너 비율</span></div><div><b>${Math.round(course.home)}m</b><span>결승 직선</span></div><div><b>${course.fastCorners}개</b><span>고속 코너</span></div>`;
   const lanes = course.width >= 11 ? '약 4마리' : course.width >= 9 ? '3~4마리' : '3마리';
-  $('czones').innerHTML = `<div class="cz" style="--c:var(--st)"><b><svg width="22" height="10"><rect x="1" y="3" width="20" height="4" rx="2" fill="#E59A3C"/></svg>직선</b>기운을 써서 가속<br>앞 포로 뒤에 붙으면 슬립스트림</div>`
+  $('czones').innerHTML = `<div class="cz" style="--c:var(--st)"><b><svg width="22" height="10"><rect x="1" y="3" width="20" height="4" rx="2" fill="#E59A3C"/></svg>직선 · <span style="color:#3A8FC7">고속 코너</span></b>전속력 구간 — 기운을 써서 가속<br>앞 포로 뒤에 붙으면 슬립스트림</div>`
     + `<div class="cz" style="--c:var(--cv)"><b><svg width="16" height="16"><path d="M3,14 Q3,3 14,3" stroke="#2BA36B" stroke-width="4" fill="none" stroke-linecap="round"/></svg>코너</b>기운이 다시 참<br>코너형이 더 빠름</div>`
     + `<div class="cz" style="--c:#8E9BAD"><b><svg width="22" height="14"><path d="M1,1 L8,4 L21,4 M1,13 L8,10 L21,10" stroke="#5B6573" stroke-width="2" fill="none"/></svg>길 폭 ${course.width}m</b>출발선만 넓고 곧 ${lanes} 폭<br>막히면 기다리거나 비집고 나감</div>`;
   const fav = FAV[course.key];
@@ -463,7 +475,7 @@ function newCard() {
 function circuitSvg(c) {
   const xs = c.pts.map(p => p[0]), ys = c.pts.map(p => p[1]), mx = Math.min(...xs), my = Math.min(...ys), w = Math.max(...xs) - mx, h = Math.max(...ys) - my, s = 180 / Math.max(w, h), ox = 20 + (180 - w * s) / 2, oy = 14;
   const P2 = k => [ox + (c.pts[k][0] - mx) * s, oy + (c.pts[k][1] - my) * s], n = c.pts.length; let path = '';
-  for (let k = 0; k < n; k++) { const [a, b] = P2(k), [e, f] = P2((k + 1) % n); path += `<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${e.toFixed(1)}" y2="${f.toFixed(1)}" stroke="${c.kinds[k] === 'C' ? '#2BA36B' : '#E59A3C'}" stroke-width="7" stroke-linecap="round"/>`; }
+  for (let k = 0; k < n; k++) { const [a, b] = P2(k), [e, f] = P2((k + 1) % n); path += `<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${e.toFixed(1)}" y2="${f.toFixed(1)}" stroke="${c.kinds[k] === 'C' ? '#2BA36B' : c.kinds[k] === 'F' ? '#6FB7E8' : '#E59A3C'}" stroke-width="7" stroke-linecap="round"/>`; }
   const [sx, sy] = P2(0), [tx, ty] = P2(6), ang = Math.atan2(ty - sy, tx - sx) * 180 / Math.PI;
   return `<svg viewBox="0 0 220 ${Math.round(h * s + 28)}">${path}<g transform="translate(${sx},${sy}) rotate(${ang})"><rect x="-2" y="-9" width="4" height="18" fill="#111"/><path d="M8,-5 L16,0 L8,5" fill="#111"/></g></svg>`;
 }
@@ -477,17 +489,27 @@ function pick(i) {
 let phase = 'pick', countdown = 0, vt = 0, slow = false;
 let cap = { t: '', until: 0, k: '' }, flags = {}, prevLead = -1, leadAt = 0, spray = [], snow = [], map = null;
 function start() {
-  crowd[mine] += 1;
+  crowd[mine] += 1; vol = entries.map((e, i) => crowd[i] * .6); screenT = entries.map(() => 0); pops = []; cwNudge = -99; myPeak = 0; cwLead = -1;
   race = E.newRace(entries, course, Math.floor(R() * 1e9));
-  crowdDelay = entries.map(() => .5 + R() * 3); lowAt = entries.map(() => null);   // 다른 응원단은 기운이 바닥나면 잠시 뒤 간식
+  crowdDelay = entries.map(() => .5 + R() * 3); lowAt = entries.map(() => null);
   logged = {}; flags = {}; prevLead = -1; spray = []; $('log').innerHTML = '';
   $('pickWrap').style.display = 'none'; $('raceWrap').style.display = 'block'; setStep(2);
   const e = entries[mine]; $('meName').innerHTML = `<span class="tok" style="background:${e.color}">${mine + 1}</span>내 포로 · ${e.name} <span class="st" style="margin-left:6px">${e.apt}형 · ${e.style}</span>`;
-  $('snackBtn').disabled = false; $('snackBtn').classList.remove('ready');
   buildMap(); initSnow(); camD = {}; cornerCam = null; phase = 'gate'; countdown = 3.4; vt = 0; dir = { auto: true, angle: 'top', tgt: 'lead', until: 0, cutAt: -9, prio: 0 }; syncCamUI();
   caption(`${ctypeName}, 출발선에 포로 8마리가 섭니다. 내 포로는 ${mine + 1}번 ${e.name}!`, 3.4, 'gate');
   last = performance.now(); acc = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
   $('tv').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+// 응원전: 포로마다 응원단 함성(관중 수 × 흥분도). 결과엔 거의 영향이 없고, 서로 소리로 경쟁하는 재미
+function crowdTick() {
+  const home = race.total - E.ranks(race)[0].d < course.home;
+  race.poros.forEach((p, i) => { const fans = crowd[i] - (i === mine ? 1 : 0), gain = (p.rkOld ?? p.rank) - p.rank;
+    const hype = 1 + (home ? 1.2 : 0) + Math.max(0, gain) * .8 + (p.burst > 0 ? .6 : 0) + (p.rank === 1 ? .3 : 0);
+    vol[i] = vol[i] * .93 + fans * (.05 + R() * .07) * hype; });
+  const top = vol.indexOf(Math.max(...vol));
+  cwLead = top;
+  if (!home && mine !== null && race.poros[mine].fin === null && vol[top] > vol[mine] * 1.6 && race.t - cwNudge > 14 && race.t > 6) { cwNudge = race.t; caption(`📣 지금 중계는 ${entries[top].name} 응원단이 더 많이 가져가고 있어요. 우리 포로도 응원해 볼까요?`, 2.6, 'cheer'); }
+  pops = pops.filter(q => vt - q.t0 < 1.4);
 }
 function share() {
   const tot = crowd.reduce((a, b) => a + b) + myBoost;
@@ -501,24 +523,26 @@ function commentate() {
   if (!flags.open && race.t > 2.5) { flags.open = 1; caption(`${nm(a)}(${a.style}) 좋은 출발! 선두로 나섭니다. 2위 ${b.name}, 3위 ${c.name}`, 3.5); prevLead = a.i; leadAt = race.t; }
   if (flags.open && race.leadEvent !== undefined && race.leadEvent !== prevLead && race.t - leadAt > 3 && a.fin === null) { prevLead = race.leadEvent; leadAt = race.t; const q = race.poros[prevLead]; caption(`선두가 바뀝니다! ${nm(q)}` + (q.drafting ? ', 슬립스트림을 타고 추월!' : q.boosting ? ', 힘을 쏟아 앞으로!' : ' 앞으로 나옵니다'), 2.6, '', q.i, 'lead'); }
   if (!flags.lap && a.d >= P.L) { flags.lap = 1; caption(`1바퀴 통과! 선두 ${a.name}, 2위 ${b.name}, 3위 ${c.name}. 이제 마지막 바퀴`, 3.5); }
-  if (!flags.home && a.d >= tot - homeL) { flags.home = 1; const closer = ord.slice(1, 5).find(p => p.style === '뒷심'); caption(`마지막 직선! ${a.name} 앞, ${b.name} 따라붙습니다` + (closer ? ` — 바깥에서 뒷심 ${closer.name}!` : ''), 3.2); }
+  if (!flags.home && a.d >= tot - homeL) { flags.home = 1; const closer = ord.slice(1, 5).find(p => p.style === '후미'); caption(`마지막 직선! ${a.name} 앞, ${b.name} 따라붙습니다` + (closer ? ` — 바깥에서 후미 ${closer.name}!` : ''), 3.2); }
   if (!flags.f200 && a.d >= tot - 200 && flags.home) { flags.f200 = 1; caption(`결승까지 200m! ${a.name} · ${b.name} · ${c.name}`, 2.4); }
-  if (!flags.fin260 && ord[0].d > tot - P.final) { flags.fin260 = 1; caption(`결승 ${P.final}m! 모두 남은 기운과 체력을 남김없이 쏟아붓습니다!`, 2.6); }
+  if (!flags.fin260 && ord[0].d > tot - course.home) { flags.fin260 = 1; caption(`🏁 마지막 직선 ${Math.round(course.home)}m! 여기서부터 모두 남은 힘을 쏟아붓습니다!`, 3, 'win'); }
   race.poros.forEach((p, i) => {
+    if (p.homeFrom == null && race.total - p.d < course.home) p.homeFrom = p.rank;
+    if (p.homeFrom >= 6 && p.rank <= 3 && p.fin === null && !logged['hb' + i]) { logged['hb' + i] = 1; caption(`🔥 ${p.homeFrom}위에 있던 ${nm(p)}! 결승 직선에서 누구보다 빠릅니다 — 벌써 ${p.rank}위!`, 2.8, 'win', i, 'dash'); }
     if (race.t - (p.rkT || 0) > 2) { p.rkOld = p.rkNow ?? p.rank; p.rkNow = p.rank; p.rkT = race.t; }
     const gain = (p.rkOld ?? p.rank) - p.rank, segNow = E.segAt(course, p.d);
-    if (p.style === '깡총' && !logged['dash' + i] && race.t > 1.2 && race.t < 4 && p.rank <= 3) { logged['dash' + i] = 1; caption(`🐇 깡총 ${nm(p)}, 출발하자마자 튀어 나갑니다!`, 2.2, '', i, 'dash'); }
+    if (p.style === '선두' && !logged['dash' + i] && race.t > 1.2 && race.t < 4 && p.rank <= 3) { logged['dash' + i] = 1; caption(`🐇 선두 ${nm(p)}, 출발하자마자 튀어 나갑니다!`, 2.2, '', i, 'dash'); }
     if (gain >= 1 && p.apt === '직진' && segNow === 'S' && !logged['ap' + Math.floor(race.t / 9)] && race.t > 8) { logged['ap' + Math.floor(race.t / 9)] = 1; caption(`직선에서 쭉 뻗는 직진형 ${nm(p)}! ${p.rank}위로`, 2.2, '', i, 'dash'); }
     if (gain >= 1 && p.apt === '코너' && segNow === 'C' && !logged['ap' + Math.floor(race.t / 9)] && race.t > 8) { logged['ap' + Math.floor(race.t / 9)] = 1; caption(`코너에서 빨라지는 코너형 ${nm(p)}! ${p.rank}위로`, 2.2, '', i, 'dash'); }
-    if (p.style === '뒷심' && !logged['bk' + i] && p.d / race.total > P.backAt && p.rank >= 3 && p.fin === null) { logged['bk' + i] = 1; caption(`🔥 뒷심 ${nm(p)}, 바깥으로 빠져 몰아치기 시작!`, 2.4, '', i, 'dash'); }
-    if (p.style === '눈치' && !logged['nc'] && race.t > 15 && p.sq > 0) { logged['nc'] = 1; caption(`👀 눈치 ${nm(p)}, 좌우로 틈을 살피다 파고듭니다!`, 2.2, '', i, 'break'); }
-    if (p.style === '앞장' && !logged['fw'] && race.t > 12 && p.rank === 2 && p.drafting) { logged['fw'] = 1; caption(`🛡️ 앞장 ${nm(p)}, 선두 바로 뒤에 딱 붙어 바람을 피합니다`, 2.2, '', i, 'dash'); }
+    if (p.style === '후미' && !logged['bk' + i] && p.d / race.total > P.backAt && p.rank >= 3 && p.fin === null) { logged['bk' + i] = 1; caption(`🔥 후미 ${nm(p)}, 바깥으로 빠져 몰아치기 시작!`, 2.4, '', i, 'dash'); }
+    if (p.style === '중위' && !logged['nc'] && race.t > 15 && p.sq > 0) { logged['nc'] = 1; caption(`👀 중위 ${nm(p)}, 좌우로 틈을 살피다 파고듭니다!`, 2.2, '', i, 'break'); }
+    if (p.style === '추격' && !logged['fw'] && race.t > 12 && p.rank === 2 && p.drafting) { logged['fw'] = 1; caption(`🛡️ 추격 ${nm(p)}, 선두 바로 뒤에 딱 붙어 바람을 피합니다`, 2.2, '', i, 'dash'); }
     if (p.at380 === undefined && race.total - p.d < 380) { p.at380 = p.rank; p.hp380 = p.hp; }
     p.blkT = p.blocked ? Math.max(0, p.blkT || 0) + P.dt : p.blkT > 1 ? -1.2 : p.blkT > 0 ? 0 : Math.min(0, (p.blkT || 0) + P.dt);   // 막혀 있던 시간 → 풀린 직후 잠깐 음수
     if (p.blocked && p.blkT > 2 && p.blkT < 2.15 && (i === mine || p.rank <= 4) && !logged['k' + i + Math.floor(race.t / 15)]) { logged['k' + i + Math.floor(race.t / 15)] = 1; caption(`${nm(p)}, 앞이 막혔습니다! 길이 좁아 옆으로 못 나갑니다`, 2.2); }
     if (p.blkT < 0 && p.boosting && (i === mine || p.rank <= 5) && !logged['o' + i + Math.floor(race.t / 10)]) { logged['o' + i + Math.floor(race.t / 10)] = 1; caption(`틈이 열렸다! ${nm(p)}, ` + (i === mine && p.cheerK > .15 ? '응원단의 기세를 업고 ' : '') + `막혀 있던 길을 빠져나옵니다!`, 2.4, '', i, 'break'); }
     const bk = 'b' + i + Math.floor(race.t / 12);
-    if (p.rank >= 5 && p.boosting && !p.wasBoost && race.t > 8 && (i === mine || p.style === '뒷심') && !logged[bk]) { logged[bk] = 1; caption(`⚡ ${nm(p)}, 뒤에서 치고 나옵니다!`, 2.2, '', i, 'dash'); }
+    if (p.rank >= 5 && p.boosting && !p.wasBoost && race.t > 8 && (i === mine || p.style === '후미') && !logged[bk]) { logged[bk] = 1; caption(`⚡ ${nm(p)}, 뒤에서 치고 나옵니다!`, 2.2, '', i, 'dash'); }
     if (p.burst > P.vent.max - .05 || (p.burst > 0 && !p.burstSaid)) { if (!p.burstSaid && (i === mine || p.rank <= 4) && !logged['bu' + Math.floor(race.t / 6)]) { logged['bu' + Math.floor(race.t / 6)] = 1; caption(`💥 ${nm(p)}, 막혀서 모은 힘으로 폭발! 앞 포로를 제칩니다!`, 2.4, '', i, 'break'); } p.burstSaid = true; }
     if (p.burst <= 0) p.burstSaid = false;
     if (p.sq > P.squeeze.time - P.dt * 1.5 && (i === mine || p.rank <= 5) && !logged['s' + i + Math.floor(race.t / 8)]) { logged['s' + i + Math.floor(race.t / 8)] = 1; caption(`${nm(p)}, 좁은 틈을 비집고 나갑니다!`, 2.2, '', i, 'break'); }
@@ -541,13 +565,13 @@ function loop(now) {
     if (countdown <= 0) { phase = 'run'; caption('출발했습니다!', 1.6); }
   } else {
     const ord = E.ranks(race), lead = ord[0], tot = race.total;
-    slow = lead.d > tot - 45 && race.finished.length < 2;            // 결승 직전 슬로모션
+    slow = lead.d > tot - 90 && race.finished.length < 2;            // 결승 직전 슬로모션
     const eff = slow ? .3 : 1; acc += dtw * speed * eff; vt += dtw * speed * eff;
     while (acc >= P.dt && !race.done) {
       acc -= P.dt; race.poros.forEach(p => p.pd = p.d); E.step(race, share());
       myBoost = Math.max(0, myBoost - P.dt * 4); if (cheerCd > 0) cheerCd -= P.dt;
+      crowdTick();
       race.poros.forEach((p, i) => {
-        if (i !== mine) { if (p.e < 12 && lowAt[i] === null) lowAt[i] = race.t; if (lowAt[i] !== null && !p.snacked && race.t - lowAt[i] >= crowdDelay[i]) E.giveSnack(race, i); }
       });
       commentate();
     }
@@ -586,23 +610,37 @@ function cut(angle, tgt, sec, prio = 0) {
   if (dir.angle !== angle) { flash = .6; dir.cutAt = vt; } else if (dir.tgt !== tgt) dir.cutAt = vt - 1;
   dir.angle = angle; dir.tgt = tgt; dir.until = vt + sec; dir.prio = prio;
 }
-function director(ord) {               // 자동 중계(F1 중계식): 이벤트가 있으면 그 포로로 컷, 없으면 정해진 순서로 장면 바꿈
+function cheerPick() {   // 응원을 많이 받는 포로일수록 자동 중계에 더 자주 나옴(결과엔 영향 없음)
+  const live = race.poros.filter(p => p.fin === null); let tot = 0; live.forEach(p => tot += Math.pow(vol[p.i] + 1, 1.5));
+  let r = Math.random() * tot; for (const p of live) { r -= Math.pow(vol[p.i] + 1, 1.5); if (r <= 0) return p.i; } return live[0].i;
+}
+function climber(ord) {   // 결승 직선에서 직선에 들어설 때보다 가장 많이 올라온 포로(같으면 지금 가장 빠른 포로)
+  let best = null; ord.forEach(p => { if (p.fin !== null || p.homeFrom == null) return; const g = p.homeFrom - p.rank; if (!best || g > best.g || (g === best.g && p.v > race.poros[best.i].v)) best = { g, i: p.i }; }); return best;
+}
+function director(ord) {               // 자동 중계(F1 중계식): 이벤트가 있으면 그 포로로 컷, 없으면 정해진 순서로 장면 바꿈 · 응원 많은 포로가 더 자주 나옴
   if (!dir.auto || phase !== 'run') return;
   const a = ord[0], tot = race.total;
   if (race.finished.length) { cut('front', race.finished[0], 99, 9); return; }
-  if (a.d > tot - 230) { const gap = ord[0].d - ord[1].d; cut(gap < 8 ? 'front' : 'chase', 'lead', 99, 8); return; }
+  if (a.d > tot - course.home) {         // 결승 직선: 선두 무리 정면 → 가장 빠르게 올라오는 포로 → 옆에서 무리 전체, 2.5초마다
+    if (a.d > tot - 240) { const c = climber(ord), gap = ord[0].d - ord[1].d; cut(gap < 6 || !c || c.g < 2 ? 'front' : 'chase', gap < 6 || !c || c.g < 2 ? 'lead' : c.i, 99, 8); return; }
+    if (vt < dir.until) return;
+    const k = dir.hk = ((dir.hk || 0) + 1) % 3, c = climber(ord);
+    if (k === 0) cut('front', 'lead', 2.6, 6); else if (k === 1 && c && c.g >= 1) cut('chase', c.i, 2.6, 6); else cut('heli', ord[Math.min(3, ord.length - 1)].i, 2.6, 6);
+    return;
+  }
   if (race.t < 6) { cut('top', 'lead', 6 - race.t, 7); return; }      // 출발 직후: 위에서 8마리가 좁은 길로 몰려드는 장면
   if (vt < dir.until) return;
   const seq = dir.seq = ((dir.seq || 0) + 1) % 7;
   const battle = ord.slice(1, 6).reduce((b, p, k) => { const g = ord[k].d - p.d; return g < b.g ? { g, i: p.i } : b; }, { g: 1e9, i: ord[1].i });
   const nc = nextCorner(a.d), cornerSoon = nc && nc.a - a.d < 90 && nc.a - a.d > 15;
+  dir.why = '';
   if (seq === 0) cut('chase', 'lead', 5);
   else if (seq === 1) cut(cornerSoon ? 'corner' : 'heli', 'lead', 5);
-  else if (seq === 2) cut('front', battle.i, 4.5);
+  else if (seq === 2) { cut('front', cheerPick(), 4.5); dir.why = 'cheer'; }
   else if (seq === 3) cut('onboard', 'mine', 4);
   else if (seq === 4) cut('top', battle.i, 4);
-  else if (seq === 5) cut(cornerSoon ? 'corner' : 'chase', battle.i, 4.5);
-  else cut('heli', 'mine', 4);
+  else if (seq === 5) { cut(cornerSoon ? 'corner' : 'chase', cheerPick(), 4.5); dir.why = 'cheer'; }
+  else { cut('heli', cheerPick(), 4); dir.why = 'cheer'; }
 }
 function onEvent(pi, kind) {           // 해설과 함께 카메라가 그 포로를 잡음
   if (!dir.auto || phase !== 'run' || race.finished.length) return;
@@ -714,12 +752,12 @@ function tags(x, y, p) {
   if (p.i !== mine && p.i !== curTgt) return;
   cx.font = '800 12px Noto Sans KR'; cx.textAlign = 'left'; let tg = x;
   const t = (txt, col) => { const w = cx.measureText(txt).width + 10; cx.fillStyle = 'rgba(255,255,255,.88)'; cx.beginPath(); cx.roundRect(tg - 5, y - 12, w, 17, 8); cx.fill(); cx.fillStyle = col; cx.fillText(txt, tg, y + 1); tg += w + 3; };
+  if (p.homeFrom != null && p.fin === null && p.homeFrom - p.rank >= 1) t(`▲${p.homeFrom - p.rank}`, '#14AA48');
   if (p.burst > 0 && p.fin === null) t('💥탈출!', '#7C3AED');
   else if (p.sq > 0 && p.fin === null) t('비집기!', '#7C3AED');
   else if (p.blocked && p.fin === null) t('길막!', '#D33A2C');
   else if (p.boosting) t('⚡가속', '#C98A00');
   if (p.drafting) t('슬립스트림', '#2563EB');
-  if (p.i === mine && p.cheerHelp && p.fin === null) t('📣', '#2563EB');
 }
 
 // ── 3D 중계 화면: 주로를 띠로 깔고(출발선만 넓고 곧 좁아짐), 포로는 엔진의 옆 위치(y) 그대로
@@ -774,6 +812,8 @@ function render3D(W, H, tgt, ord, kind, small) {
     if (i === mine) { cx.strokeStyle = '#6C5CE7'; cx.lineWidth = 3; cx.beginPath(); cx.ellipse(x, y, 19 * sv, 7.5 * sv, 0, 0, 7); cx.stroke(); }
     if (!small && sv > .3) { cx.font = '800 11px Noto Sans KR'; const t = `${ICON[p.style]} ${p.rank}위 ${p.name}`, w = cx.measureText(t).width + 12; cx.fillStyle = i === mine ? '#6C5CE7' : 'rgba(12,18,28,.75)'; cx.beginPath(); cx.roundRect(x - w / 2, y - 34 * sv - 22, w, 18, 9); cx.fill(); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.fillText(t, x, y - 34 * sv - 9); }
     if (!small && sv > .25) tags(x + 16 * sv, y - 30 * sv, p);
+    if (!small && sv > .25 && vol.length) { cx.font = `${Math.round(13 * Math.max(.7, sv))}px Noto Sans KR`; cx.textAlign = 'center';
+      pops.filter(q => q.i === i).forEach(q => { const a2 = (vt - q.t0) / 1.4; cx.globalAlpha = Math.max(0, 1 - a2); cx.font = '900 15px Noto Sans KR'; cx.lineWidth = 4; cx.strokeStyle = '#fff'; cx.strokeText(q.t, x + q.x, y - 70 * sv - a2 * 50); cx.fillStyle = '#6C5CE7'; cx.fillText(q.t, x + q.x, y - 70 * sv - a2 * 50); }); cx.globalAlpha = 1; }
   });
   // 온보드: 화면 아래 테두리 흔들림 · 속도선
   if (kind === 'onboard' && phase === 'run') { cx.strokeStyle = 'rgba(255,255,255,.5)'; cx.lineWidth = 1.5; for (let k = 0; k < 14; k++) { const a = hash(k * 7 + Math.floor(vt * 6)) * 7, r0 = H * (.35 + hash(k + Math.floor(vt * 6)) * .2); cx.beginPath(); cx.moveTo(W / 2 + Math.cos(a) * r0, H * .55 + Math.sin(a) * r0 * .6); cx.lineTo(W / 2 + Math.cos(a) * r0 * 1.5, H * .55 + Math.sin(a) * r0 * .9); cx.stroke(); } }
@@ -818,7 +858,8 @@ function drawFrame(dtw) {
   const pill = (x, y, w, h, bg) => { cx.fillStyle = bg; cx.beginPath(); cx.roundRect(x, y, w, h, h / 2); cx.fill(); };
   pill(12, 12, 236, 30, 'rgba(12,18,28,.82)'); cx.fillStyle = '#E5484D'; cx.beginPath(); cx.arc(28, 27, 5, 0, 7); cx.fill();
   cx.fillStyle = '#fff'; cx.font = '900 12.5px Noto Sans KR'; cx.textAlign = 'left'; cx.fillText(`LIVE  포로 경주 ${raceNo}경기 · ${ctypeName}`, 40, 31.5);
-  const camTxt = `CAM ${CAMNO[angle]} · ${ANG[angle]} · ${tgt + 1}번 ${entries[tgt].name}` + (dir.auto ? '  (자동 중계)' : '');
+  const camTxt = `CAM ${CAMNO[angle]} · ${ANG[angle]} · ${tgt + 1}번 ${entries[tgt].name}` + (dir.auto ? (dir.why === 'cheer' ? '  📣 응원 많은 포로' : '  (자동 중계)') : '');
+  if (phase === 'run' && dir.auto && screenT.length) screenT[tgt] += dtw || 0;
   cx.font = '800 11.5px Noto Sans KR'; const cw0 = cx.measureText(camTxt).width + 24; pill(12, 48, cw0, 24, 'rgba(12,18,28,.62)'); cx.fillStyle = '#fff'; cx.fillText(camTxt, 24, 64);
   const lead = ord[0], lap = Math.min(2, Math.floor(lead.d / P.L) + 1), left = Math.max(0, Math.round(tot - lead.d));
   pill(W - 236, 12, 224, 30, 'rgba(12,18,28,.82)'); cx.fillStyle = '#fff'; cx.textAlign = 'right'; cx.font = '900 12.5px Noto Sans KR';
@@ -846,10 +887,11 @@ function drawFrame(dtw) {
   const ty = H - 10;
   if (cap.t && vt < cap.until) {
     cx.font = '800 15px Noto Sans KR'; const w = Math.min(W - 40, cx.measureText(cap.t).width + 40), x = (W - w) / 2, y = ty - 46;
-    cx.fillStyle = cap.k === 'win' ? 'rgba(212,161,6,.95)' : cap.k === 'tired' ? 'rgba(217,119,6,.95)' : 'rgba(255,255,255,.95)'; cx.beginPath(); cx.roundRect(x, y, w, 34, 8); cx.fill();
-    cx.fillStyle = cap.k === 'win' || cap.k === 'tired' ? '#fff' : '#141820'; cx.textAlign = 'center'; cx.fillText(cap.t, W / 2, y + 22.5);
+    cx.fillStyle = cap.k === 'win' ? 'rgba(212,161,6,.95)' : cap.k === 'tired' ? 'rgba(217,119,6,.95)' : cap.k === 'cheer' ? 'rgba(37,99,235,.95)' : 'rgba(255,255,255,.95)'; cx.beginPath(); cx.roundRect(x, y, w, 34, 8); cx.fill();
+    cx.fillStyle = cap.k === 'win' || cap.k === 'tired' || cap.k === 'cheer' ? '#fff' : '#141820'; cx.textAlign = 'center'; cx.fillText(cap.t, W / 2, y + 22.5);
   }
   if (phase === 'gate') { const n = Math.ceil(countdown - .4); cx.fillStyle = 'rgba(12,18,28,.55)'; cx.beginPath(); cx.arc(W / 2, H * .42, 54, 0, 7); cx.fill(); cx.fillStyle = '#fff'; cx.font = '900 54px Noto Sans KR'; cx.textAlign = 'center'; cx.fillText(n > 0 ? n : '출발!', W / 2, H * .42 + (n > 0 ? 19 : 14)); }
+  if (phase === 'run' && lead.d > tot - course.home && !race.finished.length) { const lm = Math.max(0, Math.round(tot - lead.d)), pw = 260; cx.globalAlpha = .85 + .15 * Math.sin(vt * 6); pill(W / 2 - pw / 2, 84, pw, 32, 'rgba(212,161,6,.96)'); cx.globalAlpha = 1; cx.fillStyle = '#111'; cx.font = '900 14px Noto Sans KR'; cx.textAlign = 'center'; cx.fillText(`🏁 마지막 직선 · 결승까지 ${lm}m`, W / 2, 105); }
   if (slow) { pill(W / 2 - 64, 50, 128, 26, 'rgba(212,161,6,.95)'); cx.fillStyle = '#111'; cx.font = '900 12.5px Noto Sans KR'; cx.textAlign = 'left'; cx.fillText('SLOW · 결승선', W / 2 - 50, 67.5); }
 }
 let tickerHit = [], curTgt = -1;
@@ -861,22 +903,22 @@ function setAngle(a) { if (a === 'auto') { dir.auto = true; dir.until = 0; dir.p
 function syncCamUI() { document.querySelectorAll('.cam button').forEach(b => b.classList.toggle('on', dir.auto ? b.dataset.c === 'auto' : b.dataset.c === dir.angle)); document.querySelectorAll('.tgt button').forEach(b => b.classList.toggle('on', String(dir.tgt) === b.dataset.t)); }
 function hud() {
   const p = race.poros[mine], seg = E.segAt(course, p.d);   // 경주 중엔 기운 · 체력을 보여 주지 않음(기운은 온보드 화면에서만)
-  $('meState').textContent = phase === 'gate' ? '출발 대기 중' : `${p.rank}위 · ` + (p.fin !== null ? '골인!' : p.burst > 0 ? '💥 막혔던 힘으로 치고 나가는 중' : p.sq > 0 ? '틈을 비집고 나가는 중' : p.blocked ? '앞이 막혀 기다리는 중' : p.boosting ? '⚡ 치고 나가는 중' : p.drafting ? '🌬 앞 포로 뒤에 붙어 가는 중' : seg === 'C' ? '코너를 도는 중' : '달리는 중') + (p.fin === null && phase !== 'gate' && p.cheerHelp ? ' · ' + CHEER_TXT[p.cheerHelp] : '');
+  $('meState').textContent = phase === 'gate' ? '출발 대기 중' : `${p.rank}위 · ` + (p.fin !== null ? '골인!' : p.burst > 0 ? '💥 막혔던 힘으로 치고 나가는 중' : p.sq > 0 ? '틈을 비집고 나가는 중' : p.blocked ? '앞이 막혀 기다리는 중' : p.boosting ? '⚡ 치고 나가는 중' : p.drafting ? '🌬 앞 포로 뒤에 붙어 가는 중' : seg === 'C' ? '코너를 도는 중' : '달리는 중');
   $('obBtn').classList.toggle('on', dir.angle === 'onboard' && curTgt === mine);
   $('cheerCd').style.width = Math.max(0, cheerCd / 3 * 100) + '%'; $('cheerBtn').disabled = p.fin !== null || phase === 'gate';
   const ord = E.ranks(race);
-  $('rankList').innerHTML = ord.map((q, k) => `<li data-i="${q.i}" style="cursor:pointer" class="${q.i === mine ? 'mine' : ''}"><span class="n">${k + 1}</span><span class="tok" style="background:${entries[q.i].color}">${q.i + 1}</span>${q.name} <span class="st">${q.style}</span>${q.boosting ? ' ⚡' : ''}${q.drafting ? ' 🌬' : ''}<span class="gap">${k ? gapM(q.d - ord[0].d) : (q.fin !== null ? '골인' : '선두')}</span></li>`).join('');
+  const mx = Math.max(10, ...vol), top = vol.indexOf(Math.max(...vol)), byVol = entries.map((e, i) => i).sort((a, b) => vol[b] - vol[a]), myRank = byVol.indexOf(mine) + 1;
+  $('rankList').innerHTML = byVol.map(i => `<li data-i="${i}" class="${i === mine ? 'mine' : ''} ${i === top ? 'cwtop' : ''}"><span class="tok" style="background:${entries[i].color}">${i + 1}</span><span class="nm">${entries[i].name}</span><span class="bar"><i style="width:${Math.round(vol[i] / mx * 100)}%;background:${entries[i].color}"></i></span><span class="db">${Math.round(screenT[i] || 0)}초</span></li>`).join('');
+  $('cwTop').textContent = `응원 1위: ${entries[top].name}`;
+  $('cwMe').innerHTML = `우리 응원 <b>${myRank}위</b> · 내 포로 중계 출연 <b>${Math.round(screenT[mine] || 0)}초</b>` + (myRank === 1 ? ' — 중계 화면이 우리 포로를 자주 비춰요' : ` — ${entries[byVol[0]].name} 응원단이 화면을 더 가져가는 중`);
 }
 function cheer() {
   if (!race || race.done || phase !== 'run' || cheerCd > 0 || race.poros[mine].fin !== null) return;
-  cheerCd = 3; myBoost = Math.min(12, myBoost + 6); myCheers++; const pm = race.poros[mine]; say(`📣 응원! ` + (pm.blocked ? '막힌 길에서 틈을 더 빨리 찾아요' : pm.rank === 1 ? '선두가 맞바람을 덜 맞아요' : '앞 포로 뒤에 더 멀리서 붙어 슬립스트림을 타요') + (pm.rank <= 2 ? ' (앞설수록 효과는 작아요)' : ''));
-}
-function snack() {
-  if (!race || snackUsed || race.done || phase !== 'run') return;
-  snackUsed = true; const r = E.giveSnack(race, mine); $('snackBtn').disabled = true; $('snackBtn').classList.remove('ready'); snackRes = r.res;
-  if (r.res === 'ok') { say('🍪 간식 성공! 남김없이 먹고 힘이 넘쳐요'); $('tipLine').textContent = '기운이 바닥일 때 줘서 남김없이 먹었어요.'; caption(`🍪 ${entries[mine].name}, 간식을 싹 비웠습니다!`, 2.2); }
-  else if (r.res === 'half') { say('🍪 간식 — 반쯤 먹고 남겼어요'); $('tipLine').textContent = '아직 기운이 남아 있어 반쯤 남겼어요. 온보드에서 기운이 바닥일 때가 가장 좋아요.'; }
-  else { say('🍪 간식 — 배가 불러 거의 남겼어요'); $('tipLine').textContent = '기운이 넘칠 때라 간식을 거의 남겼어요. 온보드에서 기운이 바닥일 때 주세요.'; }
+  cheerCd = .35; myBoost = Math.min(12, myBoost + 2); myCheers++; vol[mine] += 7; myPeak = Math.max(myPeak, vol[mine]);
+  const nmM = entries[mine].name, said = ['가자!', '힘내!', `${nmM}!`, '할 수 있어!', '달려!', `${nmM} 최고!`][myCheers % 6];
+  pops.push({ i: mine, t: said, t0: vt, x: (Math.random() - .5) * 40 });
+  $('cheerBtn').classList.add('hit'); setTimeout(() => $('cheerBtn').classList.remove('hit'), 90);
+  if (myCheers % 10 === 0) say(`📣 응원 ${myCheers}번째! ${nmM} 응원단 함성이 커집니다`);
 }
 function finish() {
   flags.gone = 1; cancelAnimationFrame(raf); setStep(3); phase = 'done';
@@ -888,15 +930,15 @@ function finish() {
     $('resTitle').textContent = `내 포로 ${entries[mine].name} · ${entries[mine].apt}형 · ${entries[mine].style}`;
     $('resSub').textContent = `${ctypeName} · 우승 기록 ${race.poros[race.finished[0]].fin.toFixed(1)}초`;
     $('rwA').textContent = '+' + (pts + bonus) + '점'; $('rwB').textContent = '+' + (pts + bonus);
-    $('rwC').textContent = `응원 ${myCheers}번 · ` + ({ ok: '간식 가득 충전', half: '간식 반만 효과', waste: '간식 거의 버려짐' }[snackRes] || '간식 안 줌');
-    const w = race.poros[race.finished[0]], fav = course.key === 'fast' ? '긴 직선이 많아 체력을 아껴 둔 뒷심과 앞에서 버티는 앞장, 직진형이 유리한 서킷이었어요.' : course.key === 'tech' ? '코너가 이어져 막판 스퍼트할 직선이 짧으니, 앞에서 버틴 깡총, 틈을 본 눈치와 코너형이 유리했어요.' : '직선과 코너가 고루 있어 기운을 쓰는 타이밍과 체력 안배가 승부를 갈랐어요.';
+    const byV = entries.map((e, i) => i).sort((a, b) => vol[b] - vol[a]); $('rwC').textContent = `응원 ${myCheers}번 · 중계 출연 ${Math.round(screenT[mine])}초`;
+    const w = race.poros[race.finished[0]], fav = course.key === 'fast' ? '긴 직선이 많아 체력을 아껴 둔 후미와 앞에서 버티는 추격, 직진형이 유리한 서킷이었어요.' : course.key === 'tech' ? '코너가 이어져 막판 스퍼트할 직선이 짧으니, 앞에서 버틴 선두, 틈을 본 중위와 코너형이 유리했어요.' : '직선과 코너가 고루 있어 기운을 쓰는 타이밍과 체력 안배가 승부를 갈랐어요.';
     const at = q => q.at380 ?? q.rank, hp = q => Math.round(q.hp380 ?? q.hp), wa = at(w);
     const story = wa >= 3 ? `결승 380m 전만 해도 ${wa}위였지만, 뒤에서 힘을 아껴 체력을 ${hp(w)} 남겨 둔 덕에 막판 스퍼트로 ${wa - 1}계단을 뛰어올랐어요.`
       : wa === 1 ? `결승 380m 전부터 선두를 지켰어요. 앞에서 달리느라 체력은 ${hp(w)}만 남았지만 끝까지 버텼어요.`
       : `결승 380m 전 2위에서 체력 ${hp(w)}로 마지막에 앞 포로를 넘었어요.`;
     const mp = race.poros[mine], ma = at(mp);
     const meTxt = mine === w.i ? '' : ` <b>내 포로 ${mp.name}</b>는 380m 전 ${ma}위 · 체력 ${hp(mp)} → ${rank}등` + (mp.blockT > 8 ? `. 앞이 막혀 ${mp.blockT.toFixed(0)}초나 기다렸어요.` : hp(mp) < 25 ? '. 체력을 일찍 다 써서 막판에 힘이 없었어요.' : hp(mp) > 55 && rank > ma ? '. 힘을 남기고도 길이 막혀 다 못 썼어요.' : '.');
-    $('why').innerHTML = `<b>이번 판 해설</b> · ${fav} 우승은 ${w.name}(${w.apt}형 · ${w.style}) — ${story}${meTxt}` + (bonus ? ' <b>🐎 다크호스로 1등! +3점</b>' : '') + (snackRes === 'waste' || snackRes === 'half' ? ' 간식은 온보드에서 기운이 바닥일 때 줘야 남기지 않아요.' : '');
+    $('why').innerHTML = `<b>이번 판 해설</b> · ${fav} 우승은 ${w.name}(${w.apt}형 · ${w.style}) — ${story}${meTxt}` + (bonus ? ' <b>🐎 다크호스로 1등! +3점</b>' : '');
     $('recBody').innerHTML = race.finished.map((i, k) => { const q = race.poros[i], a = at(q), d = a - (k + 1), h = hp(q);
       return `<tr class="${i === mine ? 'mine' : ''}"><td><b>${k + 1}등</b></td><td><span class="tok" style="background:${entries[i].color};width:20px;height:20px;font-size:10px">${i + 1}</span> ${entries[i].name} <span class="st">${entries[i].apt}형 · ${entries[i].style}</span></td>`
         + `<td>${a}위 ${d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="dn">▼${-d}</span>` : ''}</td><td><span class="hpb"><i style="width:${h}%"></i></span>${h}</td>`
@@ -905,8 +947,8 @@ function finish() {
 }
 $('rankList').onclick = e => { const li = e.target.closest('li'); if (li) setTarget(+li.dataset.i); };
 $('obBtn').onclick = () => { if (!race || phase === 'done') return; dir.auto = false; dir.angle = 'onboard'; dir.tgt = 'mine'; flash = 1; dir.cutAt = vt; syncCamUI(); };
-$('goBtn').onclick = start; $('againBtn').onclick = newCard; $('cheerBtn').onclick = cheer; $('snackBtn').onclick = snack;
-addEventListener('keydown', e => { if (e.key === 'e' || e.key === 'E' || e.key === 'ㄷ') cheer(); if (e.key === 'q' || e.key === 'Q' || e.key === 'ㅂ') snack(); });
+$('goBtn').onclick = start; $('againBtn').onclick = newCard; $('cheerBtn').onclick = cheer;
+addEventListener('keydown', e => { if (e.key === 'e' || e.key === 'E' || e.key === 'ㄷ') cheer(); });
 document.querySelectorAll('.speed button[data-s]').forEach(b => b.onclick = () => { speed = +b.dataset.s; document.querySelectorAll('.speed button[data-s]').forEach(x => x.classList.toggle('on', x === b)); });
 document.querySelectorAll('.cam button').forEach(b => b.onclick = () => setAngle(b.dataset.c));
 document.querySelectorAll('.tgt button').forEach(b => b.onclick = () => setTarget(b.dataset.t === 'lead' || b.dataset.t === 'mine' ? b.dataset.t : +b.dataset.t));
