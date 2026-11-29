@@ -150,7 +150,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 </style>
 </head>
 <body>
-<div class="top"><img src="../../versions/img/lol/poro-hq.jpg" alt=""><div class="in">
+<div class="top"><img src="../../assets/img/lol/poro-hq.jpg" alt=""><div class="in">
   <div class="k">숨어 사는 소환사들 · 4-1 포로 경주</div>
   <h1>포로 경주 상세 기획서</h1>
   <p>제안서의 포로 경주를 개발자에게 넘길 수 있는 수준으로 정리했습니다. 규칙, 화면, 수치, 예외 처리, 그리고 수치가 의도대로 움직이는지 서킷마다 <b>4,000판씩 시뮬레이션</b>으로 확인한 결과입니다.</p>
@@ -313,20 +313,20 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   <p class="lead">아래 그림은 모두 실제로 동작하는 프로토타입 화면입니다. 같은 엔진으로 「8 · 밸런스 검증」의 시뮬레이션도 돌렸습니다.</p>
 
   <h3><span class="sec-k">①</span>출전표</h3>
-  <figure class="shot" style="margin-top:6px"><img src="../../versions/img/lol/../poro/ui-1-card.jpg" alt="출전표 화면: 오늘의 서킷 그림과 코너 수, 포로 8마리의 적성, 성격, 최근 5경기, 고른 사람 수" loading="lazy"><figcaption>왼쪽 위에 오늘의 서킷 그림과 코너 수 · 코너 비율 · 가장 긴 직선. 고른 사람이 적은 4마리는 「다크호스」. 오른쪽에 읽는 법을 늘 띄워 처음 보는 사람도 고를 수 있게 함.</figcaption></figure>
+  <figure class="shot" style="margin-top:6px"><img src="../../assets/img/lol/../poro/ui-1-card.jpg" alt="출전표 화면: 오늘의 서킷 그림과 코너 수, 포로 8마리의 적성, 성격, 최근 5경기, 고른 사람 수" loading="lazy"><figcaption>왼쪽 위에 오늘의 서킷 그림과 코너 수 · 코너 비율 · 가장 긴 직선. 고른 사람이 적은 4마리는 「다크호스」. 오른쪽에 읽는 법을 늘 띄워 처음 보는 사람도 고를 수 있게 함.</figcaption></figure>
 
   <h3><span class="sec-k">②</span>경주 중계 — 카메라 7대</h3>
   <p style="margin:0 0 12px;color:#3B4453;font-size:14.5px">모든 카메라가 같은 3D 서킷을 다른 자리에서 찍습니다. 실제 F1 중계의 추적 드론 · 헬기 · 코너 고정 카메라 · 온보드 구도를 참고했습니다. 대상은 <b>선두</b> 또는 <b>내 포로</b>, 왼쪽 순위판에서 다른 포로를 눌러 바꿀 수 있습니다.</p>
   <div class="cams">
-    <div class="cam"><img src="../../versions/img/lol/../poro/cam-chase.jpg" alt="추적 드론 화면" loading="lazy"><div class="tx"><span class="w">CAM 1</span><b>추적 드론</b><p>뒤 위에서 따라가며 앞쪽 길을 보여 줌. 누가 막혀 있고 어디가 비었는지 가장 잘 보임</p></div></div>
-    <div class="cam"><img src="../../versions/img/lol/../poro/cam-front.jpg" alt="정면 드론 화면" loading="lazy"><div class="tx"><span class="w">CAM 2</span><b>정면 드론</b><p>앞 공중에서 뒤를 돌아보며 함께 날아감. 다가오는 무리와 선두 다툼을 정면으로</p></div></div>
-    <div class="cam"><img src="../../versions/img/lol/../poro/cam-heli.jpg" alt="헬기 옆 화면" loading="lazy"><div class="tx"><span class="w">CAM 3</span><b>헬기 · 옆</b><p>높은 곳에서 옆으로 나란히. 무리 전체의 간격과 코너의 휘어짐이 한눈에</p></div></div>
-    <div class="cam"><img src="../../versions/img/lol/../poro/cam-corner.jpg" alt="코너 카메라 화면" loading="lazy"><div class="tx"><span class="w">CAM 4</span><b>코너 카메라</b><p>다음 코너 바깥에 서서 지나가는 포로를 따라 고개만 돌림. 연석(빨강 · 흰)과 코너 진입이 잘 보임</p></div></div>
-    <div class="cam"><img src="../../versions/img/lol/../poro/cam-top.jpg" alt="수직 드론 화면" loading="lazy"><div class="tx"><span class="w">CAM 5</span><b>수직 드론</b><p>거의 바로 위에서 내려다봄. 출발 직후 8마리가 좁은 길로 몰려드는 장면에 씀</p></div></div>
-    <div class="cam"><img src="../../versions/img/lol/../poro/cam-onboard.jpg" alt="온보드 화면" loading="lazy"><div class="tx"><span class="w">CAM 6</span><b>온보드</b><p>포로 바로 뒤 낮은 곳. 앞이 막힌 답답함과 틈이 열려 튀어나가는 순간을 그 포로의 눈높이로</p></div></div>
+    <div class="cam"><img src="../../assets/img/lol/../poro/cam-chase.jpg" alt="추적 드론 화면" loading="lazy"><div class="tx"><span class="w">CAM 1</span><b>추적 드론</b><p>뒤 위에서 따라가며 앞쪽 길을 보여 줌. 누가 막혀 있고 어디가 비었는지 가장 잘 보임</p></div></div>
+    <div class="cam"><img src="../../assets/img/lol/../poro/cam-front.jpg" alt="정면 드론 화면" loading="lazy"><div class="tx"><span class="w">CAM 2</span><b>정면 드론</b><p>앞 공중에서 뒤를 돌아보며 함께 날아감. 다가오는 무리와 선두 다툼을 정면으로</p></div></div>
+    <div class="cam"><img src="../../assets/img/lol/../poro/cam-heli.jpg" alt="헬기 옆 화면" loading="lazy"><div class="tx"><span class="w">CAM 3</span><b>헬기 · 옆</b><p>높은 곳에서 옆으로 나란히. 무리 전체의 간격과 코너의 휘어짐이 한눈에</p></div></div>
+    <div class="cam"><img src="../../assets/img/lol/../poro/cam-corner.jpg" alt="코너 카메라 화면" loading="lazy"><div class="tx"><span class="w">CAM 4</span><b>코너 카메라</b><p>다음 코너 바깥에 서서 지나가는 포로를 따라 고개만 돌림. 연석(빨강 · 흰)과 코너 진입이 잘 보임</p></div></div>
+    <div class="cam"><img src="../../assets/img/lol/../poro/cam-top.jpg" alt="수직 드론 화면" loading="lazy"><div class="tx"><span class="w">CAM 5</span><b>수직 드론</b><p>거의 바로 위에서 내려다봄. 출발 직후 8마리가 좁은 길로 몰려드는 장면에 씀</p></div></div>
+    <div class="cam"><img src="../../assets/img/lol/../poro/cam-onboard.jpg" alt="온보드 화면" loading="lazy"><div class="tx"><span class="w">CAM 6</span><b>온보드</b><p>포로 바로 뒤 낮은 곳. 앞이 막힌 답답함과 틈이 열려 튀어나가는 순간을 그 포로의 눈높이로</p></div></div>
   </div>
   <div class="g2" style="margin-top:14px">
-    <div class="cam"><img src="../../versions/img/lol/../poro/cam-grid.jpg" alt="출발 그리드 화면" loading="lazy"><div class="tx"><span class="w">CAM 7</span><b>출발 그리드</b><p>출발 전 카운트다운 동안 8마리 뒤에서. 넓은 출발선과 바로 앞에서 좁아지는 길을 함께 보여 줌</p></div></div>
+    <div class="cam"><img src="../../assets/img/lol/../poro/cam-grid.jpg" alt="출발 그리드 화면" loading="lazy"><div class="tx"><span class="w">CAM 7</span><b>출발 그리드</b><p>출발 전 카운트다운 동안 8마리 뒤에서. 넓은 출발선과 바로 앞에서 좁아지는 길을 함께 보여 줌</p></div></div>
     <div class="card"><span class="k">자동 중계 규칙</span>
       <ol class="steps">
         <li>출발 전 그리드 → 출발 직후 6초는 수직 드론</li>
@@ -341,7 +341,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   <div class="note">화면 구성: 왼쪽 위 순위판(번호 · 이름 · 선두와의 차이, 누르면 그 포로를 따라감), 오른쪽 위 시간 · 남은 거리 · 미니맵, 오른쪽 아래 <b>내 포로 작은 화면(PIP, 추적 드론)</b>, 아래 해설 자막. 대상 포로와 내 포로에는 「⚡가속 · 길막! · 비집기! · 슬립스트림」 표시가 붙습니다. 기운 잔량은 온보드 화면에서만, 체력은 경주 뒤 결과 화면에서만 보입니다. 계산(0.1초) 사이의 위치는 부드럽게 이어 그려 끊기지 않습니다.</div>
 
   <h3><span class="sec-k">③</span>결과</h3>
-  <figure class="shot" style="margin-top:6px"><img src="../../versions/img/lol/../poro/ui-3-result.jpg" alt="결과 화면: 내 포로 순위, 학회 기여와 포인트, 이번 판 내가 한 일, 해설, 전체 순위" loading="lazy"><figcaption>받은 점수와 「내 응원 · 내 포로가 중계에 나온 시간」, 서킷에 따라 왜 그 포로가 이겼는지 해설. 그리고 <b>경주 뒤에만 공개하는 「포로들의 힘 운영」 표</b> — 포로마다 결승 직선에 들어설 때 순위 → 최종 등수, 그때 남은 체력, 쓴 기운, 막혀 있던 시간, 비집기 횟수. 「6위였던 후미가 체력 70을 남겨 직선에서 올라왔다」처럼 결과의 이유를 보여 줘서, 다음 판에 출전표를 읽는 눈이 생기게 함.</figcaption></figure>
+  <figure class="shot" style="margin-top:6px"><img src="../../assets/img/lol/../poro/ui-3-result.jpg" alt="결과 화면: 내 포로 순위, 학회 기여와 포인트, 이번 판 내가 한 일, 해설, 전체 순위" loading="lazy"><figcaption>받은 점수와 「내 응원 · 내 포로가 중계에 나온 시간」, 서킷에 따라 왜 그 포로가 이겼는지 해설. 그리고 <b>경주 뒤에만 공개하는 「포로들의 힘 운영」 표</b> — 포로마다 결승 직선에 들어설 때 순위 → 최종 등수, 그때 남은 체력, 쓴 기운, 막혀 있던 시간, 비집기 횟수. 「6위였던 후미가 체력 70을 남겨 직선에서 올라왔다」처럼 결과의 이유를 보여 줘서, 다음 판에 출전표를 읽는 눈이 생기게 함.</figcaption></figure>
 </section>
 
 <section id="num">

@@ -1,6 +1,12 @@
 # 유운식 게임기획 포트폴리오
 
-- index.html : 포트폴리오 버전 모음 (메인). 각 버전 카드를 누르면 열리고, 버전 페이지 왼쪽 위 「← 버전 모음」으로 돌아옴
-- versions/ : 버전별 보관함 (v1~v9, resume.html = 이력서 3쪽 디자인). versions/index.html은 메인으로 자동 이동
-- crazy-splash.html : CRAZY SPLASH 기획 사이트 + 프로토타입
-- lol-mmo.html : 소환사의 도시(LoL 오픈월드 MMO) 기획 사이트
+공개 사이트: https://woonshikryu-jpg.github.io/portfolio/
+
+- index.html : 첫 화면 — 완성작 소개(크레이지 파크 · 숨어 사는 소환사들 · 포로 경주)와 이메일 연락처
+- crazy-splash.html : 크레이지 파크(크레이지 아케이드 IP 리부트) 기획 사이트 + 프로토타입
+- hidden-summoners/ : 숨어 사는 소환사들 제안서(완성본), poro-race/ 포로 경주 상세 기획서 · 프로토타입
+- lol-mmo.html : 소환사의 도시(LoL 오픈월드 MMO) 예전 기획 사이트 — 첫 화면에는 연결하지 않음
+- assets/ : 공용 이미지(assets/img/ = 제안서 · 포로 경주 이미지)
+- tools/ : 빌드 · 시뮬레이션 도구
+
+버전 보관본, 예전 「버전 모음」, 이력서는 비공개 저장소 `woonshikryu-jpg/private-portfolio`로 옮겼습니다. 공개 저장소에는 전화번호 · 이력서 · 버전 보관본을 올리지 않습니다.
