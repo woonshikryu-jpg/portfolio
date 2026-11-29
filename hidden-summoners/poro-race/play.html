@@ -187,7 +187,7 @@ canvas{width:100%;display:block}
       <div class="gs" style="--c:#E59A3C"><div class="t"><span class="no">1</span>오늘의 서킷부터</div>
         <p>직선이 얼마나 긴지, 코너가 얼마나 이어지는지, 길이 얼마나 좁은지 보세요. 어떤 포로가 잘 달릴지는 직접 판단하는 몫이에요.</p></div>
       <div class="gs" style="--c:#2BA36B"><div class="t"><span class="no">2</span>적성 — 어디서 속도를 더 내나</div>
-        <div class="g2c"><div><span class="tag S">직진형</span><br><b style="color:#B35F0D;font-size:16px">직선 +7%</b>코너에선 −3%</div><div><span class="tag C">코너형</span><br><b style="color:#16794A;font-size:16px">코너 +7%</b>직선에선 −3% · 기운도 빨리 참</div></div></div>
+        <div class="g2c"><div><span class="tag S">직진형</span><br><b style="color:#B35F0D;font-size:16px">직선 +10%</b>코너에선 −3%</div><div><span class="tag C">코너형</span><br><b style="color:#16794A;font-size:16px">코너 +7%</b>직선에선 −4% · 바깥으로 돌아도 덜 손해</div></div></div>
       <div class="gs" style="--c:#6C5CE7"><div class="t"><span class="no">3</span>성격 — 어떤 스타일로 달리길 좋아하나</div>
         <div class="gsty">
           <div><span><b>선두</b><small>도주</small></span><span>🐇 가운데 길로 출발 대시, 앞에서 잘 버팀</span><span><span class="tl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></span></div>
@@ -206,7 +206,7 @@ canvas{width:100%;display:block}
     </div>
     <div class="card">
       <h2>출전표 <span id="raceNo" style="color:var(--sub);font-weight:700;font-size:15px"></span></h2>
-      <div class="cbox"><div id="courseSvg"></div><div class="cinfo"><div class="hint" style="margin:0">오늘의 서킷 · 2바퀴(4,000m)</div><div id="ctype" class="ctype" style="margin:4px 0 8px"></div><div id="cstats" class="cnums"></div><div id="czones" class="czones"></div></div></div>
+      <div class="cbox"><div id="courseSvg"></div><div class="cinfo"><div class="hint" style="margin:0">오늘의 서킷 · 한 바퀴(4,000m)</div><div id="ctype" class="ctype" style="margin:4px 0 8px"></div><div id="cstats" class="cnums"></div><div id="czones" class="czones"></div></div></div>
       <table class="rc"><thead><tr><th>포로</th><th>적성<small style="display:block;font-weight:700">어디서 빠른가</small></th><th>성격<small style="display:block;font-weight:700">달리는 스타일</small></th><th>최근 5경기<div class="f5 hd" style="margin-top:4px"><i class="nw">최근</i><i>←</i><i></i><i>→</i><i>예전</i></div></th><th style="text-align:right">고른 사람</th></tr></thead><tbody id="rcBody"></tbody></table>
       <div class="pickbar"><button class="big g" id="goBtn" disabled>내 포로를 골라 주세요</button><span id="pickInfo" class="st"></span></div>
     </div>
@@ -257,13 +257,13 @@ canvas{width:100%;display:block}
 // 핵심: 기운(배터리처럼 생각) — 직선에서 쓰면 빨라지고 코너에서 찬다. 체력 — 레이스 내내 닳기만 함. 앞에서 바람을 맞으면 많이, 뒤에 붙어 가면 적게 닳고, 결승 직전 남은 체력이 막판 스퍼트가 됨
 (function (root) {
   const P = {
-    L: 2000, laps: 2, seg: 8, v0: 48, dt: 0.1,   // 한 바퀴 2,000m · 2바퀴 · 기본 속도 초속 48m(맵을 2배로 키우고 속도도 2배 — 속도감)
-    apt: { up: 0.07, down: 0.03, home: 0.2, side: 1.6 },  // 적성 = 어디서 속도를 더 내나: 직진형은 직선에서 +7% · 코너에서 −3%, 코너형은 반대
+    L: 4000, laps: 1, seg: 8, v0: 48, dt: 0.1,   // 한 바퀴 4,000m를 한 번만 돎(코너를 크게, 확실히 꺾이게) · 이전: 한 바퀴 2,000m · 2바퀴 · 기본 속도 초속 48m(맵을 2배로 키우고 속도도 2배 — 속도감)
+    apt: { up: 0.1, down: 0.04, cUp: 0.07, cDown: 0.03, home: 0.2, side: 1.6, outK: 0.3 },  // 적성 = 어디서 속도를 더 내나: 직진형은 직선에서 +7% · 코너에서 −3%, 코너형은 반대
     vent: { charge: 12, min: 0.6, k: 1.2, max: 3, burst: 0.1, pass: 0.8 },   // 길막 보상: 막혀 있는 동안 기운이 초당 12씩 참 · 풀리면 막혀 있던 시간 ×1.2초(최대 3초) 동안 +10% 「치고 나가기」, 0.8초는 앞 포로 옆을 밀고 지나감
     energy: { cap: 100, start: 100, boost: 0.08, burst: 0.14, use: 22, charge: 9, cornerCharge: 1.6 },   // 기운: 쓰는 동안 +8%에 남은 기운만큼 최대 +14% 더 · 초당 22 소모 · 코너에서 초당 9 충전(코너형 ×1.6)
-    slip: { gap: 20, bonus: 0.1, wind: 0.04 }, // 슬립스트림: 직선에서 같은 줄 앞 포로 12m 안쪽이면 +10% · 맨 앞은 맞바람 −4%
+    slip: { gap: 25, bonus: 0.12, wind: 0.02, side: 2, windV: 0.08 },   // 직선 바람: 맞는 바람만큼 속도 −(8% × 바람) — 1위 −8% · 바깥 혼자 −5.6% · 무리 뒤 −2.4%(뒤에 숨은 포로가 직선에서 더 빠름) // 슬립스트림: 직선에서 같은 줄 앞 포로 12m 안쪽이면 +10% · 맨 앞은 맞바람 −4%
     accel: 0.22,                                            // 속도 변화는 부드럽게
-    track: { start: 24, narrow: 10, taper: [30, 160] },       // 길 폭: 출발선만 8마리가 나란히(24), 그 뒤로 서킷마다 3~4마리 폭으로 좁아짐
+    track: { start: 28, narrow: 14, taper: [30, 160] },       // 길 폭: 출발선만 8마리가 나란히(24), 그 뒤로 서킷마다 3~4마리 폭으로 좁아짐
     body: { len: 3.4, wid: 2.4, side: 7 },                  // 포로 크기 · 옆으로 비키는 속도(초당)
     cheer: { hp: 0, cap: 1.6, front: 0.3, wind: 0, draft: 0, squeeze: 0, side: 0 },   // 응원은 경주 결과에 영향 없음(중계 카메라 출연 비중만 바꿈) — 값은 0
     hp: { wWind: 0.6, windIn: 0.3, windOut: 0.7, shelter: 14, shelterW: 3.5, fatHp: 45, sprint: 0.45, boost: 0.5, start: 100, lap2: 0.1, lap2At: 0.55, burn: 1.3, far: 40, minPace: 0.05, curve: 1, low: 40, fade: 0.06, kick: 260, kickUse: 6,
@@ -275,9 +275,10 @@ canvas{width:100%;display:block}
     // 비집기: 막혀 있으면 초당 (0.2 + 막힌 시간×0.6) 확률로 앞 포로 옆을 비집고 나감 · 지금 구간이 적성(직선=직진형, 코너=코너형)이면 ×1.6, 아니면 ×0.6
     //         응원 기세 ×(1+0.6×기세) · 남은 기운이 많을수록 · 스퍼트 중 ×2 · 중위는 ×1.8(틈을 잘 봄), 대가도 ×0.6 · 대가는 기운 28(속도는 1.1초 동안 −4%만)
     snack: 30,                                             // (기획에서 뺀 기능 — 함수만 남겨 둠)
-    target: { '선두': 0, '추격': 5, '중위': 8, '후미': 16 }, luck: 0.7, pack: { k: 0.1, range: 6 }, final: 260, dash: { until: 0.08, k: 0.06 }, lane: { k: 1.6 },   // 결승 260m 전부터는 누구나 기운 · 체력을 결승선에서 0이 되게 다 쏟음 · 선두는 출발 8% 동안 +6% 대시 · 성격마다 좋아하는 자리로 옆 이동
+    target: { '선두': 0, '추격': 5, '중위': 8, '후미': 16 }, luck: 0.7, pack: { k: 0.12, range: 6 }, final: 260, dash: { until: 0.08, k: 0.06 }, lane: { k: 1.6 },   // 결승 260m 전부터는 누구나 기운 · 체력을 결승선에서 0이 되게 다 쏟음 · 선두는 출발 8% 동안 +6% 대시 · 성격마다 좋아하는 자리로 옆 이동
+    inside: { k: 1, max: 0.2, look: 50, minK: 1 / 400, w: { '선두': 0.9, '추격': 0.8, '중위': 0.6, '후미': 0.5 } },   // 인코스: 코너 안쪽은 도는 길이 짧아 같은 힘으로 더 앞으로 감(반지름 R에서 안쪽 y m → 길이 ×(1 − y/R)). 코너가 다가오면 성격마다 안쪽을 파고드는 정도(길 폭 절반 대비)
     form: 0.02, swing: 0.02, noise: 0.015,   // 같은 포로 종족이라 타고난 차이는 작게(판마다 ±2%, 후반 ±2%) — 승부는 바람 · 체력 · 결승 직선의 막판 컨디션
-    backAt: 0.8, back: { follow: 22, keep: 30 }, nunchiE: 50
+    lose: 15, backAt: 0.8, back: { follow: 22, keep: 30 }, nunchiE: 50
   };
   // 성격 = 기운을 언제 쓰는가(경주 진행도 prog, 남은 기운 e)
   const STRAT = {
@@ -288,9 +289,9 @@ canvas{width:100%;display:block}
   };
   // ── 서킷: 직선(S 길이) · 코너(C 각도°, 반지름, +왼쪽 −오른쪽). 표시(1)한 두 직선 길이를 풀어 정확히 닫음
   const CIRCUITS = [
-    { key: 'fast', name: '고속 서킷', desc: '아주 긴 결승 직선, 고속 코너 둘, 시케인 둘 · 길 폭 11.5m(4마리)', width: 11.5, segs: [['S', 13], ['C', -90, 2.6], ['S', 3, 1], ['C', -30, .8], ['C', 30, .8], ['S', 2], ['C', -90, .9], ['S', 7, 1], ['C', -90, 2.4], ['S', 1.5], ['C', 40, .6], ['C', -40, .6], ['S', 1], ['C', -90, .9]] },
-    { key: 'mid', name: '균형 서킷', desc: '헤어핀 하나, 고속 코너 둘, 직선과 코너가 고루 · 길 폭 9.5m(3~4마리)', width: 9.5, segs: [['S', 7], ['C', -90, .8], ['S', 2.5, 1], ['C', -60, 2.6], ['S', 1.5], ['C', 80, .8], ['C', -150, .6], ['S', 3.5, 1], ['C', -50, 2.8], ['S', 2], ['C', -60, .8], ['S', 2.5], ['C', 70, 1.0], ['C', -100, 1.1]] },
-    { key: 'tech', name: '테크니컬 서킷', desc: '좌우 코너가 쉬지 않고 이어지다 고속 코너 하나, 긴 결승 직선 · 길 폭 8m(3마리)', width: 8, segs: [['S', 6], ['C', -100, .55], ['C', 70, .55], ['S', 1, 1], ['C', -90, .55], ['C', -60, .6], ['S', 1.5, 1], ['C', 100, .5], ['C', -120, .55], ['S', 1.2], ['C', -80, .6], ['C', 60, .6], ['C', -90, .6], ['S', 1.4], ['C', -60, 2.2], ['S', .8], ['C', 40, .7], ['C', -30, .7]] }
+    { key: 'fast', name: '고속 서킷', desc: '아주 긴 결승 직선, 크게 휘어 도는 고속 코너 둘 · 길 폭 16m(약 6마리)', width: 16, segs: [['S', 4.487], ['C', -110, 2.4], ['S', 1.447, 1], ['C', -70, 1.1], ['S', 2.667], ['C', 50, 1.2], ['C', -100, 1.0], ['S', 2.767, 1], ['C', -130, 2.2]] },
+    { key: 'mid', name: '균형 서킷', desc: '크게 꺾이는 헤어핀 하나, 고속 코너 하나, 직선과 코너가 고루 · 길 폭 14m(약 5마리)', width: 14, segs: [['S', 4.215], ['C', -90, 1.2], ['S', 3.826, 1], ['C', -150, 0.9], ['S', 0.368, 1], ['C', 80, 1.1], ['C', -110, 2.4], ['S', 1.418], ['C', -90, 1.0]] },
+    { key: 'tech', name: '테크니컬 서킷', desc: '좌우로 크게 꺾이는 좁은 코너가 이어지고 고속 코너 하나, 긴 결승 직선 · 길 폭 12m(약 4마리)', width: 12, segs: [['S', 8.129], ['C', -100, 0.9], ['C', 80, 0.9], ['S', 5.924], ['C', -150, 0.85], ['S', 2.839], ['C', 110, 0.9], ['C', -120, 0.9], ['S', 5.967, 1], ['C', -60, 2.2], ['S', 7.452, 1], ['C', -120, 0.9]] }
   ];
   function walk(segs, extra) {
     let x = 0, y = 0, a = 0; const pts = [], kinds = [], sgn = [], hs = [];
@@ -300,7 +301,7 @@ canvas{width:100%;display:block}
     });
     return { pts, kinds, sgn, hs, end: [x, y] };
   }
-  const N = 480;
+  const N = 800;
   function buildCircuit(c) {
     const adj = c.segs.map((s, i) => s[0] === 'S' && s[2] === 1 ? i : -1).filter(i => i >= 0);
     const b = walk(c.segs, {}), d1 = walk(c.segs, { [adj[0]]: 1 }), d2 = walk(c.segs, { [adj[1]]: 1 });
@@ -315,14 +316,19 @@ canvas{width:100%;display:block}
     let best = { len: 0, s: 0 }; runs.forEach((s, r) => { const e = runs[(r + 1) % runs.length], len = ((e - s) + N) % N; if (kinds[s] === 'S' && len > best.len) best = { len, s }; });
     const sh = (best.s + best.len - 2) % N, rot = arr => arr.slice(sh).concat(arr.slice(0, sh));
     pts = rot(pts); kinds = rot(kinds); sgn = rot(sgn); hs = rot(hs);
+    // 곡률(1/m, 왼쪽으로 꺾이면 +): 인코스 계산용 — 포로의 옆 위치 y도 왼쪽이 +
+    const raw = pts.map((b, i) => { const a = pts[(i - 1 + N) % N], q = pts[(i + 1) % N]; let d = Math.atan2(q[1] - b[1], q[0] - b[0]) - Math.atan2(b[1] - a[1], b[0] - a[0]); d = Math.atan2(Math.sin(d), Math.cos(d)); return d / (P.L / N); });
+    const kap = raw.map((_, i) => { let t = 0; for (let j = -2; j <= 2; j++) t += raw[(i + j + N) % N]; return t / 5; });
     const rr = []; for (let k = 0; k < N; k++) if (k === 0 || kinds[k] !== kinds[k - 1]) rr.push({ from: k / N * P.L, k: kinds[k], sgn: sgn[k] });
     rr.forEach((r, i) => r.to = i + 1 < rr.length ? rr[i + 1].from : P.L);
     const longest = Math.max(...rr.filter(r => r.k === 'S').map(r => r.to - r.from));
-    return { key: c.key, name: c.name, desc: c.desc, width: c.width, pts, kinds, sgn, hs, fastCorners: c.segs.filter(s => s[0] === 'C' && s[2] >= 2).length, runs: rr, curveRatio: kinds.filter(k => k === 'C').length / N, corners: rr.filter(r => r.k === 'C').length, longest, home: rr[rr.length - 1].to - rr[rr.length - 1].from };
+    return { key: c.key, name: c.name, desc: c.desc, width: c.width, pts, kinds, sgn, hs, kap, fastCorners: c.segs.filter(s => s[0] === 'C' && s[2] >= 2).length, runs: rr, curveRatio: kinds.filter(k => k === 'C').length / N, corners: rr.filter(r => r.k === 'C').length, longest, home: rr[rr.length - 1].to - rr[rr.length - 1].from };
   }
   const BUILT = CIRCUITS.map(buildCircuit);
   function rng(seed) { let s = (Math.imul(seed >>> 0 ^ 0x9E3779B9, 0x85EBCA6B) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let k = 0; k < 8; k++) f(); return f; }
   function makeCourse(idx) { return BUILT[idx]; }
+  function kapAt(course, d) { const x = ((d % P.L) + P.L) % P.L; return course.kap[Math.min(N - 1, Math.floor(x / P.L * N))]; }
+  function kapAhead(course, d, len) { let t = 0, n = 0; for (let s = 0; s <= len; s += P.L / N) { t += kapAt(course, d + s); n++; } return t / n; }
   function segAt(course, d) { const x = ((d % P.L) + P.L) % P.L; return course.kinds[Math.min(N - 1, Math.floor(x / P.L * N))]; }
   function newRace(entries, course, seed) {
     const R = rng(seed);
@@ -344,18 +350,19 @@ canvas{width:100%;display:block}
       p.nz += ((R() * 2 - 1) - p.nz) * .15;
       if (!p.swung && prog > .5) { p.swung = true; p.form *= 1 + (R() * 2 - 1) * P.swing; }   // 그날 컨디션은 후반에 한 번 더 출렁임
       let m = p.form * (1 + p.nz * P.noise * 2);
-      const inHome = race.total - p.d < race.course.home; m *= (p.apt === '직진') === (seg === 'S') ? 1 + P.apt.up * (inHome ? P.apt.home : 1) : 1 - P.apt.down * (inHome ? P.apt.home : 1);   // 결승 직선에선 적성 차이가 줄고 남은 힘이 승부를 가름
+      const inHome = race.total - p.d < race.course.home; const A = P.apt, hk = inHome ? A.home : 1; m *= seg0 === 'S' ? (p.apt === '직진' ? 1 + A.up * hk : 1 - A.down * hk) : (p.apt === '코너' ? 1 + A.cUp : 1 - A.cDown);   // 직선: 직진형 +10% · 코너형 −4% / 코너(고속 코너 포함): 코너형 +7% · 직진형 −3%   // 결승 직선에선 적성 차이가 줄고 남은 힘이 승부를 가름
+      { const I = P.inside, kp = kapAt(race.course, Math.max(0, p.d)); if (kp) { let g = kp * p.y * I.k; if (g < 0 && p.apt === '코너') g *= P.apt.outK; m /= 1 - Math.max(-I.max, Math.min(I.max, g)); } }   // 코너형은 바깥 길로 돌아도 손해가 적어 바깥으로 추월 가능   // 인코스: 안쪽은 짧은 길, 바깥쪽은 긴 길
       if (p.burst > 0) { m *= 1 + P.vent.burst; p.burst -= dt; }
       if (p.style === '선두' && prog < P.dash.until) m *= 1 + P.dash.k;   // 선두: 출발하자마자 튀어 나감
       const left = race.total - p.d, allOut = left < race.course.home, tLeft = Math.max(.4, left / Math.max(8, p.v || P.v0));   // 결승선까지 남은 시간(초)   // 길막에서 풀려난 직후: 참았던 만큼 치고 나감
       const ck = cheerShare ? Math.min(P.cheer.cap, (cheerShare[p.i] || 0) * race.poros.length) / P.cheer.cap * (P.cheer.front + (1 - P.cheer.front) * (p.rank - 1) / (race.poros.length - 1)) : 0; p.cheerK = ck; p.cheerHelp = null;   // 응원 기세 0~1
       // 기운: 직선에서 성격 전략대로 쓰면 빨라지고, 코너에서 찬다
-      p.boosting = p.e > 0 && p.hp > 0 && (allOut || seg === 'S' && (STRAT[p.style](prog, p.e, Math.max(0, live[0].d - p.d)) || (p.chance && p.e > 25)));   // 결승 직전엔 누구나 남은 기운을 다 씀   // 앞이 막혔다가 옆이 열리면 아껴 둔 기운으로 치고 나감
+      p.boosting = p.e > 0 && p.hp > 0 && (allOut || seg === 'S' && (STRAT[p.style](prog, p.e, Math.max(0, live[0].d - p.d)) || (p.chance && p.e > 25) || (live[0].d - p.d > P.target[p.style] + P.lose && p.e > P.back.keep)));   // 결승 직전엔 누구나 남은 기운을 다 씀   // 앞이 막혔다가 옆이 열리면 아껴 둔 기운으로 치고 나감
       if (p.boosting) { m *= 1 + E.boost + E.burst * p.e / E.cap;   // 기운이 많이 남아 있을수록 더 세게 치고 나감
         const use = allOut ? Math.max(E.use, p.e / tLeft) : E.use; p.eSpent += Math.min(p.e, use * dt); p.e = Math.max(0, p.e - use * dt); }   // 결승 직전엔 결승선에서 0이 되게 남김없이
       if (seg === 'C' && !allOut) p.e = Math.min(E.cap, p.e + E.charge * (p.apt === '코너' ? E.cornerCharge : 1) * dt);   // 코너형은 코너에서 더 빨리 참
       // 슬립스트림: 직선에서 바로 앞 포로 뒤에 붙으면 빨라짐
-      let f = null; for (const q of live) { const g = q.d - p.d; if (q !== p && g > 0 && g < P.slip.gap * (1 + P.cheer.draft * ck) && Math.abs(q.y - p.y) < P.body.wid * 1.3 && (!f || g < f.d - p.d)) f = q; }
+      let f = null; for (const q of live) { const g = q.d - p.d; if (q !== p && g > 0 && g < P.slip.gap * (1 + P.cheer.draft * ck) && Math.abs(q.y - p.y) < P.body.wid * P.slip.side && (!f || g < f.d - p.d)) f = q; }
       p.drafting = seg === 'S' && !!f;
       // 체력: 바람을 맞는 만큼 닳음. 결승 직전에는 남은 체력을 스퍼트로 씀
       const H = P.hp, HS = H.style[p.style], kd = race.course.home;   // 막판 스퍼트 = 결승 앞 직선 전체
@@ -365,12 +372,12 @@ canvas{width:100%;display:block}
         m *= 1 + H.sprint * HS.k * p.luck * p.hp / H.start; p.hp = Math.max(0, p.hp - p.hp / tLeft * dt); }   // 스퍼트 구간: 남은 체력을 결승선에서 딱 0이 되게 나눠 씀
       else { let shel = false; for (const q of live) { const g = q.d - p.d; if (q !== p && g > 0 && g < H.shelter && Math.abs(q.y - p.y) < H.shelterW) { shel = true; break; } }
         const wind = p.rank === 1 ? 1 : shel ? H.windIn : H.windOut;   // 바람: 맨 앞 1 · 옆이 트인 자리 0.7 · 다른 포로 뒤에 붙음 0.3
-        p.wind = wind; const drain = H.burn * (H.wWind * wind + (1 - H.wWind) * HS.pace);
+        p.wind = wind; if (seg === 'S') m *= 1 - P.slip.windV * wind; const drain = H.burn * (H.wWind * wind + (1 - H.wWind) * HS.pace);
         p.hp = Math.max(0, p.hp - (drain + (p.boosting ? H.boost * wind : 0)) * dt); }   // 기운을 써도 바람을 덜 맞는 뒤쪽은 체력이 덜 닳음
       const hpF = zone ? p.hpAtKick : p.hp; if (hpF < H.low) m *= 1 - H.fade * (1 - hpF / H.low);
-      if (!zone && prog > .06) { const gp = Math.max(0, live[0].d - p.d), d = (gp - P.target[p.style]) / P.pack.range; m *= 1 + P.pack.k * Math.max(-1, Math.min(1, d)); }   // 결승 직선 전까지: 성격마다 좋아하는 자리(선두와 거리)를 지키며 무리를 이룸 — 선두 맨 앞 · 추격 바로 뒤 · 중위 무리 가운데 · 후미 맨 뒤에서 힘을 아낌   // 무리: 결승 직선 전까지는 뒤처진 포로가 무리에 끌려가 크게 벌어지지 않음 — 승부는 결승 직선에서
+      if (!zone && prog > .06) { const gp = Math.max(0, live[0].d - p.d), d = (gp - P.target[p.style]) / P.pack.range; m *= 1 + P.pack.k * Math.max(seg === 'S' ? 0 : -1, Math.min(1, d)); }   // 직선에서는 붙어 오는 뒷주자를 붙잡지 않음 — 바람을 덜 맞는 만큼 따라붙음   // 결승 직선 전까지: 성격마다 좋아하는 자리(선두와 거리)를 지키며 무리를 이룸 — 선두 맨 앞 · 추격 바로 뒤 · 중위 무리 가운데 · 후미 맨 뒤에서 힘을 아낌   // 무리: 결승 직선 전까지는 뒤처진 포로가 무리에 끌려가 크게 벌어지지 않음 — 승부는 결승 직선에서
       if (prog > H.lap2At && !zone) m *= 1 - H.lap2 * Math.max(0, H.fatHp - p.hp) / H.fatHp;   // 후반: 앞에서 바람을 맞느라 체력이 빠진 포로부터 지침   // 후반: 힘을 다 쓴 포로는 처지고, 아낀 포로는 조금만 빨라짐(진짜 힘은 결승 직선에서)   // 2바퀴째: 힘을 아껴 둔 포로는 빨라지고, 다 쓴 포로는 느려짐 — 뒤처진 무리가 따라붙음   // 체력이 바닥나면 느려짐 · 스퍼트 구간에선 들어설 때 체력으로 정함(스퍼트에 다 쏟아도 더 느려지지 않음, 지쳐서 들어온 포로는 계속 처짐)
-      if (p.drafting) { m *= 1 + P.slip.bonus; if (ck > .05 && f.d - p.d > P.slip.gap) p.cheerHelp = '슬립'; }
+      if (p.drafting) { m *= 1 + P.slip.bonus * (1 - .4 * (f.d - p.d) / P.slip.gap); if (ck > .05 && f.d - p.d > P.slip.gap) p.cheerHelp = '슬립'; }
       p.headwind = seg === 'S' && p.rank === 1;          // 맨 앞은 바람을 정면으로 맞음
       if (p.headwind) { m *= 1 - P.slip.wind * (1 - P.cheer.wind * ck); if (ck > .05) p.cheerHelp = '바람'; }
       let tv = P.v0 * m;
@@ -382,7 +389,8 @@ canvas{width:100%;display:block}
       if (fr && tv > fr.v * .98) {
         const tol = B.wid * .95 * (1 - P.cheer.squeeze * ck), clear = y => y >= -hw && y <= hw && !live.some(q => q !== p && Math.abs(q.y - y) < tol && q.d - p.d > -B.len * .6 && q.d - p.d < B.len * 1.2);
         const c1 = p.y + B.wid * 1.05, c2 = p.y - B.wid * 1.05, o1 = clear(c1), o2 = clear(c2);
-        if (o1 || o2) p.ty = o1 && o2 ? (R() < .5 ? c1 : c2) : o1 ? c1 : c2;
+        const kc = kapAt(race.course, Math.max(0, p.d)), inSide = Math.sign(kc) || (R() < .5 ? 1 : -1), want = Math.abs(kc) > P.inside.minK && p.apt === '코너' ? -inSide : inSide;   // 코너에서: 코너형은 바깥으로, 나머지는 안쪽으로 비켜 감
+        if (o1 || o2) p.ty = o1 && o2 ? (want > 0 ? c1 : c2) : o1 ? c1 : c2;
         p.chance = !!(o1 || o2); if (ck > .05) p.cheerHelp = '길막';
         if (fr.d - p.d < B.len * 1.15 && Math.abs(p.ty - p.y) > .2 ? true : fr.d - p.d < B.len * 1.15) { tv = Math.min(tv, fr.v); p.blocked = true; }
       }
@@ -397,9 +405,11 @@ canvas{width:100%;display:block}
       else if (p.rage >= V.min) { p.burst = Math.min(V.max, p.rage * V.k); p.sq = Math.max(p.sq, V.pass); p.bursts++; p.rage = 0; race.burstEvent = p.i; }
       else p.rage = Math.max(0, p.rage - dt);
       if (!fr && p.sq <= 0 && p.burst <= 0) {   // 성격마다 좋아하는 자리: 선두 가운데(가장 빠른 길) · 추격 선두 바로 뒤 · 중위 틈을 찾아 좌우로 · 후미 바깥쪽(막판엔 바깥에서 몰아침)
-        const ld = live[0]; let pref = 0;
-        if (p.style === '추격') pref = ld !== p && ld.d - p.d < 25 ? ld.y : 0;
-        else if (p.style === '중위') { p.weaveT = (p.weaveT ?? 0) - dt; if (p.weaveT <= 0) { p.weave = (R() * 2 - 1) * hw * .35; p.weaveT = 1 + R() * 1.2; } pref = p.weave; }
+        const ld = live[0]; let pref = 0; const ka = kapAhead(race.course, Math.max(0, p.d), P.inside.look), corner = Math.abs(ka) > P.inside.minK;
+        if (p.style === '중위') { p.weaveT = (p.weaveT ?? 0) - dt; if (p.weaveT <= 0) { p.weave = (R() * 2 - 1) * hw * .35; p.weaveT = 1 + R() * 1.2; } }
+        if (corner) pref = Math.sign(ka) * hw * P.inside.w[p.style] + (p.style === '중위' ? p.weave * .4 : 0);   // 코너가 다가오면 안쪽으로 파고듦(선두가 가장 깊게, 후미는 조금 바깥의 넓은 라인)
+        else if (p.style === '추격') pref = ld !== p && ld.d - p.d < 25 ? ld.y : 0;
+        else if (p.style === '중위') pref = p.weave;
         else if (p.style === '후미') pref = hw * (prog < P.backAt ? .7 : .95);
         p.ty += (pref - p.ty) * Math.min(1, P.lane.k * dt); }
       p.ty = Math.max(-hw, Math.min(hw, p.ty)); const dy = p.ty - p.y; const sv = B.side * (1 + P.cheer.side * ck) * ((p.apt === '직진') === (seg === 'S') ? P.apt.side : 1);   // 적성 구간에선 옆으로도 빨리 비켜 추월이 쉬움
@@ -462,9 +472,9 @@ function newCard() {
   mine = null; snackUsed = false; snackRes = null; myCheers = 0; myBoost = 0; cheerCd = 0;
   $('raceNo').textContent = '· ' + raceNo + '경기'; $('ctype').textContent = `${ctypeName} — ${course.desc.split(' · 길 폭')[0]}`;
   $('cstats').innerHTML = `<div><b>${course.corners}개</b><span>코너</span></div><div><b>${Math.round(course.curveRatio * 100)}%</b><span>코너 비율</span></div><div><b>${Math.round(course.home)}m</b><span>결승 직선</span></div><div><b>${course.fastCorners}개</b><span>고속 코너</span></div>`;
-  const lanes = course.width >= 11 ? '약 4마리' : course.width >= 9 ? '3~4마리' : '3마리';
-  $('czones').innerHTML = `<div class="cz" style="--c:var(--st)"><b><svg width="22" height="10"><rect x="1" y="3" width="20" height="4" rx="2" fill="#E59A3C"/></svg>직선 · <span style="color:#3A8FC7">고속 코너</span></b>전속력 구간 — 기운을 써서 가속<br>앞 포로 뒤에 붙으면 슬립스트림</div>`
-    + `<div class="cz" style="--c:var(--cv)"><b><svg width="16" height="16"><path d="M3,14 Q3,3 14,3" stroke="#2BA36B" stroke-width="4" fill="none" stroke-linecap="round"/></svg>코너</b>기운이 다시 참<br>코너형이 더 빠름</div>`
+  const lanes = course.width >= 15 ? '약 6마리' : course.width >= 13 ? '약 5마리' : '약 4마리';
+  $('czones').innerHTML = `<div class="cz" style="--c:var(--st)"><b><svg width="22" height="10"><rect x="1" y="3" width="20" height="4" rx="2" fill="#E59A3C"/></svg>직선</b>기운을 써서 가속 · 직진형이 빠름<br>앞 포로 뒤에 숨으면 바람을 덜 맞아 더 빠름</div>`
+    + `<div class="cz" style="--c:var(--cv)"><b><svg width="16" height="16"><path d="M3,14 Q3,3 14,3" stroke="#2BA36B" stroke-width="4" fill="none" stroke-linecap="round"/></svg>코너 · <span style="color:#3A8FC7">고속 코너</span></b>코너형이 더 빠름 · 코너에선 기운이 참<br>안쪽(인코스)은 도는 길이 짧음</div>`
     + `<div class="cz" style="--c:#8E9BAD"><b><svg width="22" height="14"><path d="M1,1 L8,4 L21,4 M1,13 L8,10 L21,10" stroke="#5B6573" stroke-width="2" fill="none"/></svg>길 폭 ${course.width}m</b>출발선만 넓고 곧 ${lanes} 폭<br>막히면 기다리거나 비집고 나감</div>`;
   const fav = FAV[course.key];
   $('courseSvg').innerHTML = circuitSvg(course);
@@ -524,7 +534,7 @@ function commentate() {
   const ord = E.ranks(race), a = ord[0], b = ord[1], c = ord[2], tot = race.total, homeL = P.L - course.runs[course.runs.length - 1].from;
   if (!flags.open && race.t > 2.5) { flags.open = 1; caption(`${nm(a)}(${a.style}) 좋은 출발! 선두로 나섭니다. 2위 ${b.name}, 3위 ${c.name}`, 3.5); prevLead = a.i; leadAt = race.t; }
   if (flags.open && race.leadEvent !== undefined && race.leadEvent !== prevLead && race.t - leadAt > 3 && a.fin === null) { prevLead = race.leadEvent; leadAt = race.t; const q = race.poros[prevLead]; caption(`선두가 바뀝니다! ${nm(q)}` + (q.drafting ? ', 슬립스트림을 타고 추월!' : q.boosting ? ', 힘을 쏟아 앞으로!' : ' 앞으로 나옵니다'), 2.6, '', q.i, 'lead'); }
-  if (!flags.lap && a.d >= P.L) { flags.lap = 1; caption(`1바퀴 통과! 선두 ${a.name}, 2위 ${b.name}, 3위 ${c.name}. 이제 마지막 바퀴`, 3.5); }
+  if (!flags.lap && a.d >= tot / 2) { flags.lap = 1; caption(`절반 통과! 선두 ${a.name}, 2위 ${b.name}, 3위 ${c.name}. 이제부터 후반`, 3.5); }
   if (!flags.home && a.d >= tot - homeL) { flags.home = 1; const closer = ord.slice(1, 5).find(p => p.style === '후미'); caption(`마지막 직선! ${a.name} 앞, ${b.name} 따라붙습니다` + (closer ? ` — 바깥에서 후미 ${closer.name}!` : ''), 3.2); }
   if (!flags.f200 && a.d >= tot - 200 && flags.home) { flags.f200 = 1; caption(`결승까지 200m! ${a.name} · ${b.name} · ${c.name}`, 2.4); }
   if (!flags.fin260 && ord[0].d > tot - course.home) { flags.fin260 = 1; caption(`🏁 마지막 직선 ${Math.round(course.home)}m! 여기서부터 모두 남은 힘을 쏟아붓습니다!`, 3, 'win'); }
@@ -536,6 +546,8 @@ function commentate() {
     if (p.style === '선두' && !logged['dash' + i] && race.t > 1.2 && race.t < 4 && p.rank <= 3) { logged['dash' + i] = 1; caption(`🐇 선두 ${nm(p)}, 출발하자마자 튀어 나갑니다!`, 2.2, '', i, 'dash'); }
     if (gain >= 1 && p.apt === '직진' && segNow === 'S' && !logged['ap' + Math.floor(race.t / 9)] && race.t > 8) { logged['ap' + Math.floor(race.t / 9)] = 1; caption(`직선에서 쭉 뻗는 직진형 ${nm(p)}! ${p.rank}위로`, 2.2, '', i, 'dash'); }
     if (gain >= 1 && p.apt === '코너' && segNow === 'C' && !logged['ap' + Math.floor(race.t / 9)] && race.t > 8) { logged['ap' + Math.floor(race.t / 9)] = 1; caption(`코너에서 빨라지는 코너형 ${nm(p)}! ${p.rank}위로`, 2.2, '', i, 'dash'); }
+    { const kp = course.kap[Math.floor(((p.d % P.L) + P.L) % P.L / P.L * course.kap.length) % course.kap.length];
+      if (gain >= 1 && kp * p.y > .06 && p.fin === null && race.t > 8 && !logged['in' + Math.floor(race.t / 12)]) { logged['in' + Math.floor(race.t / 12)] = 1; caption(`↩ ${nm(p)}, 코너 안쪽을 파고들어 ${p.rank}위로!`, 2.2, '', i, 'dash'); } }
     if (p.style === '후미' && !logged['bk' + i] && p.d / race.total > P.backAt && p.rank >= 3 && p.fin === null) { logged['bk' + i] = 1; caption(`🔥 후미 ${nm(p)}, 바깥으로 빠져 몰아치기 시작!`, 2.4, '', i, 'dash'); }
     if (p.style === '중위' && !logged['nc'] && race.t > 15 && p.sq > 0) { logged['nc'] = 1; caption(`👀 중위 ${nm(p)}, 좌우로 틈을 살피다 파고듭니다!`, 2.2, '', i, 'break'); }
     if (p.style === '추격' && !logged['fw'] && race.t > 12 && p.rank === 2 && p.drafting) { logged['fw'] = 1; caption(`🛡️ 추격 ${nm(p)}, 선두 바로 뒤에 딱 붙어 바람을 피합니다`, 2.2, '', i, 'dash'); }
@@ -866,7 +878,7 @@ function drawFrame(dtw) {
   const lead = ord[0], lap = Math.min(2, Math.floor(lead.d / P.L) + 1), left = Math.max(0, Math.round(tot - lead.d));
   pill(W - 236, 12, 224, 30, 'rgba(12,18,28,.82)'); cx.fillStyle = '#fff'; cx.textAlign = 'right'; cx.font = '900 12.5px Noto Sans KR';
   const tm = race.t, mm = Math.floor(tm / 60), ss = (tm % 60).toFixed(1).padStart(4, '0');
-  cx.fillText(`${mm}:${ss}  ·  ${lap}/2바퀴  ·  남은 ${left}m`, W - 24, 31.5);
+  cx.fillText(`${mm}:${ss}  ·  남은 ${left}m`, W - 24, 31.5);
   const mw = Math.min(170, W * .2), mh = mw * .62, mx = W - mw - 12, my = 50;
   cx.fillStyle = 'rgba(12,18,28,.72)'; cx.beginPath(); cx.roundRect(mx, my, mw, mh, 10); cx.fill();
   cx.strokeStyle = 'rgba(255,255,255,.55)'; cx.lineWidth = 5; cx.beginPath(); map.pts.forEach((p, k) => { const [a, b] = mapPt(k / map.pts.length * P.L, mx + 10, my + 10, mw - 20, mh - 20); k ? cx.lineTo(a, b) : cx.moveTo(a, b); }); cx.closePath(); cx.stroke();
@@ -933,7 +945,7 @@ function finish() {
     $('resSub').textContent = `${ctypeName} · 우승 기록 ${race.poros[race.finished[0]].fin.toFixed(1)}초`;
     $('rwA').textContent = '+' + (pts + bonus) + '점'; $('rwB').textContent = '+' + (pts + bonus);
     const byV = entries.map((e, i) => i).sort((a, b) => vol[b] - vol[a]); $('rwC').textContent = `응원 ${myCheers}번 · 중계 출연 ${Math.round(screenT[mine])}초`;
-    const w = race.poros[race.finished[0]], fav = course.key === 'fast' ? '긴 직선이 많아 체력을 아껴 둔 후미와 앞에서 버티는 추격, 직진형이 유리한 서킷이었어요.' : course.key === 'tech' ? '코너가 이어져 막판 스퍼트할 직선이 짧으니, 앞에서 버틴 선두, 틈을 본 중위와 코너형이 유리했어요.' : '직선과 코너가 고루 있어 기운을 쓰는 타이밍과 체력 안배가 승부를 갈랐어요.';
+    const w = race.poros[race.finished[0]], fav = course.key === 'fast' ? '크게 휘어 도는 고속 코너에서 안쪽을 누가 잡느냐, 그리고 긴 결승 직선에서 아껴 둔 힘이 승부를 갈랐어요.' : course.key === 'tech' ? '코너가 이어져 안쪽 자리를 누가 잡느냐가 컸고, 긴 결승 직선에서 아껴 둔 힘이 승부를 갈랐어요.' : '직선과 코너가 고루 있어 기운을 쓰는 타이밍과 체력 안배가 승부를 갈랐어요.';
     const at = q => q.at380 ?? q.rank, hp = q => Math.round(q.hp380 ?? q.hp), wa = at(w);
     const story = wa >= 3 ? `결승 직선에 들어설 때만 해도 ${wa}위였지만, 뒤에서 바람을 피하며 체력을 ${hp(w)} 남겨 둔 덕에 직선에서 ${wa - 1}계단을 뛰어올랐어요.`
       : wa === 1 ? `결승 직선에 1위로 들어와 끝까지 지켰어요. 앞에서 바람을 맞느라 체력은 ${hp(w)}만 남았지만 버텼어요.`
