@@ -12,7 +12,7 @@ E.CIRCUITS.forEach((c, ci) => {
       race.poros.forEach(p => { if (d0[p.i] === undefined && p.d > race.total - c.home) { d0[p.i] = p.d; t0[p.i] = race.t; } }); }
     const order = race.finished, w0 = order[0];
     en.forEach((e, i) => { for (const k of [e.style, e.apt, e.apt + '·' + e.style]) { cnt[k] = (cnt[k] || 0) + 1; if (w0 === i) win[k] = (win[k] || 0) + 1; } });
-    T += race.poros[w0].fin; passes += race.passes; lc += race.leadChanges; race.poros.forEach(p => { blk += p.blockT / 8; sq += p.squeezes; });
+    T += race.poros[w0].fin; passes += race.passes; lc += race.leadChanges; race.poros.forEach(p => { blk += (p.blockLong || 0) / 8; sq += p.squeezes; });
     if (entry[w0] >= 6) entryBack++; if (entry[w0] === 8) lastWin++;
     const spd = race.poros.map(p => (race.total - d0[p.i]) / (p.fin - t0[p.i])); if (entry[spd.indexOf(Math.max(...spd))] >= 5) fastBack++;
     climb += Math.max(...race.poros.map(p => entry[p.i] - (order.indexOf(p.i) + 1)));

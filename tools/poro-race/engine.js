@@ -11,8 +11,8 @@
     track: { start: 30, narrow: 14, taper: [30, 160] },       // 길 폭: 출발선만 8마리가 나란히(24), 그 뒤로 서킷마다 3~4마리 폭으로 좁아짐
     body: { len: 3.4, wid: 2.4, side: 7 },                  // 포로 크기 · 옆으로 비키는 속도(초당)
     cheer: { hp: 0, cap: 1.6, front: 0.3, wind: 0, draft: 0, squeeze: 0, side: 0 },   // 응원은 경주 결과에 영향 없음(중계 카메라 출연 비중만 바꿈) — 값은 0
-    hp: { tire: 0.4, tireHp: 60, wWind: 0.6, windIn: 0.3, windOut: 0.7, shelter: 14, shelterW: 3.5, fatHp: 45, sprint: 0.6, boost: 0.5, start: 100, lap2: 0.1, lap2At: 0.55, burn: 1.3, far: 40, minPace: 0.05, curve: 1, low: 40, fade: 0.06, kick: 260, kickUse: 6,
-      style: { '선두': { pace: 0.55, kick: 260, k: 1.2 }, '추격': { pace: 0.8, kick: 260, k: 1.1 }, '중위': { pace: 0.5, kick: 300, k: 1.05, sq: 1.2 }, '후미': { pace: 0.45, kick: 380, k: 0.85 } } },
+    hp: { pow: 1.2, zoneSlip: 0.5, tire: 0.4, tireHp: 60, wWind: 0.6, windIn: 0.3, windOut: 0.7, shelter: 14, shelterW: 3.5, fatHp: 45, sprint: 0.7, boost: 0.5, start: 100, lap2: 0.1, lap2At: 0.55, burn: 1.3, far: 40, minPace: 0.05, curve: 1, low: 40, fade: 0.06, kick: 260, kickUse: 6,
+      style: { '선두': { pace: 0.55, kick: 260, k: 1.35 }, '추격': { pace: 0.8, kick: 260, k: 1.2 }, '중위': { pace: 0.5, kick: 300, k: 1.15, sq: 1.2 }, '후미': { pace: 0.45, kick: 380, k: 1 } } },
     // 체력(100점, 회복 없음): 1초에 1.3 × (바람 60% + 성격 페이스 40%) — 바람: 맨 앞 1 · 옆이 트인 자리 0.7 · 다른 포로 뒤에 붙음 0.3, 기운을 쓰면 바람만큼 더 닳음
     //   성격 페이스: 선두 0.55 · 추격 0.8 · 중위 0.6 · 후미 0.45 · 후반(경주 55%부터) 체력 45점 아래면 최대 −10% 지침 · 0이면 기운도 못 씀
     //   결승 직선 = 막판 스퍼트: 속도 ×(1 + 0.45 × 성격 세기 × 그날 막판 컨디션(0.3~1.7) × 체력/100), 결승선에서 체력 · 기운 0
@@ -20,7 +20,7 @@
     // 비집기: 막혀 있으면 초당 (0.2 + 막힌 시간×0.6) 확률로 앞 포로 옆을 비집고 나감 · 지금 구간이 적성(직선=직진형, 코너=코너형)이면 ×1.6, 아니면 ×0.6
     //         응원 기세 ×(1+0.6×기세) · 남은 기운이 많을수록 · 스퍼트 중 ×2 · 중위는 ×1.8(틈을 잘 봄), 대가도 ×0.6 · 대가는 기운 28(속도는 1.1초 동안 −4%만)
     snack: 30,                                             // (기획에서 뺀 기능 — 함수만 남겨 둠)
-    target: { '선두': 0, '추격': 5, '중위': 8, '후미': 16 }, luck: 0.7, pack: { k: 0.12, range: 6 }, final: 260, dash: { until: 0.08, k: 0.06 }, lane: { k: 1.6 },   // 결승 260m 전부터는 누구나 기운 · 체력을 결승선에서 0이 되게 다 쏟음 · 선두는 출발 8% 동안 +6% 대시 · 성격마다 좋아하는 자리로 옆 이동
+    target: { '선두': 0, '추격': 5, '중위': 8, '후미': 16 }, luck: 0.35, pack: { k: 0.12, range: 6 }, final: 260, dash: { until: 0.08, k: 0.06 }, lane: { k: 1.6 },   // 결승 260m 전부터는 누구나 기운 · 체력을 결승선에서 0이 되게 다 쏟음 · 선두는 출발 8% 동안 +6% 대시 · 성격마다 좋아하는 자리로 옆 이동
     inside: { k: 1, max: 0.2, look: 50, minK: 1 / 400, w: { '선두': 0.9, '추격': 0.8, '중위': 0.6, '후미': 0.5 } },   // 인코스: 코너 안쪽은 도는 길이 짧아 같은 힘으로 더 앞으로 감(반지름 R에서 안쪽 y m → 길이 ×(1 − y/R)). 코너가 다가오면 성격마다 안쪽을 파고드는 정도(길 폭 절반 대비)
     form: 0.02, swing: 0.02, noise: 0.015,   // 같은 포로 종족이라 타고난 차이는 작게(판마다 ±2%, 후반 ±2%) — 승부는 바람 · 체력 · 결승 직선의 막판 컨디션
     lose: 15, backAt: 0.8, back: { follow: 22, keep: 30 }, nunchiE: 50
@@ -115,16 +115,16 @@
       if (zone && p.kickFrom === null) { p.kickFrom = p.rank; p.hpAtKick = p.hp; p.luck = 1 - P.luck + R() * 2 * P.luck; }   // 결승 직선 컨디션: 그날 막판에 힘이 얼마나 붙는지는 아무도 모름   // 스퍼트 구간에 들어설 때의 순위 · 체력
       if (p.kicking) {
         const hk = p.hpAtKick, fz = Math.min(1, 1 - left / kd);   // 결승 직선을 얼마나 왔나(0~1)
-        m *= (1 + H.sprint * HS.k * p.luck * hk / H.start) * (1 - H.tire * Math.max(0, H.tireHp - hk) / H.tireHp * fz);   // 아껴 둔 체력만큼 끝까지 밀고 나감 · 바람을 맞느라 체력이 빠진 포로는 직선 뒤쪽으로 갈수록 처짐
+        m *= (1 + H.sprint * HS.k * p.luck * Math.pow(hk / H.start, H.pow)) * (1 - H.tire * Math.max(0, H.tireHp - hk) / H.tireHp * fz);   // 아껴 둔 체력만큼 끝까지 밀고 나감 · 바람을 맞느라 체력이 빠진 포로는 직선 뒤쪽으로 갈수록 처짐
         p.hp = Math.max(0, p.hp - p.hp / tLeft * dt); }   // 스퍼트 구간: 남은 체력을 결승선에서 딱 0이 되게 나눠 씀
       else { let shel = false; for (const q of live) { const g = q.d - p.d; if (q !== p && g > 0 && g < H.shelter && Math.abs(q.y - p.y) < H.shelterW) { shel = true; break; } }
         const wind = p.rank === 1 ? 1 : shel ? H.windIn : H.windOut;   // 바람: 맨 앞 1 · 옆이 트인 자리 0.7 · 다른 포로 뒤에 붙음 0.3
         p.wind = wind; if (seg === 'S') m *= 1 - P.slip.windV * wind; const drain = H.burn * (H.wWind * wind + (1 - H.wWind) * HS.pace);
         p.hp = Math.max(0, p.hp - (drain + (p.boosting ? H.boost * wind : 0)) * dt); }   // 기운을 써도 바람을 덜 맞는 뒤쪽은 체력이 덜 닳음
       const hpF = zone ? p.hpAtKick : p.hp; if (hpF < H.low) m *= 1 - H.fade * (1 - hpF / H.low);
-      if (!zone && prog > .06) { const gp = Math.max(0, live[0].d - p.d), d = (gp - P.target[p.style]) / P.pack.range; m *= 1 + P.pack.k * Math.max(seg === 'S' ? 0 : -1, Math.min(1, d)); }   // 직선에서는 붙어 오는 뒷주자를 붙잡지 않음 — 바람을 덜 맞는 만큼 따라붙음   // 결승 직선 전까지: 성격마다 좋아하는 자리(선두와 거리)를 지키며 무리를 이룸 — 선두 맨 앞 · 추격 바로 뒤 · 중위 무리 가운데 · 후미 맨 뒤에서 힘을 아낌   // 무리: 결승 직선 전까지는 뒤처진 포로가 무리에 끌려가 크게 벌어지지 않음 — 승부는 결승 직선에서
+      if (!zone && prog > .06) { const gp = Math.max(0, live[0].d - p.d), d = (gp - P.target[p.style]) / P.pack.range; m *= 1 + P.pack.k * Math.max(seg === 'S' && p.style !== '후미' ? 0 : -1, Math.min(1, d)); }   // 후미는 직선에서도 무리 꼬리를 지킴(결승 직선 전까지 앞으로 나가지 않음)   // 직선에서는 붙어 오는 뒷주자를 붙잡지 않음 — 바람을 덜 맞는 만큼 따라붙음   // 결승 직선 전까지: 성격마다 좋아하는 자리(선두와 거리)를 지키며 무리를 이룸 — 선두 맨 앞 · 추격 바로 뒤 · 중위 무리 가운데 · 후미 맨 뒤에서 힘을 아낌   // 무리: 결승 직선 전까지는 뒤처진 포로가 무리에 끌려가 크게 벌어지지 않음 — 승부는 결승 직선에서
       if (prog > H.lap2At && !zone) m *= 1 - H.lap2 * Math.max(0, H.fatHp - p.hp) / H.fatHp;   // 후반: 앞에서 바람을 맞느라 체력이 빠진 포로부터 지침   // 후반: 힘을 다 쓴 포로는 처지고, 아낀 포로는 조금만 빨라짐(진짜 힘은 결승 직선에서)   // 2바퀴째: 힘을 아껴 둔 포로는 빨라지고, 다 쓴 포로는 느려짐 — 뒤처진 무리가 따라붙음   // 체력이 바닥나면 느려짐 · 스퍼트 구간에선 들어설 때 체력으로 정함(스퍼트에 다 쏟아도 더 느려지지 않음, 지쳐서 들어온 포로는 계속 처짐)
-      if (p.drafting) { m *= 1 + P.slip.bonus * (1 - .4 * (f.d - p.d) / P.slip.gap); if (ck > .05 && f.d - p.d > P.slip.gap) p.cheerHelp = '슬립'; }
+      if (p.drafting) { m *= 1 + P.slip.bonus * (left < race.course.home ? P.hp.zoneSlip : 1) * (1 - .4 * (f.d - p.d) / P.slip.gap); if (ck > .05 && f.d - p.d > P.slip.gap) p.cheerHelp = '슬립'; }
       p.headwind = seg === 'S' && p.rank === 1;          // 맨 앞은 바람을 정면으로 맞음
       if (p.headwind) { m *= 1 - P.slip.wind * (1 - P.cheer.wind * ck); if (ck > .05) p.cheerHelp = '바람'; }
       let tv = P.v0 * m;
@@ -142,6 +142,7 @@
         p.chance = !!(o1 || o2); if (ck > .05) p.cheerHelp = '길막';
         if (fr.d - p.d < B.len * 1.15 && Math.abs(p.ty - p.y) > .2 ? true : fr.d - p.d < B.len * 1.15) { tv = Math.min(tv, fr.v); p.blocked = true; }
       }
+      if (p.blocked) p.blockRun = (p.blockRun || 0) + dt; else if (p.blockRun) { if (p.blockRun >= .5) p.blockLong = (p.blockLong || 0) + p.blockRun; p.blockRun = 0; }   // 0.5초 넘게 갇혀 있던 시간만 따로 셈(잠깐 걸렸다 옆으로 빠진 건 빼고)
       if (p.blocked) { p.passWait += dt; p.blockT += dt;
         const S = P.squeeze, fit = ((p.apt === '직진') === (seg === 'S') ? S.good : S.bad) * (p.kicking ? S.kick : 1) * (P.hp.style[p.style].sq || 1);   // 중위는 틈을 잘 봄
         const ch = (S.base + S.grow * p.passWait) * fit * Math.pow(11.5 / race.course.width, S.narrow) * (1 + S.cheer * ck) * (.35 + .65 * p.e / E.cap) * dt;

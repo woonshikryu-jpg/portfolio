@@ -247,7 +247,7 @@ canvas{width:100%;display:block}
     </div>
     <div class="why" id="why"></div>
     <div class="rec-cap"><b style="color:var(--ink)">경주 뒤 공개 · 포로들의 힘 운영</b> — 경주 중에는 보이지 않던 기록입니다. 모든 포로는 결승선에서 기운 · 체력을 0까지 다 쓰고 들어왔어요. 다음 판 성격을 읽는 힌트로 쓰세요.</div>
-    <table class="rec"><thead><tr><th>등수</th><th>포로</th><th>결승 직선에 들어설 때</th><th>결승 직선에 쏟은 체력<small style="display:block;font-weight:700">직선에 들어설 때 남아 있던 것</small></th><th class="n">경주 동안 쓴 기운<small style="display:block;font-weight:700">합계</small></th><th class="n">막혀 있던 시간</th><th class="n">비집기 · 탈출</th></tr></thead><tbody id="recBody"></tbody></table>
+    <table class="rec"><thead><tr><th>등수</th><th>포로</th><th>결승 직선에 들어설 때</th><th>결승 직선에 쏟은 체력<small style="display:block;font-weight:700">직선에 들어설 때 남아 있던 것</small></th><th class="n">경주 동안 쓴 기운<small style="display:block;font-weight:700">합계</small></th><th class="n">막혀 있던 시간<small style="display:block;font-weight:700">0.5초 넘게 갇힌 것만</small></th><th class="n">비집기 · 탈출</th></tr></thead><tbody id="recBody"></tbody></table>
     <div class="pickbar"><button class="big" id="againBtn">다음 경주 (새 출전표)</button><span class="st">보상 규칙: 1등 5점 · 2~3등 2점 · 4~8등 1점 · 고른 사람이 적은 4마리로 1등이면 +3점 · 하루 20점까지</span></div>
   </div>
 </div>
@@ -763,12 +763,12 @@ function finish() {
       : wa === 1 ? `결승 직선에 1위로 들어와 끝까지 지켰어요. 앞에서 바람을 맞느라 체력은 ${hp(w)}만 남았지만 버텼어요.`
       : `결승 직선에 2위로 들어와 체력 ${hp(w)}로 마지막에 앞 포로를 넘었어요.`;
     const mp = race.poros[mine], ma = at(mp);
-    const meTxt = mine === w.i ? '' : ` <b>내 포로 ${mp.name}</b>는 결승 직선에 ${ma}위로 들어와 → ${rank}등` + (mp.blockT > 8 ? `. 앞이 막혀 ${mp.blockT.toFixed(0)}초나 기다렸어요.` : hp(mp) < 25 ? '. 체력을 일찍 다 써서 막판에 힘이 없었어요.' : hp(mp) > 55 && rank > ma ? '. 힘을 남기고도 길이 막혀 다 못 썼어요.' : '.');
+    const meTxt = mine === w.i ? '' : ` <b>내 포로 ${mp.name}</b>는 결승 직선에 ${ma}위로 들어와 → ${rank}등` + ((mp.blockLong || 0) > 4 ? `. 앞이 막혀 ${(mp.blockLong || 0).toFixed(0)}초나 기다렸어요.` : hp(mp) < 25 ? '. 체력을 일찍 다 써서 막판에 힘이 없었어요.' : hp(mp) > 55 && rank > ma ? '. 힘을 남기고도 길이 막혀 다 못 썼어요.' : '.');
     $('why').innerHTML = `<b>이번 판 해설</b> · ${fav} 우승은 ${w.name}(${w.apt}형 · ${w.style}) — ${story}${meTxt}` + (bonus ? ' <b>🐎 다크호스로 1등! +3점</b>' : '');
     $('recBody').innerHTML = race.finished.map((i, k) => { const q = race.poros[i], a = at(q), d = a - (k + 1), h = hp(q);
       return `<tr class="${i === mine ? 'mine' : ''}"><td><b>${k + 1}등</b></td><td><span class="tok" style="background:${entries[i].color};width:20px;height:20px;font-size:10px">${i + 1}</span> ${entries[i].name} <span class="st">${entries[i].apt}형 · ${entries[i].style}</span></td>`
         + `<td>${a}위 ${d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="dn">▼${-d}</span>` : ''}</td><td><span class="hpb"><i style="width:${h}%"></i></span>${h}</td>`
-        + `<td class="n">${Math.round(q.eSpent)}</td><td class="n">${q.blockT.toFixed(1)}초</td><td class="n">${q.squeezes} · ${q.bursts}번</td></tr>`; }).join('');
+        + `<td class="n">${Math.round(q.eSpent)}</td><td class="n">${(q.blockLong || 0).toFixed(1)}초</td><td class="n">${q.squeezes} · ${q.bursts}번</td></tr>`; }).join('');
   })();
 }
 $('rankList').onclick = e => { const li = e.target.closest('li'); if (li) setTarget(+li.dataset.i); };
