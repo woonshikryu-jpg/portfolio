@@ -374,6 +374,29 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
 .proto .player{margin-top:6px}
 .player-bar{display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
 @media (max-width:640px){.player{aspect-ratio:4/5}}
+
+/* 질문·결론 블록 (11/30 개편) */
+.q-art{background:#fff;border-radius:18px;margin:6px 0 12px}
+.q-art svg{display:block;width:100%;height:auto}
+.q .q-ans{font-size:18px;font-weight:800;margin:0 0 4px}
+.q .q-ans em{font-style:normal;color:var(--red)}
+.q .q-sub{font-size:15px;color:var(--ink-soft);margin:0 0 12px}
+.q-chips{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px}
+.q-chips li{background:var(--sky);border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+.qa{background:#fff;color:var(--ink);border:3px solid var(--sun)}
+.qa-h p{opacity:1;color:var(--ink-soft);font-size:17px}
+.qa-slider{margin-top:18px}
+.qa-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:20px}
+.qa-track::-webkit-scrollbar{display:none}
+.qa-slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:28px;align-items:center;background:#FFF6DD;border-radius:20px;padding:22px 26px}
+.qa-art svg{display:block;width:100%;height:auto}
+.qa-txt small{font-weight:800;color:var(--ink-soft);font-size:14px}
+.qa-txt b{display:block;font-size:clamp(24px,2.8vw,32px);margin:4px 0 10px;color:var(--ink)}
+.qa-txt p{margin:0;font-size:18px;line-height:1.7}
+.qa-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+.qa-nav button{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--sun);font-size:26px;line-height:1;font-weight:800;color:var(--ink);cursor:pointer}
+.qa-dots{display:flex;gap:8px}.qa-dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.qa-dots i.on{background:var(--ink);width:26px;border-radius:6px}
+@media (max-width:640px){.qa-slide{grid-template-columns:1fr;gap:12px;padding:18px}.qa-txt p br{display:none}}
 </style>
 </head>
 <body>
@@ -402,8 +425,8 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
       <span class="eyebrow">크레이지 아케이드 IP 활용 제안 · 게임기획 포트폴리오</span>
       <h1>CRAZY<br><b>PARK</b></h1>
       <div class="kr">크레이지 파크</div>
-      <p class="lead">부모는 추억으로, 아이는 처음으로.<br>함께 뛰어노는 붐힐마을</p>
-      <div class="chips"><span class="chip">숨바꼭질 · 얼음땡 · 경찰과 도둑 · 꼬리잡기</span><span class="chip">부모와 아이가 함께</span><span class="chip">혼자 와도 바로 매칭</span><span class="chip">PC · 모바일</span></div>
+      <p class="lead">어른이 되며 놓아 버린 놀이를,<br>그 시절 친구들과 다시 붐힐마을에서</p>
+      <div class="chips"><span class="chip">숨바꼭질 · 술래잡기 · 얼음땡 · 경찰과 도둑</span><span class="chip">10명이 한 판</span><span class="chip">혼자 와도 바로 매칭</span><span class="chip">PC</span></div>
       <div class="hero-cta">
         <a class="btn btn-red" href="hide-and-seek.html">▶ 숨바꼭질 프로토타입</a>
         <a class="btn btn-line" href="#why">기획 살펴보기</a>
@@ -423,7 +446,7 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
   <div class="wrap">
     <div class="sec-head">
       <div><div class="sec-no">01 · 기획 배경</div><h2>다오·배찌의 놀이터가 비었다</h2></div>
-      <p>25년 동안 다오와 배찌를 만나던 게임들이 1년 사이에 모두 문을 닫았습니다.</p>
+      <p>25년 동안 PC에서 다오와 배찌를 만나던 게임들이 1년 사이에 모두 문을 닫았습니다.</p>
     </div>
     <div class="why">
       <ol class="tl">
@@ -436,28 +459,34 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
         <div class="quote"><q>초딩 때 시작했는데 애엄마</q><cite>서비스 종료 날 채팅창 작별 인사 · 경향신문 (2026.08)</cite></div>
       </div>
     </div>
-    <p class="punch">다오·배찌를 기억하는 세대가 부모가 됐다 → <em>부모와 아이가 함께 노는 게임으로 IP를 다시 쓴다</em></p>
+    <p class="punch">다오·배찌를 기억하는 세대가 지금 20~30대다 → <em>PC에서 그 세대가 다시 모이는 놀이터로 IP를 다시 쓴다</em></p>
     <h3 class="sub-h">이 IP를 가장 잘 쓰는 방법, 두 가지 질문에서 출발했다</h3>
     <div class="qs">
       <a class="q" href="#insight">
         <span class="qn">질문 1</span>
         <b>다오·배찌를 기억하는 사람들은 어떤 놀이를 좋아할까?</b>
-        <p>크아를 하던 2000년대 초등학생들은 학교가 끝나면 운동장과 골목에서 숨바꼭질, 얼음땡, 경찰과 도둑을 했습니다. 크아의 "갇히고, 친구가 구해 주는" 규칙도 원래 이 놀이에서 왔습니다. 그래서 그 시절 놀이를 다오·배찌와 함께 붐힐마을에서 다시 하게 합니다.</p>
+        <div class="q-art"><svg viewBox="0 0 400 176" role="img" aria-label="2002년 PC방에서 크아를 하던 아이들은 골목에서 숨바꼭질과 얼음땡을 하며 놀았다" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, sans-serif"><rect x="22" y="34" width="104" height="78" rx="10" fill="#DDE6EF" stroke="#0F2C4C" stroke-width="3"/><rect x="32" y="44" width="84" height="56" rx="4" fill="#00A8E0"/><circle cx="44" cy="58" r="6" fill="#fff" opacity=".85"/><circle cx="44" cy="76" r="6" fill="#fff" opacity=".85"/><circle cx="64" cy="58" r="6" fill="#fff" opacity=".85"/><circle cx="64" cy="76" r="6" fill="#fff" opacity=".85"/><circle cx="84" cy="58" r="6" fill="#fff" opacity=".85"/><circle cx="84" cy="76" r="6" fill="#fff" opacity=".85"/><circle cx="104" cy="58" r="6" fill="#fff" opacity=".85"/><circle cx="104" cy="76" r="6" fill="#fff" opacity=".85"/><rect x="62" y="112" width="24" height="12" fill="#C5D2DE"/><rect x="46" y="124" width="56" height="8" rx="4" fill="#C5D2DE"/><text x="74" y="26" text-anchor="middle" font-size="15" font-weight="800" fill="#0F2C4C">2002 · PC방</text><path d="M140 86 h34" stroke="#FF4257" stroke-width="5" stroke-linecap="round"/><path d="M168 74 l14 12 l-14 12" fill="none" stroke="#FF4257" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="196" y="18" width="192" height="134" rx="18" fill="#E6F6FF"/><rect x="354" y="80" width="12" height="60" rx="5" fill="#9B6B43"/><circle cx="360" cy="68" r="30" fill="#139466"/><circle cx="342" cy="82" r="18" fill="#139466"/><g fill="#22C38A"><circle cx="213.8" cy="126.0" r="16.099999999999998"/><circle cx="250.2" cy="126.0" r="16.099999999999998"/><circle cx="232" cy="117.6" r="19.599999999999998"/><rect x="204.0" y="126.0" width="56" height="14.0" rx="7.0"/></g><g><rect x="293.18" y="122.64" width="5.58" height="17.36" rx="2.48" fill="#0F2C4C"/><rect x="301.24" y="122.64" width="5.58" height="17.36" rx="2.48" fill="#0F2C4C"/><path d="M290.7 106.52000000000001 L281.4 90.4" stroke="#FF4257" stroke-width="5.58" stroke-linecap="round"/><path d="M309.3 106.52000000000001 L318.6 90.4" stroke="#FF4257" stroke-width="5.58" stroke-linecap="round"/><rect x="289.46" y="101.56" width="21.08" height="23.56" rx="7.4399999999999995" fill="#FF4257"/><circle cx="300" cy="91.64" r="10.54" fill="#FFD9B8"/><path d="M289.46 90.4 A10.54 10.54 0 0 1 310.54 90.4 Q300 85.44 289.46 90.4Z" fill="#3B2A20"/><circle cx="296.28" cy="93.5" r="1.364" fill="#0F2C4C"/><circle cx="303.72" cy="93.5" r="1.364" fill="#0F2C4C"/><path d="M296.9 97.22 Q300 100.32 303.1 97.22" stroke="#0F2C4C" stroke-width="1.24" fill="none" stroke-linecap="round"/></g><g><rect x="229.95" y="102.6" width="4.95" height="15.400000000000002" rx="2.2" fill="#0F2C4C"/><rect x="237.1" y="102.6" width="4.95" height="15.400000000000002" rx="2.2" fill="#0F2C4C"/><path d="M227.75 88.3 L223.9 100.4" stroke="#00A8E0" stroke-width="4.95" stroke-linecap="round"/><path d="M244.25 88.3 L248.1 100.4" stroke="#00A8E0" stroke-width="4.95" stroke-linecap="round"/><rect x="226.65" y="83.9" width="18.700000000000003" height="20.900000000000002" rx="6.6000000000000005" fill="#00A8E0"/><circle cx="236" cy="75.1" r="9.350000000000001" fill="#FFD9B8"/><path d="M226.65 74.0 A9.350000000000001 9.350000000000001 0 0 1 245.35 74.0 Q236 69.6 226.65 74.0Z" fill="#3B2A20"/><circle cx="232.7" cy="76.75" r="1.2100000000000002" fill="#0F2C4C"/><circle cx="239.3" cy="76.75" r="1.2100000000000002" fill="#0F2C4C"/><circle cx="236" cy="80.6" r="1.6500000000000001" fill="#0F2C4C"/></g><g fill="#22C38A"><circle cx="212.5" cy="127.0" r="17.25"/><circle cx="251.5" cy="127.0" r="17.25"/><circle cx="232" cy="118.0" r="21.0"/><rect x="202.0" y="127.0" width="60" height="15.0" rx="7.5"/></g><path d="M270 54 l-6 12 l16 -12Z" fill="#FFC22E" stroke="#0F2C4C" stroke-width="2" stroke-linejoin="round"/><rect x="256" y="26" width="64.75" height="30" rx="15" fill="#FFC22E" stroke="#0F2C4C" stroke-width="2"/><text x="288.375" y="46.5" text-anchor="middle" font-size="15" font-weight="800" fill="#0F2C4C">얼음!</text><text x="292" y="168" text-anchor="middle" font-size="14" font-weight="800" fill="#0F2C4C">그 시절 골목 놀이</text></svg></div>
+        <p class="q-ans">→ 학교 끝나고 골목에서 하던 <em>숨바꼭질 · 얼음땡 · 경찰과 도둑</em></p>
+        <p class="q-sub">크아의 "갇히고, 친구가 구해 주는" 규칙도 이 놀이에서 왔습니다.</p>
         <span class="go">답: 02 핵심 통찰 · 03 놀이 →</span>
       </a>
       <a class="q" href="#market">
         <span class="qn">질문 2</span>
-        <b>그들이 자녀에게 추천하려면, 어떤 게임이어야 아이도 빠져들까?</b>
-        <p>부모가 설명 없이 가르쳐 줄 수 있는 놀이, 때리고 쓰러뜨리지 않는 놀이, 부모도 같은 편으로 함께 뛸 수 있는 놀이. 그리고 아이가 스스로 빠져들 이유인 꾸미기와 친구들이 모이는 광장이 있어야 합니다.</p>
-        <span class="go">답: 04 광장 · 06 시장 · 07 신뢰와 수익 →</span>
+        <b>그들이 지금 다시 모이려면, 어떤 게임이어야 할까?</b>
+        <div class="q-art"><svg viewBox="0 0 400 180" role="img" aria-label="퇴근 후 9시에 친구들이 PC로 모이는 장면" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, sans-serif"><rect x="10" y="10" width="380" height="146" rx="18" fill="#FFF6DD"/><rect x="86" y="30" width="158" height="106" rx="10" fill="#DDE6EF" stroke="#0F2C4C" stroke-width="3"/><rect x="98" y="40" width="64" height="40" rx="6" fill="#00A8E0"/><circle cx="130" cy="58" r="10" fill="#FFD9B8"/><path d="M118 80 q12 -14 24 0z" fill="#0F2C4C" opacity=".8"/><rect x="168" y="40" width="64" height="40" rx="6" fill="#FF4257"/><circle cx="200" cy="58" r="10" fill="#FFD9B8"/><path d="M188 80 q12 -14 24 0z" fill="#0F2C4C" opacity=".8"/><rect x="98" y="86" width="64" height="40" rx="6" fill="#22C38A"/><circle cx="130" cy="104" r="10" fill="#FFD9B8"/><path d="M118 126 q12 -14 24 0z" fill="#0F2C4C" opacity=".8"/><rect x="168" y="86" width="64" height="40" rx="6" fill="#FFC22E"/><circle cx="200" cy="104" r="10" fill="#FFD9B8"/><path d="M188 126 q12 -14 24 0z" fill="#0F2C4C" opacity=".8"/><rect x="152" y="136" width="26" height="10" fill="#C5D2DE"/><rect x="136" y="146" width="58" height="7" rx="3" fill="#C5D2DE"/><path d="M264 58 l-6 12 l16 -12Z" fill="#fff" stroke="#0F2C4C" stroke-width="2" stroke-linejoin="round"/><rect x="250" y="30" width="128.875" height="30" rx="15" fill="#fff" stroke="#0F2C4C" stroke-width="2"/><text x="314.4375" y="50.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0F2C4C">오늘 9시 크파?</text><path d="M264 102 l-6 12 l16 -12Z" fill="#FFC22E" stroke="#0F2C4C" stroke-width="2" stroke-linejoin="round"/><rect x="250" y="74" width="128.875" height="30" rx="15" fill="#FFC22E" stroke="#0F2C4C" stroke-width="2"/><text x="314.4375" y="94.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0F2C4C">콜! 10명 모임</text><rect x="14" y="40" width="66" height="34" rx="10" fill="#0F2C4C"/><text x="47" y="63" text-anchor="middle" font-size="17" font-weight="800" fill="#FFC22E">21:00</text><text x="200" y="172" text-anchor="middle" font-size="14" font-weight="800" fill="#0F2C4C">퇴근 후, 그 시절 친구들과 다시</text></svg></div>
+        <ul class="q-chips"><li>🖥️ PC에서</li><li>🕘 퇴근 후 2분 한 판</li><li>🙌 실력 부담 없이</li><li>📺 보는 것도 재밌게</li></ul>
+        <span class="go">답: 06 시장 · 07 신뢰와 수익 →</span>
       </a>
     </div>
     <div class="qa">
-      <div class="qa-h"><span>결론</span><b>부모와 아이가 둘 다 즐겨야, 이 IP가 산다</b><p>부모만 즐기면 추억 상품으로 끝나고, 아이만 즐기면 다오·배찌일 이유가 없습니다. 둘이 같은 판에서 함께 놀 때 IP는 다음 세대로 넘어갑니다.</p></div>
-      <div class="qa-g">
-        <div><b>실력보다 놀이</b>반응 속도나 조준이 승부를 가르지 않습니다. 숨고, 찾고, 구해 주는 놀이라 아이가 부모를 찾아내고, 얼어붙은 부모를 구해 줄 수 있습니다.</div>
-        <div><b>같은 판, 다른 재미</b>부모에게는 손에 익은 크아의 감각과 어릴 적 골목 놀이, 아이에게는 처음 만나는 다오·배찌와 옷 입히기·꾸미기. 한 판 안에서 각자 다른 이유로 즐겁습니다.</div>
-        <div><b>함께 들어오는 문</b>부모와 아이가 한 파티로 들어오는 가족 파티, 3분 안팎의 짧은 판, 아이 계정을 부모가 살피는 보호자 기능.</div>
+      <div class="qa-h"><span>결론</span><b>PC에 비어 있는 자리를, 원작 세대의 놀이터로 채운다</b><p>크아·버블파이터·드리프트가 모두 PC였습니다. 그 세대는 지금도 PC 앞에 있습니다.</p></div>
+      <div class="qa-slider">
+        <div class="qa-track" id="qaTrack">
+          <div class="qa-slide"><div class="qa-art"><svg viewBox="0 0 300 200" role="img" aria-label="얼어붙은 친구에게 닿아 구해 주는 장면" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, sans-serif"><rect x="0" y="0" width="300" height="200" rx="20" fill="#E6F6FF"/><rect x="0" y="160" width="300" height="40" fill="#CFEFD9"/><rect x="244" y="105" width="12" height="60" rx="5" fill="#9B6B43"/><circle cx="250" cy="93" r="30" fill="#139466"/><circle cx="232" cy="107" r="18" fill="#139466"/><g><rect x="189.0" y="137.0" width="9.0" height="28.0" rx="4.0" fill="#0F2C4C"/><rect x="202.0" y="137.0" width="9.0" height="28.0" rx="4.0" fill="#0F2C4C"/><path d="M185.0 111.0 L178.0 133.0" stroke="#0077B6" stroke-width="9.0" stroke-linecap="round"/><path d="M215.0 111.0 L222.0 133.0" stroke="#0077B6" stroke-width="9.0" stroke-linecap="round"/><rect x="183.0" y="103.0" width="34.0" height="38.0" rx="12.0" fill="#0077B6"/><circle cx="200" cy="87.0" r="17.0" fill="#FFD9B8"/><path d="M183.0 85.0 A17.0 17.0 0 0 1 217.0 85.0 Q200 77.0 183.0 85.0Z" fill="#5A3B28"/><circle cx="194.0" cy="90.0" r="2.2" fill="#0F2C4C"/><circle cx="206.0" cy="90.0" r="2.2" fill="#0F2C4C"/><circle cx="200" cy="97.0" r="3.0" fill="#0F2C4C"/></g><circle cx="200" cy="105" r="52" fill="#9FE3FF" opacity=".55" stroke="#00A8E0" stroke-width="3"/><g><rect x="105.55" y="138.4" width="8.549999999999999" height="26.599999999999998" rx="3.8" fill="#0F2C4C"/><rect x="117.9" y="138.4" width="8.549999999999999" height="26.599999999999998" rx="3.8" fill="#0F2C4C"/><path d="M101.75 115.6 L93.2 134.6" stroke="#FF4257" stroke-width="8.549999999999999" stroke-linecap="round"/><path d="M130.25 113.7 L152.1 111.80000000000001" stroke="#FF4257" stroke-width="8.549999999999999" stroke-linecap="round"/><rect x="99.85" y="106.1" width="32.3" height="36.1" rx="11.399999999999999" fill="#FF4257"/><circle cx="116" cy="90.9" r="16.15" fill="#FFD9B8"/><path d="M99.85 89.0 A16.15 16.15 0 0 1 132.15 89.0 Q116 81.4 99.85 89.0Z" fill="#3B2A20"/><circle cx="110.3" cy="93.75" r="2.09" fill="#0F2C4C"/><circle cx="121.7" cy="93.75" r="2.09" fill="#0F2C4C"/><path d="M111.25 99.45 Q116 104.2 120.75 99.45" stroke="#0F2C4C" stroke-width="1.9" fill="none" stroke-linecap="round"/></g><path d="M44 52 l-6 12 l16 -12Z" fill="#FFC22E" stroke="#0F2C4C" stroke-width="2" stroke-linejoin="round"/><rect x="30" y="24" width="101.8" height="30" rx="15" fill="#FFC22E" stroke="#0F2C4C" stroke-width="2"/><text x="80.9" y="44.5" text-anchor="middle" font-size="14" font-weight="800" fill="#0F2C4C">땡! 구했다</text></svg></div><div class="qa-txt"><small>1 / 3</small><b>실력보다 놀이</b><p>조준과 반응 속도로 갈리지 않습니다.<br>오랜만에 켠 사람도 친구를 구하는 주인공이 됩니다.</p></div></div>
+          <div class="qa-slide"><div class="qa-art"><svg viewBox="0 0 300 200" role="img" aria-label="한 판 2분, 한 판만 더 하고 싶어지는 장면" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, sans-serif"><rect x="0" y="0" width="300" height="200" rx="20" fill="#E6F6FF"/><rect x="0" y="166" width="300" height="40" fill="#CFEFD9"/><circle cx="190" cy="98" r="54" fill="#fff" stroke="#0F2C4C" stroke-width="4"/><rect x="180" y="34" width="20" height="12" rx="3" fill="#0F2C4C"/><path d="M190 98 L190 62" stroke="#FF4257" stroke-width="5" stroke-linecap="round"/><path d="M190 98 L216 112" stroke="#0F2C4C" stroke-width="4" stroke-linecap="round"/><text x="190" y="140" text-anchor="middle" font-size="18" font-weight="800" fill="#0F2C4C">2분</text><g><rect x="59.55" y="139.4" width="8.549999999999999" height="26.599999999999998" rx="3.8" fill="#0F2C4C"/><rect x="71.9" y="139.4" width="8.549999999999999" height="26.599999999999998" rx="3.8" fill="#0F2C4C"/><path d="M55.75 114.7 L41.5 90.0" stroke="#0077B6" stroke-width="8.549999999999999" stroke-linecap="round"/><path d="M84.25 114.7 L98.5 90.0" stroke="#0077B6" stroke-width="8.549999999999999" stroke-linecap="round"/><rect x="53.85" y="107.1" width="32.3" height="36.1" rx="11.399999999999999" fill="#0077B6"/><circle cx="70" cy="91.9" r="16.15" fill="#FFD9B8"/><path d="M53.85 90.0 A16.15 16.15 0 0 1 86.15 90.0 Q70 82.4 53.85 90.0Z" fill="#5A3B28"/><circle cx="64.3" cy="94.75" r="2.09" fill="#0F2C4C"/><circle cx="75.7" cy="94.75" r="2.09" fill="#0F2C4C"/><path d="M65.25 100.45 Q70 105.2 74.75 100.45" stroke="#0F2C4C" stroke-width="1.9" fill="none" stroke-linecap="round"/></g><path d="M32 42 l-6 12 l16 -12Z" fill="#FFC22E" stroke="#0F2C4C" stroke-width="2" stroke-linejoin="round"/><rect x="18" y="14" width="115.1" height="30" rx="15" fill="#FFC22E" stroke="#0F2C4C" stroke-width="2"/><text x="75.55" y="34.5" text-anchor="middle" font-size="14" font-weight="800" fill="#0F2C4C">한 판만 더!</text></svg></div><div class="qa-txt"><small>2 / 3</small><b>짧고 가볍게</b><p>한 판 2분 안팎, 10명이 한 판에.<br>퇴근 후 "한 판만 더"가 계속 이어집니다.</p></div></div>
+          <div class="qa-slide"><div class="qa-art"><svg viewBox="0 0 300 200" role="img" aria-label="방송 화면 속 덤불에 숨은 장면과 시청자 채팅" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, sans-serif"><rect x="0" y="0" width="300" height="200" rx="20" fill="#E6F6FF"/><rect x="14" y="20" width="190" height="130" rx="10" fill="#DDE6EF" stroke="#0F2C4C" stroke-width="3"/><rect x="24" y="30" width="170" height="110" rx="4" fill="#CFEFD9"/><g fill="#22C38A"><circle cx="76.8" cy="104.0" r="27.599999999999998"/><circle cx="139.2" cy="104.0" r="27.599999999999998"/><circle cx="108" cy="89.6" r="33.599999999999994"/><rect x="60.0" y="104.0" width="96" height="24.0" rx="12.0"/></g><circle cx="96" cy="100" r="5" fill="#fff"/><circle cx="96" cy="100" r="2.4" fill="#0F2C4C"/><circle cx="114" cy="100" r="5" fill="#fff"/><circle cx="114" cy="100" r="2.4" fill="#0F2C4C"/><rect x="30" y="36" width="42" height="20" rx="5" fill="#FF4257"/><text x="51" y="51" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">LIVE</text><rect x="100" y="150" width="18" height="12" fill="#C5D2DE"/><rect x="84" y="162" width="50" height="7" rx="3" fill="#C5D2DE"/><rect x="214" y="34" width="76" height="26" rx="8" fill="#fff" stroke="#0F2C4C" stroke-width="2"/><text x="252" y="51.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2C4C">덤불 뒤다!</text><rect x="214" y="68" width="76" height="26" rx="8" fill="#fff" stroke="#0F2C4C" stroke-width="2"/><text x="252" y="85.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2C4C">ㅋㅋㅋㅋ</text><rect x="214" y="102" width="76" height="26" rx="8" fill="#fff" stroke="#0F2C4C" stroke-width="2"/><text x="252" y="119.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2C4C">눈 보임</text></svg></div><div class="qa-txt"><small>3 / 3</small><b>보는 것도 재밌다</b><p>숨고 들키는 장면이 곧 방송 거리입니다.<br>스트리머가 시청자와 놀고, 본 사람이 따라 들어옵니다.</p></div></div>
+        </div>
+        <div class="qa-nav"><button type="button" class="qa-prev" aria-label="이전">‹</button><div class="qa-dots"><i class="on"></i><i></i><i></i></div><button type="button" class="qa-next" aria-label="다음">›</button></div>
       </div>
     </div>
     <div class="acc" style="margin-top:18px">
@@ -525,20 +554,20 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
   <div class="wrap">
     <div class="sec-head">
       <div><div class="sec-no">03 · 놀이</div><h2>시스템 하나, 놀이 여러 개</h2></div>
-      <p>모든 놀이는 "잡히면 얼고, 친구가 닿으면 풀려난다" 하나의 규칙 위에서 역할과 승리 조건만 바꿉니다.</p>
+      <p>모든 놀이는 "닿으면 잡힌다" 하나의 판정 위에서, 잡힌 뒤에 벌어지는 일과 승리 조건만 바꿉니다. 한 판은 10명입니다.</p>
     </div>
     <div class="core-strip">
       <span class="cs-l">모든 놀이가 함께 쓰는 핵심 시스템</span>
-      <span class="cs">3인칭 이동·시점</span><span class="cs">터치 판정</span><span class="cs">얼음 상태</span><span class="cs">구출 판정</span><span class="cs">붐힐마을 맵</span>
+      <span class="cs">3인칭 이동·시점</span><span class="cs">터치 판정</span><span class="cs">얼음·관전·팀 전환</span><span class="cs">구출 판정</span><span class="cs">붐힐마을 맵</span>
     </div>
     <div class="tbl-wrap">
       <table class="tbl">
         <thead><tr><th>놀이</th><th>역할</th><th>잡히면</th><th>풀려나려면</th><th>이기려면</th><th>출시</th></tr></thead>
         <tbody>
-          <tr><th>얼음땡</th><td>술래 2 : 도망 6</td><td>그 자리에서 얼음</td><td>친구가 터치 → 땡</td><td>도망 팀은 시간 끝까지 한 명이라도 버티기</td><td><span class="badge go">출시</span></td></tr>
-          <tr><th>숨바꼭질</th><td>술래 1 : 숨는 5</td><td>술래 시야에 걸리면 얼음, 터치로 잡힘</td><td>숨은 친구가 터치 → 땡</td><td>숨는 팀은 끝까지 한 명이라도 남기</td><td><span class="badge go">출시</span></td></tr>
-          <tr><th>경찰과 도둑</th><td>경찰 팀 : 도둑 팀</td><td>경찰이 터치 → 감옥</td><td>동료가 감옥 문 터치 → 탈옥</td><td>경찰은 전원 수감, 도둑은 시간 버티기</td><td><span class="badge">시즌 1</span></td></tr>
-          <tr><th>꼬리잡기</th><td>개인전 (순환 목표)</td><td>내 뒤의 꼬리로 붙음</td><td>내 꼬리가 앞사람을 잡으면 함께 풀려남</td><td>가장 긴 꼬리의 머리가 되기</td><td><span class="badge">시즌 2</span></td></tr>
+          <tr><th>숨바꼭질</th><td>술래 2 : 숨는 8</td><td>시야에 걸리면 얼음, 술래가 터치하면 관전</td><td>얼음일 때 숨은 친구가 터치 → 땡</td><td>숨는 팀은 끝까지 한 명이라도 남기</td><td><span class="badge go">출시</span></td></tr>
+          <tr><th>술래잡기</th><td>술래 2 : 도망 8</td><td>술래 팀으로 바뀜</td><td>없음 · 바로 술래로 다시 뜀</td><td>술래는 전원 잡기, 도망자는 시간 끝까지 살아남기</td><td><span class="badge go">출시</span></td></tr>
+          <tr><th>얼음땡</th><td>술래 2 : 도망 8</td><td>그 자리에서 얼음</td><td>친구가 터치 → 땡</td><td>도망 팀은 시간 끝까지 한 명이라도 버티기</td><td><span class="badge">시즌 1</span></td></tr>
+          <tr><th>경찰과 도둑</th><td>경찰 팀 : 도둑 팀</td><td>경찰이 터치 → 감옥</td><td>동료가 감옥 문 터치 → 탈옥</td><td>경찰은 전원 수감, 도둑은 시간 버티기</td><td><span class="badge">시즌 2</span></td></tr>
           <tr><th>깡통차기</th><td>술래 1 : 숨는 7</td><td>술래가 이름 부르면 깡통 옆 대기</td><td>누군가 깡통을 차면 전원 풀려남</td><td>술래는 전원 찾기, 숨는 팀은 깡통 차기</td><td><span class="badge">후보</span></td></tr>
         </tbody>
       </table>
@@ -551,13 +580,13 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
           <li>원래 숨바꼭질은 찾아내도 도망가면 그만이라 <b>술래가 재미없는 놀이</b>였습니다. 술래 시야에 일정 시간 머물면 그 자리에서 얼게 바꿔, 찾아낸 순간이 곧 보상이 되게 했습니다.</li>
           <li>숨는 쪽은 도망보다 <b>어디에 숨을지</b>를 고민합니다. 덤불 속은 가까이 와야 보이고, 지붕과 나무 위는 술래가 올라오기 힘들지만 밖에서 훤히 보입니다.</li>
           <li>얼음이 굳는 1.5초 동안은 잡을 수 없어서, 친구 곁에 숨으면 구해 줄 기회가 생깁니다. 얼음 옆을 오래 지키는 술래는 느려져 미끼 작전에 한계가 있습니다.</li>
+          <li>술래에게 잡히면 <b>관전 모드</b>로 바뀝니다. 남은 친구 시점을 골라 보며 이모티콘으로 응원합니다. 한 판을 2분 안팎으로 짧게 잡아 관전 시간이 길어지지 않게 합니다.</li>
         </ul></div></div></div></div>
-      <div class="acc"><button class="acc-btn" aria-expanded="false"><span class="lbl">꼬리잡기</span><span class="sum">무한도전 방식 · 정해진 목표만 잡을 수 있다</span><span class="plus" aria-hidden="true">+</span></button>
+      <div class="acc"><button class="acc-btn" aria-expanded="false"><span class="lbl">술래잡기</span><span class="sum">잡히면 술래 팀이 된다</span><span class="plus" aria-hidden="true">+</span></button>
         <div class="acc-body"><div><div class="acc-inner"><ul>
-          <li>판이 시작되면 모두에게 <b>잡아야 할 목표 한 명</b>이 정해집니다. 나도 누군가의 목표입니다. 목표가 아닌 사람은 잡을 수 없습니다.</li>
-          <li>목표를 잡으면 그 사람이 쫓던 목표를 이어받습니다. 쫓으면서 동시에 쫓기는 긴장이 끝까지 이어집니다.</li>
-          <li>잡힌 사람은 탈락해 구경하는 대신 <b>잡은 사람의 꼬리</b>로 붙어 함께 달립니다. 대기 시간이 없고, 꼬리가 길어질수록 화면이 시끌벅적해집니다.</li>
-          <li>혼자 온 유저도 바로 즐길 수 있는 개인전이라 랜덤 매칭과 가장 잘 맞는 놀이입니다.</li>
+          <li>술래 2명으로 시작합니다. 잡힌 도망자는 탈락하지 않고 <b>바로 술래 팀</b>이 되어 다시 뜁니다. 기다리는 사람이 아무도 없습니다.</li>
+          <li>술래가 점점 늘어나서, 마지막 한두 명이 남았을 때 긴장이 가장 커집니다. 끝까지 살아남은 사람이 그 판의 주인공입니다.</li>
+          <li>혼자 온 유저도 바로 섞일 수 있어 랜덤 매칭과 가장 잘 맞는 놀이입니다.</li>
         </ul></div></div></div></div>
       <div class="acc"><button class="acc-btn" aria-expanded="false"><span class="lbl">경찰과 도둑</span><span class="sum">팀 대 팀 · 감옥 탈옥 구출</span><span class="plus" aria-hidden="true">+</span></button>
         <div class="acc-body"><div><div class="acc-inner"><ul>
@@ -567,8 +596,8 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
       <div class="acc"><button class="acc-btn" aria-expanded="false"><span class="lbl">매칭</span><span class="sum">파티 게임이지만 혼자 와도 바로 논다</span><span class="plus" aria-hidden="true">+</span></button>
         <div class="acc-body"><div><div class="acc-inner"><ul>
           <li><b>랜덤 큐</b>: 혼자 들어와도 놀이를 고르면 바로 같은 판에 섞입니다. 놀이를 정하지 않으면 그날의 놀이가 돌아가며 나옵니다.</li>
-          <li><b>파티</b>: 친구나 가족과 파티로 들어오면 같은 편이 됩니다. 부모와 아이가 한 파티로 노는 가족 파티를 지원합니다(06 시장).</li>
-          <li>한 판은 3분 안팎으로 짧게 잡아, 쉬는 시간이나 저녁 먹기 전에도 한 판 할 수 있게 합니다.</li>
+          <li><b>파티</b>: 친구들과 파티로 들어오면 같은 편이 됩니다. 10명이 모이면 방을 통째로 잡는 <b>친구방</b>으로 놉니다. 스트리머가 시청자와 함께 노는 방이기도 합니다.</li>
+          <li>한 판은 2분 안팎으로 짧게 잡아, 퇴근 후나 잠깐 쉴 때도 한 판 할 수 있게 합니다.</li>
         </ul></div></div></div></div>
     </div>
   </div>
@@ -596,7 +625,7 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
     <div class="trio3">
       <div><b>다시 들어올 이유</b>놀이 판은 한 판 하고 나가게 만들지만, 광장은 친구를 만나러 다시 들어오게 만듭니다.</div>
       <div><b>꾸미기의 무대</b>꾸민 캐릭터를 보여 줄 관객이 광장에 있습니다. 수익 모델이 살아나는 곳입니다(07).</div>
-      <div><b>안전한 수다</b>채팅 필터와 친구끼리만 대화하는 모드를 평상과 함께 설계합니다(07).</div>
+      <div><b>편한 수다</b>채팅 필터와 친구방 대화를 평상과 함께 설계합니다(07).</div>
     </div>
   </div>
 </section>
@@ -624,7 +653,7 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
           <li><b>붐힐마을 맵</b><span>덤불, 지붕, 나무, 골목이 있는 숨고 뛰는 마을. 시즌마다 구역을 넓힙니다.</span></li>
           <li><b>놀이 규칙 데이터</b><span>역할 수, 승리 조건, 시야 규칙 같은 놀이별 설정. 판정 코드가 아니라 데이터라서 놀이 하나를 더하는 비용이 작습니다.</span></li>
           <li><b>광장 미니 놀이</b><span>딱지치기, 구슬치기, 오목, 원카드.</span></li>
-          <li><b>보호자 기능</b><span>채팅 필터, 친구 대화 모드, 결제 한도, 플레이 시간 리포트.</span></li>
+          <li><b>관전·방송 기능</b><span>잡힌 뒤 보는 관전 모드, 스트리머 친구방, 숨고 들킨 장면을 저장하는 하이라이트 클립.</span></li>
         </ul>
       </div>
     </div>
@@ -632,15 +661,15 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
 
     <h3 class="sub-h">출시는 작게, 놀이는 시즌마다</h3>
     <ol class="road">
-      <li><b>출시</b>얼음땡 · 숨바꼭질<br>광장: 딱지치기 · 오목 · 수다</li>
-      <li><b>시즌 1</b>경찰과 도둑<br>광장: 구슬치기</li>
-      <li><b>시즌 2</b>꼬리잡기<br>광장: 원카드</li>
-      <li><b>시즌 3</b>깡통차기<br>놀이 규칙 에디터(UGC)</li>
+      <li><b>출시 · PC</b>숨바꼭질 · 술래잡기<br>광장: 딱지치기 · 오목 · 수다</li>
+      <li><b>시즌 1</b>얼음땡<br>광장: 구슬치기</li>
+      <li><b>시즌 2</b>경찰과 도둑 (대규모 이벤트)<br>광장: 원카드</li>
+      <li><b>시즌 3 · 확장</b>깡통차기 · 놀이 규칙 에디터(UGC)<br>모바일 크로스플레이</li>
     </ol>
 
     <div class="proof">
       <div class="proof-n"><small>멧챠 카멜레온 · 2026</small><strong>63일 만에 2,000만 장</strong><span>1인 개발 · 약 2개월 제작 · 최고 동시접속 약 34만</span></div>
-      <p>올해 6월 출시된 멀티플레이 숨바꼭질 게임 하나가 퍼블리셔도 대규모 마케팅도 없이 이 기록을 냈습니다. 숨바꼭질이라는 놀이 하나만으로도 시장이 열린다는 증거이고, <b>규칙이 단순한 놀이는 작게 만들어도 크게 놀 수 있다</b>는 증거입니다. 흥미롭게도 최고 동시접속 34만은 크아의 2002년 기록 35만과 거의 같습니다.</p>
+      <p>올해 6월 PC(스팀)로 출시된 멀티플레이 숨바꼭질 게임 하나가 퍼블리셔도 대규모 마케팅도 없이, 스트리머 방송을 타고 이 기록을 냈습니다. 숨바꼭질이라는 놀이 하나만으로도 시장이 열린다는 증거이고, <b>규칙이 단순한 놀이는 작게 만들어도 크게 놀 수 있다</b>는 증거입니다. 흥미롭게도 최고 동시접속 34만은 크아의 2002년 기록 35만과 거의 같습니다.</p>
     </div>
   </div>
 </section>
@@ -649,30 +678,30 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
 <section id="market" class="tint">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="sec-no">06 · 시장</div><h2>부모 세대가 곧 원작 세대</h2></div>
-      <p>2001년에 크아를 하던 초등학생이 지금 아이를 키우는 나이가 됐습니다. 부모의 지지는 설득할 대상이 아니라 따라오는 결과가 됩니다.</p>
+      <div><div class="sec-no">06 · 시장</div><h2>원작 세대는 지금 PC 앞에 있다</h2></div>
+      <p>학교 끝나고 크아를 하던 아이들이 지금 20~30대입니다. 가볍게 하던 사람은 떠났지만, PC로 깊게 노는 사람은 오히려 늘었습니다.</p>
     </div>
     <ol class="gen">
       <li><time>2001</time><b>크아 출시</b>당시 초등학생, 1990년대 초중반생</li>
       <li><time>2002</time><b>동시접속 35만</b>교실과 PC방의 '국민 게임'</li>
-      <li><time>2026</time><b>30대 초중반</b>평균 출산 연령 33.7세와 겹치는 나이</li>
-      <li><time>지금</time><b>그 아이들이 유아·초등학생</b>크레이지 파크의 첫 세대</li>
+      <li><time>2000~2010년대</time><b>학교 끝나고 크아</b>초등학생의 방과 후 게임</li>
+      <li><time>2026</time><b>지금 20~30대</b>크아는 닫혔고, 그 세대는 PC 앞에</li>
     </ol>
     <div class="stats3">
-      <div class="stat"><small>초·중·고 게임 이용률 · 2025</small><strong>88.6%</strong><span>아이들은 이미 게임을 한다. 문제는 무엇을 하느냐</span></div>
-      <div class="stat"><small>초1~3 보호자 게임 이용률 · 2025</small><strong>54.8%</strong><span>부모 절반 이상이 게임을 하는 세대</span></div>
-      <div class="stat"><small>30대 미혼율 · 2023</small><strong>51.3%</strong><span>원작 세대 절반은 아직 혼자 산다</span></div>
+      <div class="stat"><small>PC 게임 이용률 · 2025</small><strong>58.1%</strong><span>전년보다 4.3%p 올랐다. 모바일은 2.6%p 내림</span></div>
+      <div class="stat"><small>1인당 연평균 지출 · 2025</small><strong>PC 18.6만 원</strong><span>모바일 8.9만 원의 두 배</span></div>
+      <div class="stat"><small>메이플스토리 PC · 22년 만에</small><strong>PC방 1위</strong><span>돌아온 유저의 향수가 PC에서 통한다</span></div>
     </div>
     <div class="two-t">
-      <div><small>타깃 A</small><b>아이를 키우는 원작 세대</b>내가 하던 캐릭터와 놀이를 아이와 함께. 가족 파티로 같은 편이 되어 숨고 구해 줍니다. 보호자 기능으로 아이 계정을 직접 관리합니다.</div>
-      <div><small>타깃 B</small><b>혼자 사는 원작 세대</b>퇴근 후 친구들과 다시 모이는 놀이터. 짧은 한 판과 평상의 수다, 꾸미기로 "커가면서 포기한 놀이"를 되찾습니다.</div>
+      <div><small>타깃 A</small><b>그 시절 친구들 · 20~30대 원작 세대</b>퇴근 후 다시 모이는 놀이터. 10명이 한 판에서 숨고 구해 주고, 평상에서 수다 떨며 "커가면서 놓아 버린 놀이"를 되찾습니다.</div>
+      <div><small>타깃 B</small><b>방송을 보고 오는 사람들</b>숨고 들키는 장면이 곧 방송 거리입니다. 스트리머가 시청자와 친구방에서 놀고, 본 사람이 따라 들어옵니다. 10대도 여기서 처음 만납니다.</div>
     </div>
     <div class="acc">
       <button class="acc-btn" aria-expanded="false">리스크: 게임 이용률은 줄고 있다<span class="plus" aria-hidden="true">+</span></button>
       <div class="acc-body"><div><div class="acc-inner"><ul>
         <li>2025년 국민 게임 이용률은 50.2%로, 조사를 시작한 2015년 이후 가장 낮습니다. 진짜 경쟁자는 다른 게임이 아니라 숏폼이라는 분석이 나옵니다.</li>
-        <li><b>대응</b>: 한 판을 3분 안팎으로 짧게 만들고, 숨는 장면과 들키는 장면처럼 <b>숏폼으로 퍼지는 순간</b>을 놀이 안에 설계합니다. 멧챠 카멜레온도 기상천외하게 숨고 들키는 1분짜리 영상이 퍼지며 컸습니다.</li>
-        <li>초등 시기에는 보호자가 게임 이용을 살피고 규칙을 정해 줄 때 아이의 조절 능력이 높아진다는 조사 결과가 있습니다. 보호자 기능은 규제 대응이 아니라 판매 포인트입니다(07).</li>
+        <li><b>대응</b>: 한 판을 2분 안팎으로 짧게 만들고, 숨는 장면과 들키는 장면처럼 <b>숏폼으로 퍼지는 순간</b>을 놀이 안에 설계합니다. 멧챠 카멜레온도 기상천외하게 숨고 들키는 1분짜리 영상이 퍼지며 컸습니다.</li>
+        <li><b>10대는 모바일에 있다</b>: PC만으로는 10대에게 닿기 어렵습니다. 방송과 쇼츠로 먼저 알리고, 모바일은 크로스플레이로 뒤에 붙입니다(05 로드맵).</li>
       </ul></div></div></div>
     </div>
   </div>
@@ -682,24 +711,24 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
 <section id="trust">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="sec-no">07 · 신뢰와 수익</div><h2>부모가 사 주고 싶은 게임</h2></div>
-      <p>포켓몬은 아이가 좋아하고 부모도 안심하는 IP라서 세대를 넘어 컸습니다. 크레이지 파크도 같은 자리를 노립니다.</p>
+      <div><div class="sec-no">07 · 신뢰와 수익</div><h2>편하게 놀고, 꾸미기로 번다</h2></div>
+      <p>때리지 않는 놀이라 누구나 부담 없이 들어오고, 실력 차이로 스트레스받지 않습니다. 돈은 능력치가 아니라 꾸미기에서 법니다.</p>
     </div>
     <div class="ops">
       <div class="acc" style="--c:var(--aqua-deep);--cbg:#DDF4FF">
         <div class="op-top"><div class="ic" aria-hidden="true">🫧</div><h3>폭력 없음</h3><p>때리지 않고 잡고, 쓰러지지 않고 언다</p><span class="em">놀이 그대로의 규칙</span></div>
         <button class="acc-btn" aria-expanded="false">세부 설계<span class="plus" aria-hidden="true">+</span></button>
-        <div class="acc-body"><div><div class="acc-inner"><ul><li>무기, 피, 쓰러짐 연출이 없습니다. 잡히면 얼음이 되고, 친구가 닿으면 풀려납니다.</li><li>잡힌 사람이 구경만 하는 시간이 없어서, 지는 경험도 덜 억울합니다.</li></ul></div></div></div>
+        <div class="acc-body"><div><div class="acc-inner"><ul><li>무기, 피, 쓰러짐 연출이 없습니다. 잡히면 얼음이 되고, 친구가 닿으면 풀려납니다.</li><li>잡혀도 관전하며 응원하거나(숨바꼭질), 술래 팀으로 다시 뛰어서(술래잡기) 판에 계속 남습니다. 지는 경험이 덜 억울합니다.</li></ul></div></div></div>
       </div>
       <div class="acc" style="--c:#139466;--cbg:#D9F7EA">
-        <div class="op-top"><div class="ic" aria-hidden="true">🛡️</div><h3>보호자 기능</h3><p>채팅 필터 · 친구 대화 · 결제 한도 · 시간 리포트</p><span class="em">아이 계정을 부모가 관리</span></div>
+        <div class="op-top"><div class="ic" aria-hidden="true">🛡️</div><h3>편한 놀이터</h3><p>채팅 필터 · 친구방 · 신고 · 빠른 채팅</p><span class="em">욕설 없이 노는 곳</span></div>
         <button class="acc-btn" aria-expanded="false">세부 설계<span class="plus" aria-hidden="true">+</span></button>
-        <div class="acc-body"><div><div class="acc-inner"><ul><li>게임 이용자의 46.4%가 게임 안에서 욕설 등 사이버폭력을 겪었다고 답했습니다(2025). 아이 계정은 기본값을 <b>친구끼리만 대화</b>로 둡니다.</li><li>부모 계정과 연결해 결제 한도와 하루 플레이 시간을 정하고, 주간 리포트를 받습니다.</li><li>평상의 수다도 같은 필터를 거칩니다.</li></ul></div></div></div>
+        <div class="acc-body"><div><div class="acc-inner"><ul><li>게임 이용자의 46.4%가 게임 안에서 욕설 등 사이버폭력을 겪었다고 답했습니다(2025).</li><li>랜덤 판은 <b>빠른 채팅과 이모티콘</b> 위주로, 자유 채팅은 친구방에서. 신고가 쌓이면 랜덤 매칭에서 분리합니다.</li><li>평상의 수다도 같은 필터를 거칩니다.</li></ul></div></div></div>
       </div>
       <div class="acc" style="--c:#C98A00;--cbg:#FFF1C7">
-        <div class="op-top"><div class="ic" aria-hidden="true">👕</div><h3>꾸미기 수익</h3><p>옷 · 얼음 이펙트 · 땡! 모션 · 평상 꾸미기</p><span class="em">능력치 0 · 판돈 0</span></div>
+        <div class="op-top"><div class="ic" aria-hidden="true">👕</div><h3>꾸미기 수익</h3><p>옷 · 얼음·땡! 연출 · 평상 · 시즌 패스</p><span class="em">능력치 0 · 판돈 0</span></div>
         <button class="acc-btn" aria-expanded="false">세부 설계<span class="plus" aria-hidden="true">+</span></button>
-        <div class="acc-body"><div><div class="acc-inner"><ul><li><b>옷 입히기</b>: 다오·배찌에게 계절 옷, 교복, 잠옷을 입힙니다. 숨바꼭질에서는 덤불색 옷이 귀엽기만 할 뿐 숨는 데 유리하지 않게 시야 판정은 옷과 무관하게 둡니다.</li><li><b>얼음·땡! 연출</b>: 얼었을 때와 친구를 구할 때의 이펙트. 가장 자랑하고 싶은 순간에 붙는 상품입니다.</li><li><b>평상 꾸미기</b>: 우리 모임 자리를 꾸미는 아이템. 머무는 사람이 돈을 쓰는 구조입니다.</li><li>사 준 아이템이 실력 차이를 만들지 않아서, 부모가 사 주기 부담 없는 상품이 됩니다.</li></ul></div></div></div>
+        <div class="acc-body"><div><div class="acc-inner"><ul><li><b>옷 입히기</b>: 다오·배찌에게 계절 옷, 그 시절 교복, 잠옷을 입힙니다. 덤불색 옷을 입어도 숨는 데 유리하지 않도록, 시야 판정은 옷과 관계없이 계산합니다.</li><li><b>얼음·땡! 연출</b>: 얼었을 때와 친구를 구할 때의 이펙트. 가장 자랑하고 싶은 순간에 붙는 상품입니다.</li><li><b>평상 꾸미기</b>: 우리 모임 자리를 꾸미는 아이템. 머무는 사람이 돈을 쓰는 구조입니다.</li><li><b>시즌 패스</b>: 새 놀이가 열리는 시즌마다 꾸미기 보상을 함께 엽니다. 퇴근 후 꾸준히 들어올 이유가 됩니다.</li><li>산 아이템이 실력 차이를 만들지 않아서, 지갑을 연 사람도 안 연 사람도 같은 판에서 즐겁습니다.</li></ul></div></div></div>
       </div>
     </div>
   </div>
@@ -716,10 +745,10 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
       <table class="tbl">
         <thead><tr><th>게임</th><th>핵심 재미</th><th>크레이지 파크의 차이</th></tr></thead>
         <tbody>
-          <tr><th>스플래툰</th><td>3인칭 물감 슈팅, 영역 칠하기</td><td>쏘고 맞히는 실력 대신 숨고 구하는 놀이. 조준이 서툰 아이와 부모도 바로 같이 놉니다.</td></tr>
+          <tr><th>스플래툰</th><td>3인칭 물감 슈팅, 영역 칠하기</td><td>쏘고 맞히는 실력 대신 숨고 구하는 놀이. 조준이 서툰 사람도 바로 같이 놉니다.</td></tr>
           <tr><th>폴가이즈</th><td>대규모 장애물 서바이벌</td><td>떨어지면 끝나는 탈락전 대신, 잡혀도 친구가 구해 주는 구조. 판 밖에 머무는 광장이 있습니다.</td></tr>
           <tr><th>멧챠 카멜레온</th><td>그림 위장 숨바꼭질</td><td>숨바꼭질 하나가 아니라 놀이 여러 개, 그리고 25년 된 캐릭터 IP와 꾸미기 수익 모델.</td></tr>
-          <tr><th>로블록스</th><td>유저 제작 게임 놀이터</td><td>품질이 들쭉날쭉한 UGC 대신 검증된 공식 놀이와 보호자 기능. UGC는 놀이 규칙 에디터로 뒤에 더합니다.</td></tr>
+          <tr><th>로블록스</th><td>유저 제작 게임 놀이터</td><td>품질이 들쭉날쭉한 UGC 대신 검증된 공식 놀이. UGC는 놀이 규칙 에디터로 뒤에 더합니다.</td></tr>
         </tbody>
       </table>
     </div>
@@ -747,7 +776,7 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
       <div class="proto-r" aria-hidden="true">
         <div class="pk"><span>숨는 시간</span><b>12초</b></div>
         <div class="pk"><span>찾는 시간</span><b>2분 30초</b></div>
-        <div class="pk"><span>술래 : 숨는 사람</span><b>1 : 5</b></div>
+        <div class="pk"><span>술래 : 숨는 사람 (기획 2 : 8)</span><b>1 : 5</b></div>
         <div class="pk"><span>마을 크기</span><b>96m × 96m</b></div>
       </div>
     
@@ -768,10 +797,10 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
   <div class="wrap">
     <div class="sec-no" style="color:#BFEFFF">타깃</div>
     <div class="targets" style="margin-top:14px">
-      <div><small>원작 세대</small><b>그 캐릭터, 그 놀이</b>2000년대 크아 세대 · 지금의 30대 부모와 직장인</div>
-      <div><small>새로운 세대</small><b>학교 끝나고 친구랑</b>초등학생부터 10대 · 부모가 함께 고른 게임</div>
+      <div><small>원작 세대</small><b>그 캐릭터, 그 놀이</b>2000~2010년대 크아 세대 · 지금의 20~30대</div>
+      <div><small>새로운 세대</small><b>방송으로 처음 만난다</b>스트리머 방송과 쇼츠로 들어오는 10~20대 · 이후 모바일로 확장</div>
     </div>
-    <h2>부모는 추억으로, 아이는 처음으로.<br>다오·배찌와 함께 논다.</h2>
+    <h2>어른이 되며 놓아 버린 놀이를,<br>그 시절 친구들과 다시.</h2>
     <a class="btn btn-red" href="hide-and-seek.html" style="box-shadow:0 6px 0 #9E1C2C">▶ 프로토타입 플레이</a>
   </div>
 </section>
@@ -779,7 +808,7 @@ h3,.hero .kr,.stat strong,.quote q,.acc .lbl,.duo b,.intent strong,.targets b,.o
 <footer>
   <div class="wrap">
     <p>CRAZY PARK는 게임기획 포트폴리오용 컨셉 제안이며, 넥슨이 공식 발표하거나 개발 중인 게임이 아닙니다. 다오·배찌 등 크레이지 아케이드 관련 명칭과 캐릭터의 권리는 (주)넥슨에 있습니다.</p>
-    <p>참고: <a href="https://www.news1.kr/amp/it-science/general-it/6198649">뉴스1 · 강대현 대표 NDC 발언</a> · <a href="https://www.gamemeca.com/view.php?gid=56444">게임메카 · 크아 동시접속 기록</a> · <a href="https://www.dailian.co.kr/news/view/1677620/?sc=rss">데일리안 · 안녕, 크레이지 아케이드</a> · <a href="https://www.khan.co.kr/article/202608131331001">경향신문 · 25년 국민게임 역사 속으로</a> · <a href="https://www.gamemeca.com/view.php?gid=122224">게임메카 · 버블파이터 버블·팡·헬프와 레이더</a> · <a href="https://www.gamemeca.com/view.php?gid=122162">게임메카 · 버블파이터 3인칭 슈팅</a> · <a href="https://www.innoforest.co.kr/report/556">혁신의숲 · 멧챠 카멜레온 데이터</a> · <a href="https://www.hankyung.com/article/2026010640857">한국경제 · 2025 아동청소년 게임행동 실태조사</a> · <a href="https://www.segye.com/newsView/20241030511335">세계일보 · 30대 미혼율</a> · <a href="https://www.newsis.com/view/NISX20250827_0003305090">뉴시스 · 2024 출생통계</a> · <a href="https://biz.sbs.co.kr/amp/article/20000280068">SBS Biz · 2025 게임이용자 실태조사</a> · <a href="https://v.daum.net/v/0C1WCBCEhA">게임동아 · 게임 내 사이버폭력</a> · <a href="https://www.ceoscoredaily.com/page/view/2026061215072003030">CEO스코어데일리 · 포트폴리오 재편</a></p>
+    <p>참고: <a href="https://www.news1.kr/amp/it-science/general-it/6198649">뉴스1 · 강대현 대표 NDC 발언</a> · <a href="https://www.gamemeca.com/view.php?gid=56444">게임메카 · 크아 동시접속 기록</a> · <a href="https://www.dailian.co.kr/news/view/1677620/?sc=rss">데일리안 · 안녕, 크레이지 아케이드</a> · <a href="https://www.khan.co.kr/article/202608131331001">경향신문 · 25년 국민게임 역사 속으로</a> · <a href="https://www.gamemeca.com/view.php?gid=122224">게임메카 · 버블파이터 버블·팡·헬프와 레이더</a> · <a href="https://www.gamemeca.com/view.php?gid=122162">게임메카 · 버블파이터 3인칭 슈팅</a> · <a href="https://www.innoforest.co.kr/report/556">혁신의숲 · 멧챠 카멜레온 데이터</a> · <a href="https://www.heraldk.com/article/2025122218435559727">헤럴드경제 · PC 게임 이용률 58.1%</a> · <a href="https://www.ceoscoredaily.com/page/view/2025122416210475424">CEO스코어데일리 · PC·콘솔 이용률 성장, 메이플 PC방 1위</a> · <a href="https://www.invenglobal.com/articles/22805/mecha-chameleon-the-hide-and-seek-game-streamers-love-hits-no-1-in-steam-sales">인벤 글로벌 · 스트리머가 사랑한 숨바꼭질</a> · <a href="https://biz.sbs.co.kr/amp/article/20000280068">SBS Biz · 2025 게임이용자 실태조사</a> · <a href="https://v.daum.net/v/0C1WCBCEhA">게임동아 · 게임 내 사이버폭력</a> · <a href="https://www.ceoscoredaily.com/page/view/2026061215072003030">CEO스코어데일리 · 포트폴리오 재편</a></p>
   </div>
 </footer>
 
@@ -798,7 +827,7 @@ document.querySelectorAll('.acc-btn, .cmp-row > button').forEach(b => {
 });
 /* ---------- needs tabs ---------- */
 const P = [
-  { steps: ['붐힐마을 골목, 덤불, 지붕, 나무가 전부 놀이터입니다. 숨고, 쫓고, 타고 오릅니다.', '숨바꼭질·얼음땡·경찰과 도둑·꼬리잡기. 어릴 때 몸으로 익힌 규칙이라 설명이 필요 없습니다.', '잡혀도 탈락 대신 얼음. 친구가 와서 땡! 해 주는 순간이 매 판 생깁니다.', '한 판은 3분 안팎. 어른도 아이도 짧게 놀고 다시 모입니다.'],
+  { steps: ['붐힐마을 골목, 덤불, 지붕, 나무가 전부 놀이터입니다. 숨고, 쫓고, 타고 오릅니다.', '숨바꼭질·술래잡기·얼음땡·경찰과 도둑. 어릴 때 몸으로 익힌 규칙이라 설명이 필요 없습니다.', '잡혀도 탈락 대신 얼음. 친구가 와서 땡! 해 주는 순간이 매 판 생깁니다.', '한 판은 2분 안팎. 퇴근 후 짧게 놀고 다시 모입니다.'],
     t: '놀이터에서 놀던 그 감각', d: '어른이 되면 숨바꼭질을 할 곳도, 같이 뛰어 줄 친구도 사라집니다. 크레이지 파크는 그 놀이를 아무 준비 없이 다시 할 수 있는 곳입니다.' },
   { steps: ['다오·배찌에게 옷을 입히고 모자와 소품을 고릅니다.', '얼음이 될 때, 친구를 땡! 할 때의 연출을 꾸밉니다.', '광장 평상, 우리 모임 자리를 꾸밉니다.', '꾸민 모습은 광장과 놀이 판에서 친구들에게 보입니다.'],
     t: '꾸미고 자랑하는 즐거움', d: '어릴 때 인형 옷을 갈아입히고 스티커를 모으던 마음은 커서도 남아 있습니다. 능력치와 상관없는 꾸미기라서 실력 경쟁을 해치지 않고, 수익의 중심이 됩니다.' },
@@ -823,6 +852,18 @@ function loadPlayer(){ if (pl.querySelector('iframe')) return pl.querySelector('
   f.allow = 'fullscreen; pointer-lock'; f.setAttribute('allowfullscreen',''); ps.remove(); pl.appendChild(f); f.focus(); return f; }
 ps.addEventListener('click', loadPlayer);
 document.getElementById('playerFs').addEventListener('click', ()=>{ loadPlayer(); if (pl.requestFullscreen) pl.requestFullscreen(); });
+})();
+
+/* ---------- 결론 슬라이더 ---------- */
+(() => {
+  const tr = document.getElementById('qaTrack'); if (!tr) return;
+  const dots = [...document.querySelectorAll('.qa-dots i')];
+  const n = dots.length, idx = () => Math.round(tr.scrollLeft / tr.clientWidth);
+  const go = i => tr.scrollTo({ left: ((i + n) % n) * tr.clientWidth });
+  document.querySelector('.qa-prev').onclick = () => go(idx() - 1);
+  document.querySelector('.qa-next').onclick = () => go(idx() + 1);
+  dots.forEach((d, i) => d.onclick = () => go(i));
+  tr.addEventListener('scroll', () => { const k = idx(); dots.forEach((d, i) => d.classList.toggle('on', i === k)); }, { passive: true });
 })();
 </script>
 </body>
