@@ -204,12 +204,6 @@ canvas{width:100%;display:block}
 <div class="wrap">
   <div class="steps"><span id="s1" class="on">1 출전표 읽기</span><span id="s2">2 경주 · 응원</span><span id="s3">3 결과 · 보상</span></div>
 
-  <div class="quick" id="quick">
-    <div class="qs" id="q1"><div class="qh"><span class="qn">1</span>응원할 포로를 선택하세요</div><span class="qsub">아래 출전표의 줄을 눌러도 돼요</span><div class="qchips" id="qChips"></div></div>
-    <div class="qarr">→</div>
-    <div class="qs dim" id="q2"><div class="qh"><span class="qn">2</span>경주 시작 버튼을 눌러주세요</div><span class="qsub" id="qPicked">먼저 포로를 골라 주세요</span><button class="qgo" id="qGo" disabled>▶ 경주 시작</button></div>
-  </div>
-
   <!-- 1. 출전표 -->
   <div id="pickWrap" class="row">
     <div class="guide" style="order:2">
@@ -518,8 +512,7 @@ function newCard() {
   $('rcBody').innerHTML = entries.map((e, i) => `<tr class="p" data-i="${i}"><td><span class="tok" style="background:${e.color}">${i + 1}</span>${e.name}${rare.has(i) ? ' <span class="tag dh" title="고른 사람이 적은 포로">🐎 다크호스</span>' : ''}</td><td><span class="tag ${e.apt === '직진' ? 'S' : 'C'}">${e.apt}형</span></td><td style="white-space:nowrap"><span class="tag st">${ICON[e.style]} ${e.style}</span></td><td><div class="f5" title="왼쪽(테두리)이 가장 최근 경기">${e.recent.map((r, k) => `<i class="${r <= 3 ? 'r' + r : ''}${k === 0 ? ' nw' : ''}${k >= 3 ? ' old' : ''}">${r}</i>`).join('')}</div></td><td style="text-align:right">${crowd[i]}명</td></tr>`).join('');
   document.querySelectorAll('#rcBody tr').forEach(tr => tr.onclick = () => pick(+tr.dataset.i));
   $('goBtn').disabled = true; $('goBtn').textContent = '내 포로를 골라 주세요'; $('pickInfo').textContent = '';
-  $('qChips').innerHTML = entries.map((e, i) => `<button data-i="${i}"><i style="background:${e.color}"></i>${i + 1} ${e.name}</button>`).join(''); document.querySelectorAll('#qChips button').forEach(b => b.onclick = () => pick(+b.dataset.i));
-  $('qGo').disabled = true; $('hGo').disabled = true; $('rcPick').className = 'rcpick'; $('rcPick').textContent = '👇 응원할 포로를 선택해주세요'; $('q1').classList.remove('done'); $('q2').classList.add('dim'); $('qPicked').textContent = '먼저 포로를 골라 주세요'; $('quick').style.display = 'flex';
+  $('hGo').disabled = true; $('rcPick').className = 'rcpick'; $('rcPick').textContent = '👇 응원할 포로를 선택해주세요';
   $('pickWrap').style.display = 'grid'; $('raceWrap').style.display = 'none'; $('resWrap').style.display = 'none'; setStep(1);
 }
 function circuitSvg(c) {
@@ -533,7 +526,7 @@ function rareSet() { return new Set(crowd.map((c, i) => [c, i]).sort((a, b) => a
 function pick(i) {
   mine = i; document.querySelectorAll('#rcBody tr').forEach(tr => tr.classList.toggle('pick', +tr.dataset.i === i));
   const e = entries[i]; $('goBtn').disabled = false; $('goBtn').textContent = `${e.name}(으)로 응원하기 →`;
-  document.querySelectorAll('#qChips button').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); $('qGo').disabled = false; $('hGo').disabled = false; $('rcPick').className = 'rcpick done'; $('rcPick').textContent = `✔ 내 포로: ${e.name} — 위의 ▶ 경주 시작 버튼을 눌러주세요`; $('q1').classList.add('done'); $('q2').classList.remove('dim'); $('qPicked').textContent = `내 포로: ${e.name} · ${e.apt}형 · ${e.style}`;
+  $('hGo').disabled = false; $('rcPick').className = 'rcpick done'; $('rcPick').textContent = `✔ 내 포로: ${e.name} — 위의 ▶ 경주 시작 버튼을 눌러주세요`;
   $('pickInfo').textContent = `${e.apt}형 · ${e.style}` + (rareSet().has(i) ? ' · 🐎 다크호스' : '');
 }
 // ───────── 경주: 경마 중계처럼 ─────────
@@ -544,7 +537,7 @@ function start() {
   race = E.newRace(entries, course, Math.floor(R() * 1e9));
   crowdDelay = entries.map(() => .5 + R() * 3); lowAt = entries.map(() => null);
   logged = {}; flags = {}; prevLead = -1; spray = []; $('log').innerHTML = '';
-  $('pickWrap').style.display = 'none'; $('quick').style.display = 'none'; $('raceWrap').style.display = 'block'; setStep(2);
+  $('pickWrap').style.display = 'none'; $('raceWrap').style.display = 'block'; setStep(2);
   const e = entries[mine]; $('meName').innerHTML = `<span class="tok" style="background:${e.color}">${mine + 1}</span>내 포로 · ${e.name} <span class="st" style="margin-left:6px">${e.apt}형 · ${e.style}</span>`;
   buildMap(); initSnow(); camD = {}; cornerCam = null; phase = 'gate'; countdown = 3.4; vt = 0; dir = { auto: true, angle: 'top', tgt: 'lead', until: 0, cutAt: -9, prio: 0 }; syncCamUI();
   caption(`${ctypeName}, 출발선에 포로 8마리가 섭니다. 내 포로는 ${mine + 1}번 ${e.name}!`, 3.4, 'gate');
@@ -999,7 +992,7 @@ function finish() {
 }
 $('rankList').onclick = e => { const li = e.target.closest('li'); if (li) setTarget(+li.dataset.i); };
 $('obBtn').onclick = () => { if (!race || phase === 'done') return; dir.auto = false; dir.angle = 'onboard'; dir.tgt = 'mine'; flash = 1; dir.cutAt = vt; syncCamUI(); };
-$('goBtn').onclick = start; $('qGo').onclick = start; $('hGo').onclick = start; $('againBtn').onclick = newCard; $('cheerBtn').onclick = cheer;
+$('goBtn').onclick = start; $('hGo').onclick = start; $('againBtn').onclick = newCard; $('cheerBtn').onclick = cheer;
 addEventListener('keydown', e => { if (e.key === 'e' || e.key === 'E' || e.key === 'ㄷ') cheer(); });
 document.querySelectorAll('.speed button[data-s]').forEach(b => b.onclick = () => { speed = +b.dataset.s; document.querySelectorAll('.speed button[data-s]').forEach(x => x.classList.toggle('on', x === b)); });
 document.querySelectorAll('.cam button').forEach(b => b.onclick = () => setAngle(b.dataset.c));
