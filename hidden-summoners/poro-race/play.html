@@ -85,8 +85,11 @@ table.rc{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:6px
 .rcgo>span{font-size:16.5px;font-weight:900;color:#0F3D22;text-align:right;line-height:1.4}
 .rcgo>span b{color:#0F7A35;background:linear-gradient(transparent 60%,#B8EBCB 60%)}
 .rcgo .qgo{padding:15px 0;width:220px;font-size:19px}
-.rcpick{margin:12px 0 6px;padding:12px 16px;border-radius:12px;background:#E9F8EF;border:1.5px dashed var(--g);font-weight:900;font-size:17px;color:#0F7A35;text-align:center}
-.rcpick.done{background:#F4F6F8;border-style:solid;border-color:var(--line);color:var(--ink)}
+.rcpick{position:relative;margin:12px 0 6px;padding:18px 16px;border-radius:12px;text-align:center;overflow:hidden;background-color:#F3FBF6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='88' viewBox='0 0 150 88'%3E%3Cg fill='%2314AA48'%3E%3Cpath d='M5 3 L15 10 L25 3 L25 9 L15 16 L5 9 Z' fill-opacity='0.26'/%3E%3Cpath d='M35 3 L45 10 L55 3 L55 9 L45 16 L35 9 Z' fill-opacity='0.2'/%3E%3Cpath d='M65 3 L75 10 L85 3 L85 9 L75 16 L65 9 Z' fill-opacity='0.32'/%3E%3Cpath d='M95 3 L105 10 L115 3 L115 9 L105 16 L95 9 Z' fill-opacity='0.1'/%3E%3Cpath d='M125 3 L135 10 L145 3 L145 9 L135 16 L125 9 Z' fill-opacity='0.14'/%3E%3Cpath d='M5 25 L15 32 L25 25 L25 31 L15 38 L5 31 Z' fill-opacity='0.14'/%3E%3Cpath d='M35 25 L45 32 L55 25 L55 31 L45 38 L35 31 Z' fill-opacity='0.4'/%3E%3Cpath d='M65 25 L75 32 L85 25 L85 31 L75 38 L65 31 Z' fill-opacity='0.14'/%3E%3Cpath d='M95 25 L105 32 L115 25 L115 31 L105 38 L95 31 Z' fill-opacity='0.26'/%3E%3Cpath d='M125 25 L135 32 L145 25 L145 31 L135 38 L125 31 Z' fill-opacity='0.4'/%3E%3Cpath d='M5 47 L15 54 L25 47 L25 53 L15 60 L5 53 Z' fill-opacity='0.14'/%3E%3Cpath d='M35 47 L45 54 L55 47 L55 53 L45 60 L35 53 Z' fill-opacity='0.4'/%3E%3Cpath d='M65 47 L75 54 L85 47 L85 53 L75 60 L65 53 Z' fill-opacity='0.2'/%3E%3Cpath d='M95 47 L105 54 L115 47 L115 53 L105 60 L95 53 Z' fill-opacity='0.14'/%3E%3Cpath d='M125 47 L135 54 L145 47 L145 53 L135 60 L125 53 Z' fill-opacity='0.14'/%3E%3Cpath d='M5 69 L15 76 L25 69 L25 75 L15 82 L5 75 Z' fill-opacity='0.32'/%3E%3Cpath d='M35 69 L45 76 L55 69 L55 75 L45 82 L35 75 Z' fill-opacity='0.32'/%3E%3Cpath d='M65 69 L75 76 L85 69 L85 75 L75 82 L65 75 Z' fill-opacity='0.14'/%3E%3Cpath d='M95 69 L105 76 L115 69 L115 75 L105 82 L95 75 Z' fill-opacity='0.2'/%3E%3Cpath d='M125 69 L135 76 L145 69 L145 75 L135 82 L125 75 Z' fill-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E");background-size:150px 88px;animation:rcflow 3.2s linear infinite;border:1px solid #CDEBD8}
+@keyframes rcflow{from{background-position:0 0}to{background-position:0 88px}}
+.rcpick span{position:relative;display:inline-block;background:#fff;border:1.5px solid var(--g);border-radius:999px;padding:8px 20px;font-weight:900;font-size:17px;color:#0F7A35;box-shadow:0 4px 12px rgba(20,170,72,.12)}
+.rcpick.done{background-image:none;animation:none;background-color:#F4F6F8;border-color:var(--line)}
+.rcpick.done span{border-color:var(--line);color:var(--ink);box-shadow:none}
 .pickbar{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
 .big{border:0;border-radius:14px;padding:14px 22px;font-weight:900;font-size:16px;background:var(--ink);color:#fff}
 .big:disabled{opacity:.35;cursor:not-allowed}
@@ -235,7 +238,7 @@ canvas{width:100%;display:block}
     <div class="card">
       <div class="rchead"><h2>출전표 <span id="raceNo" style="color:var(--sub);font-weight:700;font-size:15px"></span></h2><div class="rcgo"><span>응원할 포로를 선택하고<br><b>경주 시작</b> 버튼을 눌러주세요</span><button class="qgo" id="hGo" disabled>▶ 경주 시작</button></div></div>
       <div class="cbox"><div id="courseSvg"></div><div class="cinfo"><div class="hint" style="margin:0">오늘의 서킷 · 한 바퀴(4,000m)</div><div id="ctype" class="ctype" style="margin:4px 0 8px"></div><div id="cstats" class="cnums"></div><div id="czones" class="czones"></div></div></div>
-      <div class="rcpick" id="rcPick">👇 응원할 포로를 선택해주세요</div>
+      <div class="rcpick" id="rcPick"><span>응원할 포로를 선택해주세요</span></div>
       <table class="rc"><thead><tr><th>포로</th><th>적성<small style="display:block;font-weight:700">어디서 빠른가</small></th><th>성격<small style="display:block;font-weight:700">달리는 스타일</small></th><th>최근 5경기<div class="f5 hd" style="margin-top:4px"><i class="nw">최근</i><i>←</i><i></i><i>→</i><i>예전</i></div></th><th style="text-align:right">고른 사람</th></tr></thead><tbody id="rcBody"></tbody></table>
       <div class="pickbar"><button class="big g" id="goBtn" disabled>▶ 경주 시작</button><span id="pickInfo" class="st"></span></div>
     </div>
@@ -516,7 +519,7 @@ function newCard() {
   $('rcBody').innerHTML = entries.map((e, i) => `<tr class="p" data-i="${i}"><td><span class="tok" style="background:${e.color}">${i + 1}</span>${e.name}${rare.has(i) ? ' <span class="tag dh" title="고른 사람이 적은 포로">🐎 다크호스</span>' : ''}</td><td><span class="tag ${e.apt === '직진' ? 'S' : 'C'}">${e.apt}형</span></td><td style="white-space:nowrap"><span class="tag st">${ICON[e.style]} ${e.style}</span></td><td><div class="f5" title="왼쪽(테두리)이 가장 최근 경기">${e.recent.map((r, k) => `<i class="${r <= 3 ? 'r' + r : ''}${k === 0 ? ' nw' : ''}${k >= 3 ? ' old' : ''}">${r}</i>`).join('')}</div></td><td style="text-align:right">${crowd[i]}명</td></tr>`).join('');
   document.querySelectorAll('#rcBody tr').forEach(tr => tr.onclick = () => pick(+tr.dataset.i));
   $('goBtn').disabled = true; $('goBtn').textContent = '▶ 경주 시작'; $('pickInfo').textContent = '';
-  $('hGo').disabled = true; $('rcPick').className = 'rcpick'; $('rcPick').textContent = '👇 응원할 포로를 선택해주세요';
+  $('hGo').disabled = true; $('rcPick').className = 'rcpick'; $('rcPick').innerHTML = '<span>응원할 포로를 선택해주세요</span>';
   $('pickWrap').style.display = 'grid'; $('raceWrap').style.display = 'none'; $('resWrap').style.display = 'none'; setStep(1);
 }
 function circuitSvg(c) {
@@ -530,7 +533,7 @@ function rareSet() { return new Set(crowd.map((c, i) => [c, i]).sort((a, b) => a
 function pick(i) {
   mine = i; document.querySelectorAll('#rcBody tr').forEach(tr => tr.classList.toggle('pick', +tr.dataset.i === i));
   const e = entries[i]; $('goBtn').disabled = false; $('goBtn').textContent = `▶ ${e.name}(으)로 경주 시작`;
-  $('hGo').disabled = false; $('rcPick').className = 'rcpick done'; $('rcPick').textContent = `✔ 내 포로: ${e.name} — 위의 ▶ 경주 시작 버튼을 눌러주세요`;
+  $('hGo').disabled = false; $('rcPick').className = 'rcpick done'; $('rcPick').innerHTML = `<span>✔ 내 포로: ${e.name} — 위의 ▶ 경주 시작 버튼을 눌러주세요</span>`;
   $('pickInfo').textContent = `${e.apt}형 · ${e.style}` + (rareSet().has(i) ? ' · 🐎 다크호스' : '');
 }
 // ───────── 경주: 경마 중계처럼 ─────────
