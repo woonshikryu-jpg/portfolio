@@ -25,7 +25,7 @@ button{font:inherit;cursor:pointer}
 .steps span{font-weight:800;font-size:13px;padding:7px 13px;border-radius:999px;background:#fff;color:#9AA4B2;border:1.5px solid var(--line)}
 .steps span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(20,30,50,.06)}
-.row{display:grid;grid-template-columns:360px minmax(0,1fr);gap:18px;align-items:start}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
 h2{margin:0 0 4px;font:800 21px/1.3 'Noto Sans KR'}
 .hint{color:var(--sub);font-size:13.5px;margin:0 0 12px}
 /* 코스 */
@@ -77,6 +77,14 @@ table.rc{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:6px
 .qgo:not(:disabled){animation:qpulse 1.4s ease-in-out infinite}
 @keyframes qpulse{0%,100%{box-shadow:0 0 0 0 rgba(20,170,72,.45)}50%{box-shadow:0 0 0 10px rgba(20,170,72,0)}}
 .qarr{display:grid;place-items:center;font-size:22px;color:#C9D1DB;font-weight:900}
+.rchead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.rchead h2{margin:0}
+.rcgo{display:flex;align-items:center;gap:12px}
+.rcgo>span{font-size:14px;font-weight:700;color:var(--sub);text-align:right;line-height:1.45}
+.rcgo>span b{color:var(--g)}
+.rcgo .qgo{padding:13px 22px;font-size:17px}
+.rcpick{margin:12px 0 6px;padding:12px 16px;border-radius:12px;background:#E9F8EF;border:1.5px dashed var(--g);font-weight:900;font-size:17px;color:#0F7A35;text-align:center}
+.rcpick.done{background:#F4F6F8;border-style:solid;border-color:var(--line);color:var(--ink)}
 .pickbar{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
 .big{border:0;border-radius:14px;padding:14px 22px;font-weight:900;font-size:16px;background:var(--ink);color:#fff}
 .big:disabled{opacity:.35;cursor:not-allowed}
@@ -204,7 +212,7 @@ canvas{width:100%;display:block}
 
   <!-- 1. 출전표 -->
   <div id="pickWrap" class="row">
-    <div class="guide">
+    <div class="guide" style="order:2">
       <div class="gh"><b>📋 출전표 읽는 법</b><span>근거는 있지만 정답은 없어요 — 그날 컨디션이 판마다 달라요</span></div>
       <div class="gs" style="--c:#E59A3C"><div class="t"><span class="no">1</span>오늘의 서킷부터</div>
         <p>직선이 얼마나 긴지, 코너가 얼마나 이어지는지, 길이 얼마나 좁은지 보세요. 어떤 포로가 잘 달릴지는 직접 판단하는 몫이에요.</p></div>
@@ -227,8 +235,9 @@ canvas{width:100%;display:block}
       <div class="gwarn"><b>👀 경주 중엔 힘이 안 보여요</b>체력은 끝까지 비공개, 기운은 온보드 카메라에서만. 누가 얼마나 남겼는지는 결과 화면에서 공개</div>
     </div>
     <div class="card">
-      <h2>출전표 <span id="raceNo" style="color:var(--sub);font-weight:700;font-size:15px"></span></h2>
+      <div class="rchead"><h2>출전표 <span id="raceNo" style="color:var(--sub);font-weight:700;font-size:15px"></span></h2><div class="rcgo"><span>응원할 포로를 선택하고<br><b>경주 시작</b> 버튼을 눌러주세요</span><button class="qgo" id="hGo" disabled>▶ 경주 시작</button></div></div>
       <div class="cbox"><div id="courseSvg"></div><div class="cinfo"><div class="hint" style="margin:0">오늘의 서킷 · 한 바퀴(4,000m)</div><div id="ctype" class="ctype" style="margin:4px 0 8px"></div><div id="cstats" class="cnums"></div><div id="czones" class="czones"></div></div></div>
+      <div class="rcpick" id="rcPick">👇 응원할 포로를 선택해주세요</div>
       <table class="rc"><thead><tr><th>포로</th><th>적성<small style="display:block;font-weight:700">어디서 빠른가</small></th><th>성격<small style="display:block;font-weight:700">달리는 스타일</small></th><th>최근 5경기<div class="f5 hd" style="margin-top:4px"><i class="nw">최근</i><i>←</i><i></i><i>→</i><i>예전</i></div></th><th style="text-align:right">고른 사람</th></tr></thead><tbody id="rcBody"></tbody></table>
       <div class="pickbar"><button class="big g" id="goBtn" disabled>내 포로를 골라 주세요</button><span id="pickInfo" class="st"></span></div>
     </div>
@@ -510,7 +519,7 @@ function newCard() {
   document.querySelectorAll('#rcBody tr').forEach(tr => tr.onclick = () => pick(+tr.dataset.i));
   $('goBtn').disabled = true; $('goBtn').textContent = '내 포로를 골라 주세요'; $('pickInfo').textContent = '';
   $('qChips').innerHTML = entries.map((e, i) => `<button data-i="${i}"><i style="background:${e.color}"></i>${i + 1} ${e.name}</button>`).join(''); document.querySelectorAll('#qChips button').forEach(b => b.onclick = () => pick(+b.dataset.i));
-  $('qGo').disabled = true; $('q1').classList.remove('done'); $('q2').classList.add('dim'); $('qPicked').textContent = '먼저 포로를 골라 주세요'; $('quick').style.display = 'flex';
+  $('qGo').disabled = true; $('hGo').disabled = true; $('rcPick').className = 'rcpick'; $('rcPick').textContent = '👇 응원할 포로를 선택해주세요'; $('q1').classList.remove('done'); $('q2').classList.add('dim'); $('qPicked').textContent = '먼저 포로를 골라 주세요'; $('quick').style.display = 'flex';
   $('pickWrap').style.display = 'grid'; $('raceWrap').style.display = 'none'; $('resWrap').style.display = 'none'; setStep(1);
 }
 function circuitSvg(c) {
@@ -524,7 +533,7 @@ function rareSet() { return new Set(crowd.map((c, i) => [c, i]).sort((a, b) => a
 function pick(i) {
   mine = i; document.querySelectorAll('#rcBody tr').forEach(tr => tr.classList.toggle('pick', +tr.dataset.i === i));
   const e = entries[i]; $('goBtn').disabled = false; $('goBtn').textContent = `${e.name}(으)로 응원하기 →`;
-  document.querySelectorAll('#qChips button').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); $('qGo').disabled = false; $('q1').classList.add('done'); $('q2').classList.remove('dim'); $('qPicked').textContent = `내 포로: ${e.name} · ${e.apt}형 · ${e.style}`;
+  document.querySelectorAll('#qChips button').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); $('qGo').disabled = false; $('hGo').disabled = false; $('rcPick').className = 'rcpick done'; $('rcPick').textContent = `✔ 내 포로: ${e.name} — 위의 ▶ 경주 시작 버튼을 눌러주세요`; $('q1').classList.add('done'); $('q2').classList.remove('dim'); $('qPicked').textContent = `내 포로: ${e.name} · ${e.apt}형 · ${e.style}`;
   $('pickInfo').textContent = `${e.apt}형 · ${e.style}` + (rareSet().has(i) ? ' · 🐎 다크호스' : '');
 }
 // ───────── 경주: 경마 중계처럼 ─────────
@@ -990,7 +999,7 @@ function finish() {
 }
 $('rankList').onclick = e => { const li = e.target.closest('li'); if (li) setTarget(+li.dataset.i); };
 $('obBtn').onclick = () => { if (!race || phase === 'done') return; dir.auto = false; dir.angle = 'onboard'; dir.tgt = 'mine'; flash = 1; dir.cutAt = vt; syncCamUI(); };
-$('goBtn').onclick = start; $('qGo').onclick = start; $('againBtn').onclick = newCard; $('cheerBtn').onclick = cheer;
+$('goBtn').onclick = start; $('qGo').onclick = start; $('hGo').onclick = start; $('againBtn').onclick = newCard; $('cheerBtn').onclick = cheer;
 addEventListener('keydown', e => { if (e.key === 'e' || e.key === 'E' || e.key === 'ㄷ') cheer(); });
 document.querySelectorAll('.speed button[data-s]').forEach(b => b.onclick = () => { speed = +b.dataset.s; document.querySelectorAll('.speed button[data-s]').forEach(x => x.classList.toggle('on', x === b)); });
 document.querySelectorAll('.cam button').forEach(b => b.onclick = () => setAngle(b.dataset.c));
