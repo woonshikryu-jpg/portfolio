@@ -8,7 +8,7 @@ hidden-summoners/parts.html 을 만든다.
 원본 마크업은 바이트 그대로 잘라 쓰므로(SVG 속성 대소문자 등 보존) 원본을 고친 뒤
 이 스크립트만 다시 돌리면 복사본도 따라온다:  python3 tools/lol-plan/build_parts.py
 """
-import pathlib, html
+import pathlib, html, re
 from bs4 import BeautifulSoup
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -76,16 +76,16 @@ CSS = '''
 .pt-bar{position:sticky;top:0;z-index:70;background:rgba(255,252,245,.96);backdrop-filter:blur(8px);border-bottom:1px solid #E6DAC0}
 .pt-bar .in{max-width:1320px;margin:0 auto;height:58px;padding:0 20px;display:flex;align-items:center;gap:14px}
 .pt-home{border:0;background:none;cursor:pointer;font:800 16px/1 'Hahmlet',serif;color:#2A2118;white-space:nowrap;padding:6px 4px}
-.pt-tabs{display:flex;gap:2px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.pt-tabs{display:flex;gap:6px;margin:0 auto;overflow-x:auto;scrollbar-width:none;padding:2px}
 .pt-tabs::-webkit-scrollbar{display:none}
-.pt-tabs button{border:0;background:none;cursor:pointer;padding:8px 12px;border-radius:9px;font:500 14px/1.2 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;color:#7A6A52;white-space:nowrap}
+.pt-tabs button{border:1px solid #E3D3AE;background:#fff;cursor:pointer;height:34px;padding:0 13px;border-radius:9px;display:inline-flex;align-items:center;font:600 14px/1 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;color:#5A4A34;white-space:nowrap;box-shadow:0 1px 2px rgba(90,60,20,.06);transition:background .15s,border-color .15s,color .15s}
 .pt-tabs button b{font-weight:700;color:#B08A3C;margin-right:5px}
-.pt-tabs button:hover{background:#F3EAD6;color:#2A2118}
-.pt-tabs button.on{background:#2A2118;color:#fff}
+.pt-tabs button:hover{background:#F8F0DE;border-color:#B08A3C;color:#2A2118}
+.pt-tabs button.on{background:#2A2118;border-color:#2A2118;color:#fff}
 .pt-tabs button.on b{color:#F2CF84}
 .pt-side{display:flex;gap:8px;align-items:center}
-.pt-side a,.pt-side button{font:500 13px/1 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;color:#6A5A44;border:1px solid #E3D3AE;background:#fff;border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap}
-.pt-side a:hover,.pt-side button:hover{border-color:#B08A3C;color:#2A2118}
+.pt-side a,.pt-side button,.pt-side .rail-ct{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:34px;width:96px;padding:0 12px;margin:0;font:600 13px/1 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;color:#5A4A34;border:1px solid #E3D3AE;background:#fff;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 1px 2px rgba(90,60,20,.06)}
+.pt-side a:hover,.pt-side button:hover,.pt-side .rail-ct:hover{border-color:#B08A3C;color:#2A2118}
 .pv{display:none}
 .pv.on{display:block}
 /* 표지 */
@@ -107,14 +107,26 @@ CSS = '''
 .pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .3s}
 .pc:not(.on) img{filter:saturate(.7) brightness(.8)}
 .pc.on{flex:1 1 auto;box-shadow:0 0 0 2px #B08A3C,0 14px 30px rgba(90,60,20,.25)}
-.pc .vn{position:absolute;left:0;right:0;top:18px;text-align:center;font:900 15px/1 'Cinzel',serif;letter-spacing:.06em;color:#F6DFA4;text-shadow:0 1px 6px rgba(0,0,0,.6);transition:opacity .2s}
+.pc .vn{position:absolute;z-index:2;left:0;right:0;top:18px;text-align:center;font:900 18px/1 'Cinzel',serif;letter-spacing:.06em;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.7),0 1px 8px rgba(0,0,0,.6);transition:opacity .2s,font-size .35s ease,top .35s ease}
+.pc::after{content:'';position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(180deg,rgba(30,20,8,.65),rgba(30,20,8,0));opacity:0;transition:opacity .35s;pointer-events:none;z-index:1}
+.pc.on::after{opacity:1}
+.pc.on .vn{left:32px;right:auto;top:26px;text-align:left;font-size:38px;letter-spacing:.04em;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.7),0 2px 14px rgba(0,0,0,.6)}
+.pc.on .vn::before{content:'PART';display:block;font:700 14px/1 'Cinzel',serif;letter-spacing:.24em;margin-bottom:6px;color:#FFFFFF;opacity:.9}
 .pc .vt{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);writing-mode:vertical-rl;font:700 15px/1 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;letter-spacing:.08em;text-shadow:0 1px 6px rgba(0,0,0,.65);white-space:nowrap;transition:opacity .2s}
-.pc.on .vn,.pc.on .vt{opacity:0}
-.pc .cap{position:absolute;left:0;right:0;bottom:0;padding:80px 32px 28px;background:linear-gradient(180deg,rgba(30,20,8,0),rgba(30,20,8,.62) 50%,rgba(30,20,8,.82));opacity:0;transform:translateY(10px);transition:opacity .35s .1s,transform .35s .1s;pointer-events:none}
+.pc.on .vt{opacity:0}
+.pc .cap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:80px 32px 28px;background:linear-gradient(180deg,rgba(30,20,8,0),rgba(30,20,8,.62) 50%,rgba(30,20,8,.82));opacity:0;transform:translateY(10px);transition:opacity .35s .1s,transform .35s .1s;pointer-events:none}
 .pc.on .cap{opacity:1;transform:none}
-.pc .cap .k{font:700 13px/1.4 'Pretendard Variable',Pretendard,sans-serif;color:#F2CF84;letter-spacing:.04em}
-.pc .cap h3{font:800 clamp(22px,2.4vw,30px)/1.3 'Hahmlet',serif;margin:4px 0 4px;color:#FFF6DE}
+.pc .cap .k{display:inline-block;font:800 15px/1 'Pretendard Variable',Pretendard,sans-serif;color:#2A1A08;background:#F2C861;border-radius:6px;padding:7px 11px;letter-spacing:.05em;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.pc .cap h3{font:800 clamp(24px,2.8vw,36px)/1.25 'Hahmlet',serif;margin:6px 0 6px;color:#FFF6DE}
 .pc .cap p{font:500 15px/1.5 'Pretendard Variable',Pretendard,sans-serif;color:#F4E8CC;margin:0}
+.pc .cap{padding-right:calc(30% + 16px)}
+.pc .vgo{position:absolute;z-index:2;top:0;right:0;bottom:0;width:30%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(90deg,rgba(30,20,8,0),rgba(30,20,8,.5) 45%,rgba(30,20,8,.62));color:#FFF6DE;opacity:0;transition:opacity .35s .1s,background .25s;pointer-events:none}
+.pc.on .vgo{opacity:1;pointer-events:auto}
+.pc .vgo i{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:700 34px/1 'Pretendard Variable',Pretendard,sans-serif;font-style:normal;background:#FFF6DE;color:#2A1A08;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .25s}
+.pc .vgo b{font:800 18px/1 'Pretendard Variable',Pretendard,sans-serif;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.pc.on .vgo:hover{background:linear-gradient(90deg,rgba(30,20,8,0),rgba(30,20,8,.62) 40%,rgba(30,20,8,.75))}
+.pc.on .vgo:hover i{transform:translateX(6px)}
+.rail2 .pc .cap .go{display:none}
 .pc .cap .go{display:inline-block;margin-top:12px;font:700 14px/1 'Pretendard Variable',Pretendard,sans-serif;border:1px solid rgba(255,240,200,.75);border-radius:999px;padding:8px 14px;color:#FFF6DE}
 .pt-help{margin:14px 2px 0;font-size:13px;color:#8A7A60}
 /* PART 머리 띠 */
@@ -148,8 +160,13 @@ CSS = '''
   .pc{flex:0 0 64px}.pc.on{flex:0 0 280px}
   .pc .vt{writing-mode:horizontal-tb;left:auto;right:18px;bottom:50%;transform:translateY(50%)}
   .pc .vn{top:50%;left:18px;right:auto;transform:translateY(-50%)}
+  .pc.on .vn{top:20px;left:22px;transform:none;font-size:30px}
+  .pc .cap{padding-right:32px}.pc .vgo{display:none}.rail2 .pc .cap .go{display:inline-block}
   .nx .t{left:22px;right:22px}
 }
+/* 흐린 배경 그림이 자기 칸 밖(PART 목록 위)으로 삐져나오지 않게: 감싼 칸 안에서만 따라옴 */
+.ex-bgw{position:absolute;inset:0;z-index:-1;overflow:clip;pointer-events:none}
+.ex-bgw .ex-bg{margin-bottom:0;z-index:auto}
 </style>
 '''
 
@@ -162,7 +179,8 @@ def card(i):
     return (f'<a class="pc{on}" href="#p{int(n)}" data-p="{n}">'
             f'<img src="{IMG}{img}" alt="" loading="lazy">'
             f'<span class="vn">{n}</span><span class="vt">{e(name)}</span>'
-            f'<div class="cap"><p class="k">PART {n} · {e(name)}</p><h3>{e(title)}</h3><p>{e(sub)}</p><span class="go">PART 보기 →</span></div></a>')
+            f'<div class="cap"><p class="k">{e(name)}</p><h3>{e(title)}</h3><p>{e(sub)}</p><span class="go">PART 보기 →</span></div>'
+            f'<span class="vgo" aria-hidden="true"><i>→</i><b>PART 보기</b></span></a>')
 
 def head(i):
     n, name, title, sub, img = PARTS[i]
@@ -241,5 +259,8 @@ head_html = src[:head_end]
 head_html = head_html.replace('</head>', CSS + '</head>', 1)
 head_html = head_html.replace('<title>', '<title>PART별 보기 · ', 1)
 out = head_html + ''.join(keep_top) + bar + home + views + ''.join(tail) + JS + src[body_end:]
+# 흐린 배경 그림을 칸 크기 틀(.ex-bgw)로 감쌈 (원본 index.html은 그대로)
+out = re.sub(r'<div class="ex-bg" aria-hidden="true">(<img [^>]*>)</div>',
+             r'<div class="ex-bgw" aria-hidden="true"><div class="ex-bg">\1</div></div>', out)
 OUT.write_text(out, encoding='utf-8')
 print(OUT, len(out))
