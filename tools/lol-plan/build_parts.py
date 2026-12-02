@@ -1,7 +1,7 @@
 """롤 제안서 PART별 보기 복사본 만들기.
 
-원본 hidden-summoners/index.html 은 건드리지 않고, 그 내용을 잘라 붙여
-hidden-summoners/parts.html 을 만든다.
+원본 hidden-summoners/original.html 은 건드리지 않고, 그 내용을 잘라 붙여
+hidden-summoners/index.html(PART별 보기, 기본 주소)을 만든다. parts.html 은 index.html로 넘겨 주는 옛 주소.
 - 스크롤 연출 장면(.scene · .hall · 왼쪽 목차 .rail)은 빼고
 - 첫 화면 = 표지 + 한 장 요약 + PART 카드 목록(포트폴리오처럼 펼쳐지는 카드)
 - PART를 고르면 그 PART만 보이고(맨 위 그림 띠 + 본문), 끝에 「다음 PART」 카드
@@ -12,8 +12,8 @@ import pathlib, html, re
 from bs4 import BeautifulSoup
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SRC = ROOT / 'hidden-summoners' / 'index.html'
-OUT = ROOT / 'hidden-summoners' / 'parts.html'
+SRC = ROOT / 'hidden-summoners' / 'original.html'
+OUT = ROOT / 'hidden-summoners' / 'index.html'
 
 src = SRC.read_text(encoding='utf-8')
 soup = BeautifulSoup(src, 'html.parser')
@@ -268,7 +268,7 @@ head_html = src[:head_end]
 head_html = head_html.replace('</head>', CSS + '</head>', 1)
 head_html = head_html.replace('<title>', '<title>PART별 보기 · ', 1)
 out = head_html + ''.join(keep_top) + bar + home + views + ''.join(tail) + JS + src[body_end:]
-# 흐린 배경 그림을 칸 크기 틀(.ex-bgw)로 감쌈 (원본 index.html은 그대로)
+# 흐린 배경 그림을 칸 크기 틀(.ex-bgw)로 감쌈 (원본 original.html은 그대로)
 out = re.sub(r'<div class="ex-bg" aria-hidden="true">(<img [^>]*>)</div>',
              r'<div class="ex-bgw" aria-hidden="true"><div class="ex-bg">\1</div></div>', out)
 OUT.write_text(out, encoding='utf-8')
