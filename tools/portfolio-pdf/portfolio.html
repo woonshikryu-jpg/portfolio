@@ -1,114 +1,160 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>유운식 · 게임기획 포트폴리오</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
-/* 제출용 PDF 원본: python3 tools/portfolio-pdf/make_pdf.py 로 PDF를 만든다. 링크는 모두 공개 사이트 주소. */
+/* 제출용 PDF 원본: python3 tools/portfolio-pdf/make_pdf.py 출력.pdf — 링크는 모두 공개 사이트 주소. 디자인은 첫 화면 클라이언트(index.html)와 같은 칸(bento) 형식. */
 @page{size:297mm 210mm;margin:0}
-:root{--ink:#1B2230;--sub:#5D6676;--line:#E3DCCB;--ivory:#FBF8F1;--gold:#B8903F;--blue:#2C55A8}
+:root{--bg:#F2EEE6;--ink:#16181D;--sub:#5E6470;--yellow:#F7C52B;--red:#E8473C;--sky:#DCEFFB;--cream:#F3E9D2}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:"Noto Sans KR",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 a{color:inherit;text-decoration:none}
-.page{width:297mm;height:210mm;position:relative;overflow:hidden;background:var(--ivory);break-after:page}
+.page{width:297mm;height:210mm;position:relative;overflow:hidden;background:var(--bg);padding:11mm;break-after:page}
 .page:last-child{break-after:auto}
-.kick{font:700 10.5pt "Cinzel",serif;letter-spacing:.28em;color:var(--gold);margin:0 0 4mm}
-.foot{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8.5pt;color:#8A919C}
-.foot a{color:var(--sub)}
+.tile{border-radius:6mm;overflow:hidden;background:#fff;position:relative}
+.box{display:block;border-radius:4.5mm;overflow:hidden}
+.box img{display:block;width:100%;height:100%;object-fit:cover}
+.lab{font-size:8.5pt;font-weight:900;letter-spacing:.08em}
+.word{font-weight:900;letter-spacing:-.06em;line-height:.95;transform:skewX(-8deg);transform-origin:left}
+.word span{color:var(--red)}
+.pill{display:inline-block;font-size:8pt;font-weight:800;background:#fff;border-radius:99px;padding:1mm 3mm}
+.btn{display:inline-flex;align-items:center;gap:1.5mm;font-size:9.5pt;font-weight:900;border-radius:99px;padding:2.4mm 4.5mm;background:#fff}
+.btn.pri{background:var(--ink);color:#fff}
+.ft{display:flex;align-items:center;gap:3mm;font-size:8pt;font-weight:900}
+.ft hr{flex:1;border:0;border-top:1.5px solid var(--ink);margin:0}
+
 /* 표지 */
-.cover .bg{position:absolute;inset:0}
-.cover .bg img{width:100%;height:100%;object-fit:cover}
-.cover .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,248,241,.97) 0%,rgba(251,248,241,.9) 42%,rgba(251,248,241,.2) 72%,rgba(251,248,241,0) 100%)}
-.cover .in{position:absolute;left:18mm;top:30mm;width:150mm}
-.cover h1{font-size:34pt;line-height:1.22;font-weight:900;letter-spacing:-.03em;margin:0 0 6mm}
-.cover h1 em{font-style:normal;color:var(--blue)}
-.cover .lead{font-size:12.5pt;line-height:1.7;color:var(--sub);margin:0 0 11mm}
-.toc{display:flex;flex-direction:column;gap:3.5mm;margin-bottom:10mm}
-.toc a{display:grid;grid-template-columns:13mm 1fr auto;align-items:center;background:rgba(255,255,255,.9);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:3mm;padding:4mm 5mm}
-.toc .n{font:700 11pt "Cinzel",serif;color:var(--gold);letter-spacing:.1em}
-.toc b{font-size:14pt;font-weight:900}
-.toc small{display:block;font-size:9pt;color:var(--sub);font-weight:500}
-.toc .go{font-size:9.5pt;font-weight:800;color:var(--blue)}
-.who{display:flex;gap:8mm;font-size:10pt;color:var(--sub)}
-.who b{color:var(--ink)}
-/* 작품 */
-.work{display:grid;grid-template-columns:166mm 1fr;height:100%}
-.work .pic{position:relative;display:block;height:100%}
-.work .pic img{width:100%;height:100%;object-fit:cover}
-.work .pic .hint{position:absolute;left:8mm;bottom:9mm;background:rgba(255,255,255,.93);border-radius:99px;padding:2.5mm 5mm;font-size:9.5pt;font-weight:800}
-.work .txt{padding:20mm 14mm 18mm 12mm;display:flex;flex-direction:column}
-.tag{align-self:flex-start;font-size:9pt;font-weight:800;padding:1.2mm 3.5mm;border-radius:99px;background:#F1EBDF;color:#7A5A2E;margin-bottom:4mm}
-.work h2{font-size:25pt;font-weight:900;letter-spacing:-.03em;margin:0 0 3mm;line-height:1.2}
-.copy{font-size:12pt;font-weight:700;line-height:1.55;color:var(--blue);margin:0 0 6mm}
-.pts{list-style:none;margin:0 0 6mm;padding:0;display:flex;flex-direction:column;gap:3.2mm}
-.pts li{background:#fff;border:1px solid var(--line);border-radius:2.5mm;padding:3mm 4mm;font-size:9.8pt;line-height:1.5;color:#333B48}
-.pts li b{display:block;font-size:10.5pt;color:var(--ink);margin-bottom:.6mm}
-.btns{margin-top:auto;display:flex;flex-direction:column;gap:2.5mm}
-.btns a{display:flex;justify-content:space-between;align-items:center;border-radius:2.5mm;padding:3.4mm 4.5mm;font-size:10.5pt;font-weight:800;border:1px solid var(--line);background:#fff}
-.btns a.pri{background:var(--ink);border-color:var(--ink);color:#fff}
-.btns a small{font-weight:500;font-size:8pt;opacity:.7}
-.no{position:absolute;right:14mm;top:10mm;font:700 10pt "Cinzel",serif;letter-spacing:.2em;color:var(--gold)}
-.copyr{font-size:7.5pt;color:#9AA0AA;margin-top:3mm;line-height:1.45}
+.cov{display:grid;height:100%;grid-template-columns:1.55fr 1fr;grid-template-rows:auto 1fr;gap:5mm}
+.c-name{grid-column:1;grid-row:1;padding:9mm 10mm 8mm}
+.c-name .word{font-size:46pt;margin:4mm 0 3mm}
+.c-name p{margin:0;font-size:12pt;font-weight:700;color:var(--sub)}
+.c-works{grid-column:1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.c-w{display:flex;flex-direction:column;padding:4mm 4mm 5mm}
+.c-w.cp{background:var(--sky)}.c-w.hs{background:var(--cream)}
+.c-w .box{aspect-ratio:16/9.6}
+.c-w .t{padding:4mm 2mm 0;display:flex;flex-direction:column;gap:1.8mm;flex:1}
+.c-w .n{font-size:8.5pt;font-weight:900;color:var(--sub)}
+.c-w b{font-size:16pt;font-weight:900;letter-spacing:-.03em}
+.c-w p{margin:0;font-size:9pt;font-weight:700;line-height:1.5}
+.c-w .btn{align-self:flex-start;margin-top:auto}
+.c-intro{grid-column:2;grid-row:1/3;background:var(--yellow);padding:8mm 8mm 7mm;display:flex;flex-direction:column}
+.c-intro .bar{display:flex;justify-content:space-between;align-items:center}
+.c-intro .bar i{width:8mm;height:8mm;border-radius:2.4mm;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:10pt}
+.c-intro h1{font-size:21pt;font-weight:900;line-height:1.22;letter-spacing:-.04em;margin:6mm 0 5mm}
+.c-intro .ph{position:relative;margin-bottom:5mm}
+.c-intro .ph .box{aspect-ratio:4/2.9;border-radius:4.5mm 4.5mm 4.5mm 22mm}
+.c-intro .ph i{position:absolute;right:-2mm;top:32%;width:17mm;height:17mm;border-radius:50%;background:var(--red)}
+.c-intro p{margin:0 0 2.5mm;font-size:10pt;font-weight:700;line-height:1.55}
+.c-intro .ct{margin-top:auto;display:flex;flex-direction:column;gap:1.6mm;font-size:9pt;font-weight:700;margin-bottom:5mm}
+.c-intro .ct a{text-decoration:underline}
+
+/* 작품 쪽 */
+.wk{height:100%;display:grid;grid-template-columns:1.75fr 1fr;gap:5mm}
+.wk .main{padding:5mm;display:flex;flex-direction:column}
+.wk .main.cp{background:var(--sky)}.wk .main.hs{background:var(--cream)}
+.wk .main .box{flex:1}
+.wk .main .cap{display:flex;justify-content:space-between;align-items:center;padding:4mm 2mm 0}
+.wk .main .cap b{font-size:9.5pt;font-weight:900}
+.wk .side{display:flex;flex-direction:column;gap:5mm}
+.wk .head{padding:8mm 8mm 7mm}
+.wk .head .pill{background:var(--bg)}
+.wk .head .word{font-size:27pt;margin:4mm 0 3mm;letter-spacing:-.05em}
+.wk .head p{margin:0;font-size:11pt;font-weight:800;line-height:1.5}
+.wk .pts{padding:6mm 8mm;display:flex;flex-direction:column;gap:3.5mm}
+.wk .pts div{font-size:9pt;line-height:1.5;color:#3A404B}
+.wk .pts b{display:block;font-size:10pt;color:var(--ink);margin-bottom:.4mm}
+.wk .go{background:var(--red);color:#fff;padding:6mm 8mm 7mm;display:flex;flex-direction:column;gap:2.5mm;margin-top:auto}
+.wk .go .lab{opacity:.9;margin-bottom:1mm}
+.wk .go a{display:flex;justify-content:space-between;background:#fff;color:var(--ink);border-radius:99px;padding:2.6mm 5mm;font-size:9.5pt;font-weight:900}
+.wk .go a.pri{background:var(--ink);color:#fff}
+.copyr{position:absolute;left:11mm;bottom:3.5mm;font-size:6.5pt;color:#9AA0AA}
 </style></head><body>
 
 <!-- 1. 표지 -->
-<section class="page cover">
-  <div class="bg"><img src="../../assets/img/client/home-bg.jpg" alt=""></div>
-  <div class="in">
-    <p class="kick">GAME DESIGN PORTFOLIO</p>
-    <h1>머물고 싶은 세계를<br>설계하는 <em>유운식</em>입니다.</h1>
-    <p class="lead">이미 사랑받는 IP에 새로운 놀이를 더하는 기획을 합니다.<br>각 작품을 누르면 웹 기획서와 직접 해 볼 수 있는 프로토타입으로 이동합니다.</p>
-    <div class="toc">
-      <a href="https://woonshikryu-jpg.github.io/portfolio/crazy-splash.html"><span class="n">01</span><span><b>크레이지 파크</b><small>크레이지 아케이드 IP 리부트 · PC 파티 게임</small></span><span class="go">웹에서 보기 ↗</span></a>
-      <a href="https://woonshikryu-jpg.github.io/portfolio/hidden-summoners/"><span class="n">02</span><span><b>숨어 사는 소환사들</b><small>리그 오브 레전드 신규 콘텐츠 제안서</small></span><span class="go">웹에서 보기 ↗</span></a>
+<section class="page">
+  <div class="cov">
+    <a class="tile c-name" href="https://woonshikryu-jpg.github.io/portfolio/">
+      <span class="lab">GAME DESIGN PORTFOLIO</span>
+      <div class="word">YU<span>.</span>WOONSHIK</div>
+      <p>게임기획 포트폴리오 · 유운식</p>
+    </a>
+    <div class="c-works">
+      <a class="tile c-w cp" href="https://woonshikryu-jpg.github.io/portfolio/crazy-splash.html">
+        <span class="box"><img src="../../assets/img/client/crazy-park.jpg" alt=""></span>
+        <span class="t"><span class="n">01 · 크레이지 아케이드 IP 리부트</span><b>크레이지 파크</b><p>어른이 되며 놓아 버린 놀이를, 그 시절 친구들과 다시.</p><span class="btn pri">웹 기획서 열기 ↗</span></span>
+      </a>
+      <a class="tile c-w hs" href="https://woonshikryu-jpg.github.io/portfolio/hidden-summoners/">
+        <span class="box"><img src="../../assets/img/client/hidden-summoners.jpg" alt=""></span>
+        <span class="t"><span class="n">02 · 리그 오브 레전드 신규 콘텐츠</span><b>숨어 사는 소환사들</b><p>한 판과 한 판 사이, 쉬어 갈 광장을 더한다.</p><span class="btn pri">웹 제안서 열기 ↗</span></span>
+      </a>
     </div>
-    <div class="who"><span>이메일 <b><a href="mailto:wolf1205@naver.com">wolf1205@naver.com</a></b></span><span>사이트 <b><a href="https://woonshikryu-jpg.github.io/portfolio/">woonshikryu-jpg.github.io/portfolio</a></b></span></div>
+    <div class="tile c-intro">
+      <div class="bar"><i>Y</i><span class="lab">소개</span><span></span></div>
+      <h1>안녕하세요,<br>유운식입니다</h1>
+      <div class="ph"><span class="box"><img src="../../assets/img/client/home-bg.jpg" alt=""></span><i></i></div>
+      <p>머물고 싶은 세계를 설계하는 게임기획자.<br>이미 사랑받는 IP에 새로운 놀이를 더합니다.</p>
+      <p style="font-weight:500;font-size:9pt">작품 칸을 누르면 웹 기획서와 직접 해 볼 수 있는 프로토타입으로 이동합니다.</p>
+      <div class="ct"><a href="mailto:wolf1205@naver.com">wolf1205@naver.com</a><a href="https://woonshikryu-jpg.github.io/portfolio/">woonshikryu-jpg.github.io/portfolio</a></div>
+      <div class="ft"><span>GAME DESIGN</span><hr><span>2026</span></div>
+    </div>
   </div>
 </section>
 
 <!-- 2. 크레이지 파크 -->
 <section class="page">
-  <div class="work">
-    <a class="pic" href="https://woonshikryu-jpg.github.io/portfolio/crazy-splash.html"><img src="../../assets/img/client/crazy-park.jpg" alt="크레이지 파크"><span class="hint">눌러서 웹 기획서 열기 ↗</span></a>
-    <div class="txt">
-      <span class="tag">크레이지 아케이드 IP 리부트 · PC</span>
-      <h2>크레이지 파크</h2>
-      <p class="copy">어른이 되며 놓아 버린 놀이를,<br>그 시절 친구들과 다시.</p>
-      <ul class="pts">
-        <li><b>다오 · 배찌의 놀이터가 비었다</b>크아 · 버블파이터 등 그 시절 PC 캐주얼 게임이 닫히며 생긴 빈자리를 원작 세대에게 다시 연다.</li>
-        <li><b>붐힐마을 전체가 놀이터</b>숨바꼭질 · 술래잡기 · 얼음땡 · 경찰과 도둑. 10명이 한 판, 혼자 와도 바로 매칭.</li>
-        <li><b>있는 자산 위에 놀이터를 얹는다</b>버블파이터의 조작 · 시점을 가져오고, 수익은 능력치가 아닌 꾸미기로.</li>
-      </ul>
-      <div class="btns">
+  <div class="wk">
+    <a class="tile main cp" href="https://woonshikryu-jpg.github.io/portfolio/crazy-splash.html">
+      <span class="box"><img src="../../assets/img/client/crazy-park.jpg" alt="크레이지 파크"></span>
+      <span class="cap"><b>01 · CRAZY PARK</b><span class="btn pri">눌러서 웹 기획서 열기 ↗</span></span>
+    </a>
+    <div class="side">
+      <div class="tile head">
+        <span class="pill">크레이지 아케이드 IP 리부트 · PC</span>
+        <div class="word">크레이지 파크</div>
+        <p>어른이 되며 놓아 버린 놀이를,<br>그 시절 친구들과 다시.</p>
+      </div>
+      <div class="tile pts">
+        <div><b>다오 · 배찌의 놀이터가 비었다</b>크아 · 버블파이터 등 그 시절 PC 캐주얼 게임이 닫히며 생긴 빈자리를 원작 세대에게 다시 연다.</div>
+        <div><b>붐힐마을 전체가 놀이터</b>숨바꼭질 · 술래잡기 · 얼음땡 · 경찰과 도둑. 10명이 한 판, 혼자 와도 바로 매칭.</div>
+        <div><b>있는 자산 위에 놀이터를 얹는다</b>버블파이터의 조작 · 시점을 가져오고, 수익은 능력치가 아닌 꾸미기로.</div>
+      </div>
+      <div class="tile go">
+        <span class="lab">웹에서 보기</span>
         <a class="pri" href="https://woonshikryu-jpg.github.io/portfolio/crazy-splash.html">웹 기획서 열기 <span>↗</span></a>
-        <a href="https://woonshikryu-jpg.github.io/portfolio/hide-and-seek.html">▶ 숨바꼭질 프로토타입 플레이 <span>↗</span></a>
+        <a href="https://woonshikryu-jpg.github.io/portfolio/hide-and-seek.html">▶ 숨바꼭질 프로토타입 <span>↗</span></a>
       </div>
     </div>
   </div>
-  <span class="no">01</span>
+  <span class="copyr">크레이지 아케이드 관련 명칭의 저작권은 권리자에게 있으며, 수록된 기획은 개인 기획안입니다.</span>
 </section>
 
 <!-- 3. 숨어 사는 소환사들 -->
 <section class="page">
-  <div class="work">
-    <a class="pic" href="https://woonshikryu-jpg.github.io/portfolio/hidden-summoners/"><img src="../../assets/img/client/hidden-summoners.jpg" alt="숨어 사는 소환사들"><span class="hint">눌러서 웹 제안서 열기 ↗</span></a>
-    <div class="txt">
-      <span class="tag">리그 오브 레전드 신규 콘텐츠 제안서</span>
-      <h2>숨어 사는 소환사들</h2>
-      <p class="copy">한 판과 한 판 사이,<br>쉬어 갈 광장을 더한다.</p>
-      <ul class="pts">
-        <li><b>한 판은 무겁고, 쉴 곳은 없다</b>지친 유저는 다시 하기 대신 롤을 끈다. 지쳐도 롤을 끄지 않을 이유를 만든다.</li>
-        <li><b>경쟁은 협곡에서, 휴식은 광장에서</b>큐를 기다리며 머무는 광장 모드 — 판 사이의 휴식 · 패배에도 남는 보상 · 스킨이 보일 무대.</li>
-        <li><b>대표 모드 「포로 경주」</b>예측하고 함께 응원하는 관전형 모드. 상세 기획서와 플레이 프로토타입까지.</li>
-      </ul>
-      <div class="btns">
+  <div class="wk">
+    <a class="tile main hs" href="https://woonshikryu-jpg.github.io/portfolio/hidden-summoners/">
+      <span class="box"><img src="../../assets/img/client/hidden-summoners.jpg" alt="숨어 사는 소환사들"></span>
+      <span class="cap"><b>02 · HIDDEN SUMMONERS</b><span class="btn pri">눌러서 웹 제안서 열기 ↗</span></span>
+    </a>
+    <div class="side">
+      <div class="tile head">
+        <span class="pill">리그 오브 레전드 신규 콘텐츠 제안서</span>
+        <div class="word">숨어 사는 소환사들</div>
+        <p>한 판과 한 판 사이,<br>쉬어 갈 광장을 더한다.</p>
+      </div>
+      <div class="tile pts">
+        <div><b>한 판은 무겁고, 쉴 곳은 없다</b>지친 유저는 다시 하기 대신 롤을 끈다. 지쳐도 롤을 끄지 않을 이유를 만든다.</div>
+        <div><b>경쟁은 협곡에서, 휴식은 광장에서</b>판 사이의 휴식 · 패배에도 남는 보상 · 스킨이 보일 무대.</div>
+        <div><b>대표 모드 「포로 경주」</b>예측하고 함께 응원하는 관전형 모드. 상세 기획서와 플레이 프로토타입까지.</div>
+      </div>
+      <div class="tile go">
+        <span class="lab">웹에서 보기</span>
         <a class="pri" href="https://woonshikryu-jpg.github.io/portfolio/hidden-summoners/">웹 제안서 열기 <span>↗</span></a>
         <a href="https://woonshikryu-jpg.github.io/portfolio/hidden-summoners/poro-race/">포로 경주 상세 기획서 <span>↗</span></a>
-        <a href="https://woonshikryu-jpg.github.io/portfolio/hidden-summoners/poro-race/play.html">▶ 포로 경주 프로토타입 플레이 <span>↗</span></a>
+        <a href="https://woonshikryu-jpg.github.io/portfolio/hidden-summoners/poro-race/play.html">▶ 포로 경주 프로토타입 <span>↗</span></a>
       </div>
-      <p class="copyr">리그 오브 레전드 · 크레이지 아케이드 관련 이미지와 명칭의 저작권은 각 권리자에게 있으며, 수록된 기획은 개인 기획안입니다.</p>
     </div>
   </div>
-  <span class="no">02</span>
+  <span class="copyr">리그 오브 레전드 관련 이미지와 명칭의 저작권은 Riot Games에 있으며, 수록된 기획은 개인 기획안입니다.</span>
 </section>
 </body></html>
