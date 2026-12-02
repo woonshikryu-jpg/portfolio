@@ -73,6 +73,8 @@ CSS = '''
 /* ── PART별 보기(복사본) ── */
 .credit{top:auto!important;bottom:14px}
 .finale.fn-foot{position:relative!important;height:auto!important;padding:30px 20px!important;flex-direction:column;gap:12px}
+/* 맨 아래 연락처 버튼은 숨김(연락처는 위쪽 바에 있음) */
+.fn-foot .fn-ct{display:none!important}
 .pt-bar{position:sticky;top:0;z-index:70;background:rgba(255,252,245,.96);backdrop-filter:blur(8px);border-bottom:1px solid #E6DAC0}
 .pt-bar .in{max-width:1320px;margin:0 auto;height:58px;padding:0 20px;display:flex;align-items:center;gap:14px}
 .pt-home{border:0;background:none;cursor:pointer;font:800 16px/1 'Hahmlet',serif;color:#2A2118;white-space:nowrap;padding:6px 4px}
@@ -119,13 +121,14 @@ CSS = '''
 .pc .cap .k{display:inline-block;font:800 15px/1 'Pretendard Variable',Pretendard,sans-serif;color:#2A1A08;background:#F2C861;border-radius:6px;padding:7px 11px;letter-spacing:.05em;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .pc .cap h3{font:800 clamp(24px,2.8vw,36px)/1.25 'Hahmlet',serif;margin:6px 0 6px;color:#FFF6DE}
 .pc .cap p{font:500 15px/1.5 'Pretendard Variable',Pretendard,sans-serif;color:#F4E8CC;margin:0}
-.pc .cap{padding-right:calc(30% + 16px)}
-.pc .vgo{position:absolute;z-index:2;top:0;right:0;bottom:0;width:30%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(90deg,rgba(30,20,8,0),rgba(30,20,8,.5) 45%,rgba(30,20,8,.62));color:#FFF6DE;opacity:0;transition:opacity .35s .1s,background .25s;pointer-events:none}
+.pc .cap{padding-right:32px;z-index:3}
+.pc .vgo{position:absolute;z-index:2;top:0;right:0;bottom:0;width:30%;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;padding-right:36px;gap:14px;background:linear-gradient(90deg,rgba(30,20,8,0),rgba(30,20,8,.5) 45%,rgba(30,20,8,.62));color:#FFF6DE;opacity:0;transition:opacity .35s .1s,background .25s;pointer-events:none}
 .pc.on .vgo{opacity:1;pointer-events:auto}
-.pc .vgo i{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:700 34px/1 'Pretendard Variable',Pretendard,sans-serif;font-style:normal;background:#FFF6DE;color:#2A1A08;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .25s}
-.pc .vgo b{font:800 18px/1 'Pretendard Variable',Pretendard,sans-serif;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.pc .vgo i{order:2;position:relative;display:block;width:44px;height:2px;background:#FFF6DE;font-size:0;box-shadow:0 1px 4px rgba(0,0,0,.5);transition:width .25s ease}
+.pc .vgo i::after{content:'';position:absolute;right:0;top:50%;width:11px;height:11px;border-top:2px solid #FFF6DE;border-right:2px solid #FFF6DE;transform:translateY(-50%) rotate(45deg)}
+.pc .vgo b{order:1;white-space:nowrap;font:800 20px/1 'Pretendard Variable',Pretendard,sans-serif;letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,0,0,.65)}
 .pc.on .vgo:hover{background:linear-gradient(90deg,rgba(30,20,8,0),rgba(30,20,8,.62) 40%,rgba(30,20,8,.75))}
-.pc.on .vgo:hover i{transform:translateX(6px)}
+.pc.on .vgo:hover i{width:58px}
 .rail2 .pc .cap .go{display:none}
 .pc .cap .go{display:inline-block;margin-top:12px;font:700 14px/1 'Pretendard Variable',Pretendard,sans-serif;border:1px solid rgba(255,240,200,.75);border-radius:999px;padding:8px 14px;color:#FFF6DE}
 .pt-help{margin:14px 2px 0;font-size:13px;color:#8A7A60}
@@ -193,7 +196,7 @@ def nextbox(i):
         big = (f'<p class="lab">다음 PART</p><a class="nx" href="#p{int(n)}" data-p="{n}">'
                f'<img src="{IMG}{img}" alt="" loading="lazy"><div class="t"><p class="k">PART {n} · {e(name)}</p>'
                f'<h3>{e(title)}</h3><p>{e(sub)}</p><span class="go">다음 PART 보기 →</span></div></a>')
-        sub_btn = '<div class="sub"><button type="button" data-p="home">PART 목록으로</button></div>'
+        sub_btn = '<div class="sub"><button type="button" data-p="home" data-to="list">PART 목록으로</button></div>'
     else:
         big = (f'<p class="lab">끝까지 읽어 주셔서 감사합니다</p><a class="nx" href="#" data-p="home">'
                f'<img src="{IMG}cover-hq.jpg" alt="" loading="lazy"><div class="t"><p class="k">HIDDEN SUMMONERS</p>'
@@ -226,11 +229,17 @@ JS = '''
 (function(){
   var pvs={},cur='home';
   document.querySelectorAll('.pv').forEach(function(v){pvs[v.id.slice(3)]=v;});
-  function go(k,push){
-    if(!pvs[k])k='home';cur=k;
+  function go(k,push,to,from){
+    if(!pvs[k])k='home';var prev=cur;cur=k;
     Object.keys(pvs).forEach(function(x){pvs[x].classList.toggle('on',x===k);});
     document.querySelectorAll('.pt-tabs button').forEach(function(b){b.classList.toggle('on',String(+b.dataset.p)===k);});
-    window.scrollTo(0,0);
+    if(to==='list'){
+      /* 「PART 목록으로」: 맨 위가 아니라 PART 목록 자리로, 방금 읽은 PART의 다음 카드를 펼쳐 둠 */
+      var nx=document.querySelector('.pc[data-p="'+('0'+(+prev+1)).slice(-2)+'"]')||document.querySelector('.pc[data-p="'+('0'+prev).slice(-2)+'"]');
+      if(nx)act(nx);
+      var L=document.querySelector('.pt-list'),bar=document.querySelector('.pt-bar');
+      window.scrollTo(0,L.getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:0)+40);
+    }else window.scrollTo(0,0);
     if(push)history.pushState(null,'',k==='home'?location.pathname:'#p'+k);
     dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'));
   }
@@ -238,7 +247,7 @@ JS = '''
   document.addEventListener('click',function(ev){
     var b=ev.target.closest('[data-p]');if(!b)return;
     if(b.classList.contains('pc')&&!b.classList.contains('on')){ev.preventDefault();act(b);return;}
-    ev.preventDefault();go(key(b.dataset.p),true);
+    ev.preventDefault();go(key(b.dataset.p),true,b.dataset.to);
   });
   /* PART 카드: 마우스를 올리면 펼침 */
   var cards=[].slice.call(document.querySelectorAll('.pc'));
