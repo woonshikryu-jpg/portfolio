@@ -89,6 +89,7 @@ button{font:inherit;color:inherit}
 .cv-info a:hover,.cv a[href]:hover{color:var(--acc)}
 .lab{margin:0 0 12px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink)}
 .lab b{color:var(--acc);font-weight:500;letter-spacing:.12em}
+.lab .ko{font-family:var(--sans);letter-spacing:0;font-size:14px}
 .lab .pn{color:var(--ink);font-size:17px;margin-left:4px}
 .cv-genre{display:block}
 .gr{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
@@ -115,6 +116,8 @@ button{font:inherit;color:inherit}
 .pills span{border:1px solid #D9D8D3;border-radius:999px;padding:5px 15px;font-size:14px}
 .mp{border-left:1px solid #E6E5E0;padding-left:22px}
 .mp p{margin:4px 0 0;font-weight:700;font-size:15px;line-height:1.5}
+.mp .mp-h{margin:12px 0 2px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--acc)}
+.mp .mp-l{margin:0;font-size:14.5px;line-height:1.8;word-break:keep-all}
 .kick{margin:40px 0 4px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--acc)}
 .cv-h{margin:0 0 16px;font-size:28px;font-weight:700;letter-spacing:-.02em}
 .tl{padding:20px 26px 20px 50px}
@@ -201,21 +204,21 @@ button{font:inherit;color:inherit}
 
         <div class="card cv-genre" data-pops>
           <div class="gr">
-            <div><p class="lab"><b>FAVORITE GENRES</b> · 관심 장르</p>
-              <p class="pills"><button type="button" data-pop="g-idle">방치형 RPG</button><button type="button" data-pop="g-open">오픈월드</button><button type="button" data-pop="g-puz">퍼즐</button><button type="button" data-pop="g-moba">MOBA</button><button type="button" data-pop="g-cas">캐주얼</button><button type="button" class="etc" data-pop="g-etc">그 외 플레이</button></p>
-              <p class="lab" style="margin-top:16px"><b>PLATFORM</b> · 플레이 기기</p>
+            <div><p class="lab"><b>FAVORITE GENRES</b> · <span class="ko">관심 장르</span></p>
+              <p class="pills"><button type="button" data-pop="g-cas">캐주얼</button><button type="button" data-pop="g-moba">MOBA</button><button type="button" data-pop="g-puz">퍼즐</button><button type="button" data-pop="g-idle">방치형 RPG</button><button type="button" data-pop="g-tps">TPS</button><button type="button" class="etc" data-pop="g-etc">그 외 플레이</button></p>
+              <p class="lab" style="margin-top:16px"><b>PLATFORM</b> · <span class="ko">플레이 기기</span></p>
               <p class="pills"><button type="button" data-pop="p-pc">PC</button><button type="button" data-pop="p-mo">모바일</button><button type="button" data-pop="p-co">콘솔 (닌텐도)</button></p></div>
-            <div class="mp"><small>MOST PLAYED</small><p><button type="button" class="tx" data-pop="g-idle">[소울 스트라이크]</button> <button type="button" class="tx" data-pop="g-open">[원신]</button><br><button type="button" class="tx" data-pop="g-puz">[모뉴먼트 밸리]</button> <button type="button" class="tx" data-pop="g-etc">[TFT]</button></p></div>
+            <div class="mp"><small>MOST PLAYED</small><p class="mp-h">PC</p><p class="mp-l"><button type="button" class="tx" data-pop="g-moba">리그 오브 레전드</button> · <button type="button" class="tx" data-pop="g-etc">오버워치</button> · <button type="button" class="tx" data-pop="g-cas">버블파이터</button> · <button type="button" class="tx" data-pop="g-cas">카트라이더</button></p><p class="mp-h">모바일</p><p class="mp-l"><button type="button" class="tx" data-pop="g-etc">전략적 팀 전투</button> · <button type="button" class="tx" data-pop="g-etc">모두의 마블</button> · <button type="button" class="tx" data-pop="g-idle">소울 스트라이크</button> · <button type="button" class="tx" data-pop="g-etc">원신</button></p></div>
           </div>
           <div class="pop" hidden>
             <div data-id="g-idle"><p class="pop-t">방치형 RPG</p><ul class="games"><li>소울 스트라이크<i>모바일</i></li><li>소울헌터 키우기<i>모바일</i></li></ul></div>
-            <div data-id="g-open"><p class="pop-t">오픈월드</p><ul class="games"><li>원신<i>PC · 모바일</i></li></ul></div>
+            <div data-id="g-tps"><p class="pop-t">TPS</p><ul class="games"><li>배틀그라운드<i>PC</i></li></ul></div>
             <div data-id="g-puz"><p class="pop-t">퍼즐</p><ul class="games"><li>모뉴먼트 밸리 1<i>모바일</i></li><li>캔디 크러쉬 사가<i>모바일</i></li><li>브레인 도트<i>모바일</i></li><li>레이튼 교수와 이상한 마을<i>콘솔</i></li></ul></div>
             <div data-id="g-moba"><p class="pop-t">MOBA</p><ul class="games"><li>리그 오브 레전드<i>PC</i></li></ul></div>
             <div data-id="g-cas"><p class="pop-t">캐주얼</p><ul class="games"><li>카트라이더<i>PC</i></li><li>버블파이터<i>PC</i></li><li>카트라이더 러쉬플러스<i>모바일</i></li><li>마리오 &amp; 소닉 AT 베이징 올림픽<i>콘솔</i></li></ul></div>
-            <div data-id="g-etc"><p class="pop-t">그 외 플레이</p><ul class="games"><li>오버워치<i>FPS · PC</i></li><li>배틀그라운드<i>FPS · PC</i></li><li>TFT<i>오토배틀러 · PC</i></li><li>포켓몬스터 DP<i>RPG · 콘솔</i></li></ul></div>
-            <div data-id="p-pc"><p class="pop-t">PC</p><ul class="games"><li>리그 오브 레전드<i>MOBA</i></li><li>TFT (전략적 팀 전투)<i>오토배틀러</i></li><li>오버워치<i>FPS</i></li><li>배틀그라운드<i>FPS</i></li><li>원신<i>오픈월드</i></li><li>카트라이더<i>캐주얼</i></li><li>버블파이터<i>캐주얼</i></li></ul></div>
-            <div data-id="p-mo"><p class="pop-t">모바일</p><ul class="games"><li>소울 스트라이크<i>방치형 RPG</i></li><li>소울헌터 키우기<i>방치형 RPG</i></li><li>원신<i>오픈월드</i></li><li>모뉴먼트 밸리 1<i>퍼즐</i></li><li>캔디 크러쉬 사가<i>퍼즐</i></li><li>브레인 도트<i>퍼즐</i></li><li>카트라이더 러쉬플러스<i>캐주얼</i></li></ul></div>
+            <div data-id="g-etc"><p class="pop-t">그 외 플레이</p><ul class="games"><li>오버워치<i>FPS · PC</i></li><li>전략적 팀 전투 (TFT)<i>오토배틀러 · PC · 모바일</i></li><li>원신<i>오픈월드 · PC · 모바일</i></li><li>모두의 마블<i>보드 · 모바일</i></li><li>포켓몬스터 DP<i>RPG · 콘솔</i></li></ul></div>
+            <div data-id="p-pc"><p class="pop-t">PC</p><ul class="games"><li>리그 오브 레전드<i>MOBA</i></li><li>TFT (전략적 팀 전투)<i>오토배틀러</i></li><li>오버워치<i>FPS</i></li><li>배틀그라운드<i>TPS</i></li><li>원신<i>오픈월드</i></li><li>카트라이더<i>캐주얼</i></li><li>버블파이터<i>캐주얼</i></li></ul></div>
+            <div data-id="p-mo"><p class="pop-t">모바일</p><ul class="games"><li>전략적 팀 전투 (TFT)<i>오토배틀러</i></li><li>모두의 마블<i>보드</i></li><li>소울 스트라이크<i>방치형 RPG</i></li><li>소울헌터 키우기<i>방치형 RPG</i></li><li>원신<i>오픈월드</i></li><li>모뉴먼트 밸리 1<i>퍼즐</i></li><li>캔디 크러쉬 사가<i>퍼즐</i></li><li>브레인 도트<i>퍼즐</i></li><li>카트라이더 러쉬플러스<i>캐주얼</i></li></ul></div>
             <div data-id="p-co"><p class="pop-t">콘솔 · 닌텐도</p><ul class="games"><li>포켓몬스터 DP<i>닌텐도</i></li><li>레이튼 교수와 이상한 마을<i>닌텐도</i></li><li>마리오 &amp; 소닉 AT 베이징 올림픽<i>닌텐도</i></li></ul></div>
           </div>
         </div>
@@ -227,7 +230,7 @@ button{font:inherit;color:inherit}
           <div class="tl-i o"><p class="tl-m"><span class="tg">EDUCATION</span>2018.03 – 2026.02</p><h3>협성대학교</h3><p class="tl-s">경영학과 · 학사</p></div>
         </div>
         <div class="card" data-pops>
-          <p class="lab"><b>PROGRAMS</b> · 활용 가능 프로그램</p>
+          <p class="lab"><b>PROGRAMS</b> · <span class="ko">활용 가능 프로그램</span></p>
           <p class="tools"><button type="button" data-pop="t-unity">Unity</button><button type="button" data-pop="t-figma">Figma</button><span>Excel</span><span>Canva</span><span>Word</span></p>
           <hr>
           <p class="tools"><button type="button" data-pop="t-cc">Claude · Claude Code</button><span>ChatGPT · Codex</span><span>Gemini</span><button type="button" data-pop="t-gh">GitHub</button></p>
@@ -242,7 +245,7 @@ button{font:inherit;color:inherit}
         <p class="kick" id="cv-proj">02 — PROJECT · EXPERIENCE</p>
         <h2 class="cv-h">프로젝트 경험</h2>
         <div class="card">
-          <p class="lab">TEAM PROJECT · 팀 프로젝트 <b class="pn">[R.A.M.P]</b></p>
+          <p class="lab">TEAM PROJECT · <span class="ko">팀 프로젝트</span> <b class="pn">[R.A.M.P]</b></p>
           <div class="fields">
             <div><small>기간</small><p>2026.09.22 – 2026.12.03(경일게임아카데미)</p></div>
             <div><small>장르 · 플랫폼</small><p>파티플레이 · PC</p></div>
@@ -256,12 +259,12 @@ button{font:inherit;color:inherit}
         <p class="kick" id="cv-insight">03 — TEAM PROJECT INSIGHT</p>
         <h2 class="cv-h">팀 프로젝트 인사이트</h2>
         <div class="card ins blue">
-          <p class="lab dark">STRENGTH · 팀에서 발휘한 강점</p>
+          <p class="lab dark">STRENGTH · <span class="ko">팀에서 발휘한 강점</span></p>
           <h3>[개선점을 구체적인 기획으로 발전시키다]</h3>
           <p class="body">작업 과정에서 플레이 경험을 지속적으로 점검하고, 개선이 필요한 부분은 구체적인 대안으로 발전시키는 데 강점이 있습니다. R.A.M.P 프로젝트에서는 고지대 점령전의 전투 흐름에 변화를 주기 위해 일정 시간마다 수문이 열리고 캐릭터가 아래로 떨어지는 환경 기믹을 제안했으며, 실제 게임 기획에 반영되었습니다. 또한 체력 대신 기절 수치를 활용하는 전투 시스템과 캐릭터 및 애니메이션의 전반적인 방향을 제시하며 게임의 차별화된 플레이 경험을 구체화하는 데 기여했습니다.</p>
         </div>
         <div class="card ins">
-          <p class="lab dark">WEAKNESS · 팀에서 드러난 보완점</p>
+          <p class="lab dark">WEAKNESS · <span class="ko">팀에서 드러난 보완점</span></p>
           <h3>[빠른 실행과 충분한 논의 사이에서 배운 협업]</h3>
           <p class="body">아이디어를 빠르게 구체화하는 편이라, 의견을 나누는 과정에서도 실행 가능한 방향을 먼저 제시하곤 했습니다. 다만 기획을 직접 구현하는 역할을 맡고 있어, 제가 제안한 대안을 먼저 만들어 함께 플레이해볼지, 아니면 팀원들이 각자의 대안을 고민할 시간을 가진 뒤 다시 논의할지 판단하는 과정에서 어려움을 겪었습니다. 프로젝트를 거치며 팀원들이 각자의 생각을 충분히 나누고 함께 검토하는 과정이 더 나은 기획안으로 이어진다는 점을 배웠습니다. 이후에는 제 생각을 먼저 확정하기보다 팀원들의 관점을 충분히 듣고, 각자의 아이디어를 바탕으로 더 나은 기획안으로 발전시키는 데 집중하고 있습니다.</p>
         </div>
@@ -307,8 +310,8 @@ button{font:inherit;color:inherit}
           <span class="game"><i>GAME</i>크레이지 파크</span>
           <span class="vname"><b>크레이지 파크</b><small>파티 게임 기획서</small></span>
           <div class="cap">
-            <p class="tag">크레이지 아케이드 IP 리부트 · PC 파티 게임</p>
-            <h2>크레이지 파크</h2>
+            <p class="tag">PC 파티 게임 기획서</p>
+            <h2>크레이지 아케이드 IP 리부트</h2>
             <p>어른이 되며 놓아 버린 놀이를, 그 시절 친구들과 다시.</p>
             <span class="go">기획서 열기 →</span>
           </div>
