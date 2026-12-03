@@ -13,7 +13,7 @@
 - 요청받은 프로젝트의 파일만 수정한다. 다른 프로젝트의 페이지와 인수인계 파일은 건드리지 않는다.
 - 한 프로젝트의 결정 사항(이름, 룰, 수치)을 다른 프로젝트에 가져다 쓰지 않는다.
 - 공용 파일(`index.html`, `README.md`, `assets/`, `tools/`)을 바꿀 때는 어떤 프로젝트에 영향이 가는지 먼저 말한다.
-- 이 저장소와 사이트는 공개다. 버전 보관본은 올리지 않는다. 전화번호는 2026-12-03 사용자 결정으로 이력서(`resume.html`)에만 공개한다. 버전 보관본은 비공개 저장소 `woonshikryu-jpg/private-portfolio`의 `versions/`에 둔다.
+- 이 저장소와 사이트는 공개다. 버전 보관본은 올리지 않는다. 전화번호는 2026-12-03 사용자 결정으로 이력서(소개 탭)에만 공개한다. 버전 보관본은 비공개 저장소 `woonshikryu-jpg/private-portfolio`의 `versions/`에 둔다.
 - 이력서는 공개 사이트 첫 화면 「소개」 탭(index.html #v-intro)에 HTML로 둔다. 원본은 사용자가 Figma에서 만든 PDF 3쪽. `assets/img/resume/p1~p3.jpg`는 예전 그림판(지금은 안 씀).
 - 첫 화면 `index.html` = 포트폴리오 클라이언트(소개 · 포트폴리오). 2026-12-03 이력 탭을 없애고 소개에 합침 — 소개 = 이력서(Figma PDF) 내용을 그대로 HTML 글로 옮긴 것(PDF 그림은 안 씀). `#resume` · `resume.html`은 소개로 이어짐. 이력서 내용이 바뀌면 index.html #v-intro 글을 고친다. 포트폴리오에 작품을 더할 때는 `index.html`의 #works 카드와 제출용 PDF(`tools/portfolio-pdf/`)를 함께 고친다.
 - 기존 링크가 깨지지 않도록 페이지 파일 이름은 바꾸지 않는다.
