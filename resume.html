@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유운식 이력서</title>
 <style>
-/* 이력서: Figma에서 만든 PDF(3쪽)를 그림으로. 공개 사이트라 전화번호 칸은 가림(원본 PDF는 사이트에 올리지 않음) */
+/* 이력서: Figma에서 만든 PDF(3쪽)를 그림으로. 공개 사이트라 전화번호 칸은 가림(원본 PDF는 사이트에 올리지 않음). 1쪽 이메일 · 포트폴리오 주소는 그림 위 투명 링크(.hot, 위치는 PDF 좌표 794×1123 기준 %) */
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:#E9E9E6;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#22262D}
@@ -11,18 +11,22 @@ body{background:#E9E9E6;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun
 .rnav a{font-size:14px;font-weight:700;text-decoration:none;color:#22262D;background:#fff;border:1px solid #C9C9C4;border-radius:999px;padding:8px 16px}
 .rnav a:hover{border-color:#4A6FD8;color:#4A6FD8}
 .pages{padding:24px 12px 40px;display:flex;flex-direction:column;align-items:center;gap:24px}
-.page{width:100%;max-width:794px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.page{position:relative;width:100%;max-width:794px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.12)}
 .page img{display:block;width:100%;height:auto}
+.hot{position:absolute;display:block;border-radius:6px;cursor:pointer;transition:background .15s,box-shadow .15s}
+.hot:hover,.hot:focus-visible{background:rgba(74,111,216,.10);box-shadow:inset 0 -2px 0 #4A6FD8;outline:none}
+.hot .tip{position:absolute;left:0;top:100%;margin-top:6px;white-space:nowrap;font-size:12px;font-weight:700;color:#fff;background:#22262D;border-radius:6px;padding:4px 8px;opacity:0;pointer-events:none;transition:opacity .15s}
+.hot:hover .tip,.hot:focus-visible .tip{opacity:1}
 .in-frame .rnav{display:none}
 .in-frame .pages{padding:16px 8px 24px;gap:16px}
-@media print{.rnav{display:none}body{background:none}.pages{padding:0;gap:0}.page{box-shadow:none;break-after:page;max-width:none}}
+@media print{.rnav,.hot{display:none}body{background:none}.pages{padding:0;gap:0}.page{box-shadow:none;break-after:page;max-width:none}}
 </style>
 <script>if(window.self!==window.top)document.documentElement.classList.add('in-frame')</script>
 </head><body>
 <nav class="rnav"><a href="./">← 포트폴리오 첫 화면</a><a href="./#works">포트폴리오 보기</a></nav>
 <main class="pages">
-  <section class="page" id="p1"><img src="assets/img/resume/p1.jpg?v=2" alt="이력서 1쪽 · 기본 정보 · 관심 장르 · 학력 및 경력 · 활용 가능 프로그램" width="1588" height="2246"></section>
-  <section class="page" id="p2"><img src="assets/img/resume/p2.jpg?v=2" alt="이력서 2쪽 · 프로젝트 경험 R.A.M.P · 팀 프로젝트 인사이트" width="1588" height="2246" loading="lazy"></section>
-  <section class="page" id="p3"><img src="assets/img/resume/p3.jpg?v=2" alt="이력서 3쪽 · 자기소개서" width="1588" height="2246" loading="lazy"></section>
+  <section class="page" id="p1"><img src="assets/img/resume/p1.jpg?v=3" alt="이력서 1쪽 · 기본 정보 · 관심 장르 · 학력 및 경력 · 활용 가능 프로그램" width="1588" height="2246"><a class="hot" href="mailto:wolf1205@naver.com" style="left:49.87%;top:31.12%;width:19.40%;height:2.14%" aria-label="이메일 보내기 wolf1205@naver.com"><span class="tip">메일 보내기 ✉</span></a><a class="hot" href="./" target="_top" style="left:49.87%;top:38.78%;width:38.72%;height:2.14%" aria-label="포트폴리오 첫 화면으로"><span class="tip">포트폴리오 열기 →</span></a></section>
+  <section class="page" id="p2"><img src="assets/img/resume/p2.jpg?v=3" alt="이력서 2쪽 · 프로젝트 경험 R.A.M.P · 팀 프로젝트 인사이트" width="1588" height="2246" loading="lazy"></section>
+  <section class="page" id="p3"><img src="assets/img/resume/p3.jpg?v=3" alt="이력서 3쪽 · 자기소개서" width="1588" height="2246" loading="lazy"></section>
 </main>
 </body></html>
