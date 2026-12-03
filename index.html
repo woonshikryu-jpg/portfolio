@@ -84,7 +84,26 @@ button{font:inherit;color:inherit}
 .lab{margin:0 0 12px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink)}
 .lab b{color:var(--acc);font-weight:500;letter-spacing:.12em}
 .lab .pn{color:var(--ink);font-size:17px;margin-left:4px}
-.cv-genre{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.cv-genre{display:block}
+.gr{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.pills button,.tools button{font:inherit;cursor:pointer;position:relative}
+.pills button{border:1px solid #D9D8D3;background:#fff;border-radius:999px;padding:5px 15px 5px 15px;font-size:14px;color:var(--ink)}
+.tools button{border:0;background:#F3F2EE;border-radius:10px;padding:7px 16px;font-weight:700;font-size:15px;color:var(--ink)}
+.pills button::after,.tools button::after{content:"+";margin-left:6px;font-weight:700;color:var(--acc)}
+.pills button:hover,.tools button:hover{border-color:var(--acc);color:var(--acc)}
+.tools button:hover{background:var(--acc-soft)}
+.pills button.on,.tools button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.pills button.on::after,.tools button.on::after{content:"−";color:#fff}
+.mp .tx{font:inherit;font-weight:700;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);border-bottom:1px dashed #B9C4E8}
+.mp .tx:hover,.mp .tx.on{color:var(--acc);border-bottom-color:var(--acc)}
+.pop{margin-top:16px;background:#F6F5F1;border-radius:14px;padding:16px 20px;animation:popin .25s ease both}
+@keyframes popin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pop>div{display:none}.pop>div.on{display:block}
+.pop-t{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--acc)}
+.pop p{margin:0;font-size:14.5px;line-height:1.8}
+.games{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.games li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:9px 14px;font-size:14.5px;font-weight:700}
+.games i{font-style:normal;font-weight:500;font-size:12px;color:var(--sub);background:#F3F2EE;border-radius:6px;padding:1px 8px;white-space:nowrap}
 .pills,.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .pills span{border:1px solid #D9D8D3;border-radius:999px;padding:5px 15px;font-size:14px}
 .mp{border-left:1px solid #E6E5E0;padding-left:22px}
@@ -131,7 +150,7 @@ button{font:inherit;color:inherit}
   .cv-wrap{grid-template-columns:1fr}.toc{display:none}
   .cv-id{grid-template-columns:1fr}.cv-id img{max-width:200px;min-height:0;aspect-ratio:3/4}
   .cv-info div{grid-template-columns:90px 1fr}
-  .cv-genre{grid-template-columns:1fr}.mp{border-left:0;padding-left:0}
+  .gr{grid-template-columns:1fr}.mp{border-left:0;padding-left:0}
   .fields{grid-template-columns:1fr}.card{padding:18px}.tl{padding-left:44px}.letter{padding:4px 18px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -173,10 +192,24 @@ button{font:inherit;color:inherit}
           </dl>
         </div>
 
-        <div class="card cv-genre">
-          <div><p class="lab"><b>FAVORITE GENRES</b> · 관심 장르</p>
-            <p class="pills"><span>방치형 RPG</span><span>오픈월드</span><span>퍼즐</span><span>MOBA</span><span>캐주얼</span></p></div>
-          <div class="mp"><small>MOST PLAYED</small><p>[소울 스트라이크] [원신]<br>[모뉴먼트 밸리] [TFT]</p></div>
+        <div class="card cv-genre" data-pops>
+          <div class="gr">
+            <div><p class="lab"><b>FAVORITE GENRES</b> · 관심 장르</p>
+              <p class="pills"><button type="button" data-pop="g-idle">방치형 RPG</button><button type="button" data-pop="g-open">오픈월드</button><button type="button" data-pop="g-puz">퍼즐</button><button type="button" data-pop="g-moba">MOBA</button><button type="button" data-pop="g-cas">캐주얼</button></p>
+              <p class="lab" style="margin-top:16px"><b>PLATFORM</b> · 플레이 기기</p>
+              <p class="pills"><button type="button" data-pop="p-pc">PC</button><button type="button" data-pop="p-mo">모바일</button><button type="button" data-pop="p-co">콘솔 (닌텐도)</button></p></div>
+            <div class="mp"><small>MOST PLAYED</small><p><button type="button" class="tx" data-pop="g-idle">[소울 스트라이크]</button> <button type="button" class="tx" data-pop="g-open">[원신]</button><br><button type="button" class="tx" data-pop="g-puz">[모뉴먼트 밸리]</button> <button type="button" class="tx" data-pop="g-moba">[TFT]</button></p></div>
+          </div>
+          <div class="pop" hidden>
+            <div data-id="g-idle"><p class="pop-t">방치형 RPG</p><ul class="games"><li>소울 스트라이크<i>모바일</i></li><li>소울헌터 키우기<i>모바일</i></li></ul></div>
+            <div data-id="g-open"><p class="pop-t">오픈월드</p><ul class="games"><li>원신<i>PC · 모바일</i></li></ul></div>
+            <div data-id="g-puz"><p class="pop-t">퍼즐</p><ul class="games"><li>모뉴먼트 밸리 1<i>모바일</i></li><li>캔디 크러쉬 사가<i>모바일</i></li><li>브레인 도트<i>모바일</i></li><li>레이튼 교수와 이상한 마을<i>콘솔</i></li></ul></div>
+            <div data-id="g-moba"><p class="pop-t">MOBA</p><ul class="games"><li>리그 오브 레전드<i>PC</i></li><li>TFT (전략적 팀 전투)<i>PC</i></li></ul></div>
+            <div data-id="g-cas"><p class="pop-t">캐주얼</p><ul class="games"><li>카트라이더<i>PC</i></li><li>버블파이터<i>PC</i></li><li>카트라이더 러쉬플러스<i>모바일</i></li><li>마리오 &amp; 소닉 AT 베이징 올림픽<i>콘솔</i></li></ul></div>
+            <div data-id="p-pc"><p class="pop-t">PC</p><ul class="games"><li>리그 오브 레전드<i>MOBA</i></li><li>TFT (전략적 팀 전투)<i>MOBA</i></li><li>원신<i>오픈월드</i></li><li>카트라이더<i>캐주얼</i></li><li>버블파이터<i>캐주얼</i></li></ul></div>
+            <div data-id="p-mo"><p class="pop-t">모바일</p><ul class="games"><li>소울 스트라이크<i>방치형 RPG</i></li><li>소울헌터 키우기<i>방치형 RPG</i></li><li>원신<i>오픈월드</i></li><li>모뉴먼트 밸리 1<i>퍼즐</i></li><li>캔디 크러쉬 사가<i>퍼즐</i></li><li>브레인 도트<i>퍼즐</i></li><li>카트라이더 러쉬플러스<i>캐주얼</i></li></ul></div>
+            <div data-id="p-co"><p class="pop-t">콘솔 · 닌텐도</p><ul class="games"><li>포켓몬스터 DP<i>닌텐도</i></li><li>레이튼 교수와 이상한 마을<i>닌텐도</i></li><li>마리오 &amp; 소닉 AT 베이징 올림픽<i>닌텐도</i></li></ul></div>
+          </div>
         </div>
 
         <p class="kick" id="cv-edu">01 — EDUCATION &amp; EXPERIENCE</p>
@@ -185,11 +218,16 @@ button{font:inherit;color:inherit}
           <div class="tl-i"><p class="tl-m"><span class="tg">EDUCATION</span>2026.03 – 2026.12</p><h3>경일게임아카데미(디벨로켓)</h3><p class="tl-s">Unity기반 스타트업 게임개발자 양성A · AI 기술 활용</p></div>
           <div class="tl-i o"><p class="tl-m"><span class="tg">EDUCATION</span>2018.03 – 2026.02</p><h3>협성대학교</h3><p class="tl-s">경영학과 · 학사</p></div>
         </div>
-        <div class="card">
+        <div class="card" data-pops>
           <p class="lab"><b>PROGRAMS</b> · 활용 가능 프로그램</p>
-          <p class="tools"><span>Unity</span><span>Figma</span><span>Excel</span><span>Canva</span><span>Word</span></p>
+          <p class="tools"><button type="button" data-pop="t-unity">Unity</button><button type="button" data-pop="t-figma">Figma</button><span>Excel</span><span>Canva</span><span>Word</span></p>
           <hr>
-          <p class="tools"><span>Claude</span><span>ClaudeCode</span><span>Chat GPT</span><span>Codex</span><span>Gemini</span></p>
+          <p class="tools"><span>Claude</span><button type="button" data-pop="t-cc">ClaudeCode</button><span>Chat GPT</span><span>Codex</span><span>Gemini</span></p>
+          <div class="pop" hidden>
+            <div data-id="t-unity"><p class="pop-t">Unity</p><p>팀 프로젝트 <b>R.A.M.P</b>(5명 · 파티플레이 · PC) 개발에 사용 — 로비 맵 · 레이스 맵 레벨 디자인, 캐릭터 디자인 · 애니메이션</p></div>
+            <div data-id="t-figma"><p class="pop-t">Figma</p><p><b>UI 기획서</b> · <b>와이어프레임</b> 제작<br>지금 보고 계신 <b>이력서</b>(A4 3쪽) 디자인</p></div>
+            <div data-id="t-cc"><p class="pop-t">Claude Code</p><p>팀 프로젝트 <b>R.A.M.P</b>의 Unity 개발에 사용<br>이 <b>포트폴리오 사이트</b>와 기획서 · 제안서 HTML 페이지 제작에 사용</p></div>
+          </div>
         </div>
 
         <p class="kick" id="cv-proj">02 — PROJECT · EXPERIENCE</p>
@@ -315,6 +353,17 @@ button{font:inherit;color:inherit}
   toc.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});});});
   function spy(){if(!document.getElementById('v-intro').classList.contains('on'))return;var cur=toc[0];toc.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<200)cur=a;});toc.forEach(function(a){a.classList.toggle('on',a===cur);});}
   window.addEventListener('scroll',spy,{passive:true});
+  /* 이력서 버튼(관심 장르 · 플레이 기기 · 프로그램): 누르면 아래에 플레이한 게임 · 경험이 펼쳐짐 */
+  document.querySelectorAll('[data-pops]').forEach(function(card){
+    var pop=card.querySelector('.pop'),bs=[].slice.call(card.querySelectorAll('[data-pop]')),open=null;
+    bs.forEach(function(b){b.setAttribute('aria-expanded','false');b.addEventListener('click',function(){
+      var id=b.dataset.pop;open=(open===id)?null:id;
+      bs.forEach(function(x){var on=x.dataset.pop===open;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on?'true':'false');});
+      [].forEach.call(pop.children,function(d){d.classList.toggle('on',d.dataset.id===open);});
+      pop.hidden=!open;if(open){pop.style.animation='none';pop.offsetHeight;pop.style.animation='';}
+    });});
+  });
+
   /* 이력서 안 포트폴리오 주소 = 포트폴리오 탭으로 */
   document.querySelectorAll('[data-go-works]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show('works',true);window.scrollTo(0,0);});});
 
