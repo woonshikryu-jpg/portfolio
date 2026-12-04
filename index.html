@@ -112,7 +112,6 @@ button{font:inherit;color:inherit}
 .games{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 .games li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:9px 14px;font-size:14.5px;font-weight:700}
 .games i{font-style:normal;font-weight:500;font-size:12px;color:var(--sub);background:#F3F2EE;border-radius:6px;padding:1px 8px;white-space:nowrap}
-.game-preview{position:fixed;z-index:30;width:260px;padding:8px;background:#fff;border:1px solid #E6E5E0;border-radius:14px;box-shadow:0 14px 40px #19203038;pointer-events:none;opacity:0;transform:translateY(5px);transition:opacity .16s,transform .16s}.game-preview.on{opacity:1;transform:none}.game-preview img{display:block;width:100%;height:300px;object-fit:cover;border-radius:9px;background:linear-gradient(145deg,#496fd8,#222b48)}.game-preview strong{display:block;padding:8px 4px 2px;font-size:14px}.game-preview small{display:block;padding:0 4px 4px;color:var(--sub);font-size:11px}.games li[tabindex]{cursor:pointer}.games li[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .pills,.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .pills span{border:1px solid #D9D8D3;border-radius:999px;padding:5px 15px;font-size:14px}
 .mp{border-left:1px solid #E6E5E0;padding-left:22px}
@@ -168,10 +167,6 @@ button{font:inherit;color:inherit}
 /* MOST PLAYED 호버 카드: 대표 이미지 + 플레이 타임 + 기획 관점 */
 .gcard{position:absolute;z-index:40;width:300px;background:#fff;border-radius:14px;box-shadow:0 12px 36px rgba(20,30,60,.2);overflow:hidden;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
 .gcard.on{opacity:1;transform:none}
-.gcard .gi{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#5B7FE6,#3F5FC7)}
-.gcard .gi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.gcard .gi span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.01em}
-.gcard .gi.has span{display:none}
 .gcard .gb{padding:14px 18px 16px}
 .gcard .gb b{display:block;font-size:16px;font-weight:800}
 .gcard .gb small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
@@ -227,29 +222,28 @@ button{font:inherit;color:inherit}
               <p class="pills"><button type="button" data-pop="p-pc">PC</button><button type="button" data-pop="p-mo">모바일</button><button type="button" data-pop="p-co">콘솔 (닌텐도)</button></p></div>
             <div class="mp"><small>MOST PLAYED</small><p class="mp-h">PC</p><p class="mp-l"><button type="button" class="tx" data-pop="g-moba" data-game="lol">리그 오브 레전드</button> · <button type="button" class="tx" data-pop="g-etc" data-game="overwatch">오버워치</button> · <button type="button" class="tx" data-pop="g-cas" data-game="bubblefighter">버블파이터</button> · <button type="button" class="tx" data-pop="g-cas" data-game="kartrider">카트라이더</button></p><p class="mp-h">모바일</p><p class="mp-l"><button type="button" class="tx" data-pop="g-etc" data-game="tft">전략적 팀 전투</button> · <button type="button" class="tx" data-pop="g-etc" data-game="marble">모두의 마블</button> · <button type="button" class="tx" data-pop="g-idle" data-game="soulhunter">소울헌터 키우기</button> · <button type="button" class="tx" data-pop="g-idle" data-game="soulstrike">소울 스트라이크</button> · <button type="button" class="tx" data-pop="g-etc" data-game="genshin">원신</button></p></div>
           </div>
-          <!-- MOST PLAYED 게임에 커서를 올리면 뜨는 카드. 이미지는 assets/img/games/<이름>.jpg (가로형 16:9 권장).
-               플레이 타임 · 기획 관점 칸(dd)이 비어 있으면 그 줄은 화면에 안 보임. 채우면 바로 나타남. -->
+          <!-- MOST PLAYED 게임별 상세 카드. 작성된 플레이 정보만 표시합니다. -->
           <div class="gdata" hidden>
-            <div data-g="lol" data-img="assets/img/games/lol.jpg"><b>리그 오브 레전드</b><small>PC · MOBA</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="overwatch" data-img="assets/img/games/overwatch.jpg"><b>오버워치</b><small>PC · FPS</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="bubblefighter" data-img="assets/img/games/bubblefighter.jpg"><b>버블파이터</b><small>PC · 캐주얼 · 서비스 종료</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="kartrider" data-img="assets/img/games/kartrider.jpg"><b>카트라이더</b><small>PC · 캐주얼 · 서비스 종료</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="tft" data-img="assets/img/games/tft.jpg"><b>전략적 팀 전투</b><small>모바일 · 오토배틀러</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="marble" data-img="assets/img/games/marble.jpg"><b>모두의 마블</b><small>모바일 · 보드</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="soulhunter" data-img="assets/img/games/soulhunter.jpg"><b>소울헌터 키우기</b><small>모바일 · 방치형 RPG</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="soulstrike" data-img="assets/img/games/soulstrike.jpg"><b>소울 스트라이크</b><small>모바일 · 방치형 RPG</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="genshin" data-img="assets/img/games/genshin.jpg"><b>원신</b><small>모바일 · 오픈월드</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
+            <div data-g="lol"><b>리그 오브 레전드</b><small>PC · MOBA</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
+            <div data-g="overwatch"><b>오버워치</b><small>PC · FPS</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
+            <div data-g="bubblefighter"><b>버블파이터</b><small>PC · 캐주얼 · 서비스 종료</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
+            <div data-g="kartrider"><b>카트라이더</b><small>PC · 캐주얼 · 서비스 종료</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
+            <div data-g="tft"><b>전략적 팀 전투</b><small>모바일 · 오토배틀러</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
+            <div data-g="marble"><b>모두의 마블</b><small>모바일 · 보드</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
+            <div data-g="soulhunter"><b>소울헌터 키우기</b><small>모바일 · 방치형 RPG</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
+            <div data-g="soulstrike"><b>소울 스트라이크</b><small>모바일 · 방치형 RPG</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
+            <div data-g="genshin"><b>원신</b><small>모바일 · 오픈월드</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
           </div>
           <div class="pop" hidden>
-            <div data-id="g-idle"><p class="pop-t">방치형 RPG</p><ul class="games"><li tabindex="0" role="button" aria-haspopup="true">소울헌터 키우기<i>모바일</i></li><li tabindex="0" role="button" aria-haspopup="true">소울 스트라이크<i>모바일</i></li></ul></div>
-            <div data-id="g-tps"><p class="pop-t">TPS</p><ul class="games"><li tabindex="0" role="button" aria-haspopup="true">배틀그라운드<i>PC</i></li></ul></div>
-            <div data-id="g-puz"><p class="pop-t">퍼즐</p><ul class="games"><li tabindex="0" role="button" aria-haspopup="true">모뉴먼트 밸리 1<i>모바일</i></li><li tabindex="0" role="button" aria-haspopup="true">캔디 크러쉬 사가<i>모바일</i></li><li tabindex="0" role="button" aria-haspopup="true">브레인 도트<i>모바일</i></li><li tabindex="0" role="button" aria-haspopup="true">레이튼 교수와 이상한 마을<i>콘솔</i></li></ul></div>
-            <div data-id="g-moba"><p class="pop-t">MOBA</p><ul class="games"><li tabindex="0" role="button" aria-haspopup="true">리그 오브 레전드<i>PC</i></li></ul></div>
-            <div data-id="g-cas"><p class="pop-t">캐주얼</p><ul class="games"><li tabindex="0" role="button" aria-haspopup="true">카트라이더<i>PC</i></li><li tabindex="0" role="button" aria-haspopup="true">버블파이터<i>PC</i></li><li tabindex="0" role="button" aria-haspopup="true">카트라이더 러쉬플러스<i>모바일</i></li><li tabindex="0" role="button" aria-haspopup="true">마리오 &amp; 소닉 AT 베이징 올림픽<i>콘솔</i></li></ul></div>
-            <div data-id="g-etc"><p class="pop-t">그 외 플레이</p><ul class="games"><li tabindex="0" role="button" aria-haspopup="true">오버워치<i>FPS · PC</i></li><li tabindex="0" role="button" aria-haspopup="true">전략적 팀 전투 (TFT)<i>오토배틀러 · PC · 모바일</i></li><li tabindex="0" role="button" aria-haspopup="true">원신<i>오픈월드 · PC · 모바일</i></li><li tabindex="0" role="button" aria-haspopup="true">모두의 마블<i>보드 · 모바일</i></li><li tabindex="0" role="button" aria-haspopup="true">포켓몬스터 DP<i>RPG · 콘솔</i></li></ul></div>
-            <div data-id="p-pc"><p class="pop-t">PC</p><ul class="games"><li tabindex="0" role="button" aria-haspopup="true">리그 오브 레전드<i>MOBA</i></li><li tabindex="0" role="button" aria-haspopup="true">TFT (전략적 팀 전투)<i>오토배틀러</i></li><li tabindex="0" role="button" aria-haspopup="true">오버워치<i>FPS</i></li><li tabindex="0" role="button" aria-haspopup="true">배틀그라운드<i>TPS</i></li><li tabindex="0" role="button" aria-haspopup="true">원신<i>오픈월드</i></li><li tabindex="0" role="button" aria-haspopup="true">카트라이더<i>캐주얼</i></li><li tabindex="0" role="button" aria-haspopup="true">버블파이터<i>캐주얼</i></li></ul></div>
-            <div data-id="p-mo"><p class="pop-t">모바일</p><ul class="games"><li tabindex="0" role="button" aria-haspopup="true">전략적 팀 전투 (TFT)<i>오토배틀러</i></li><li tabindex="0" role="button" aria-haspopup="true">모두의 마블<i>보드</i></li><li tabindex="0" role="button" aria-haspopup="true">소울헌터 키우기<i>방치형 RPG</i></li><li tabindex="0" role="button" aria-haspopup="true">소울 스트라이크<i>방치형 RPG</i></li><li tabindex="0" role="button" aria-haspopup="true">원신<i>오픈월드</i></li><li tabindex="0" role="button" aria-haspopup="true">모뉴먼트 밸리 1<i>퍼즐</i></li><li tabindex="0" role="button" aria-haspopup="true">캔디 크러쉬 사가<i>퍼즐</i></li><li tabindex="0" role="button" aria-haspopup="true">브레인 도트<i>퍼즐</i></li><li tabindex="0" role="button" aria-haspopup="true">카트라이더 러쉬플러스<i>캐주얼</i></li></ul></div>
-            <div data-id="p-co"><p class="pop-t">콘솔 · 닌텐도</p><ul class="games"><li tabindex="0" role="button" aria-haspopup="true">포켓몬스터 DP<i>닌텐도</i></li><li tabindex="0" role="button" aria-haspopup="true">레이튼 교수와 이상한 마을<i>닌텐도</i></li><li tabindex="0" role="button" aria-haspopup="true">마리오 &amp; 소닉 AT 베이징 올림픽<i>닌텐도</i></li></ul></div>          </div>
+            <div data-id="g-idle"><p class="pop-t">방치형 RPG</p><ul class="games"><li>소울헌터 키우기<i>모바일</i></li><li>소울 스트라이크<i>모바일</i></li></ul></div>
+            <div data-id="g-tps"><p class="pop-t">TPS</p><ul class="games"><li>배틀그라운드<i>PC</i></li></ul></div>
+            <div data-id="g-puz"><p class="pop-t">퍼즐</p><ul class="games"><li>모뉴먼트 밸리 1<i>모바일</i></li><li>캔디 크러쉬 사가<i>모바일</i></li><li>브레인 도트<i>모바일</i></li><li>레이튼 교수와 이상한 마을<i>콘솔</i></li></ul></div>
+            <div data-id="g-moba"><p class="pop-t">MOBA</p><ul class="games"><li>리그 오브 레전드<i>PC</i></li></ul></div>
+            <div data-id="g-cas"><p class="pop-t">캐주얼</p><ul class="games"><li>카트라이더<i>PC</i></li><li>버블파이터<i>PC</i></li><li>카트라이더 러쉬플러스<i>모바일</i></li><li>마리오 &amp; 소닉 AT 베이징 올림픽<i>콘솔</i></li></ul></div>
+            <div data-id="g-etc"><p class="pop-t">그 외 플레이</p><ul class="games"><li>오버워치<i>FPS · PC</i></li><li>전략적 팀 전투 (TFT)<i>오토배틀러 · PC · 모바일</i></li><li>원신<i>오픈월드 · PC · 모바일</i></li><li>모두의 마블<i>보드 · 모바일</i></li><li>포켓몬스터 DP<i>RPG · 콘솔</i></li></ul></div>
+            <div data-id="p-pc"><p class="pop-t">PC</p><ul class="games"><li>리그 오브 레전드<i>MOBA</i></li><li>TFT (전략적 팀 전투)<i>오토배틀러</i></li><li>오버워치<i>FPS</i></li><li>배틀그라운드<i>TPS</i></li><li>원신<i>오픈월드</i></li><li>카트라이더<i>캐주얼</i></li><li>버블파이터<i>캐주얼</i></li></ul></div>
+            <div data-id="p-mo"><p class="pop-t">모바일</p><ul class="games"><li>전략적 팀 전투 (TFT)<i>오토배틀러</i></li><li>모두의 마블<i>보드</i></li><li>소울헌터 키우기<i>방치형 RPG</i></li><li>소울 스트라이크<i>방치형 RPG</i></li><li>원신<i>오픈월드</i></li><li>모뉴먼트 밸리 1<i>퍼즐</i></li><li>캔디 크러쉬 사가<i>퍼즐</i></li><li>브레인 도트<i>퍼즐</i></li><li>카트라이더 러쉬플러스<i>캐주얼</i></li></ul></div>
+            <div data-id="p-co"><p class="pop-t">콘솔 · 닌텐도</p><ul class="games"><li>포켓몬스터 DP<i>닌텐도</i></li><li>레이튼 교수와 이상한 마을<i>닌텐도</i></li><li>마리오 &amp; 소닉 AT 베이징 올림픽<i>닌텐도</i></li></ul></div>          </div>
         </div>
 
         <p class="kick" id="cv-edu">01 — EDUCATION &amp; EXPERIENCE</p>
@@ -396,16 +390,6 @@ button{font:inherit;color:inherit}
   toc.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});});});
   function spy(){if(!document.getElementById('v-intro').classList.contains('on'))return;var cur=toc[0];toc.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<200)cur=a;});toc.forEach(function(a){a.classList.toggle('on',a===cur);});}
   window.addEventListener('scroll',spy,{passive:true});
-  /* 게임 이름에 마우스를 올리거나 누르면 대표 이미지 표시 */
-  var gamePreview=document.createElement('div');gamePreview.className='game-preview';gamePreview.innerHTML='<img alt=""><strong></strong><small></small>';document.body.appendChild(gamePreview);
-  var gpImg=gamePreview.querySelector('img'),gpTitle=gamePreview.querySelector('strong'),gpNote=gamePreview.querySelector('small'),gpCache={};
-  var gpQueries={'소울 스트라이크':'Soul Strike game','소울헌터 키우기':'Soul Hunter idle RPG game','원신':'Genshin Impact video game','모뉴먼트 밸리 1':'Monument Valley video game','캔디 크러쉬 사가':'Candy Crush Saga','브레인 도트':'Brain Dots game','레이튼 교수와 이상한 마을':'Professor Layton and the Curious Village','리그 오브 레전드':'League of Legends video game','카트라이더':'Crazyracing Kartrider','버블파이터':'Bubble Fighter game','카트라이더 러쉬플러스':'KartRider Rush+','마리오 & 소닉 AT 베이징 올림픽':'Mario & Sonic at the Olympic Games','오버워치':'Overwatch video game','배틀그라운드':'PUBG Battlegrounds','TFT':'Teamfight Tactics','TFT (전략적 팀 전투)':'Teamfight Tactics','전략적 팀 전투':'Teamfight Tactics','전략적 팀 전투 (TFT)':'Teamfight Tactics','모두의 마블':'Modoo Marble game','포켓몬스터 DP':'Pokémon Diamond and Pearl'};
-  function gpCommons(q){return fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch='+encodeURIComponent(q)+'&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=720&format=json&origin=*').then(function(r){return r.json();}).then(function(d){var p=d.query&&d.query.pages;var x=p&&Object.keys(p).map(function(k){return p[k];})[0];var im=x&&x.imageinfo&&x.imageinfo[0];return im?{src:im.thumburl||im.url,title:x.title,source:'Wikimedia Commons'}:null;}).catch(function(){return null;});}
-  function gpImage(n){if(gpCache[n])return gpCache[n];var q=gpQueries[n]||n+' video game';gpCache[n]=fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=720&format=json&origin=*').then(function(r){return r.json();}).then(function(d){var p=d.query&&d.query.pages;var x=p&&Object.keys(p).map(function(k){return p[k];})[0];return x&&x.thumbnail?{src:x.thumbnail.source,title:x.title,source:'Wikipedia'}:gpCommons(q);}).catch(function(){return gpCommons(q);});return gpCache[n];}
-  function gpPosition(el){var r=el.getBoundingClientRect(),w=276,h=390,x=r.right+12;if(x+w>innerWidth-8)x=r.left-w-12;if(x<8)x=8;gamePreview.style.left=x+'px';gamePreview.style.top=Math.max(8,Math.min(innerHeight-h-8,r.top+(r.height-h)/2))+'px';}
-  function gpShow(el,name){var n=name||el.childNodes[0].textContent.trim();gpTitle.textContent=n;gpNote.textContent='대표 이미지 불러오는 중…';gpImg.removeAttribute('src');gamePreview.classList.add('on');gpPosition(el);gpImage(n).then(function(x){if(!gamePreview.classList.contains('on')||gpTitle.textContent!==n)return;if(x){gpImg.src=x.src;gpImg.alt=n+' 대표 이미지';gpNote.textContent='이미지 출처: '+x.source+' · '+x.title;}else{gpNote.textContent='대표 이미지를 찾지 못했습니다';}});}
-  document.querySelectorAll('.games li[role="button"]').forEach(function(li){li.addEventListener('mouseenter',function(){if(matchMedia('(hover: hover)').matches)gpShow(li);});li.addEventListener('mouseleave',function(){if(matchMedia('(hover: hover)').matches)gamePreview.classList.remove('on');});li.addEventListener('focus',function(){gpShow(li);});li.addEventListener('blur',function(){gamePreview.classList.remove('on');});li.addEventListener('click',function(){if(!matchMedia('(hover: hover)').matches){if(gamePreview.classList.contains('on')&&gpTitle.textContent===li.childNodes[0].textContent.trim())gamePreview.classList.remove('on');else gpShow(li);}});});
-  window.addEventListener('scroll',function(){if(gamePreview.classList.contains('on')){var e=document.activeElement;if(e&&e.matches('.games li[role="button"]'))gpPosition(e);else gamePreview.classList.remove('on');}},{passive:true});window.addEventListener('resize',function(){gamePreview.classList.remove('on');});
   /* 이력서 버튼(관심 장르 · 플레이 기기 · 프로그램): 누르면 아래에 플레이한 게임 · 경험이 펼쳐짐 */
   document.querySelectorAll('[data-pops]').forEach(function(card){
     var pop=card.querySelector('.pop'),bs=[].slice.call(card.querySelectorAll('[data-pop]')),open=null;
@@ -423,10 +407,9 @@ button{font:inherit;color:inherit}
     var card=document.createElement('div');card.className='gcard';card.setAttribute('aria-hidden','true');document.body.appendChild(card);
     var activeButton=null;function show(b){activeButton=b;
       var d=data[b.dataset.game];if(!d)return;
-      card.innerHTML='<div class="gi"><span></span><img alt=""></div><div class="gb"></div>';
-      var gi=card.querySelector('.gi'),img=gi.querySelector('img');
-      gi.querySelector('span').textContent=d.querySelector('b').textContent;
-      var gameName=d.querySelector('b').textContent;img.onload=function(){gi.classList.add('has');};img.onerror=function(){img.onerror=function(){img.remove();};gpImage(gameName).then(function(x){if(x){img.src=x.src;var source=document.createElement('small');source.textContent='이미지 출처: '+x.source+' · '+x.title;card.querySelector('.gb').appendChild(source);}else{img.remove();}});};img.src=d.dataset.img;
+      
+
+
       card.querySelector('.gb').innerHTML=d.innerHTML;
       var r=b.getBoundingClientRect(),w=300,x=r.left+window.scrollX+r.width/2-w/2;
       x=Math.max(window.scrollX+12,Math.min(x,window.scrollX+document.documentElement.clientWidth-w-12));
