@@ -257,6 +257,8 @@ footer{max-width:1160px;margin:0 auto;padding:28px 24px 56px;color:var(--sub);fo
 .win.ko{background:var(--seal);color:#FFF4E8}
 .win.yield{background:#46586B;color:#fff}
 .win.any{border:1px solid var(--gold);color:var(--gold)}
+.pcard .later{font-size:.7rem;font-weight:600;padding:1px 7px;border:1px dashed var(--gold-dim);color:var(--sub,#6b6b6b);white-space:nowrap;margin-left:auto}
+.pcard.ext{opacity:.78}
 .ratio{display:flex;height:12px;margin:6px 0 4px;border:1px solid var(--gold-dim)}
 .ratio i{height:100%}
 .ratio-l{font-size:.74rem;color:var(--sub)}
@@ -668,7 +670,7 @@ footer{max-width:1160px;margin:0 auto;padding:28px 24px 56px;color:var(--sub);fo
     <!-- 08 -->
     <section class="chapter" id="paths">
       <h2>여섯 갈래의 길</h2>
-      <p class="thesis">길은 처음에 고르는 직업이 아니라 수련을 쌓은 결과로 열린다. 어떤 길이든 저마다의 정점이 있다.</p>
+      <p class="thesis">길은 처음에 고르는 직업이 아니라 수련을 쌓은 결과로 열린다. 어떤 길이든 저마다의 정점이 있다. 출시는 공격력과 주문력으로 싸우는 세 길로 시작하고, 회복으로 싸우는 세 길은 확장으로 연다.</p>
       <div class="paths-board">
         <div class="pcard"><div class="hd"><b>소드마스터</b><span class="win ko">쓰러뜨리기</span></div>
           <div class="cell"><span class="lb">수련 조건</span><div class="ratio"><i style="width:40%;background:var(--c-str)"></i><i style="width:10%;background:var(--c-card)"></i><i style="width:30%;background:var(--c-inner)"></i><i style="width:20%;background:var(--c-sleep)"></i></div><span class="ratio-l">예시 비율(%) 근력 40, 체력 10, 내공 30, 수면 20</span></div>
@@ -685,17 +687,17 @@ footer{max-width:1160px;margin:0 auto;padding:28px 24px 56px;color:var(--sub);fo
           <div class="cell"><span class="lb">강점</span>마법을 힘으로 뚫는다. 몸에 담지 않고 바깥의 기를 바로 쓴다</div>
           <div class="cell"><span class="lb">약점</span>낮은 체력, 몸에 쌓아 둔 힘이 없다</div>
           <div class="cell awake"><span class="lb">경지</span>중력을 깨닫고 자유자재로 다루기</div></div>
-        <div class="pcard"><div class="hd"><b>불굴</b><span class="win yield">굴복시키기</span></div>
+        <div class="pcard ext"><div class="hd"><b>불굴</b><span class="later">확장 예정</span><span class="win yield">굴복시키기</span></div>
           <div class="cell"><span class="lb">수련 조건</span><div class="ratio"><i style="width:70%;background:var(--c-card)"></i><i style="width:30%;background:var(--c-sleep)"></i></div><span class="ratio-l">예시 비율(%) 체력 70, 수면 30</span></div>
           <div class="cell"><span class="lb">강점</span>눈앞에서 아무는 재생, 시간이 지날수록 강해짐</div>
           <div class="cell"><span class="lb">약점</span>약한 공격, 짧은 전투에 불리</div>
           <div class="cell awake"><span class="lb">경지</span>상처의 시간을 되돌리고 적의 시간을 소모시키기</div></div>
-        <div class="pcard"><div class="hd"><b>지치지 않는 힐러</b><span class="win yield">굴복시키기</span></div>
+        <div class="pcard ext"><div class="hd"><b>지치지 않는 힐러</b><span class="later">확장 예정</span><span class="win yield">굴복시키기</span></div>
           <div class="cell"><span class="lb">수련 조건</span><div class="ratio"><i style="width:45%;background:var(--c-card)"></i><i style="width:15%;background:var(--c-outer)"></i><i style="width:40%;background:var(--c-sleep)"></i></div><span class="ratio-l">예시 비율(%) 체력 45, 마법 15, 수면 40</span></div>
           <div class="cell"><span class="lb">강점</span>잠으로 채운 마나 회복으로 끝없이 치유</div>
           <div class="cell"><span class="lb">약점</span>약한 공격, 작은 마나 총량</div>
           <div class="cell awake"><span class="lb">경지</span>치유가 받는 피해를 넘어서기</div></div>
-        <div class="pcard"><div class="hd"><b>게으른 천재</b><span class="win any">재능에 따라</span></div>
+        <div class="pcard ext"><div class="hd"><b>게으른 천재</b><span class="later">확장 예정</span><span class="win any">재능에 따라</span></div>
           <div class="cell"><span class="lb">수련 조건</span><div class="ratio"><i style="width:100%;background:var(--c-sleep)"></i></div><span class="ratio-l">예시 비율(%) 수면 100</span></div>
           <div class="cell"><span class="lb">강점</span>체력 회복과 마나 회복 중 앞선 쪽이 재능이 되어 치고 올라간다. 스킬을 쉬지 않고 쓴다</div>
           <div class="cell"><span class="lb">약점</span>공격력과 체력이 없고, 잠이 얕아 다른 길보다 덜 자란다, 방향을 고를 수 없다</div>
@@ -708,6 +710,9 @@ footer{max-width:1160px;margin:0 auto;padding:28px 24px 56px;color:var(--sub);fo
           <h3>근력이 무게라면, 체력은 시간이다</h3>
           <p>근력이 무게를 견디는 힘이라면 체력은 시간을 견디는 힘이다. 불굴의 길은 끝없이 버티다 시간의 흐름을 깨닫는다. 이 길에게 시간은 회복이고 적에게 시간은 소모다. 위력은 새 능력치 없이 체력 회복 수치에서 나온다.</p>
           <div class="formula"><p><code>시간의 힘(초당)</code> = 체력 회복 × (전투 경과 초 ÷ 10)<sup>1.5</sup></p><p>처음 몇 초는 거의 효과가 없다가 점점 가속한다. 짧은 전투에 약하고 긴 전투에 강한 것이 이 길의 개성이다.</p></div>
+          <h3>출시 범위를 세 길로 좁힌 이유</h3>
+          <p>소드마스터, 대마법사, 초월자는 공격력과 주문력으로 적을 쓰러뜨리며 단계를 올라간다. 불굴, 힐러, 게으른 천재는 공격력이 거의 없어서, 단계를 올라가려면 회복과 버티기로 적을 굴복시키는 전투 규칙이 따로 필요하다. 이 규칙은 새 수치를 여러 개 더하고 여섯 길 전체의 밸런스를 흔든다. 그래서 출시는 세 길로 핵심 루프를 검증하고, 회복형 세 길은 확장에서 연다.</p>
+          <p>확장 때 풀 과제는 하나다. 공격력 없이 단계를 올라가는 방법. 방향은 정해 두었다. 적의 공격이 막히거나 버텨질 때, 내가 회복할 때 적의 기력이 줄게 해서 굴복 승리로 이기게 하고, 가득 찬 마나에서 넘친 회복을 힘으로 바꾸는 방식을 검토한다. 불굴의 시간의 힘은 그 첫 번째 예다.</p>
           <h3>경지 돌파</h3>
           <p>진행은 “몇 스테이지까지 깼다”가 아니라 “어떤 경지에 올랐다”로 표현한다. 시련은 길마다 다르다. 소드마스터는 오러를 검에 실어 바위를 가르고, 대마법사는 방어막을 유지한 채 공격 마법을 펼치며, 초월자는 맨주먹으로 마법 방어막을 깨고, 불굴은 상처의 시간을 되돌린다. 성장에는 상한이 없고, 경지가 이정표 역할을 한다.</p>
         </div>
@@ -1033,7 +1038,7 @@ footer{max-width:1160px;margin:0 auto;padding:28px 24px 56px;color:var(--sub);fo
     else if (p.str + p.inner >= 50 && p.inner >= 20) path = '소드마스터의 길';
     else if (trainSum === 0) path = '아직 아무 길도 아니다';
     else path = '여러 길 사이에 서 있다';
-    document.getElementById('path').textContent = path + (path.indexOf('길') > -1 && path.indexOf('사이') < 0 ? '로 가고 있다' : '');
+    document.getElementById('path').textContent = path + (path.indexOf('길') > -1 && path.indexOf('사이') < 0 ? '로 가고 있다' : '') + (/불굴|힐러|게으른/.test(path) ? ' (확장 예정 길)' : '');
 
     // body image + look
     var idx = 0, look = [];
