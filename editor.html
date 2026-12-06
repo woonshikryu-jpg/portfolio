@@ -47,7 +47,6 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff
   <div class="row">
     <span class="brand">✏️ 포트폴리오 편집기</span>
     <button class="btn" data-page="index.html">이력서 포트폴리오</button>
-    <button class="btn" data-page="crazy-splash.html">CRAZY SPLASH</button>
     <button class="btn" data-page="lol-mmo.html">소환사의 도시</button>
     <label class="btn quiet" title="내 컴퓨터에 있는 HTML 파일 열기">📂 내 PC 파일 열기<input type="file" id="fileOpen" accept=".html,.htm,text/html" hidden></label>
     <span class="spacer"></span>
@@ -119,7 +118,7 @@ function guard(){
     const href = a.getAttribute('href') || '';
     e.preventDefault();
     if (href.startsWith('#')) { const t = href.length > 1 && document.getElementById(decodeURIComponent(href.slice(1))); if (t) t.scrollIntoView({behavior:'smooth'}); else scrollTo({top:0,behavior:'smooth'}); return; }
-    if (/^(crazy-splash|lol-mmo|index)\.html$/.test(href) && parent.__edOpen) { parent.__edOpen(href); return; }
+    if (/^(lol-mmo|index)\.html$/.test(href) && parent.__edOpen) { parent.__edOpen(href); return; }
     if (href) window.open(a.href, '_blank', 'noopener');
   }, true);
 }

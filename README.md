@@ -2,8 +2,7 @@
 
 공개 사이트: https://woonshikryu-jpg.github.io/portfolio/
 
-- index.html : 첫 화면 — 완성작 소개(크레이지 파크 · 숨어 사는 소환사들 · 포로 경주)와 이메일 연락처
-- crazy-splash.html : 크레이지 파크(크레이지 아케이드 IP 리부트) 기획 사이트 + 프로토타입
+- index.html : 첫 화면 — 완성작 소개(숨어 사는 소환사들 · 포로 경주)와 이메일 연락처
 - hidden-summoners/ : 숨어 사는 소환사들 제안서(완성본), poro-race/ 포로 경주 상세 기획서 · 프로토타입
 - lol-mmo.html : 소환사의 도시(LoL 오픈월드 MMO) 예전 기획 사이트 — 첫 화면에는 연결하지 않음
 - assets/ : 공용 이미지(assets/img/ = 제안서 · 포로 경주 이미지)
