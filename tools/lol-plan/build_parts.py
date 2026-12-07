@@ -188,13 +188,13 @@ def card(i):
 def head(i):
     n, name, title, sub, img = PARTS[i]
     return (f'<header class="pt-head"><img src="{IMG}{img}" alt=""><div class="t">'
-            f'<p class="k">PART {n} · {e(name)}</p><h1>{e(title)}</h1><p>{e(sub)}</p></div></header>')
+            f'<p class="k">PART {n}. {e(name)}</p><h1>{e(title)}</h1><p>{e(sub)}</p></div></header>')
 
 def nextbox(i):
     if i + 1 < len(PARTS):
         n, name, title, sub, img = PARTS[i + 1]
         big = (f'<p class="lab">다음 PART</p><a class="nx" href="#p{int(n)}" data-p="{n}">'
-               f'<img src="{IMG}{img}" alt="" loading="lazy"><div class="t"><p class="k">PART {n} · {e(name)}</p>'
+               f'<img src="{IMG}{img}" alt="" loading="lazy"><div class="t"><p class="k">PART {n}. {e(name)}</p>'
                f'<h3>{e(title)}</h3><p>{e(sub)}</p><span class="go">다음 PART 보기 →</span></div></a>')
         sub_btn = '<div class="sub"><button type="button" data-p="home" data-to="list">PART 목록으로</button></div>'
     else:
@@ -266,7 +266,7 @@ JS = '''
 
 head_html = src[:head_end]
 head_html = head_html.replace('</head>', CSS + '</head>', 1)
-head_html = head_html.replace('<title>', '<title>PART별 보기 · ', 1)
+head_html = head_html.replace('<title>', '<title>PART별 보기, ', 1)
 out = head_html + ''.join(keep_top) + bar + home + views + ''.join(tail) + JS + src[body_end:]
 # 흐린 배경 그림을 칸 크기 틀(.ex-bgw)로 감쌈 (원본 original.html은 그대로)
 out = re.sub(r'<div class="ex-bg" aria-hidden="true">(<img [^>]*>)</div>',
