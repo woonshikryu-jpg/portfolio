@@ -33,7 +33,7 @@ a{color:inherit}
 .toc .tg.cur > button{color:#7FE0A8}
 .toc .tg.cur > button::before{content:'';position:absolute;left:14px;right:14px;bottom:-11px;height:3px;border-radius:2px;background:#14AA48}
 .toc .dd{position:absolute;top:calc(100% + 9px);left:0;min-width:220px;background:#24272E;border-top:4px solid #14AA48;border-radius:0 0 10px 10px;box-shadow:0 14px 30px rgba(0,0,0,.35);padding:8px 0;display:none}
-[id]{scroll-margin-top:74px}html{scroll-behavior:smooth}.toc .tg.open .dd{display:block}.toc .tg.open::after{content:"";position:absolute;left:-6px;right:-6px;top:100%;height:14px}.toc .dd{z-index:30}
+[id]{scroll-margin-top:74px}.toc .tg.open .dd{display:block}.toc .tg.open::after{content:"";position:absolute;left:-6px;right:-6px;top:100%;height:14px}.toc .dd{z-index:30}
 .toc .dd a{display:flex;align-items:center;gap:10px;padding:10px 18px;text-decoration:none;color:#C9CED6;font-weight:700;font-size:14px;white-space:nowrap}
 .toc .dd a b{width:22px;height:22px;border-radius:6px;background:#353A44;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px}
 .toc .dd a:hover{background:#2F333C;color:#fff}
@@ -174,6 +174,21 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 .ftx figure.sub{margin-top:10px;border:1px solid #E6EAEF;border-radius:12px;overflow:hidden;max-width:300px}.ftx figure.sub figcaption{font-size:12px;font-weight:800;color:#6B7480;padding:6px 10px;border-top:1px solid #E6EAEF}
 .frow figure::after{content:"🔍 크게 보기";position:absolute;right:8px;top:8px;background:rgba(17,19,24,.75);color:#fff;font:800 11.5px/1 sans-serif;padding:6px 8px;border-radius:6px;opacity:0;transition:opacity .15s}.frow figure:hover::after{opacity:1}
 @media(max-width:900px){.gls{grid-template-columns:1fr}.frow{grid-template-columns:1fr}.frow figure.big{border-right:0}}
+
+.no{font:900 19px/1.2 'Noto Sans KR';letter-spacing:0;color:#0E7A34}h2{font-size:30px;margin-top:6px}.fe-k{font-size:16px!important}.fe-k i{width:26px!important;height:26px!important;font-size:13px!important;line-height:26px!important}.gl3 .how{font-size:14.5px!important}.card .k{font-size:14px}.sec-k{font-size:13.5px}
+.ptabs{display:flex;gap:6px;margin-left:6px}.ptab{background:none;border:1px solid #3A3F49;color:#C9CED6;font:800 14px/1 'Noto Sans KR';padding:9px 14px;border-radius:9px;cursor:pointer;display:flex;gap:7px;align-items:center;white-space:nowrap}.ptab b{color:#7FE0A8;font-size:13px}.ptab:hover{border-color:#8C95A3;color:#fff}.ptab.on{background:#14AA48;border-color:#14AA48;color:#fff}.ptab.on b{color:#fff}
+.pv{display:none}.pv.on{display:block}body.sub-view .top{display:none}
+.pt-list{padding:40px 0 30px}.pl-h{font-size:30px}.rail2{display:flex;gap:12px;height:min(52vh,430px);min-height:320px}.pt-help{margin:14px 2px 0;font-size:13px;color:#6B7480}
+.pc{position:relative;flex:0 0 96px;border-radius:14px;overflow:hidden;cursor:pointer;background:#1c2430;transition:flex .45s ease,box-shadow .3s;color:#fff;text-decoration:none}.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .3s}.pc:not(.on) img{filter:saturate(.7) brightness(.7)}.pc.on{flex:1 1 auto;box-shadow:0 0 0 2px #14AA48,0 14px 30px rgba(17,19,24,.25)}
+.pc .vn{position:absolute;z-index:2;left:0;right:0;top:18px;text-align:center;font:900 20px/1 'Noto Sans KR';color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7);transition:font-size .35s,top .35s}.pc::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.55),rgba(10,14,20,0) 40%,rgba(10,14,20,0) 50%,rgba(10,14,20,.75));pointer-events:none;z-index:1}
+.pc.on .vn{left:30px;right:auto;top:26px;text-align:left;font-size:40px}.pc.on .vn::before{content:'PART';display:block;font:800 14px/1 'Noto Sans KR';letter-spacing:.2em;margin-bottom:6px;opacity:.9}
+.pc .vt{position:absolute;z-index:2;left:50%;bottom:20px;transform:translateX(-50%);writing-mode:vertical-rl;font:800 16px/1 'Noto Sans KR';letter-spacing:.08em;text-shadow:0 1px 6px rgba(0,0,0,.7);white-space:nowrap}.pc.on .vt{opacity:0}
+.pc .cap{position:absolute;z-index:3;left:0;right:22%;bottom:0;padding:0 30px 28px;opacity:0;transform:translateY(10px);transition:opacity .35s .1s,transform .35s .1s;pointer-events:none}.pc.on .cap{opacity:1;transform:none}.pc .cap .k{display:inline-block;font:800 15px/1 'Noto Sans KR';color:#0d2a17;background:#7FE0A8;border-radius:6px;padding:7px 11px;margin:0}.pc .cap h3{font:900 clamp(22px,2.3vw,32px)/1.25 'Noto Sans KR';margin:10px 0 6px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}.pc .cap p{font-size:15px;color:#E6E9EE;margin:0}
+.pc .vgo{position:absolute;z-index:2;top:0;right:0;bottom:0;width:30%;display:flex;align-items:center;justify-content:flex-end;padding-right:34px;gap:14px;background:linear-gradient(90deg,rgba(10,14,20,0),rgba(10,14,20,.55));color:#fff;opacity:0;transition:opacity .35s .1s;pointer-events:none}.pc.on .vgo{opacity:1;pointer-events:auto}.pc .vgo b{order:1;font:800 20px/1 'Noto Sans KR';text-shadow:0 1px 8px rgba(0,0,0,.6)}.pc .vgo i{order:2;position:relative;display:block;width:44px;height:2px;background:#fff;font-size:0}.pc .vgo i::after{content:'';position:absolute;right:0;top:50%;width:11px;height:11px;border-top:2px solid #fff;border-right:2px solid #fff;transform:translateY(-50%) rotate(45deg)}
+.pt-head{position:relative;height:min(34vh,300px);min-height:220px;overflow:hidden;display:flex;align-items:flex-end;color:#fff;margin:0 calc(50% - 50vw);width:100vw}.pt-head img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pt-head::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.1),rgba(10,14,20,.7))}.pt-head .t{position:relative;z-index:1;max-width:1080px;width:100%;margin:0 auto;padding:0 24px 30px}.pt-head .k{font:900 16px/1 'Noto Sans KR';letter-spacing:.1em;color:#7FE0A8;margin:0}.pt-head h1{font:900 clamp(28px,3.4vw,42px)/1.25 'Noto Sans KR';margin:10px 0 6px;text-shadow:0 2px 14px rgba(0,0,0,.5)}.pt-head p{margin:0;font-size:16px;color:#E6E9EE}
+.pt-next{padding:40px 0 10px;border-top:0}.pt-next .lab{font-size:15px;font-weight:800;color:#6B7480;margin:0 0 12px}.nx{position:relative;display:block;height:200px;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(17,19,24,.18);transition:transform .25s}.nx:hover{transform:translateY(-3px)}.nx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.nx::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,14,20,.8),rgba(10,14,20,.2) 75%)}.nx .t{position:absolute;left:34px;top:50%;transform:translateY(-50%);z-index:1}.nx .k{font:900 14px/1 'Noto Sans KR';letter-spacing:.1em;color:#7FE0A8;margin:0}.nx h3{font:900 clamp(22px,2.4vw,30px)/1.3 'Noto Sans KR';margin:8px 0 4px}.nx p{margin:0;color:#E6E9EE;font-size:15px}.nx .go{display:inline-block;margin-top:12px;font-weight:800;font-size:14px;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:8px 14px}
+.pt-next .sub{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.pt-next .sub button,.pt-next .sub a{font:700 14px/1 'Noto Sans KR';color:#3B4453;border:1px solid #D9DEE5;background:#fff;border-radius:999px;padding:10px 16px;cursor:pointer;text-decoration:none}
+@media(max-width:860px){.ptabs{overflow-x:auto}.ptab{padding:8px 10px;font-size:13px}.rail2{flex-direction:column;height:auto}.pc{flex:0 0 64px}.pc.on{flex:0 0 280px}.pc .vt{writing-mode:horizontal-tb;left:auto;right:18px;bottom:50%;transform:translateY(50%)}.pc .vgo{display:none}.pc .cap{right:0}}
 </style>
 </head>
 <body>
@@ -183,26 +198,20 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   <p>제안서의 포로 경주를 개발자에게 넘길 수 있는 수준으로 정리했습니다. 규칙, 화면, 수치, 예외 처리, 그리고 수치가 의도대로 움직이는지 서킷마다 <b>4,000판씩 시뮬레이션</b>으로 확인한 결과입니다.</p>
   <div class="btns"><a class="play" href="play.html">▶ 프로토타입 해 보기 (약 1분 20초)</a><a href="../">← 제안서로 돌아가기</a></div>
 </div><span class="cr">이미지 출처: Riot Games</span></div>
-<nav class="toc"><div class="in"><a class="brand" href="#"><i>🏁</i><span>포로 경주<small>상세 기획서</small></span></a><div class="tg"><button type="button">개요</button><div class="dd"><a href="#goal"><b>1</b>목표</a><a href="#flow"><b>2</b>한 판 흐름</a></div></div><div class="tg"><button type="button">경주 규칙</button><div class="dd"><a href="#read"><b>3</b>출전표 읽기 · 서킷 · 적성 · 성격</a><a href="#rule"><b>4</b>달리기 규칙 · 기운 · 체력 · 길막</a></div></div><div class="tg"><button type="button">관객 · 화면</button><div class="dd"><a href="#act"><b>5</b>관객 · 보상</a><a href="#ui"><b>6</b>중계 화면</a></div></div><div class="tg"><button type="button">개발 자료</button><div class="dd"><a href="#num"><b>7</b>수치</a><a href="#bal"><b>8</b>밸런스 검증</a><a href="#exc"><b>9</b>예외 처리</a><a href="#data"><b>10</b>데이터 · 지표</a></div></div><span class="sp"></span><a class="cta back" href="../">제안서</a><a class="cta play" href="play.html">▶ 플레이해 보기</a></div></nav>
-<main>
-
-<section id="goal">
+<nav class="toc"><div class="in"><a class="brand" href="#" data-p="home"><i>🏁</i><span>포로 경주<small>상세 기획서</small></span></a><div class="ptabs"><button type="button" class="ptab" data-p="01"><b>01</b>개요</button><button type="button" class="ptab" data-p="02"><b>02</b>경주 규칙</button><button type="button" class="ptab" data-p="03"><b>03</b>관객 · 화면</button><button type="button" class="ptab" data-p="04"><b>04</b>개발 자료</button></div><span class="sp"></span><a class="cta back" href="../">제안서</a><a class="cta play" href="play.html">▶ 플레이해 보기</a></div></nav>
+<main><div class="pv on" id="pv-home"><section class="pt-list"><h2 class="pl-h">PART 목록</h2><p class="lead">PART를 고르면 그 PART만 보입니다. 다 읽으면 아래에서 다음 PART로 넘어갈 수 있습니다.</p><div class="rail2"><a class="pc on" href="#p1" data-p="01"><img src="../../assets/img/lol/poro-race.jpg" alt="" loading="lazy"><span class="vn">01</span><span class="vt">개요</span><div class="cap"><p class="k">개요</p><h3>보기만 해도 내가 한 일이 생기는 한 판</h3><p>설계 목표 · 한 판 흐름</p></div><span class="vgo" aria-hidden="true"><i>→</i><b>PART 보기</b></span></a><a class="pc" href="#p2" data-p="02"><img src="../../assets/img/lol/../poro/part-2.jpg" alt="" loading="lazy"><span class="vn">02</span><span class="vt">경주 규칙</span><div class="cap"><p class="k">경주 규칙</p><h3>근거는 있지만, 정답은 없는 경주</h3><p>코스 · 적성 · 성격 · 달리기 규칙</p></div><span class="vgo" aria-hidden="true"><i>→</i><b>PART 보기</b></span></a><a class="pc" href="#p3" data-p="03"><img src="../../assets/img/lol/../poro/part-3.jpg" alt="" loading="lazy"><span class="vn">03</span><span class="vt">관객 · 화면</span><div class="cap"><p class="k">관객 · 화면</p><h3>응원은 결과가 아니라 화면을 바꾼다</h3><p>관객 · 보상 · 중계 화면</p></div><span class="vgo" aria-hidden="true"><i>→</i><b>PART 보기</b></span></a><a class="pc" href="#p4" data-p="04"><img src="../../assets/img/lol/../poro/part-4.jpg" alt="" loading="lazy"><span class="vn">04</span><span class="vt">개발 자료</span><div class="cap"><p class="k">개발 자료</p><h3>개발에 넘기는 기본값과 검증</h3><p>수치 · 밸런스 검증 · 예외 처리 · 데이터</p></div><span class="vgo" aria-hidden="true"><i>→</i><b>PART 보기</b></span></a></div><p class="pt-help">카드에 마우스를 올리면 펼쳐지고, 펼친 카드를 누르면 PART가 열립니다.</p></section></div><div class="pv" id="pv-1"><header class="pt-head"><img src="../../assets/img/lol/poro-race.jpg" alt=""><div class="t"><p class="k">PART 01 · 개요</p><h1>보기만 해도 내가 한 일이 생기는 한 판</h1><p>설계 목표 · 한 판 흐름</p></div></header><div class="pv-body"><section id="goal">
   <div class="no">1 · 설계 목표</div>
   <h2>보기만 해도 <em>내가 한 일</em>이 생기는 한 판</h2>
   <p class="lead">영상은 보기만 하고 끝납니다. 포로 경주는 보기만 해도 <b>내가 고른 포로</b>와 <b>내 응원</b>이 남도록, 세 가지 재미를 목표로 설계했습니다.</p>
   <div class="gls"><div class="gl3"><span class="fe-k"><i>1</i>읽는 재미</span><b>근거는 있지만 정답은 없다</b><em>고르는 순간부터 내 경주가 된다</em><div class="how">이렇게 만든다</div><ul><li>출전표는 서킷 · 적성 · 성격 · 최근 5경기 · 고른 사람 수만</li><li>누가 유리한지는 표시하지 않음</li><li>그날 컨디션이 판마다 달라 예상이 자주 빗나감</li></ul><a href="#read">3 · 출전표 읽기 →</a></div><div class="gl3"><span class="fe-k"><i>2</i>보는 재미</span><b>끝까지 모르는 승부</b><em>결과가 미리 읽히지 않게 숨긴다</em><div class="how">이렇게 만든다</div><ul><li>체력은 경주 중 어디에도 보이지 않음</li><li>기운은 온보드 카메라에서만</li><li>결승 앞 긴 직선에서 거리와 체력이 겨룸</li></ul><a href="#rule">4 · 달리기 규칙 →</a></div><div class="gl3"><span class="fe-k"><i>3</i>같이 보는 재미</span><b>처음 보는 사람과 한편</b><em>같은 포로를 고른 사람이 응원단이 된다</em><div class="how">이렇게 만든다</div><ul><li>응원판에 포로별 응원 순위 · 중계 출연 시간</li><li>응원 많은 포로가 자동 중계에 더 자주</li><li>결과 대신 화면을 두고 옆 응원단과 겨룸</li></ul><a href="#act">5 · 관객 · 보상 →</a></div></div>
   <div class="bx mt"><div class="bx-t"><b>관객의 행동은 결과에 닿지 않는다</b><span>무엇을 해도 경주는 포로와 그날 컨디션이 정한다</span></div><div class="bcells c2"><div class="bcell can"><b>관객이 바꾸는 것</b><span class="num">중계 화면</span><p>응원을 많이 받은 포로일수록 모두가 보는 자동 중계에 더 자주 나온다.</p></div><div class="bcell cant"><b>관객이 바꾸지 못하는 것</b><span class="num">경주 결과</span><p>응원 · 고른 사람 수는 속도 계산에 들어가지 않는다. 그래서 응원이 몰린 포로도 질 수 있다.</p></div></div></div>
-</section>
-
-<section id="flow">
+</section><section id="flow">
   <div class="no">2 · 한 판 흐름</div>
   <h2>5분마다 열리는 <em>약 3분</em>짜리 한 판</h2>
   <p class="lead">광장의 포로 서킷에서 5분 간격으로 열립니다. 큐를 기다리는 동안 한 판을 보기에 알맞은 길이입니다.</p>
   <div class="tline"><div style="flex:30"><b>30초</b><span>출전표 · 내 포로 고르기</span></div><div style="flex:85"><b>약 85초</b><span>경주 · 응원</span></div><div style="flex:20"><b>20초</b><span>결과 · 정산</span></div></div>
   <div class="frows"><div class="frow"><figure class="big"><img src="../../assets/img/lol/../poro/flow-card.jpg" alt="출전표: 포로 8마리의 적성 · 성격 · 최근 5경기 · 고른 사람 수" loading="lazy"></figure><div class="ftx"><span class="fe-k"><i>1</i>30초</span><b>출전표 · 내 포로 고르기</b><ul><li>오늘의 서킷(3종 중 하나)이 공개된다</li><li>포로 8마리 중 한 마리를 골라 응원단에 들어간다(무료)</li><li>고른 사람이 가장 적은 4마리에는 🐎 다크호스 표시</li></ul></div></div><div class="frow"><figure class="big"><img src="../../assets/img/lol/../poro/flow-race.jpg" alt="경주 중계: 포로 무리가 순위 이름표를 달고 달리는 장면" loading="lazy"></figure><div class="ftx"><span class="fe-k"><i>2</i>약 85초</span><b>경주 · 응원</b><ul><li>한 바퀴 4,000m 서킷을 포로들이 알아서 달린다</li><li>카메라 7대 자동 중계 · 직접 골라 보기도 가능</li><li>감정표현 키로 응원하면 응원판 순위가 오른다</li></ul><figure class="sub"><img src="../../assets/img/lol/../poro/fun-cheer.jpg" alt="응원판: 포로별 응원 순위와 중계 출연 시간" loading="lazy"><figcaption>응원판</figcaption></figure></div></div><div class="frow"><figure class="big"><img src="../../assets/img/lol/../poro/flow-result.jpg" alt="결과 화면: 내 포로 순위, 학회 기여, 포인트, 해설, 경주 뒤 공개 기록" loading="lazy"></figure><div class="ftx"><span class="fe-k"><i>3</i>20초</span><b>결과 · 정산</b><ul><li>내 포로 순위에 따라 학회 기여 · 포인트</li><li>다크호스로 1등이면 +3점</li><li>경주 중 숨겨 둔 체력 · 기운 기록을 공개</li></ul></div></div></div>
-</section>
-
-<section id="read">
+</section></div><section class="pt-next"><p class="lab">다음 PART</p><a class="nx" href="#p2" data-p="02"><img src="../../assets/img/lol/../poro/part-2.jpg" alt="" loading="lazy"><div class="t"><p class="k">PART 02 · 경주 규칙</p><h3>근거는 있지만, 정답은 없는 경주</h3><p>코스 · 적성 · 성격 · 달리기 규칙</p><span class="go">다음 PART 보기 →</span></div></a><div class="sub"><button type="button" data-p="home" data-to="list">PART 목록으로</button></div></section></div><div class="pv" id="pv-2"><header class="pt-head"><img src="../../assets/img/lol/../poro/part-2.jpg" alt=""><div class="t"><p class="k">PART 02 · 경주 규칙</p><h1>근거는 있지만, 정답은 없는 경주</h1><p>코스 · 적성 · 성격 · 달리기 규칙</p></div></header><div class="pv-body"><section id="read">
   <div class="no">3 · 출전표에서 읽는 세 가지</div>
   <h2><em>코스 · 적성 · 성격</em></h2>
   <p class="lead">관객이 출전표에서 볼 수 있는 정보는 이 세 가지뿐입니다. 셋이 서로 맞물려야 “읽으면 유리하다”가 성립합니다.</p>
@@ -239,9 +248,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   <div class="bcells c4"><div class="bcell"><b><i class="dot" style="background:var(--s1)"></i>선두 <small>도주</small></b><span class="pos">원하는 자리 · 맨 앞</span><p>앞에 누가 있으면 10m 안에서 기운을 써 앞지르고, 뒤에서 4m 안으로 붙으면 떼어 낸다. 49점 아래로는 아낀다.</p><p class="look">🐇 출발 대시로 레일을 잡고 맨 앞에서 바람을 맞는다. 체력은 가장 많이 쓰지만, 벌려 둔 거리로 버틴다.</p></div><div class="bcell"><b><i class="dot" style="background:var(--s2)"></i>추격 <small>선행</small></b><span class="pos">원하는 자리 · 선두 바로 뒤(약 4m)</span><p>자리보다 3m 넘게 처지면 기운으로 따라붙는다. 28점 아래로는 아낀다.</p><p class="look">🛡️ 선두 뒤 레일에 붙어 바람을 피하며 압박한다.</p></div><div class="bcell"><b><i class="dot" style="background:var(--s3)"></i>중위 <small>선입</small></b><span class="pos">원하는 자리 · 무리 가운데(약 13m)</span><p>자리보다 4m 넘게 처질 때만 쓴다. 기운을 65점 남게 아낀다.</p><p class="look">👀 기차 한가운데서 기운을 모았다가, 틈이 보이면 바깥으로 빠져 한 칸씩 올라간다.</p></div><div class="bcell"><b><i class="dot" style="background:var(--s4)"></i>후미 <small>추입</small></b><span class="pos">원하는 자리 · 무리 꼬리(약 14m)</span><p>자리보다 8m 넘게 처질 때만, 76점 남게 아낀다. 거의 쓰지 않는다.</p><p class="look">🔥 맨 뒤에서 바람을 가장 적게 맞아 체력을 아끼고, 막판에 바깥으로 빠져 앞 무리를 노린다.</p></div></div>
   <div class="chart" id="ec" style="margin-top:14px"></div>
   <div class="note"><b>성격별로 이길 확률은 고르게(약 12.5%).</b> 선두는 앞서 있는 거리로, 후미는 남은 체력으로 승부합니다. 결승 직선에 1 · 2위로 들어온 포로가 가장 자주 이기지만, 그날 컨디션과 남은 체력에 따라 뒤집히는 판도 나옵니다. 서킷마다 직선 · 코너 비율이 달라 적성의 유불리는 서킷에 따라 갈립니다.</div>
-</section>
-
-<section id="rule">
+</section><section id="rule">
   <div class="no">4 · 달리기 규칙</div>
   <h2>레일을 따라 <em>기차놀이</em>, 결승선까지 <em>엎치락뒤치락</em></h2>
   <p class="lead">0.1초마다 아래 여섯 가지로 포로의 속도가 정해집니다. 정확한 식과 값은 “7 · 수치”에 있습니다.</p>
@@ -286,17 +293,13 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
     <div class="cap">포로들은 코너 안쪽 <b>레일</b>(서킷이 주로 꺾이는 쪽 가장자리)을 따라 한 줄로 달립니다. 앞 포로보다 빨리 가고 싶을 때 — 성격 계획대로 기운을 쓸 때, 결승 직선, 앞 포로가 10% 넘게 느릴 때 — 만 <b>한 줄 바깥으로 나가</b> 추월하고, 앞 포로를 몸 길이 1.4배 넘게 앞서면 다시 레일로 들어옵니다. 그래서 “레일의 기차”와 “바깥으로 치고 나오는 추월”이 또렷이 갈려 보입니다.</div>
   </div>
   <div class="bx mt"><div class="bx-t"><b>자리싸움 규칙</b><span>레일의 기차, 바깥으로 추월</span></div><div class="bcells c3"><div class="bcell"><b>길 폭</b><p>출발선 30m, 출발 후 서킷 폭으로 좁아진다. 고속 26m · 균형 24m · 테크니컬 22m. 모두 8마리가 나란히 달릴 만큼 넓어 바깥 줄이 늘 비어 있다.</p></div><div class="bcell"><b>레일 · 기차</b><p>레일 쪽 줄이 비면 한 줄씩 들어간다. 앞 포로에 붙으면 그 속도로 따라간다. 막힘이 아니라 기차다.</p></div><div class="bcell"><b>추월</b><p>추월하고 싶을 때만 바깥으로 빈 줄을 찾아 나간다(최대 6줄). 맞는 구간이면 1.6배 빨리 비킨다. 대가는 바깥 길과 맞바람.</p></div><div class="bcell"><b>인코스</b><p>코너 안쪽은 길이 짧아 레일 기차가 유리하다. 코너형은 바깥 길 손해가 30%뿐이라 바깥 추월도 노린다.</p></div><div class="bcell"><b>바람</b><p>직선 · 고속 코너에서 맞는 바람만큼 느려지고 체력도 닳는다. 뒤에 붙은 포로가 자연스럽게 따라붙는다.</p></div><div class="bcell"><b>컨디션</b><p>판마다 속도 ±2% · 체력 소모 ±10% · 0.1초마다 ±1.5% 흔들린다.</p></div></div></div>
-</section>
-
-<section id="act">
+</section></div><section class="pt-next"><p class="lab">다음 PART</p><a class="nx" href="#p3" data-p="03"><img src="../../assets/img/lol/../poro/part-3.jpg" alt="" loading="lazy"><div class="t"><p class="k">PART 03 · 관객 · 화면</p><h3>응원은 결과가 아니라 화면을 바꾼다</h3><p>관객 · 보상 · 중계 화면</p><span class="go">다음 PART 보기 →</span></div></a><div class="sub"><button type="button" data-p="home" data-to="list">PART 목록으로</button></div></section></div><div class="pv" id="pv-3"><header class="pt-head"><img src="../../assets/img/lol/../poro/part-3.jpg" alt=""><div class="t"><p class="k">PART 03 · 관객 · 화면</p><h1>응원은 결과가 아니라 화면을 바꾼다</h1><p>관객 · 보상 · 중계 화면</p></div></header><div class="pv-body"><section id="act">
   <div class="no">5 · 관객이 할 수 있는 것 · 보상</div>
   <h2>응원은 <em>결과</em>가 아니라 <em>화면</em>을 바꾼다</h2>
   <p class="lead">관객은 포로를 조종하지 않고, 응원도 경주 결과에 영향을 주지 않습니다. 대신 응원을 많이 받는 포로일수록 모두가 보는 자동 중계에 더 자주 나옵니다. 옆 응원단이 자기 포로를 화면에 띄우면, 나도 우리 포로를 응원하고 싶어집니다.</p>
   <div class="bx"><div class="bx-t"><b>관객이 할 수 있는 것</b><span>조종하지 않고, 고르고 응원하고 본다</span></div><div class="bcells c4"><div class="bcell"><b>내 포로</b><p>출전표에서 한 마리를 고른다. 무료, 한 판에 한 마리. 고르지 않으면 관전만. 한 마리라 감정 이입이 쉽다.</p></div><div class="bcell"><b>응원</b><p>감정표현 키(E)로 응원한다. <b>경주 결과에는 영향이 없다.</b> 응원이 많은 포로일수록 자동 중계에 더 자주 나온다(응원량의 1.5제곱에 비례). 응원판에 포로별 응원 순위와 중계 출연 시간이 실시간으로 뜬다.</p></div><div class="bcell"><b>카메라</b><p>7대 중 직접 고르고, 따라갈 포로도 고를 수 있다. 귀찮으면 자동 중계만 보면 된다.</p></div><div class="bcell"><b>관전</b><p>관람 구역에 서 있으면 캐릭터는 두고 카메라만 서킷으로. 큐가 잡히면 그대로 떠나고, 고른 포로는 남아 자동 정산된다.</p></div></div></div>
   <div class="bx mt"><div class="bx-t"><b>보상</b><span>내 포로의 순위로 받는다</span></div><div class="bcells c3w"><div class="bcell"><b><i class="rn">1</i>다크호스</b><p>고른 사람이 가장 적은 4마리는 🐎 다크호스. 다크호스로 1등을 맞히면 <b>+3점</b>. 출전표에는 점수를 표시하지 않는다.</p></div><div class="bcell"><b><i class="rn">2</i>학회 기여</b><div class="pts"><span><b>5</b>1등</span><span><b>2</b>2~3등</span><span><b>1</b>4~8등</span></div><p>하루 1:1 구역과 합쳐 20점까지. 순위표는 1등을 맞힌 횟수 순, 매주 월요일 초기화, 주간 상위 10%는 +20.</p></div><div class="bcell"><b><i class="rn">3</i>포인트</b><p>학회 기여와 같은 만큼 쌓이고, 광장 꾸밈과 교환한다. 돈으로 살 수 없고 현금으로 바꿀 수 없다.</p><div class="deco"><figure><img src="../../assets/img/lol/deco-grow.jpg" alt="커진 챔피언" loading="lazy"><figcaption>강철의 영약 · 커짐</figcaption></figure><figure><img src="../../assets/img/lol/deco-shrink.jpg" alt="작아진 챔피언" loading="lazy"><figcaption>축소의 영약 · 작아짐</figcaption></figure><figure><img src="../../assets/img/lol/deco-ghost.jpg" alt="유체화 잔상" loading="lazy"><figcaption>유체화 발자국</figcaption></figure></div><p class="cap2">실제 게임 화면 · 협곡의 효과를 광장 꾸밈으로 빌려 온다</p></div></div></div>
-</section>
-
-<section id="ui">
+</section><section id="ui">
   <div class="no">6 · 중계 화면</div>
   <h2>F1 중계처럼 <em>드론이 따라가며</em> 찍는다</h2>
   <p class="lead">아래 그림은 모두 실제로 동작하는 프로토타입 화면입니다. 같은 엔진으로 “8 · 밸런스 검증”의 시뮬레이션도 돌렸습니다.</p>
@@ -331,16 +334,12 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 
   <h3><span class="sec-k">③</span>결과</h3>
   <figure class="shot" style="margin-top:6px"><img src="../../assets/img/lol/../poro/ui-3-result.jpg" alt="결과 화면: 내 포로 순위, 학회 기여와 포인트, 이번 판 내가 한 일, 해설, 전체 순위" loading="lazy"><figcaption>받은 점수와 “내 응원 · 내 포로가 중계에 나온 시간”, 서킷에 따라 왜 그 포로가 이겼는지 해설. 그리고 <b>경주 뒤에만 공개하는 “포로들의 힘 운영” 표</b> — 포로마다 결승 직선에 들어설 때 순위 → 최종 등수, 그때 남은 체력, 쓴 기운, 막혀 있던 시간, 비집기 횟수. “6위였던 후미가 체력 70을 남겨 직선에서 올라왔다”처럼 결과의 이유를 보여 줘서, 다음 판에 출전표를 읽는 눈이 생기게 함.</figcaption></figure>
-</section>
-
-<section id="num">
+</section></div><section class="pt-next"><p class="lab">다음 PART</p><a class="nx" href="#p4" data-p="04"><img src="../../assets/img/lol/../poro/part-4.jpg" alt="" loading="lazy"><div class="t"><p class="k">PART 04 · 개발 자료</p><h3>개발에 넘기는 기본값과 검증</h3><p>수치 · 밸런스 검증 · 예외 처리 · 데이터</p><span class="go">다음 PART 보기 →</span></div></a><div class="sub"><button type="button" data-p="home" data-to="list">PART 목록으로</button></div></section></div><div class="pv" id="pv-4"><header class="pt-head"><img src="../../assets/img/lol/../poro/part-4.jpg" alt=""><div class="t"><p class="k">PART 04 · 개발 자료</p><h1>개발에 넘기는 기본값과 검증</h1><p>수치 · 밸런스 검증 · 예외 처리 · 데이터</p></div></header><div class="pv-body"><section id="num">
   <div class="no">7 · 수치</div>
   <h2>개발에 넘기는 <em>기본값</em></h2>
   <p class="lead">0.1초마다 계산합니다. 아래 값은 “8 · 밸런스 검증”의 시뮬레이션으로 맞춘 값이며, 프로토타입 엔진에서 그대로 읽어 와 표시합니다. <b>거리 m(미터) · 시간 초 · 속도 m/초 · 기운과 체력은 0~100점 · %는 속도에 곱하는 값</b>입니다.</p>
   <div id="numGroups" class="numg"></div>
-</section>
-
-<section id="bal">
+</section><section id="bal">
   <div class="no">8 · 밸런스 검증</div>
   <h2>의도대로 움직이는지, <em>4,000판씩</em> 돌려 봤다</h2>
   <p class="lead">프로토타입과 같은 엔진으로 서킷마다 4,000판을 시뮬레이션했습니다. 포로는 8마리, 한 마리의 평균 1등 확률은 <b>12.5%</b>입니다(점선).</p>
@@ -351,9 +350,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   <div class="note" id="balNote"></div>
   <div class="stat" id="stat"></div>
   <details><summary>시뮬레이션 조건 자세히</summary><p>서킷마다 4,000판. 포로 8마리의 적성 · 성격은 무작위, 응원은 경주 결과에 영향이 없어 넣지 않음. “결승 직선 진입”은 선두가 결승 앞 직선에 들어선 순간의 순위. “추월”은 두 포로의 앞뒤가 2m 넘게 벌어지며 바뀐 횟수. 엔진 코드는 저장소 <code>tools/poro-race/engine.js</code>.</p></details>
-</section>
-
-<section id="exc">
+</section><section id="exc">
   <div class="no">9 · 예외 처리</div>
   <h2>경주 밖에서 생기는 <em>일들</em></h2>
   <table>
@@ -368,9 +365,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
     <tr><td>광장 인원이 적음(10명 아래)</td><td>응원이 비율이라 효과는 그대로. 다크호스 +3점은 4마리가 동률이면 고른 수가 0명인 포로만 해당</td></tr>
     <tr><td>하루 20점 초과</td><td>점수는 0, 포인트는 그대로 쌓임 — 계속 보러 올 이유는 남김</td></tr>
   </table>
-</section>
-
-<section id="data">
+</section><section id="data">
   <div class="no">10 · 데이터 · 지표</div>
   <h2>만들 때 필요한 것, 출시 뒤 <em>볼 것</em></h2>
   <div class="g2">
@@ -392,8 +387,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
     </table>
   </div>
   <div class="tmp"><b style="color:var(--ink)">참고</b> 프로토타입의 달리는 캐릭터 “눈뭉치”는 규칙 확인용 임시 캐릭터입니다. 실제 콘텐츠에서는 라이엇의 포로가 달립니다.</div>
-</section>
-</main>
+</section></div><section class="pt-next"><p class="lab">끝까지 읽어 주셔서 감사합니다</p><a class="nx" href="#" data-p="home"><img src="../../assets/img/lol/poro-hq.jpg" alt="" loading="lazy"><div class="t"><p class="k">포로 경주</p><h3>상세 기획서 처음으로</h3><p>PART 목록으로 돌아갑니다.</p><span class="go">처음으로 →</span></div></a><div class="sub"><a href="play.html">▶ 프로토타입 해 보기</a><a href="../#p4">제안서 4-2 포로 경주로</a></div></section></div></main>
 <div id="tip"></div>
 <script>// 포로 경주 엔진 v3 — 시뮬레이션(node)과 프로토타입(브라우저)이 같은 파일을 씀
 // 핵심
@@ -631,17 +625,7 @@ const SIM = {"circuits": [{"key": "fast", "name": "고속 서킷", "curve": 17, 
 })();
 
 // 상단 메뉴: 큰 묶음을 누르거나 올리면 아래로 목록이 펼쳐짐 · 지금 보고 있는 장 표시
-(() => { const grps = [...document.querySelectorAll('.toc .tg')], links = [...document.querySelectorAll('.toc .dd a')], secs = links.map(a => document.querySelector(a.getAttribute('href')));
-  const close = () => grps.forEach(g => g.classList.remove('open'));
-  const hov = matchMedia('(hover:hover)').matches;
-  grps.forEach(g => { let t = 0, byHover = false;
-    g.querySelector('button').onclick = e => { e.stopPropagation(); if (byHover && g.classList.contains('open')) { byHover = false; return; } const o = g.classList.contains('open'); close(); if (!o) g.classList.add('open'); };
-    g.querySelector('.dd').addEventListener('click', e => e.stopPropagation());
-    g.onmouseenter = () => { if (!hov) return; clearTimeout(t); if (!g.classList.contains('open')) { close(); g.classList.add('open'); byHover = true; } };
-    g.onmouseleave = () => { if (!hov) return; clearTimeout(t); t = setTimeout(() => { g.classList.remove('open'); byHover = false; }, 280); }; });
-  links.forEach(a => a.addEventListener('click', () => setTimeout(close, 0))); document.addEventListener('click', close);
-  const on = () => { let k = 0; secs.forEach((sc, i) => { if (sc && sc.getBoundingClientRect().top < 140) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k)); grps.forEach(g => g.classList.toggle('cur', g.contains(links[k]))); };
-  addEventListener('scroll', on, { passive: true }); on(); })();
+
 const C = { s1: '#257de0', s2: '#f47230', s3: '#00b894', s4: '#f2a600' }, STY = ['선두', '추격', '중위', '후미'], SC = [C.s1, C.s2, C.s3, C.s4];
 const tip = document.getElementById('tip');
 function showTip(e, t) { tip.innerHTML = t; tip.style.opacity = 1; tip.style.left = e.clientX + 12 + 'px'; tip.style.top = e.clientY + 12 + 'px'; }
@@ -728,5 +712,18 @@ const stR = rng2(sc.flatMap(c => STY.map(k => c.win[k])));
 document.getElementById('balNote').innerHTML = `<b>끝까지 모르는 승부, 체력은 경주 중엔 안 보인다:</b> 성격별 1등 확률은 ${stR}%, 가장 유리한 적성 · 성격 조합도 <b>${topW}%</b>입니다(평균 12.5%). 결승 직선은 앞서 있는 거리와 남은 체력이 겨루고, 그 체력은 경주 중에 보이지 않으며 그날 컨디션(판마다 ±2%)과 바람 · 자리싸움에 따라 달라집니다. 결승 직선에 앞자리로 들어온 포로가 가장 자주 이기지만, 뒤집히는 판도 있어 끝까지 봐야 합니다.`;
 </script>
 <div class="lbx" id="lbx"><img alt=""></div><script>(()=>{const L=document.getElementById("lbx"),I=L.querySelector("img");document.querySelectorAll(".fe figure img, .frow figure img").forEach(im=>im.parentElement.addEventListener("click",()=>{I.src=im.currentSrc||im.src;I.alt=im.alt;L.classList.add("on")}));L.onclick=()=>L.classList.remove("on");addEventListener("keydown",e=>{if(e.key==="Escape")L.classList.remove("on")})})();</script>
+<script>(()=>{const pvs={};document.querySelectorAll('.pv').forEach(v=>pvs[v.id.slice(3)]=v);let cur='home';
+const bar=()=>document.querySelector('.toc').offsetHeight;
+function go(k,push,to,el){if(!pvs[k])k='home';const prev=cur;cur=k;Object.keys(pvs).forEach(x=>pvs[x].classList.toggle('on',x===k));document.body.classList.toggle('sub-view',k!=='home');
+ document.querySelectorAll('.ptab').forEach(b=>b.classList.toggle('on',String(+b.dataset.p)===k));
+ if(to==='list'){const nx=document.querySelector('.pc[data-p="0'+(+prev+1)+'"]')||document.querySelector('.pc[data-p="0'+prev+'"]');if(nx)act(nx);const L=document.querySelector('.pt-list');scrollTo({top:L.getBoundingClientRect().top+scrollY-bar()-10,behavior:'instant'})}
+ else if(el){scrollTo({top:el.getBoundingClientRect().top+scrollY-bar()-12,behavior:'instant'})}else scrollTo({top:0,behavior:'instant'});
+ if(push)history.pushState(null,'',k==='home'?location.pathname:'#p'+k);dispatchEvent(new Event('resize'))}
+const cards=[...document.querySelectorAll('.pc')];function act(c){cards.forEach(x=>x.classList.toggle('on',x===c))}
+cards.forEach(c=>{let t;c.addEventListener('mouseenter',()=>{clearTimeout(t);t=setTimeout(()=>{if(c.matches(':hover'))act(c)},140)});c.addEventListener('mouseleave',()=>clearTimeout(t))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){if(b.classList.contains('pc')&&!b.classList.contains('on')){e.preventDefault();act(b);return}e.preventDefault();go(b.dataset.p==='home'?'home':String(+b.dataset.p),true,b.dataset.to);return}
+ const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||/^p\d$/.test(id))return;const el=document.getElementById(id);if(!el)return;const pv=el.closest('.pv');if(!pv)return;e.preventDefault();go(pv.id.slice(3),true,null,el)});
+function fromHash(){const h=location.hash.slice(1),m=h.match(/^p(\d)$/);if(m)return go(m[1],false);const el=h&&document.getElementById(h);if(el&&el.closest('.pv'))return go(el.closest('.pv').id.slice(3),false,null,el);go('home',false)}
+addEventListener('popstate',fromHash);fromHash()})();</script>
 </body>
 </html>
