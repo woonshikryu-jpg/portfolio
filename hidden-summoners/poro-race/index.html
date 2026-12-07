@@ -157,6 +157,13 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 .bcell .pts{display:flex;gap:6px}.bcell .pts span{flex:1;background:#fff;border-radius:10px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;font-size:12.5px;color:#6B7480}.bcell .pts b{font-size:22px;color:#111318}
 .bcell .deco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}.bcell .deco figure{margin:0;background:#fff;border-radius:10px;overflow:hidden}.bcell .deco img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.bcell .deco figcaption{font-size:12px;font-weight:800;text-align:center;padding:6px 2px}.bcell .cap2{font-size:12px;color:#8A93A0}
 @media(max-width:900px){.bcells.c3,.bcells.c4,.bcells.c3w{grid-template-columns:1fr 1fr}}@media(max-width:600px){.bcells.c3,.bcells.c4,.bcells.c3w{grid-template-columns:1fr}}
+
+.fes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}.fe{background:#fff;border:1px solid #E3E7ED;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(17,19,24,.04)}
+.fe figure{margin:0;aspect-ratio:16/10;background:#F5F7F9;border-bottom:1px solid #E6EAEF;display:flex;align-items:center;justify-content:center;overflow:hidden}.fe figure img{width:100%;height:100%;object-fit:contain;display:block}.fe figure.top img{object-fit:cover;object-position:50% 0}
+.fe-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}.fe-k{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:#0E7A34}.fe-k i{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#14AA48;color:#fff;font:900 12px/22px sans-serif;justify-content:center;font-style:normal}
+.fe-b>b{font-size:19px;font-weight:900;color:#111318}.fe-b p{margin:0;font-size:14.5px;line-height:1.6;color:#3B4453}.fe-b ul{margin:2px 0 0;padding-left:18px;font-size:14.5px;line-height:1.65;color:#3B4453}.fe-b a{margin-top:auto;padding-top:6px;font-size:13px;font-weight:800;color:#0E7A34;text-decoration:none}
+.tline{display:flex;gap:4px;margin:4px 0 12px;border-radius:12px;overflow:hidden}.tline div{background:#14301f;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:baseline;min-width:0}.tline div:nth-child(2){background:#14AA48}.tline b{font-size:17px;font-weight:900}.tline span{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){.fes{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -172,12 +179,8 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 <section id="goal">
   <div class="no">1 · 설계 목표</div>
   <h2>보기만 해도 <em>내가 한 일</em>이 생기는 한 판</h2>
-  <p class="lead">영상은 보기만 하고 끝납니다. 포로 경주는 한 마리를 골라 응원단이 되고, 결승선까지 엎치락뒤치락하는 승부를 함께 보게 만듭니다.</p>
-  <div class="g3">
-    <div class="card"><span class="k">읽는 재미</span><b class="t">근거는 있지만 정답은 없다</b><p>출전표에는 서킷과 포로의 적성 · 성격 · 최근 기록만 나옵니다. 그날 컨디션이 판마다 달라, 예상이 맞을 때보다 틀릴 때가 더 많습니다.</p></div>
-    <div class="card"><span class="k">보는 재미</span><b class="t">끝까지 모르는 승부</b><p>모든 서킷은 결승 앞에 긴 직선이 있습니다. 앞에서 거리를 벌린 포로가 버틸지, 뒤에서 힘을 아낀 포로가 따라잡을지 결승선까지 알 수 없습니다.</p></div>
-    <div class="card"><span class="k">같이 보는 재미</span><b class="t">처음 보는 사람과 한편</b><p>같은 포로를 고른 사람끼리 응원단이 됩니다. 응원을 많이 받는 포로가 중계 화면에 더 자주 나와, 옆 응원단과 화면을 두고 경쟁합니다.</p></div>
-  </div>
+  <p class="lead">영상은 보기만 하고 끝납니다. 포로 경주는 보기만 해도 <b>내가 고른 포로</b>와 <b>내 응원</b>이 남습니다. 세 가지 재미로 설계했습니다.</p>
+  <div class="fes"><div class="fe"><figure><img src="../../assets/img/lol/../poro/fun-read.jpg" alt="출전표: 다크호스 표시 · 최근 5경기 · 고른 사람 수" loading="lazy"></figure><div class="fe-b"><span class="fe-k"><i>1</i>읽는 재미</span><b>근거는 있지만 정답은 없다</b><p>서킷 · 적성 · 성격 · 최근 기록으로 한 마리를 고른다. 그날 컨디션이 달라 예상은 자주 빗나간다.</p><a href="#read">3 · 출전표 읽기 →</a></div></div><div class="fe"><figure><img src="../../assets/img/lol/../poro/fun-watch.jpg" alt="결승선 200m 앞, 세 마리가 붙어 달리는 장면" loading="lazy"></figure><div class="fe-b"><span class="fe-k"><i>2</i>보는 재미</span><b>끝까지 모르는 승부</b><p>앞에서 벌린 거리와 뒤에서 아낀 체력이 결승선까지 겨룬다.</p><a href="#rule">4 · 달리기 규칙 →</a></div></div><div class="fe"><figure><img src="../../assets/img/lol/../poro/fun-cheer.jpg" alt="응원판: 포로별 응원 순위와 중계 출연 시간" loading="lazy"></figure><div class="fe-b"><span class="fe-k"><i>3</i>같이 보는 재미</span><b>처음 보는 사람과 한편</b><p>같은 포로를 고른 사람끼리 응원단이 되고, 중계 화면을 두고 옆 응원단과 겨룬다.</p><a href="#act">5 · 관객 · 보상 →</a></div></div></div>
   <div class="bx mt"><div class="bx-t"><b>관객의 행동은 결과에 닿지 않는다</b><span>무엇을 해도 경주는 포로와 그날 컨디션이 정한다</span></div><div class="bcells c2"><div class="bcell can"><b>관객이 바꾸는 것</b><span class="num">중계 화면</span><p>응원을 많이 받은 포로일수록 모두가 보는 자동 중계에 더 자주 나온다.</p></div><div class="bcell cant"><b>관객이 바꾸지 못하는 것</b><span class="num">경주 결과</span><p>응원 · 고른 사람 수는 속도 계산에 들어가지 않는다. 그래서 응원이 몰린 포로도 질 수 있다.</p></div></div></div>
 </section>
 
@@ -185,11 +188,8 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   <div class="no">2 · 한 판 흐름</div>
   <h2>5분마다 열리는 <em>약 3분</em>짜리 한 판</h2>
   <p class="lead">광장의 포로 서킷에서 5분 간격으로 열립니다. 큐를 기다리는 동안 한 판을 보기에 알맞은 길이입니다.</p>
-  <div class="flow">
-    <div class="st"><span class="tm">30초</span><b>출전표 · 내 포로 고르기</b><ul><li>오늘의 서킷(3종 중 하나) 공개</li><li>포로 8마리의 적성 · 성격 · 최근 5경기 · 고른 사람 수</li><li>한 마리를 골라 응원단에 들어감(무료)</li></ul></div>
-    <div class="st"><span class="tm">약 85초</span><b>경주 · 응원</b><ul><li>한 바퀴 4,000m 서킷을 한 번 크게 돎 · 포로들이 알아서 달림</li><li>응원: 감정표현 키 — 응원 많은 포로가 중계에 자주 나옴</li><li>승부는 마지막 결승 직선</li></ul></div>
-    <div class="st"><span class="tm">20초</span><b>결과 · 정산</b><ul><li>내 포로 순위에 따라 학회 기여 · 포인트</li><li>다크호스로 1등이면 +3점</li><li>광장 게시판 순위표에 반영</li></ul></div>
-  </div>
+  <div class="tline"><div style="flex:30"><b>30초</b><span>출전표 · 내 포로 고르기</span></div><div style="flex:85"><b>약 85초</b><span>경주 · 응원</span></div><div style="flex:20"><b>20초</b><span>결과 · 정산</span></div></div>
+  <div class="fes"><div class="fe"><figure class="top"><img src="../../assets/img/lol/../poro/ui-1-card.jpg" alt="출전표 화면" loading="lazy"></figure><div class="fe-b"><span class="fe-k"><i>1</i>30초</span><b>출전표 · 내 포로 고르기</b><ul><li>오늘의 서킷(3종 중 하나) 공개</li><li>포로 8마리의 적성 · 성격 · 최근 5경기 · 고른 사람 수</li><li>한 마리를 골라 응원단에 들어감(무료)</li></ul></div></div><div class="fe"><figure><img src="../../assets/img/lol/../poro/cam-front.jpg" alt="경주 중계 화면" loading="lazy"></figure><div class="fe-b"><span class="fe-k"><i>2</i>약 85초</span><b>경주 · 응원</b><ul><li>한 바퀴 4,000m 서킷을 포로들이 알아서 달림</li><li>카메라 7대 자동 중계 · 직접 골라 보기도 가능</li><li>감정표현 키로 응원, 응원 많은 포로가 중계에 자주 나옴</li></ul></div></div><div class="fe"><figure><img src="../../assets/img/lol/../poro/ui-3-result.jpg" alt="결과 화면" loading="lazy"></figure><div class="fe-b"><span class="fe-k"><i>3</i>20초</span><b>결과 · 정산</b><ul><li>내 포로 순위에 따라 학회 기여 · 포인트</li><li>다크호스로 1등이면 +3점</li><li>경주 중 숨겨 둔 체력 · 기운 기록 공개</li></ul></div></div></div>
 </section>
 
 <section id="read">
