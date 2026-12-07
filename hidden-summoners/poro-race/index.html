@@ -647,7 +647,7 @@ function bars(el, title, sub, groups, series, max, ref, refLab) {
 // ── 서킷 카드
 function circSvg(c) {
   const xs = c.pts.map(p => p[0]), ys = c.pts.map(p => p[1]), mx = Math.min(...xs), my = Math.min(...ys), w = Math.max(...xs) - mx, h = Math.max(...ys) - my, s = Math.min(260 / w, 150 / h), ox = (300 - w * s) / 2, oy = (170 - h * s) / 2;
-  const P2 = k => [ox + (c.pts[k][0] - mx) * s, oy + (c.pts[k][1] - my) * s], n = c.pts.length; let path = '';
+  const P2 = k => [ox + (c.pts[k][0] - mx) * s, oy + (my + h - c.pts[k][1]) * s], n = c.pts.length; let path = '';
   for (let k = 0; k < n; k++) { const [a, b] = P2(k), [e, f] = P2((k + 1) % n); path += `<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${e.toFixed(1)}" y2="${f.toFixed(1)}" stroke="${c.kinds[k] === 'C' ? '#2BA36B' : c.kinds[k] === 'F' ? '#6FB7E8' : '#E59A3C'}" stroke-width="${3 + c.width * .45}" stroke-linecap="round"/>`; }
   const [sx, sy] = P2(0), [tx, ty] = P2(6), ang = Math.atan2(ty - sy, tx - sx) * 180 / Math.PI;
   return `<svg viewBox="0 0 300 170" role="img" aria-label="${c.name} 모양">${path}<g transform="translate(${sx},${sy}) rotate(${ang})"><rect x="-2" y="-11" width="4" height="22" fill="#111"/><path d="M8,-6 L17,0 L8,6" fill="#111"/></g></svg>`;

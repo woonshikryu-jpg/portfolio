@@ -336,7 +336,7 @@ function newCard() {
 }
 function circuitSvg(c) {
   const xs = c.pts.map(p => p[0]), ys = c.pts.map(p => p[1]), mx = Math.min(...xs), my = Math.min(...ys), w = Math.max(...xs) - mx, h = Math.max(...ys) - my, s = 180 / Math.max(w, h), ox = 20 + (180 - w * s) / 2, oy = 14;
-  const P2 = k => [ox + (c.pts[k][0] - mx) * s, oy + (c.pts[k][1] - my) * s], n = c.pts.length; let path = '';
+  const P2 = k => [ox + (c.pts[k][0] - mx) * s, oy + (my + h - c.pts[k][1]) * s], n = c.pts.length; let path = '';
   for (let k = 0; k < n; k++) { const [a, b] = P2(k), [e, f] = P2((k + 1) % n); path += `<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${e.toFixed(1)}" y2="${f.toFixed(1)}" stroke="${c.kinds[k] === 'C' ? '#2BA36B' : c.kinds[k] === 'F' ? '#6FB7E8' : '#E59A3C'}" stroke-width="7" stroke-linecap="round"/>`; }
   const [sx, sy] = P2(0), [tx, ty] = P2(6), ang = Math.atan2(ty - sy, tx - sx) * 180 / Math.PI;
   return `<svg viewBox="0 0 220 ${Math.round(h * s + 28)}">${path}<g transform="translate(${sx},${sy}) rotate(${ang})"><rect x="-2" y="-9" width="4" height="18" fill="#111"/><path d="M8,-5 L16,0 L8,5" fill="#111"/></g></svg>`;
@@ -447,10 +447,10 @@ function loop(now) {
 // ── 미니맵 경로: 8구간(직선 = 선, 커브 = 호)을 이어 닫힌 고리로
 function buildMap() {
   const pts = course.pts.map(p => p.slice()), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), mnx = Math.min(...xs), mny = Math.min(...ys);
-  map = { pts, mnx, mny, w: Math.max(...xs) - mnx || 1, h: Math.max(...ys) - mny || 1 };
+  map = { pts, mnx, mny, mxy: Math.max(...ys), w: Math.max(...xs) - mnx || 1, h: Math.max(...ys) - mny || 1 };
 }
 function runAt(d) { const x = ((d % P.L) + P.L) % P.L; return course.runs.find(r => x >= r.from && x < r.to) || course.runs[0]; }
-function mapPt(d, ox, oy, w, h) { const n = map.pts.length, f = ((((d % P.L) + P.L) % P.L) / P.L) * n, p = map.pts[Math.min(n - 1, Math.floor(f))], s = Math.min(w / map.w, h / map.h); return [ox + (w - map.w * s) / 2 + (p[0] - map.mnx) * s, oy + (h - map.h * s) / 2 + (p[1] - map.mny) * s]; }
+function mapPt(d, ox, oy, w, h) { const n = map.pts.length, f = ((((d % P.L) + P.L) % P.L) / P.L) * n, p = map.pts[Math.min(n - 1, Math.floor(f))], s = Math.min(w / map.w, h / map.h); return [ox + (w - map.w * s) / 2 + (p[0] - map.mnx) * s, oy + (h - map.h * s) / 2 + (map.mxy - p[1]) * s]; }  // 3D 화면과 같은 방향(위에서 내려다본 모습)이 되게 y를 뒤집음
 function initSnow() { snow = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 1.8, v: .02 + Math.random() * .05 })); }
 const cv = $('cv'), cx = cv.getContext('2d');
 function fit() { const w = cv.clientWidth || 960, h = Math.round(w * 9 / 16), d = devicePixelRatio || 1; if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); cv.style.height = h + 'px'; crowdTiles = {}; } cx.setTransform(d, 0, 0, d, 0, 0); return [w, h]; }
