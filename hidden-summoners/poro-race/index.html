@@ -159,11 +159,12 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 @media(max-width:900px){.bcells.c3,.bcells.c4,.bcells.c3w{grid-template-columns:1fr 1fr}}@media(max-width:600px){.bcells.c3,.bcells.c4,.bcells.c3w{grid-template-columns:1fr}}
 
 .fes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}.fe{background:#fff;border:1px solid #E3E7ED;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(17,19,24,.04)}
-.fe figure{margin:0;aspect-ratio:16/10;background:#F5F7F9;border-bottom:1px solid #E6EAEF;display:flex;align-items:center;justify-content:center;overflow:hidden}.fe figure img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}.fe figure.atop img{object-position:50% 0}
+.fe figure{margin:0;aspect-ratio:16/10;background:#F5F7F9;border-bottom:1px solid #E6EAEF;display:flex;align-items:center;justify-content:center;overflow:hidden}.fe figure img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}.fe figure.atop img{object-position:50% 0}#flow .fe figure{aspect-ratio:1706/1474}#flow .fe figure img{object-position:50% 0}
 .fe-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}.fe-k{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:#0E7A34}.fe-k i{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#14AA48;color:#fff;font:900 12px/22px sans-serif;justify-content:center;font-style:normal}
 .fe-b>b{font-size:19px;font-weight:900;color:#111318}.fe-b p{margin:0;font-size:14.5px;line-height:1.6;color:#3B4453}.fe-b ul{margin:2px 0 0;padding-left:18px;font-size:14.5px;line-height:1.65;color:#3B4453}.fe-b a{margin-top:auto;padding-top:6px;font-size:13px;font-weight:800;color:#0E7A34;text-decoration:none}
 .tline{display:flex;gap:4px;margin:4px 0 12px;border-radius:12px;overflow:hidden}.tline div{background:#14301f;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:baseline;min-width:0}.tline div:nth-child(2){background:#14AA48}.tline b{font-size:17px;font-weight:900}.tline span{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:900px){.fes{grid-template-columns:1fr}}
+.fe figure{cursor:zoom-in;position:relative}.fe figure::after{content:"🔍 크게 보기";position:absolute;right:8px;bottom:8px;background:rgba(17,19,24,.75);color:#fff;font:800 11.5px/1 sans-serif;padding:6px 8px;border-radius:6px;opacity:0;transition:opacity .15s}.fe figure:hover::after{opacity:1}.lbx{position:fixed;inset:0;z-index:100;background:rgba(10,12,16,.82);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}.lbx.on{display:flex}.lbx img{max-width:min(1400px,96vw);max-height:92vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
 </style>
 </head>
 <body>
@@ -717,5 +718,6 @@ const topW = Math.max(...sc.flatMap(c => Object.entries(c.win).filter(([k]) => k
 const stR = rng2(sc.flatMap(c => STY.map(k => c.win[k])));
 document.getElementById('balNote').innerHTML = `<b>끝까지 모르는 승부, 체력은 경주 중엔 안 보인다:</b> 성격별 1등 확률은 ${stR}%, 가장 유리한 적성 · 성격 조합도 <b>${topW}%</b>입니다(평균 12.5%). 결승 직선은 앞서 있는 거리와 남은 체력이 겨루고, 그 체력은 경주 중에 보이지 않으며 그날 컨디션(판마다 ±2%)과 바람 · 자리싸움에 따라 달라집니다. 결승 직선에 앞자리로 들어온 포로가 가장 자주 이기지만, 뒤집히는 판도 있어 끝까지 봐야 합니다.`;
 </script>
+<div class="lbx" id="lbx"><img alt=""></div><script>(()=>{const L=document.getElementById("lbx"),I=L.querySelector("img");document.querySelectorAll(".fe figure img").forEach(im=>im.parentElement.addEventListener("click",()=>{I.src=im.currentSrc||im.src;I.alt=im.alt;L.classList.add("on")}));L.onclick=()=>L.classList.remove("on");addEventListener("keydown",e=>{if(e.key==="Escape")L.classList.remove("on")})})();</script>
 </body>
 </html>
