@@ -757,7 +757,7 @@ function camPose(kind, tgt, ord, key = kind) {
   return { C: cornerCam ? cornerCam.pos : wp(m, HW(m) + 26, 9), T: tz, from: Math.min(base, m) - 70, to: Math.max(base, m) + 90, f: 1.35 };
 }
 
-// 프로토타입용 임시 캐릭터 「눈뭉치」: 흰 동그란 몸, 짧은 네 발, 번호 색 털모자 · 목도리
+// 프로토타입용 임시 캐릭터 “눈뭉치”: 흰 동그란 몸, 짧은 네 발, 번호 색 털모자 · 목도리
 function bodyBall(s, R0) { const g = cx.createRadialGradient(-3 * s, -4 * s, 2 * s, 0, 0, R0 * 1.1); g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#E4E9F1'); cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, R0, 0, 7); cx.fill(); cx.strokeStyle = 'rgba(120,135,160,.45)'; cx.lineWidth = 1; cx.stroke(); }
 function runnerSide(s, i, p) {      // 옆모습(오른쪽으로 달림). 원점 = 몸 가운데
   const ph = gait(i, p), col = entries[i].color, dark = shade(col, -.3), R0 = 11 * s;

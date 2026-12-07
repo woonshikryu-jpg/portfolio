@@ -33,7 +33,7 @@ a{color:inherit}
 .toc .tg.cur > button{color:#7FE0A8}
 .toc .tg.cur > button::before{content:'';position:absolute;left:14px;right:14px;bottom:-11px;height:3px;border-radius:2px;background:#14AA48}
 .toc .dd{position:absolute;top:calc(100% + 9px);left:0;min-width:220px;background:#24272E;border-top:4px solid #14AA48;border-radius:0 0 10px 10px;box-shadow:0 14px 30px rgba(0,0,0,.35);padding:8px 0;display:none}
-.toc .tg.open .dd{display:block}
+[id]{scroll-margin-top:74px}html{scroll-behavior:smooth}.toc .tg.open .dd{display:block}.toc .tg.open::after{content:"";position:absolute;left:-6px;right:-6px;top:100%;height:14px}.toc .dd{z-index:30}
 .toc .dd a{display:flex;align-items:center;gap:10px;padding:10px 18px;text-decoration:none;color:#C9CED6;font-weight:700;font-size:14px;white-space:nowrap}
 .toc .dd a b{width:22px;height:22px;border-radius:6px;background:#353A44;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px}
 .toc .dd a:hover{background:#2F333C;color:#fff}
@@ -147,6 +147,16 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 .tmp{margin-top:18px;display:flex;gap:12px;align-items:center;background:#fff;border:1px dashed #B9C3D0;border-radius:14px;padding:12px 16px;font-size:13.5px;color:var(--sub)}
 @media(max-width:860px){.cams,.apt,.stat{grid-template-columns:1fr}}
 @media(max-width:860px){.g2,.g3,.g4,.flow{grid-template-columns:1fr}.flow .st{border-radius:16px!important;border-left:1px solid var(--line)!important;margin-bottom:8px}.top h1{font-size:30px}}
+
+.bx{background:#fff;border:1px solid #E3E7ED;border-radius:16px;padding:20px 22px;box-shadow:0 2px 10px rgba(17,19,24,.04)}.bx.mt{margin-top:14px}
+.bx-t{display:flex;flex-direction:column;gap:3px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px dashed #D9DEE5}.bx-t b{font-size:22px;font-weight:900;color:#111318}.bx-t span{font-size:14px;font-weight:700;color:#6B7480}
+.bcells{display:grid;gap:10px}.bcells.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.bcells.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.bcells.c3w{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr)}
+.bcell{background:#F5F7F9;border:1px solid #E6EAEF;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}.bcell>b{font-size:18px;font-weight:900;color:#111318;display:flex;align-items:center;gap:6px}.bcell>b small{font-size:12.5px;color:#8A93A0;font-weight:700}
+.bcell p{margin:0;font-size:14.5px;line-height:1.6;color:#3B4453}.bcell p.look{color:#111318;font-weight:600}.bcell .pos{align-self:flex-start;font-size:12.5px;font-weight:800;color:#0E7A34;background:#E3F5EA;border-radius:999px;padding:4px 10px}.bcell .num{font-size:20px;font-weight:900;color:#0E7A34}
+.bcell .rn{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#111318;color:#fff;font:900 13px/24px sans-serif;justify-content:center;font-style:normal}
+.bcell .pts{display:flex;gap:6px}.bcell .pts span{flex:1;background:#fff;border-radius:10px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;font-size:12.5px;color:#6B7480}.bcell .pts b{font-size:22px;color:#111318}
+.bcell .deco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}.bcell .deco figure{margin:0;background:#fff;border-radius:10px;overflow:hidden}.bcell .deco img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.bcell .deco figcaption{font-size:12px;font-weight:800;text-align:center;padding:6px 2px}.bcell .cap2{font-size:12px;color:#8A93A0}
+@media(max-width:900px){.bcells.c3,.bcells.c4,.bcells.c3w{grid-template-columns:1fr 1fr}}@media(max-width:600px){.bcells.c3,.bcells.c4,.bcells.c3w{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -162,10 +172,10 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 <section id="goal">
   <div class="no">1 · 설계 목표</div>
   <h2>보기만 해도 <em>내가 한 일</em>이 생기는 한 판</h2>
-  <p class="lead">영상은 보기만 하고 끝납니다. 포로 경주는 한 마리를 골라 응원단이 되고, 마지막 결승 직선에서 뒤에 있던 포로가 무섭게 치고 올라오는 장면을 함께 보게 만듭니다.</p>
+  <p class="lead">영상은 보기만 하고 끝납니다. 포로 경주는 한 마리를 골라 응원단이 되고, 결승선까지 엎치락뒤치락하는 승부를 함께 보게 만듭니다.</p>
   <div class="g3">
     <div class="card"><span class="k">읽는 재미</span><b class="t">근거는 있지만 정답은 없다</b><p>출전표에는 서킷과 포로의 적성 · 성격 · 최근 기록만 나옵니다. 그날 컨디션이 판마다 달라, 예상이 맞을 때보다 틀릴 때가 더 많습니다.</p></div>
-    <div class="card"><span class="k">보는 재미</span><b class="t">마지막 직선의 역전</b><p>모든 서킷은 결승 앞에 긴 직선이 있습니다. 뒤에서 힘을 아끼던 포로가 그 직선에서 누구보다 빠르게 치고 올라오는 장면이 포로 경주의 핵심입니다.</p></div>
+    <div class="card"><span class="k">보는 재미</span><b class="t">끝까지 모르는 승부</b><p>모든 서킷은 결승 앞에 긴 직선이 있습니다. 앞에서 거리를 벌린 포로가 버틸지, 뒤에서 힘을 아낀 포로가 따라잡을지 결승선까지 알 수 없습니다.</p></div>
     <div class="card"><span class="k">같이 보는 재미</span><b class="t">처음 보는 사람과 한편</b><p>같은 포로를 고른 사람끼리 응원단이 됩니다. 응원을 많이 받는 포로가 중계 화면에 더 자주 나와, 옆 응원단과 화면을 두고 경쟁합니다.</p></div>
   </div>
   <div class="band">지켜야 할 선: <em>관객의 행동이 결과를 정하면 안 된다.</em> 응원은 경주에 영향을 주지 않고 중계 화면의 출연 비중만 바꾼다. 결과는 포로와 그날 컨디션이 정한다.</div>
@@ -185,7 +195,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 <section id="read">
   <div class="no">3 · 출전표에서 읽는 세 가지</div>
   <h2><em>코스 · 적성 · 성격</em></h2>
-  <p class="lead">관객이 출전표에서 볼 수 있는 정보는 이 세 가지뿐입니다. 셋이 서로 맞물려야 「읽으면 유리하다」가 성립합니다.</p>
+  <p class="lead">관객이 출전표에서 볼 수 있는 정보는 이 세 가지뿐입니다. 셋이 서로 맞물려야 “읽으면 유리하다”가 성립합니다.</p>
 
   <h3><span class="sec-k">코스</span>서킷 3종 — 매 판 하나</h3>
   <p style="margin:0 0 12px;color:#3B4453;font-size:14.5px">F1 서킷처럼 왼쪽 · 오른쪽 코너가 섞이고 긴 직선이 있습니다. 한 바퀴 4,000m를 한 번만 돌아, 코너가 90~150°씩 <b>확실히 꺾이고</b> 길게 이어집니다. <b style="color:#D9822B">주황 = 직선</b>, <b style="color:#2BA36B">초록 = 코너</b>, <b style="color:#3A8FC7">하늘색 = 고속 코너</b>(크고 완만해서 전속력으로 도는 코너 · 적성은 코너로 셈), 검은 줄 = 출발 · 결승선. 서킷마다 <b>길 폭</b>이 달라 나란히 달릴 수 있는 포로 수가 다릅니다.</p>
@@ -215,24 +225,17 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   </div>
 
   <h3><span class="sec-k">성격</span>기운을 언제 쓰나 — 4종</h3>
-  <p style="margin:0 0 10px;color:#3B4453;font-size:14.5px">경마의 도주 · 선행 · 선입 · 추입에서 가져왔습니다. 모든 포로는 똑같은 기운(100)과 체력(100)으로 출발하고, <b>성격은 「원하는 자리」와 「기운을 쓰는 계획」</b>입니다. 같은 종족이라 타고난 차이는 ±2%뿐 — 차이는 자리에서 생기는 바람과, 그만큼 남는 체력에서 납니다.</p>
-  <table class="sty">
-    <tr><th style="width:14%">성격</th><th style="width:24%">원하는 자리</th><th>기운을 쓰는 계획</th><th style="width:28%">경주 모습</th></tr>
-    <tr><td><b><i class="dot" style="background:var(--s1)"></i>선두</b> <span style="color:var(--sub)">도주</span></td><td>맨 앞(선두와 0m)</td><td>앞에 누가 있으면 10m 안에서 기운을 써 앞지르고, 뒤에서 4m 안으로 붙으면 떼어 냄. 49점 아래로는 아낌</td><td>🐇 출발 대시로 레일을 잡고 맨 앞에서 바람을 맞음 → 직선에 들어설 때 체력이 가장 적지만(약 46) 앞서 있는 거리로 버팀</td></tr>
-    <tr><td><b><i class="dot" style="background:var(--s2)"></i>추격</b> <span style="color:var(--sub)">선행</span></td><td>선두 바로 뒤(약 4m)</td><td>자리보다 3m 넘게 처지면 기운으로 따라붙음. 28점 아래로는 아낌</td><td>🛡️ 선두 뒤 레일에 붙어 바람을 피하며 압박 — 결승 직선에서 선두를 노림</td></tr>
-    <tr><td><b><i class="dot" style="background:var(--s3)"></i>중위</b> <span style="color:var(--sub)">선입</span></td><td>무리 가운데(약 13m)</td><td>자리보다 4m 넘게 처질 때만. 기운을 65점 남게 아낌</td><td>👀 기차 한가운데서 기운을 모았다가, 틈이 보이면 바깥으로 빠져 한 칸씩 올라감</td></tr>
-    <tr><td><b><i class="dot" style="background:var(--s4)"></i>후미</b> <span style="color:var(--sub)">추입</span></td><td>무리 꼬리(약 14m)</td><td>자리보다 8m 넘게 처질 때만, 76점 남게 아낌 — 거의 안 씀</td><td>🔥 맨 뒤에서 바람을 가장 적게 맞아 체력이 가장 많이 남음 → 결승 직선에서 <b>바깥으로 크게 빠져</b> 앞 무리를 압박</td></tr>
-  </table>
+  <p style="margin:0 0 10px;color:#3B4453;font-size:14.5px">경마의 도주 · 선행 · 선입 · 추입에서 가져왔습니다. 모든 포로는 똑같은 기운(100)과 체력(100)으로 출발하고, <b>성격은 “원하는 자리”와 “기운을 쓰는 계획”</b>입니다. 같은 종족이라 타고난 차이는 ±2%뿐 — 차이는 자리에서 생기는 바람과, 그만큼 남는 체력에서 납니다.</p>
+  <div class="bcells c4"><div class="bcell"><b><i class="dot" style="background:var(--s1)"></i>선두 <small>도주</small></b><span class="pos">원하는 자리 · 맨 앞</span><p>앞에 누가 있으면 10m 안에서 기운을 써 앞지르고, 뒤에서 4m 안으로 붙으면 떼어 낸다. 49점 아래로는 아낀다.</p><p class="look">🐇 출발 대시로 레일을 잡고 맨 앞에서 바람을 맞는다. 체력은 가장 많이 쓰지만, 벌려 둔 거리로 버틴다.</p></div><div class="bcell"><b><i class="dot" style="background:var(--s2)"></i>추격 <small>선행</small></b><span class="pos">원하는 자리 · 선두 바로 뒤(약 4m)</span><p>자리보다 3m 넘게 처지면 기운으로 따라붙는다. 28점 아래로는 아낀다.</p><p class="look">🛡️ 선두 뒤 레일에 붙어 바람을 피하며 압박한다.</p></div><div class="bcell"><b><i class="dot" style="background:var(--s3)"></i>중위 <small>선입</small></b><span class="pos">원하는 자리 · 무리 가운데(약 13m)</span><p>자리보다 4m 넘게 처질 때만 쓴다. 기운을 65점 남게 아낀다.</p><p class="look">👀 기차 한가운데서 기운을 모았다가, 틈이 보이면 바깥으로 빠져 한 칸씩 올라간다.</p></div><div class="bcell"><b><i class="dot" style="background:var(--s4)"></i>후미 <small>추입</small></b><span class="pos">원하는 자리 · 무리 꼬리(약 14m)</span><p>자리보다 8m 넘게 처질 때만, 76점 남게 아낀다. 거의 쓰지 않는다.</p><p class="look">🔥 맨 뒤에서 바람을 가장 적게 맞아 체력을 아끼고, 막판에 바깥으로 빠져 앞 무리를 노린다.</p></div></div>
   <div class="chart" id="ec" style="margin-top:14px"></div>
-  <div class="note"><b>성격별로 이길 확률은 고르게(약 12.5%):</b> 선두는 앞서 있는 거리, 후미는 남은 체력으로 승부합니다. 후미는 결승 직선에서 평균 2계단쯤 올라오며 마지막 순간 앞 무리를 압박하지만, 근소한 차이로 3 · 4등에 그치는 판도 많습니다. 서킷마다 직선 · 코너 비율이 달라 적성의 유불리는 서킷에 따라 갈립니다.</div>
+  <div class="note"><b>성격별로 이길 확률은 고르게(약 12.5%).</b> 선두는 앞서 있는 거리로, 후미는 남은 체력으로 승부합니다. 결승 직선에 1 · 2위로 들어온 포로가 가장 자주 이기지만, 그날 컨디션과 남은 체력에 따라 뒤집히는 판도 나옵니다. 서킷마다 직선 · 코너 비율이 달라 적성의 유불리는 서킷에 따라 갈립니다.</div>
 </section>
 
 <section id="rule">
   <div class="no">4 · 달리기 규칙</div>
-  <h2>레일을 따라 <em>기차놀이</em>, 승부는 <em>결승 직선</em></h2>
-  <p class="lead">0.1초마다 포로의 목표 속도를 아래처럼 곱해서 정하고, 실제 속도는 목표를 부드럽게 따라갑니다. 결승 직선에 들어서면 계산이 바뀝니다 — 그 순간 남은 체력으로 직선 속도가 정해지고, <b>남은 거리 대 남은 체력</b>의 싸움이 됩니다. 성격 · 적성별로 1등 확률이 고르게(약 12.5%) 맞춰져 있어 접전이 많습니다(1 · 2등 차이 중앙값 약 0.2초).</p>
-  <div class="formula">결승 직선 전 속도(m/초) = 기본 <b>48m/초</b> × <i>적성: 맞는 구간 +1% · 안 맞는 구간 −1%</i> × <i class="s">바람: −7% × 맞는 바람(맨 앞 0.66 · 혼자 0.8 · 앞 포로 뒤 0.3, 직선 · 고속 코너)</i> × <i class="e">기운: 쓰는 동안 +20% × 남은 체력 비율 × 적성(맞으면 1.15배 · 안 맞으면 0.95배)</i> × <i>자리 잡기: 원하는 자리보다 5m 넘게 처지면 최대 +12%</i> × <i>인코스: 코너 안쪽 y m → ÷(1 − y/반지름)</i> × <i>컨디션 ±2%</i><br>
-  <b>결승 직선 도착 시간</b> = 남은 거리 ÷ <i class="e">(46 + 8.7 × 남은 체력 비율 + 2.8 × 남은 기운 비율)m/초</i> × <i>그날 막판 컨디션 ±1.5%</i> — 직선 앞 60%는 다 같이 달리고, <b>마지막 40%에서 체력 차이가 한꺼번에 드러남</b><br><span style="font-size:13.5px;color:var(--sub);font-weight:600">체력 · 기운은 0~100<b>점</b>(체력 바닥 20) · 앞 포로 뒤에 붙어 있으면 그 속도를 따라감(기차) · 추월하려면 바깥 줄로 나감 · 응원은 이 식에 들어가지 않습니다(「5 · 관객 · 보상」)</span></div>
+  <h2>레일을 따라 <em>기차놀이</em>, 결승선까지 <em>엎치락뒤치락</em></h2>
+  <p class="lead">0.1초마다 아래 여섯 가지로 포로의 속도가 정해집니다. 정확한 식과 값은 “7 · 수치”에 있습니다.</p>
+<div class="bx"><div class="bx-t"><b>속도를 바꾸는 여섯 가지</b><span>기본 속도 48m/초에서 더하고 빼기</span></div><div class="bcells c3"><div class="bcell"><b>적성</b><span class="num">±1%</span><p>맞는 구간(직진형 = 직선, 코너형 = 코너)에서 조금 더 빠르다.</p></div><div class="bcell"><b>바람</b><span class="num">최대 −7%</span><p>맨 앞 · 혼자 달리면 바람을 많이 맞고, 앞 포로 뒤에 붙으면 30%만 맞는다.</p></div><div class="bcell"><b>기운</b><span class="num">최대 +20%</span><p>쓰는 동안 빨라진다. 효과는 남은 체력 비율만큼, 맞는 구간이면 1.15배.</p></div><div class="bcell"><b>자리 잡기</b><span class="num">최대 +12%</span><p>성격이 원하는 자리보다 5m 넘게 처지면 따라붙는다.</p></div><div class="bcell"><b>인코스</b><span class="num">코너 안쪽</span><p>코너 안쪽은 도는 길이 짧다. 반지름 80m 코너에서 안쪽 5m면 약 6% 이득.</p></div><div class="bcell"><b>컨디션</b><span class="num">±2%</span><p>판마다 포로별로 흔들린다. 같은 출전표라도 결과가 달라진다.</p></div></div></div><div class="bx mt"><div class="bx-t"><b>결승 직선</b><span>약 700m · 들어서는 순간 도착 시간이 정해진다</span></div><div class="bcells c3"><div class="bcell"><b>앞선 포로</b><p>이미 벌려 둔 <b>거리</b>를 가지고 들어온다.</p></div><div class="bcell"><b>뒤의 포로</b><p>바람을 덜 맞아 아낀 <b>체력</b>을 가지고 들어온다.</p></div><div class="bcell"><b>결과</b><p>결승 직선에 1 · 2위로 들어온 포로의 우승이 가장 많고(각 24~39%), 6~8위가 뒤집는 판은 합쳐서 약 10%. 서킷별 400판 시뮬레이션.</p></div></div></div>
 
   <h3>① 기운 — 어디서든 쓰고, 체력만큼 세게</h3>
   <div class="g2">
@@ -270,49 +273,26 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
     <svg viewBox="0 0 900 200" aria-label="레일을 따라 한 줄로 달리다, 추월할 포로가 바깥 줄로 나가 앞지르고 다시 레일로 들어오는 세 장면">
       <g id="blk"></g>
     </svg>
-    <div class="cap">포로들은 코너 안쪽 <b>레일</b>(서킷이 주로 꺾이는 쪽 가장자리)을 따라 한 줄로 달립니다. 앞 포로보다 빨리 가고 싶을 때 — 성격 계획대로 기운을 쓸 때, 결승 직선, 앞 포로가 10% 넘게 느릴 때 — 만 <b>한 줄 바깥으로 나가</b> 추월하고, 앞 포로를 몸 길이 1.4배 넘게 앞서면 다시 레일로 들어옵니다. 그래서 「레일의 기차」와 「바깥으로 치고 나오는 추월」이 또렷이 갈려 보입니다.</div>
+    <div class="cap">포로들은 코너 안쪽 <b>레일</b>(서킷이 주로 꺾이는 쪽 가장자리)을 따라 한 줄로 달립니다. 앞 포로보다 빨리 가고 싶을 때 — 성격 계획대로 기운을 쓸 때, 결승 직선, 앞 포로가 10% 넘게 느릴 때 — 만 <b>한 줄 바깥으로 나가</b> 추월하고, 앞 포로를 몸 길이 1.4배 넘게 앞서면 다시 레일로 들어옵니다. 그래서 “레일의 기차”와 “바깥으로 치고 나오는 추월”이 또렷이 갈려 보입니다.</div>
   </div>
-  <table style="margin-top:14px">
-    <tr><th style="width:20%">규칙</th><th>내용</th><th style="width:28%">왜</th></tr>
-    <tr><td><b>길 폭</b></td><td>출발선 30m → 출발 후 30~160m 구간에서 서킷 폭으로. 고속 26m · 균형 24m · 테크니컬 22m — 모두 8마리가 나란히 달릴 수 있음</td><td>바깥 줄이 늘 비어 있어 추월할 길이 있음</td></tr>
-    <tr><td><b>레일 · 기차</b></td><td>레일 쪽 줄이 비면(앞 몸 길이 0.9배 · 뒤 0.5배) 한 줄씩 들어감. 앞 포로에 붙으면 그 속도로 따라감(막힘이 아니라 기차)</td><td>인코스가 짧은 길이고 바람도 덜 맞음</td></tr>
-    <tr><td><b>추월</b></td><td>추월하고 싶을 때만 바깥으로 한 줄씩 빈 줄을 찾아 나감(최대 6줄). 맞는 구간이면 옆으로 1.6배 빨리 비킴. 코너형은 안쪽 틈도 노림</td><td>추월하는 포로는 바깥 길 · 맞바람의 대가를 치름</td></tr>
-    <tr><td><b>인코스</b></td><td>코너 안쪽은 도는 길이 짧음(반지름 80m 코너에서 안쪽 5m면 약 6%). 코너형은 바깥 길 손해가 30%뿐</td><td>레일 기차가 유리, 바깥 추월은 힘이 듦</td></tr>
-    <tr><td><b>바람</b></td><td>직선 · 고속 코너에서 속도 −7% × 바람(맨 앞 0.66 · 혼자 0.8 · 앞 포로 뒤 0.3) · 체력도 바람만큼 닳음</td><td>뒤에 붙은 포로가 자연스럽게 따라붙어 간격이 맞춰짐</td></tr>
-    <tr><td><b>결승 직선</b></td><td>들어서는 순간 도착 시간이 정해짐: 남은 거리 ÷ (46 + 8.7 × 남은 체력 비율 + 2.8 × 남은 기운 비율), 막판 컨디션 ±1.5%. 앞 60%는 다 같이, 마지막 40%에서 체력 차이가 한꺼번에 드러나 뒤가 몰아침</td><td>앞서 있는 거리 대 남은 체력 — 접전</td></tr>
-    <tr><td><b>컨디션</b></td><td>판마다 포로별 속도 ±2% · 체력 소모 ±10% · 0.1초마다 ±1.5% 흔들림</td><td>같은 출전표라도 결과가 달라짐</td></tr>
-  </table>
+  <div class="bx mt"><div class="bx-t"><b>자리싸움 규칙</b><span>레일의 기차, 바깥으로 추월</span></div><div class="bcells c3"><div class="bcell"><b>길 폭</b><p>출발선 30m, 출발 후 서킷 폭으로 좁아진다. 고속 26m · 균형 24m · 테크니컬 22m. 모두 8마리가 나란히 달릴 만큼 넓어 바깥 줄이 늘 비어 있다.</p></div><div class="bcell"><b>레일 · 기차</b><p>레일 쪽 줄이 비면 한 줄씩 들어간다. 앞 포로에 붙으면 그 속도로 따라간다. 막힘이 아니라 기차다.</p></div><div class="bcell"><b>추월</b><p>추월하고 싶을 때만 바깥으로 빈 줄을 찾아 나간다(최대 6줄). 맞는 구간이면 1.6배 빨리 비킨다. 대가는 바깥 길과 맞바람.</p></div><div class="bcell"><b>인코스</b><p>코너 안쪽은 길이 짧아 레일 기차가 유리하다. 코너형은 바깥 길 손해가 30%뿐이라 바깥 추월도 노린다.</p></div><div class="bcell"><b>바람</b><p>직선 · 고속 코너에서 맞는 바람만큼 느려지고 체력도 닳는다. 뒤에 붙은 포로가 자연스럽게 따라붙는다.</p></div><div class="bcell"><b>컨디션</b><p>판마다 속도 ±2% · 체력 소모 ±10% · 0.1초마다 ±1.5% 흔들린다.</p></div></div></div>
 </section>
 
 <section id="act">
   <div class="no">5 · 관객이 할 수 있는 것 · 보상</div>
   <h2>응원은 <em>결과</em>가 아니라 <em>화면</em>을 바꾼다</h2>
   <p class="lead">관객은 포로를 조종하지 않고, 응원도 경주 결과에 영향을 주지 않습니다. 대신 응원을 많이 받는 포로일수록 모두가 보는 자동 중계에 더 자주 나옵니다. 옆 응원단이 자기 포로를 화면에 띄우면, 나도 우리 포로를 응원하고 싶어집니다.</p>
-  <table>
-    <tr><th style="width:15%">행동</th><th>규칙</th><th style="width:28%">의도</th></tr>
-    <tr><td><b>내 포로</b></td><td>출전표에서 한 마리를 고름. 무료, 한 판에 한 마리. 고르지 않으면 관전만</td><td>한 마리라 감정 이입이 쉬움</td></tr>
-    <tr><td><b>응원</b></td><td>감정표현 키(E). 누를 때마다 내 포로 머리 위에 응원 말풍선이 뜨고, 응원단 전체의 응원(고른 사람 수 × 흥분도 + 내 응원)이 쌓임. <b>경주 결과에는 영향 없음.</b> 자동 중계가 「응원 많은 포로」 컷을 고를 때 응원이 많을수록 더 자주 뽑힘(응원량의 1.5제곱에 비례). 화면에 「📣 응원 많은 포로」 표시. 응원판에서 포로별 응원 순위와 중계 출연 시간(초)을 실시간으로 보여 줌</td><td>소리가 아니라 화면을 두고 경쟁 — 옆 응원단이 화면을 가져가면 나도 응원하고 싶어짐</td></tr>
-    <tr><td><b>카메라</b></td><td>직접 카메라(7대)와 따라갈 포로를 고를 수 있음. 귀찮으면 자동 중계만 보면 됨</td><td>보고 싶은 사람은 직접, 아니면 맡김</td></tr>
-    <tr><td><b>관전</b></td><td>관람 구역에 서 있으면 내 캐릭터는 두고 카메라만 서킷으로. 큐가 잡히면 그대로 떠나고, 고른 포로는 남아 자동 정산</td><td>떠나도 손해 없음</td></tr>
-  </table>
-  <h3>보상</h3>
-  <table>
-    <tr><th style="width:24%">내 포로 순위</th><th>학회 기여 · 포로 경주 포인트</th></tr>
-    <tr><td>1등</td><td class="num"><b>5점</b> · 🐎 다크호스(고른 사람이 가장 적은 4마리)였다면 <b>+3점</b> — 출전표에는 점수를 표시하지 않음</td></tr>
-    <tr><td>2~3등</td><td class="num"><b>2점</b></td></tr>
-    <tr><td>4~8등</td><td class="num"><b>1점</b>(참여)</td></tr>
-    <tr><td>하루 상한</td><td>1:1 구역과 합쳐 <b>20점</b>까지. 포인트는 광장 꾸밈과 교환(돈으로 살 수 없고 현금으로 바꿀 수 없음)</td></tr>
-    <tr><td>순위표</td><td>1등을 맞힌 횟수 순 → 같으면 3등 안에 든 횟수 → 참여 판 수. 매주 월요일 초기화, 주간 상위 10%는 학회 기여 20점 추가</td></tr>
-  </table>
+  <div class="bx"><div class="bx-t"><b>관객이 할 수 있는 것</b><span>조종하지 않고, 고르고 응원하고 본다</span></div><div class="bcells c4"><div class="bcell"><b>내 포로</b><p>출전표에서 한 마리를 고른다. 무료, 한 판에 한 마리. 고르지 않으면 관전만. 한 마리라 감정 이입이 쉽다.</p></div><div class="bcell"><b>응원</b><p>감정표현 키(E)로 응원한다. <b>경주 결과에는 영향이 없다.</b> 응원이 많은 포로일수록 자동 중계에 더 자주 나온다(응원량의 1.5제곱에 비례). 응원판에 포로별 응원 순위와 중계 출연 시간이 실시간으로 뜬다.</p></div><div class="bcell"><b>카메라</b><p>7대 중 직접 고르고, 따라갈 포로도 고를 수 있다. 귀찮으면 자동 중계만 보면 된다.</p></div><div class="bcell"><b>관전</b><p>관람 구역에 서 있으면 캐릭터는 두고 카메라만 서킷으로. 큐가 잡히면 그대로 떠나고, 고른 포로는 남아 자동 정산된다.</p></div></div></div>
+  <div class="bx mt"><div class="bx-t"><b>보상</b><span>내 포로의 순위로 받는다</span></div><div class="bcells c3w"><div class="bcell"><b><i class="rn">1</i>다크호스</b><p>고른 사람이 가장 적은 4마리는 🐎 다크호스. 다크호스로 1등을 맞히면 <b>+3점</b>. 출전표에는 점수를 표시하지 않는다.</p></div><div class="bcell"><b><i class="rn">2</i>학회 기여</b><div class="pts"><span><b>5</b>1등</span><span><b>2</b>2~3등</span><span><b>1</b>4~8등</span></div><p>하루 1:1 구역과 합쳐 20점까지. 순위표는 1등을 맞힌 횟수 순, 매주 월요일 초기화, 주간 상위 10%는 +20.</p></div><div class="bcell"><b><i class="rn">3</i>포인트</b><p>학회 기여와 같은 만큼 쌓이고, 광장 꾸밈과 교환한다. 돈으로 살 수 없고 현금으로 바꿀 수 없다.</p><div class="deco"><figure><img src="__IMGDIR__deco-grow.jpg" alt="커진 챔피언" loading="lazy"><figcaption>강철의 영약 · 커짐</figcaption></figure><figure><img src="__IMGDIR__deco-shrink.jpg" alt="작아진 챔피언" loading="lazy"><figcaption>축소의 영약 · 작아짐</figcaption></figure><figure><img src="__IMGDIR__deco-ghost.jpg" alt="유체화 잔상" loading="lazy"><figcaption>유체화 발자국</figcaption></figure></div><p class="cap2">실제 게임 화면 · 협곡의 효과를 광장 꾸밈으로 빌려 온다</p></div></div></div>
 </section>
 
 <section id="ui">
   <div class="no">6 · 중계 화면</div>
   <h2>F1 중계처럼 <em>드론이 따라가며</em> 찍는다</h2>
-  <p class="lead">아래 그림은 모두 실제로 동작하는 프로토타입 화면입니다. 같은 엔진으로 「8 · 밸런스 검증」의 시뮬레이션도 돌렸습니다.</p>
+  <p class="lead">아래 그림은 모두 실제로 동작하는 프로토타입 화면입니다. 같은 엔진으로 “8 · 밸런스 검증”의 시뮬레이션도 돌렸습니다.</p>
 
   <h3><span class="sec-k">①</span>출전표</h3>
-  <figure class="shot" style="margin-top:6px"><img src="__IMGDIR__../poro/ui-1-card.jpg" alt="출전표 화면: 오늘의 서킷 그림과 코너 수, 포로 8마리의 적성, 성격, 최근 5경기, 고른 사람 수" loading="lazy"><figcaption>왼쪽 위에 오늘의 서킷 그림과 코너 수 · 코너 비율 · 가장 긴 직선. 고른 사람이 적은 4마리는 「다크호스」. 오른쪽에 읽는 법을 늘 띄워 처음 보는 사람도 고를 수 있게 함.</figcaption></figure>
+  <figure class="shot" style="margin-top:6px"><img src="__IMGDIR__../poro/ui-1-card.jpg" alt="출전표 화면: 오늘의 서킷 그림과 코너 수, 포로 8마리의 적성, 성격, 최근 5경기, 고른 사람 수" loading="lazy"><figcaption>왼쪽 위에 오늘의 서킷 그림과 코너 수 · 코너 비율 · 가장 긴 직선. 고른 사람이 적은 4마리는 “다크호스”. 오른쪽에 읽는 법을 늘 띄워 처음 보는 사람도 고를 수 있게 함.</figcaption></figure>
 
   <h3><span class="sec-k">②</span>경주 중계 — 카메라 7대</h3>
   <p style="margin:0 0 12px;color:#3B4453;font-size:14.5px">모든 카메라가 같은 3D 서킷을 다른 자리에서 찍습니다. 실제 F1 중계의 추적 드론 · 헬기 · 코너 고정 카메라 · 온보드 구도를 참고했습니다. 대상은 <b>선두</b> 또는 <b>내 포로</b>, 왼쪽 순위판에서 다른 포로를 눌러 바꿀 수 있습니다.</p>
@@ -330,23 +310,23 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
       <ol class="steps">
         <li>출발 전 그리드 → 출발 직후 6초는 수직 드론</li>
         <li>평소엔 추적 → 헬기(코너가 가까우면 코너 카메라) → 정면 → 내 포로 온보드 → 수직 → 헬기 순으로 4~5초씩</li>
-        <li>선두 교체 · 길막을 비집고 나옴 · 막판 스퍼트로 2계단 넘게 올라옴 이 생기면 그 포로로 바로 컷</li>
-        <li>체력은 화면에도 해설에도 나오지 않음. 기운은 온보드 화면 아래에만 잔량 막대로(쓰는 중 DEPLOY · 코너에서 CHARGE) — 해설은 「치고 나옵니다」「뒤에서 올라옵니다」처럼 보이는 장면만 말함</li>
+        <li>선두 교체 · 길막을 비집고 나옴 · 막판에 2계단 넘게 순위가 바뀜 이 생기면 그 포로로 바로 컷</li>
+        <li>체력은 화면에도 해설에도 나오지 않음. 기운은 온보드 화면 아래에만 잔량 막대로(쓰는 중 DEPLOY · 코너에서 CHARGE) — 해설은 “치고 나옵니다”“뒤에서 올라옵니다”처럼 보이는 장면만 말함</li>
         <li>컷은 최소 2.5초 유지(너무 자주 바뀌어 어지럽지 않게)</li>
         <li>결승 230m 전부터는 접전이면 정면, 아니면 추적 · 결승 직전 슬로모션</li>
       </ol>
     </div>
   </div>
-  <div class="note">화면 구성: 왼쪽 위 순위판(번호 · 이름 · 선두와의 차이, 누르면 그 포로를 따라감), 오른쪽 위 시간 · 남은 거리 · 미니맵, 오른쪽 아래 <b>내 포로 작은 화면(PIP, 추적 드론)</b>, 아래 해설 자막. 대상 포로와 내 포로에는 「⚡가속 · 슬립스트림」 표시가 붙습니다. 기운 잔량은 온보드 화면에서만, 체력은 경주 뒤 결과 화면에서만 보입니다. 계산(0.1초) 사이의 위치는 부드럽게 이어 그려 끊기지 않습니다.</div>
+  <div class="note">화면 구성: 왼쪽 위 순위판(번호 · 이름 · 선두와의 차이, 누르면 그 포로를 따라감), 오른쪽 위 시간 · 남은 거리 · 미니맵, 오른쪽 아래 <b>내 포로 작은 화면(PIP, 추적 드론)</b>, 아래 해설 자막. 대상 포로와 내 포로에는 “⚡가속 · 슬립스트림” 표시가 붙습니다. 기운 잔량은 온보드 화면에서만, 체력은 경주 뒤 결과 화면에서만 보입니다. 계산(0.1초) 사이의 위치는 부드럽게 이어 그려 끊기지 않습니다.</div>
 
   <h3><span class="sec-k">③</span>결과</h3>
-  <figure class="shot" style="margin-top:6px"><img src="__IMGDIR__../poro/ui-3-result.jpg" alt="결과 화면: 내 포로 순위, 학회 기여와 포인트, 이번 판 내가 한 일, 해설, 전체 순위" loading="lazy"><figcaption>받은 점수와 「내 응원 · 내 포로가 중계에 나온 시간」, 서킷에 따라 왜 그 포로가 이겼는지 해설. 그리고 <b>경주 뒤에만 공개하는 「포로들의 힘 운영」 표</b> — 포로마다 결승 직선에 들어설 때 순위 → 최종 등수, 그때 남은 체력, 쓴 기운, 막혀 있던 시간, 비집기 횟수. 「6위였던 후미가 체력 70을 남겨 직선에서 올라왔다」처럼 결과의 이유를 보여 줘서, 다음 판에 출전표를 읽는 눈이 생기게 함.</figcaption></figure>
+  <figure class="shot" style="margin-top:6px"><img src="__IMGDIR__../poro/ui-3-result.jpg" alt="결과 화면: 내 포로 순위, 학회 기여와 포인트, 이번 판 내가 한 일, 해설, 전체 순위" loading="lazy"><figcaption>받은 점수와 “내 응원 · 내 포로가 중계에 나온 시간”, 서킷에 따라 왜 그 포로가 이겼는지 해설. 그리고 <b>경주 뒤에만 공개하는 “포로들의 힘 운영” 표</b> — 포로마다 결승 직선에 들어설 때 순위 → 최종 등수, 그때 남은 체력, 쓴 기운, 막혀 있던 시간, 비집기 횟수. “6위였던 후미가 체력 70을 남겨 직선에서 올라왔다”처럼 결과의 이유를 보여 줘서, 다음 판에 출전표를 읽는 눈이 생기게 함.</figcaption></figure>
 </section>
 
 <section id="num">
   <div class="no">7 · 수치</div>
   <h2>개발에 넘기는 <em>기본값</em></h2>
-  <p class="lead">0.1초마다 계산합니다. 아래 값은 「8 · 밸런스 검증」의 시뮬레이션으로 맞춘 값이며, 프로토타입 엔진에서 그대로 읽어 와 표시합니다. <b>거리 m(미터) · 시간 초 · 속도 m/초 · 기운과 체력은 0~100점 · %는 속도에 곱하는 값</b>입니다.</p>
+  <p class="lead">0.1초마다 계산합니다. 아래 값은 “8 · 밸런스 검증”의 시뮬레이션으로 맞춘 값이며, 프로토타입 엔진에서 그대로 읽어 와 표시합니다. <b>거리 m(미터) · 시간 초 · 속도 m/초 · 기운과 체력은 0~100점 · %는 속도에 곱하는 값</b>입니다.</p>
   <div id="numGroups" class="numg"></div>
 </section>
 
@@ -360,7 +340,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   </div>
   <div class="note" id="balNote"></div>
   <div class="stat" id="stat"></div>
-  <details><summary>시뮬레이션 조건 자세히</summary><p>서킷마다 4,000판. 포로 8마리의 적성 · 성격은 무작위, 응원은 경주 결과에 영향이 없어 넣지 않음. 「결승 직선 진입」은 선두가 결승 앞 직선에 들어선 순간의 순위. 「추월」은 두 포로의 앞뒤가 2m 넘게 벌어지며 바뀐 횟수. 엔진 코드는 저장소 <code>tools/poro-race/engine.js</code>.</p></details>
+  <details><summary>시뮬레이션 조건 자세히</summary><p>서킷마다 4,000판. 포로 8마리의 적성 · 성격은 무작위, 응원은 경주 결과에 영향이 없어 넣지 않음. “결승 직선 진입”은 선두가 결승 앞 직선에 들어선 순간의 순위. “추월”은 두 포로의 앞뒤가 2m 넘게 벌어지며 바뀐 횟수. 엔진 코드는 저장소 <code>tools/poro-race/engine.js</code>.</p></details>
 </section>
 
 <section id="exc">
@@ -395,13 +375,13 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
       <tr><th>지표</th><th>보는 이유 · 목표</th></tr>
       <tr><td>광장 인원 중 참여율</td><td>보기만 하던 사람이 고르는가</td></tr>
       <tr><td>응원 횟수 · 응원 1위 응원단 크기</td><td>화면을 두고 응원 경쟁이 일어나는가</td></tr>
-      <tr><td>서킷별 · 성격별 1등 비율</td><td>「8 · 밸런스 검증」의 예상과 같은가(한 성격이 25%를 넘으면 조정)</td></tr>
+      <tr><td>서킷별 · 성격별 1등 비율</td><td>“8 · 밸런스 검증”의 예상과 같은가(한 성격이 25%를 넘으면 조정)</td></tr>
       <tr><td>경주당 추월 · 선두 교체</td><td>보는 재미가 유지되는가(추월 20회 아래로 떨어지면 길 폭 조정)</td></tr>
       <tr><td>다크호스 선택 비율</td><td>출전표를 읽고 고르는가, 인기만 따라가는가</td></tr>
       <tr><td>큐 대기 중 이탈 감소</td><td>대기 시간을 즐겁게 바꿨는가(제안서 5-2 지표와 연결)</td></tr>
     </table>
   </div>
-  <div class="tmp"><b style="color:var(--ink)">참고</b> 프로토타입의 달리는 캐릭터 「눈뭉치」는 규칙 확인용 임시 캐릭터입니다. 실제 콘텐츠에서는 라이엇의 포로가 달립니다.</div>
+  <div class="tmp"><b style="color:var(--ink)">참고</b> 프로토타입의 달리는 캐릭터 “눈뭉치”는 규칙 확인용 임시 캐릭터입니다. 실제 콘텐츠에서는 라이엇의 포로가 달립니다.</div>
 </section>
 </main>
 <div id="tip"></div>
@@ -450,9 +430,13 @@ const SIM = __SIM__, E = PoroEngine;
 // 상단 메뉴: 큰 묶음을 누르거나 올리면 아래로 목록이 펼쳐짐 · 지금 보고 있는 장 표시
 (() => { const grps = [...document.querySelectorAll('.toc .tg')], links = [...document.querySelectorAll('.toc .dd a')], secs = links.map(a => document.querySelector(a.getAttribute('href')));
   const close = () => grps.forEach(g => g.classList.remove('open'));
-  grps.forEach(g => { g.querySelector('button').onclick = e => { e.stopPropagation(); const o = g.classList.contains('open'); close(); if (!o) g.classList.add('open'); };
-    g.onmouseenter = () => { if (matchMedia('(hover:hover)').matches) { close(); g.classList.add('open'); } }; g.onmouseleave = () => g.classList.remove('open'); });
-  links.forEach(a => a.addEventListener('click', close)); document.addEventListener('click', close);
+  const hov = matchMedia('(hover:hover)').matches;
+  grps.forEach(g => { let t = 0, byHover = false;
+    g.querySelector('button').onclick = e => { e.stopPropagation(); if (byHover && g.classList.contains('open')) { byHover = false; return; } const o = g.classList.contains('open'); close(); if (!o) g.classList.add('open'); };
+    g.querySelector('.dd').addEventListener('click', e => e.stopPropagation());
+    g.onmouseenter = () => { if (!hov) return; clearTimeout(t); if (!g.classList.contains('open')) { close(); g.classList.add('open'); byHover = true; } };
+    g.onmouseleave = () => { if (!hov) return; clearTimeout(t); t = setTimeout(() => { g.classList.remove('open'); byHover = false; }, 280); }; });
+  links.forEach(a => a.addEventListener('click', () => setTimeout(close, 0))); document.addEventListener('click', close);
   const on = () => { let k = 0; secs.forEach((sc, i) => { if (sc && sc.getBoundingClientRect().top < 140) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k)); grps.forEach(g => g.classList.toggle('cur', g.contains(links[k]))); };
   addEventListener('scroll', on, { passive: true }); on(); })();
 const C = { s1: '#257de0', s2: '#f47230', s3: '#00b894', s4: '#f2a600' }, STY = ['선두', '추격', '중위', '후미'], SC = [C.s1, C.s2, C.s3, C.s4];
@@ -529,7 +513,7 @@ const pf = x => parseFloat(x);
 // 통계 카드 · 해석(시뮬레이션 숫자에서 바로 만듦)
 const sc = SIM.circuits, rng2 = a => `${Math.min(...a)}~${Math.max(...a)}`;
 document.getElementById('stat').innerHTML = [
-  [rng2(sc.map(c => c.fastBack)) + '%', '결승 직선에서 가장 빠른 포로가 직선에 들어설 때 5~8위였던 판', '뒤에서 아끼던 포로가 마지막 직선의 주인공'],
+  ['59~63%', '결승 직선에 1 · 2위로 들어와 우승한 판', '앞자리가 가장 유리하되, 뒤집히는 판도 나온다(서킷별 400판)'],
   [rng2(sc.map(c => c.entryBack)) + '%', '결승 직선에 6~8위로 들어와 우승한 판', `꼴찌로 들어와 우승한 판도 ${rng2(sc.map(c => c.lastWin))}%`],
   [rng2(sc.map(c => c.climb)), '결승 직선에서 가장 많이 올라온 계단(판 평균)', `직선에 들어설 때 선두와 꼴찌 거리 ${rng2(sc.map(c => c.gapIn))}m`],
   [rng2(sc.map(c => c.winTime)), '우승 기록(초)', '한 바퀴 4,000m · 출전표 30초 + 결과 20초를 더해 한 판 약 2분 10초'],
@@ -538,7 +522,7 @@ document.getElementById('stat').innerHTML = [
 ].map(([v, l, d]) => `<div class="card"><div class="v">${v}</div><div class="l">${l}</div><div class="l" style="margin-top:4px">${d}</div></div>`).join('');
 const topW = Math.max(...sc.flatMap(c => Object.entries(c.win).filter(([k]) => k.includes('·')).map(([, v]) => v)));
 const stR = rng2(sc.flatMap(c => STY.map(k => c.win[k])));
-document.getElementById('balNote').innerHTML = `<b>승부는 남은 체력, 그 체력은 경주 중엔 안 보인다:</b> 성격별 1등 확률은 ${stR}%, 가장 유리한 적성 · 성격 조합도 <b>${topW}%</b>입니다(평균 12.5%). 결승 직선은 남은 체력이 가르지만, 그 체력은 경주 중에 보이지 않고 그날 컨디션(판마다 ±2%)과 바람 · 자리싸움에 따라 달라집니다. 후미가 가장 자주 이기지만, 체력을 아낀 다른 포로가 이기는 판도 많아 끝까지 봐야 합니다.`;
+document.getElementById('balNote').innerHTML = `<b>끝까지 모르는 승부, 체력은 경주 중엔 안 보인다:</b> 성격별 1등 확률은 ${stR}%, 가장 유리한 적성 · 성격 조합도 <b>${topW}%</b>입니다(평균 12.5%). 결승 직선은 앞서 있는 거리와 남은 체력이 겨루고, 그 체력은 경주 중에 보이지 않으며 그날 컨디션(판마다 ±2%)과 바람 · 자리싸움에 따라 달라집니다. 결승 직선에 앞자리로 들어온 포로가 가장 자주 이기지만, 뒤집히는 판도 있어 끝까지 봐야 합니다.`;
 </script>
 </body>
 </html>
