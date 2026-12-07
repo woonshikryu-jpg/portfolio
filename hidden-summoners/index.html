@@ -760,6 +760,7 @@ h3.sub{font:800 22px/1.3 'Hahmlet',serif;color:#2A2118;margin:34px 0 12px}
 .pr-g1{display:grid;gap:12px;margin-top:12px}.pr-cells{display:grid;gap:10px}.pr-cells.c2{grid-template-columns:1fr 1fr}.pr-cells.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.pr-cell{background:#F7F2E6;border:1px solid #EADFC6;border-radius:12px;padding:14px 16px}.pr-cell b{display:block;font:800 19px/1.3 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;color:#1F2A44;margin-bottom:6px}.pr-cell p{margin:0;font-size:15.5px;line-height:1.6;color:#4A4036}.pr-foot{margin:2px 0 0;font-size:14.5px;color:#7A6A4A;font-weight:600}.pr-rw3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr);gap:12px}.pr-rw3 .rn{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#1F2A44;color:#fff;font:800 15px/28px 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;justify-content:center;font-style:normal;margin-right:8px;vertical-align:3px}.pr-big{margin:0;font-size:16.5px;line-height:1.6;color:#2A2118;font-weight:600}.pr-big em{font-style:normal;font-weight:800;color:#C2410C}.pr-deco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pr-deco div{background:#F4EEE1;border-radius:10px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:3px}.pr-deco b{font-size:13.5px}.pr-deco span{font-size:12px;color:#7A6A4A}@media(max-width:900px){.pr-cells.c4,.pr-rw3{grid-template-columns:1fr 1fr}}@media(max-width:600px){.pr-cells.c2,.pr-cells.c4,.pr-rw3{grid-template-columns:1fr}}
 .pr-deco figure{margin:0;background:#F4EEE1;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;text-align:center;padding-bottom:8px;gap:2px}.pr-deco img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:5px}.pr-deco figure b{font-size:13.5px}.pr-deco figure span{font-size:12px;color:#7A6A4A}.pr-cap{margin:2px 0 0;font-size:12.5px;color:#8A7A5A}
 .pr-cells.c3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr)}.pr-cell.rw{display:flex;flex-direction:column;gap:8px}.pr-cell.rw>b{margin-bottom:0}.pr-cell .rn{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#1F2A44;color:#fff;font:800 13px/24px 'Pretendard Variable',Pretendard,sans-serif;justify-content:center;font-style:normal;margin-right:7px;vertical-align:2px}.rw-sub{font-size:14px;font-weight:600;color:#7A6A4A;margin-top:-4px}.pr-cell .pr-big{font-size:15.5px;font-weight:500;color:#4A4036}.pr-cell .pr-pts span,.pr-cell .pr-deco figure{background:#fff}.pr-cell .pr-foot{font-size:14px;color:#7A6A4A}.pr-cell .pr-cap{font-size:12.5px;line-height:1.4;color:#8A7A5A}@media(max-width:900px){.pr-cells.c3{grid-template-columns:1fr}}
+.box5 .pr-cell{background:#F7F2E6}.box5 .pr-cell b{font-size:18px}.box5 .pr-cell p.ln1{margin:0;font-size:15px;line-height:1.6;color:#3B3226;padding:6px 0;border-top:1px solid #EADFC6}.box5 .pr-cell b+p.ln1{border-top:0;padding-top:0}.box5 .pr-cell em{font-style:normal;font-weight:800;color:#C2410C}.box5 .pr-cell.ab b{color:#9A2B2B}.box5 .pr-cell.ab{border-left:4px solid #B84A4A}
 </style>
 <style>
 .plan3{margin-top:24px;border-radius:14px;background:var(--accent);color:#fff;padding:22px 24px 24px}
@@ -1362,23 +1363,10 @@ h3.sub{font:800 22px/1.3 'Hahmlet',serif;color:#2A2118;margin:34px 0 12px}
             <tr><th>결과</th><th>랭크</th><th>일반, 칼바람 등</th><th>1:1 구역</th><th>포로 경주</th></tr>
             <tr><td>승리 (포로 경주는 내 포로의 순위)</td><td>10</td><td>7</td><td>2</td><td>1등 5, 2~3등 2</td></tr>
             <tr><td>패배 (포로 경주는 4~8등)</td><td>3</td><td>2</td><td>1</td><td>1</td></tr>
-            <tr><td>잘 싸운 패배 보정 (협곡만)</td><td>S +2, S+ +3</td><td>S +2, S+ +3</td><td>–</td><td>–</td></tr>
+            <tr><td>잘 싸운 패배 보정 (협곡만)</td><td>S 등급 +2<br>S+ 등급 +3</td><td>S 등급 +2<br>S+ 등급 +3</td><td>–</td><td>–</td></tr>
             <tr><td>탈주, 자리 비움</td><td>0</td><td>0</td><td>0</td><td>–</td></tr>
           </table>
-          <h4>순위 정하기</h4>
-          <ul>
-            <li>학회 순위 = <b>학회원 1인당 평균 기여</b>. 사람이 많은 학회가 숫자로 이기지 않습니다. 평균은 그 주에 한 판 이상 플레이한 학회원만으로 계산합니다.</li>
-            <li><b>하루 첫 1~2판은 크게</b>: 그날 첫 두 판의 기여를 크게 쳐 주고, 그 뒤로는 점점 줄어듭니다. 협곡 한두 판만 몰입해서 해도 학회에 확실히 보탬이 됩니다.</li>
-            <li><b>1인 하루 상한</b>: 하루 기여, 개인 보상은 협곡 10판분까지만 셉니다. 1:1 구역, 포로 경주는 하루 20점까지. 시간이 많은 소수가 순위를 좌우하지 않고, 과몰입도 막습니다.</li>
-            <li><b>모드별 순위표</b>: 1:1 구역, 포로 경주는 등급, 승률(포로 경주는 1등을 맞힌 횟수), 판 수로 순위를 매겨 광장 게시판에 올리고, 주간 상위 10%는 학회 기여 +20을 보탭니다.</li>
-          </ul>
-          <h4>어뷰징 막기</h4>
-          <ul>
-            <li>고의 패배는 보정을 더해도 승리보다 항상 손해입니다. 신고가 확정된 판은 기여를 되돌립니다.</li>
-            <li>휴식 보너스는 광장에서 움직이거나 놀이에 참여한 시간만 셉니다. 자리를 비워 두면 쌓이지 않습니다.</li>
-            <li>1:1 구역에서 같은 상대와 연달아 붙은 판은 반영이 점점 줄어, 친구끼리 승패를 주고받아도 얻을 것이 없습니다.</li>
-            <li>학회는 시즌 시작 때 한 번만 고르고 시즌 중에는 바꿀 수 없어, 이기는 학회로 몰려가는 일이 생기지 않습니다.</li>
-          </ul>
+          <div class="pr-c wide box5" style="margin-top:18px"><div class="pr-t"><b>순위 정하기</b><span>사람 수도, 플레이 시간도 아닌 학회원의 평균으로</span></div><div class="pr-cells c2"><div class="pr-cell"><b>학회 순위 = 1인당 평균 기여</b><p class="ln1">사람이 많은 학회가 숫자로 이기지 않는다.</p><p class="ln1">그 주에 한 판 이상 플레이한 학회원만 평균에 넣는다.</p></div><div class="pr-cell"><b>하루 첫 1~2판은 크게</b><p class="ln1">그날 첫 두 판의 기여를 크게 쳐 주고, 그 뒤로는 점점 줄인다.</p><p class="ln1">협곡 한두 판만 몰입해도 학회에 확실히 보탬이 된다.</p></div><div class="pr-cell"><b>1인 하루 상한</b><p class="ln1">협곡: 하루 <em>10판</em>까지</p><p class="ln1">1:1 구역, 포로 경주: 하루 <em>20점</em>까지</p><p class="ln1">시간이 많은 소수가 순위를 좌우하지 못하고, 과몰입도 막는다.</p></div><div class="pr-cell"><b>모드별 순위표</b><p class="ln1">1:1 구역, 포로 경주를 등급, 승률, 판 수로 순위를 매겨 광장 게시판에 올린다.</p><p class="ln1">포로 경주의 승률은 1등을 맞힌 횟수.</p><p class="ln1">주간 상위 10%는 학회 기여 <em>+20</em>.</p></div></div></div><div class="pr-c wide box5" style="margin-top:14px"><div class="pr-t"><b>어뷰징 막기</b><span>빨간 제목은 막아야 할 행동, 아래는 막는 방법</span></div><div class="pr-cells c2"><div class="pr-cell ab"><b>고의 패배</b><p class="ln1">보정을 더해도 승리보다 항상 손해다.</p><p class="ln1">신고가 확정된 판은 기여를 되돌린다.</p></div><div class="pr-cell ab"><b>자리만 비워 두기</b><p class="ln1">휴식 보너스는 광장에서 움직이거나 놀이에 참여한 시간만 센다.</p></div><div class="pr-cell ab"><b>친구끼리 승패 주고받기</b><p class="ln1">1:1 구역에서 같은 상대와 연달아 붙으면 반영이 점점 줄어든다.</p></div><div class="pr-cell ab"><b>이기는 학회로 몰려가기</b><p class="ln1">학회는 시즌 시작 때 한 번만 고르고, 시즌 중에는 바꿀 수 없다.</p></div></div></div>
           <span class="note">수치는 구조를 보여 주는 예시이며, 실제 값은 테스트로 확정합니다.</span>
         </div></div></div>
       </div>
