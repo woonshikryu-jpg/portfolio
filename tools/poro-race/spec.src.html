@@ -150,7 +150,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
 
 .bx{background:#fff;border:1px solid #E3E7ED;border-radius:16px;padding:20px 22px;box-shadow:0 2px 10px rgba(17,19,24,.04)}.bx.mt{margin-top:14px}
 .bx-t{display:flex;flex-direction:column;gap:3px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px dashed #D9DEE5}.bx-t b{font-size:22px;font-weight:900;color:#111318}.bx-t span{font-size:14px;font-weight:700;color:#6B7480}
-.bcells{display:grid;gap:10px}.bcells.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.bcells.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.bcells.c3w{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr)}
+.bcells{display:grid;gap:10px}.bcells.c2{grid-template-columns:1fr 1fr}.bcell.can .num{color:#0E7A34}.bcell.cant .num{color:#B42318}.bcells.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.bcells.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.bcells.c3w{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr)}
 .bcell{background:#F5F7F9;border:1px solid #E6EAEF;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}.bcell>b{font-size:18px;font-weight:900;color:#111318;display:flex;align-items:center;gap:6px}.bcell>b small{font-size:12.5px;color:#8A93A0;font-weight:700}
 .bcell p{margin:0;font-size:14.5px;line-height:1.6;color:#3B4453}.bcell p.look{color:#111318;font-weight:600}.bcell .pos{align-self:flex-start;font-size:12.5px;font-weight:800;color:#0E7A34;background:#E3F5EA;border-radius:999px;padding:4px 10px}.bcell .num{font-size:20px;font-weight:900;color:#0E7A34}
 .bcell .rn{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#111318;color:#fff;font:900 13px/24px sans-serif;justify-content:center;font-style:normal}
@@ -178,7 +178,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
     <div class="card"><span class="k">보는 재미</span><b class="t">끝까지 모르는 승부</b><p>모든 서킷은 결승 앞에 긴 직선이 있습니다. 앞에서 거리를 벌린 포로가 버틸지, 뒤에서 힘을 아낀 포로가 따라잡을지 결승선까지 알 수 없습니다.</p></div>
     <div class="card"><span class="k">같이 보는 재미</span><b class="t">처음 보는 사람과 한편</b><p>같은 포로를 고른 사람끼리 응원단이 됩니다. 응원을 많이 받는 포로가 중계 화면에 더 자주 나와, 옆 응원단과 화면을 두고 경쟁합니다.</p></div>
   </div>
-  <div class="band">지켜야 할 선: <em>관객의 행동이 결과를 정하면 안 된다.</em> 응원은 경주에 영향을 주지 않고 중계 화면의 출연 비중만 바꾼다. 결과는 포로와 그날 컨디션이 정한다.</div>
+  <div class="bx mt"><div class="bx-t"><b>관객의 행동은 결과에 닿지 않는다</b><span>무엇을 해도 경주는 포로와 그날 컨디션이 정한다</span></div><div class="bcells c2"><div class="bcell can"><b>관객이 바꾸는 것</b><span class="num">중계 화면</span><p>응원을 많이 받은 포로일수록 모두가 보는 자동 중계에 더 자주 나온다.</p></div><div class="bcell cant"><b>관객이 바꾸지 못하는 것</b><span class="num">경주 결과</span><p>응원 · 고른 사람 수는 속도 계산에 들어가지 않는다. 그래서 응원이 몰린 포로도 질 수 있다.</p></div></div></div>
 </section>
 
 <section id="flow">
