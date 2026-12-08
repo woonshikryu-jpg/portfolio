@@ -75,7 +75,10 @@ def index_part(pn, body):
     def point(t):
         if not small or t.find_parent(class_='acc-inner'): return False
         c = t.get('class') or []; pc = (t.parent.get('class') or []) if t.parent is not None else []
-        if t.name == 'b' and ('cs-fact' in pc and t.find_previous_sibling('b') is None): return True
+        if t.name == 'b' and ('cs-fact' in pc and t.find_previous_sibling('b') is None):
+            # 「지금」(현재 롤의 모습) 카드는 목차에 넣지 않음: 목차는 이 기획이 더하는 것만
+            k = t.find_previous_sibling(class_='k')
+            return not (k and k.get_text(strip=True) in ('지금', '현재'))
         if t.name == 'b' and ('fl-h' in c or 'vs-h' in c): return True
         if t.name == 'span' and 'sk' in c and 'step' in pc and not t.find_parent(class_='wtxt'): return True
         if t.name == 'h4' and 'pr-h' in c: return True
