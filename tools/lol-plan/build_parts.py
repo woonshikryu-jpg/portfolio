@@ -50,11 +50,10 @@ for i, k in enumerate(kids):
     else:
         keep_top.append(chunk(i))   # credit · svg 필터
 
-# 설명 칸: [요약, P1, P2, P3, P4, P5-a, P5-b, P6, P7]
-assert len(ex_blocks) == 9, len(ex_blocks)
+# 설명 칸: [요약, P1 문제, P2 핵심 콘셉트, P3 학회 리그, P4 광장 모드, P5 광장 놀이, P6, P7]  (v145부터 8칸)
+assert len(ex_blocks) == 8, len(ex_blocks)
 summary = ex_blocks[0]
-parts_body = [ex_blocks[1], ex_blocks[2], ex_blocks[3], ex_blocks[4],
-              ex_blocks[5] + ex_blocks[6], ex_blocks[7], ex_blocks[8]]
+parts_body = ex_blocks[1:8]
 
 
 # ── 섹션 목차: 각 PART 본문에서 항목(.hk) · 소항목(h3.sub · h3.cs-sub · 이야기 칸 h3 · 따로 선 h2)을 찾아 id를 붙임
@@ -127,12 +126,13 @@ for _i in range(len(parts_body)):
 
 IMG = '../assets/img/lol/'
 PARTS = [
-    ('01', '문제 정의',   '경쟁에 지친 소환사',              '30분을 쏟아도, 돌아오는 건 점수 하나.', 'd1-hq.jpg'),
-    ('02', '핵심 콘셉트', '탁 트인 쉼터를 세운다',           '경쟁은 협곡에서, 휴식은 소환사의 도시에서', 'ionia-rest.jpg'),
-    ('03', '광장 모드 설계', '사람이 모이는 항구',           '판 사이에 들르는 광장',                 'harbor-hq.jpg'),
-    ('04', '광장 놀이',   '배울 것 없이, 바로 노는 롤',      '쉬는 동안, 심심하지 않게',              'd4-snowdown.jpg'),
-    ('05', '학회 리그',   '이번 시즌, 어느 문을 여시겠습니까', '쉬고 나면, 다시 협곡으로',             'demacia-hq.jpg'),
-    ('06', '확장 계획',   '다시 떠오르는 태양',              '작게 시작해, 증명하며 넓힌다',          'd5-hq.jpg'),
+    # (번호, 탭 이름 = 기획 용어, 그림 띠 소제목, 한 줄 문구, 그림)  v145 사용자 결정
+    ('01', '문제 정의',      '쏟는 건 크고, 돌아오는 건 적다',   '30분을 쏟아도, 돌아오는 건 점수 하나.', 'd1-hq.jpg'),
+    ('02', '핵심 콘셉트',    '져도 남는 학회, 쉬어 가는 광장',   '지쳐도 쉴 곳, 져도 남는 것',            'ionia-rest.jpg'),
+    ('03', '보상 체계 확장', '학회 리그',                        '쏟은 만큼, 학회에 남는다',              'demacia-hq.jpg'),
+    ('04', '신규 모드 설계', '광장 모드',                        '판 사이에 들르는 광장',                 'harbor-hq.jpg'),
+    ('05', '콘텐츠 설계',    '광장 놀이',                        '1:1 결투장, 포로 경주',                 'd4-snowdown.jpg'),
+    ('06', '단계별 확장 계획', '롤 안에서 증명하고, MMO로',      '작게 시작해, 증명하며 넓힌다',          'd5-hq.jpg'),
     ('07', '결론',       '경쟁만 있던 롤에, 쉬어 갈 광장을 더한다', '새로운 안식처',                'ionia-hq.jpg'),
 ]
 e = html.escape
@@ -225,6 +225,19 @@ CSS = '''
 .pt-next .sub{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .pt-next .sub button,.pt-next .sub a{font:500 14px/1 'Pretendard Variable',Pretendard,sans-serif;color:#6A5A44;border:1px solid #E3D3AE;background:#fff;border-radius:999px;padding:10px 16px;cursor:pointer}
 .pt-next .sub button:hover,.pt-next .sub a:hover{border-color:#B08A3C;color:#2A2118}
+/* v145: 탭 이름이 길어져(보상 체계 확장 등) 한 줄에 다 들어가게 좁힘 */
+.pt-bar .in{max-width:1480px;gap:10px}
+.pt-tabs{gap:4px}
+.pt-tabs button{padding:0 10px;font-size:13.5px}
+.pt-tabs button b{margin-right:4px}
+.pt-tabs button .cv{margin-left:5px}
+.pt-side a,.pt-side button,.pt-side .rail-ct{width:84px!important;padding:0 8px!important}
+@media (max-width:1440px){
+  .pt-home{font-size:14px}
+  .pt-tabs button{padding:0 8px;font-size:13px}
+  .pt-tabs button .cv{display:none}
+  .pt-side a,.pt-side button,.pt-side .rail-ct{width:76px!important;font-size:12.5px!important}
+}
 @media (max-width:860px){
   .pt-bar .in{height:auto;flex-wrap:wrap;padding:8px 12px;gap:6px}
   .pt-tabs{order:3;width:100%;margin:0}
@@ -352,7 +365,8 @@ def nextbox(i):
 
 def _label(i, it):
     name = it['name']; title = it['title']
-    if name == PARTS[i][1] and title:      # 「4-1 광장 놀이」처럼 PART 이름과 같으면 아래 제목을 이름으로
+    same = sum(1 for x in TOC[i] if x['name'] == name) > 1
+    if (name == PARTS[i][1] or same) and title:   # 「5-1 광장 놀이」「5-2 광장 놀이」처럼 겹치면 아래 제목을 이름으로
         return title, ''
     return name, title
 
