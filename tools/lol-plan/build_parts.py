@@ -70,9 +70,21 @@ def index_part(pn, body):
     for i, ch in enumerate(body):
         if ch == '\n': ls.append(i + 1)
     def o(tag): return ls[tag.sourceline - 1] + tag.sourcepos
+    # 항목이 3개 이하인 PART는 목록이 비어 보이지 않게, 각 섹션 안의 요점 카드 · 단계 이름도 소항목으로 씀
+    small = body.count('class="hk"') <= 3
+    def point(t):
+        if not small or t.find_parent(class_='acc-inner'): return False
+        c = t.get('class') or []; pc = (t.parent.get('class') or []) if t.parent is not None else []
+        if t.name == 'b' and ('cs-fact' in pc and t.find_previous_sibling('b') is None): return True
+        if t.name == 'b' and ('fl-h' in c or 'vs-h' in c): return True
+        if t.name == 'span' and 'sk' in c and 'step' in pc and not t.find_parent(class_='wtxt'): return True
+        if t.name == 'h4' and 'pr-h' in c: return True
+        if t.name == 'h3' and 'card' in pc: return True
+        return False
     def want(t):
         c = t.get('class') or []
         if t.name == 'div' and 'hk' in c: return True
+        if point(t): return True
         if t.parent is not None and 'acc-inner' in (t.parent.get('class') or []): return False
         if t.name == 'h3' and ('sub' in c or 'cs-sub' in c): return True
         if t.name in ('h2', 'h3') and t.find_parent(class_='wtxt'): return True
@@ -90,8 +102,15 @@ def index_part(pn, body):
         cur = items[-1]
         if t.name == 'h2' and not cur['title'] and t.find_previous(lambda x: x.name in ('div','h2','h3') and x is not t and want(x)) is last:
             cur['title'] = _txt(t); continue
+        if len(cur['subs']) >= 6: continue
+        if t.name == 'h4' and t.small:      # 「한 판, 약 3분 <small>…</small>」 → 앞 제목만
+            nm = re.sub(r'\s+', ' ', ''.join(x for x in t.strings if x.parent is t)).strip()
+        else:
+            nm = _txt(t)
+        nm = re.sub(r'^[①-⑳]\s*', '', nm); nm = re.sub(r'\s+[—-]\s+[A-Z]$', '', nm).strip('“”" ')
+        if not nm: continue
         sid = t.get('id') or f"{cur['id']}-{len(cur['subs'])+1}"
-        cur['subs'].append({'id': sid, 'name': _txt(t).strip('“”"')})
+        cur['subs'].append({'id': sid, 'name': nm})
         if not t.get('id'): ins.append((o(t), t.name, sid))
     for pos, name, sid in sorted(ins, reverse=True):
         at = pos + 1 + len(name)
