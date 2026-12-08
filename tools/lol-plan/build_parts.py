@@ -56,6 +56,53 @@ summary = ex_blocks[0]
 parts_body = [ex_blocks[1], ex_blocks[2], ex_blocks[3], ex_blocks[4],
               ex_blocks[5] + ex_blocks[6], ex_blocks[7], ex_blocks[8]]
 
+
+# ── 섹션 목차: 각 PART 본문에서 항목(.hk) · 소항목(h3.sub · h3.cs-sub · 이야기 칸 h3 · 따로 선 h2)을 찾아 id를 붙임
+def _txt(t):
+    t = BeautifulSoup(str(t), 'html.parser')
+    for x in t.select('.bdg'): x.decompose()
+    for br in t.find_all('br'): br.replace_with(' ')
+    return re.sub(r'\s+', ' ', t.get_text()).strip()
+
+def index_part(pn, body):
+    bs = BeautifulSoup(body, 'html.parser')
+    ls = [0]
+    for i, ch in enumerate(body):
+        if ch == '\n': ls.append(i + 1)
+    def o(tag): return ls[tag.sourceline - 1] + tag.sourcepos
+    def want(t):
+        c = t.get('class') or []
+        if t.name == 'div' and 'hk' in c: return True
+        if t.parent is not None and 'acc-inner' in (t.parent.get('class') or []): return False
+        if t.name == 'h3' and ('sub' in c or 'cs-sub' in c): return True
+        if t.name in ('h2', 'h3') and t.find_parent(class_='wtxt'): return True
+        if t.name == 'h2': return True
+        return False
+    items, ins, last = [], [], None
+    for t in bs.find_all(want):
+        if 'hk' in (t.get('class') or []):
+            hn = t.find(class_='hn'); no = hn.get_text(strip=True) if hn else ''
+            nm = _txt(t); nm = nm[len(no):].strip() if nm.startswith(no) else nm
+            sid = f'p{pn}-s{len(items)+1}'
+            items.append({'id': sid, 'no': no, 'name': nm, 'title': '', 'subs': []})
+            ins.append((o(t), t.name, sid)); last = t; continue
+        if not items: continue
+        cur = items[-1]
+        if t.name == 'h2' and not cur['title'] and t.find_previous(lambda x: x.name in ('div','h2','h3') and x is not t and want(x)) is last:
+            cur['title'] = _txt(t); continue
+        sid = t.get('id') or f"{cur['id']}-{len(cur['subs'])+1}"
+        cur['subs'].append({'id': sid, 'name': _txt(t).strip('“”"')})
+        if not t.get('id'): ins.append((o(t), t.name, sid))
+    for pos, name, sid in sorted(ins, reverse=True):
+        at = pos + 1 + len(name)
+        body = body[:at] + f' id="{sid}"' + body[at:]
+    return body, items
+
+TOC = []
+for _i in range(len(parts_body)):
+    parts_body[_i], _it = index_part(_i + 1, parts_body[_i])
+    TOC.append(_it)
+
 IMG = '../assets/img/lol/'
 PARTS = [
     ('01', '문제 정의',   '경쟁에 지친 소환사',              '30분을 쏟아도, 돌아오는 건 점수 하나.', 'd1-hq.jpg'),
@@ -170,11 +217,87 @@ CSS = '''
 /* 흐린 배경 그림이 자기 칸 밖(PART 목록 위)으로 삐져나오지 않게: 감싼 칸 안에서만 따라옴 */
 .ex-bgw{position:absolute;inset:0;z-index:-1;overflow:clip;pointer-events:none}
 .ex-bgw .ex-bg{margin-bottom:0;z-index:auto}
+/* ── 상단 PART 탭 드롭다운(섹션 바로 가기) ── */
+.pt-bar{position:sticky}
+.pt-tabs button[aria-expanded="true"]:not(.on){background:#F8F0DE;border-color:#B08A3C;color:#2A2118}
+.pt-tabs button .cv{display:inline-block;width:6px;height:6px;margin-left:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.55;transition:transform .2s}
+.pt-tabs button[aria-expanded="true"] .cv{transform:translateY(1px) rotate(-135deg)}
+.mg-wrap{position:absolute;left:0;right:0;top:100%;pointer-events:none;padding-top:8px}
+.mg{display:none;pointer-events:auto;width:min(980px,calc(100vw - 40px));margin:0 auto;background:#FFFCF5;border:1px solid #E3D3AE;border-radius:16px;box-shadow:0 18px 44px rgba(60,40,10,.18),0 2px 6px rgba(60,40,10,.06);overflow:hidden;grid-template-columns:260px 1fr;opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .18s}
+.mg.on{display:grid}
+.mg.show{opacity:1;transform:none}
+.mg-hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 22px 20px;min-height:230px;color:#FFF6DE;text-decoration:none;overflow:hidden}
+.mg-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mg-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,8,.1),rgba(25,18,8,.78))}
+.mg-hero>*:not(img){position:relative;z-index:1}
+.mg-hero:hover img{transform:scale(1.04)}
+.mg-hero .k{font:900 12px/1 'Cinzel','Hahmlet',serif;letter-spacing:.16em;color:#F2CF84}
+.mg-hero b{font:800 22px/1.3 'Hahmlet',serif;margin:8px 0 4px}
+.mg-hero small{font:500 13px/1.5 'Pretendard Variable',Pretendard,sans-serif;color:#F4E8CC}
+.mg-hero em{font-style:normal;margin-top:14px;align-self:flex-start;font:700 13px/1 'Pretendard Variable',Pretendard,sans-serif;border:1px solid rgba(255,240,200,.75);border-radius:999px;padding:7px 12px}
+.mg-list{list-style:none;margin:0;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;align-content:start;max-height:min(60vh,520px);overflow:auto}
+.mg-list.one{grid-template-columns:1fr}
+.mg-list>li{min-width:0}
+.mg-it{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:12px 14px;border-radius:12px;text-decoration:none;color:#2A2118;transition:background .15s}
+.mg-it:hover,.mg-it:focus-visible{background:#F6ECD6;outline:none}
+.mg-it .no{grid-row:span 2;align-self:start;min-width:40px;text-align:center;font:800 13px/1 'Pretendard Variable',Pretendard,sans-serif;color:#7A5A20;background:#F2E3BD;border-radius:7px;padding:6px 7px}
+.mg-it .nm{font:800 16px/1.35 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif}
+.mg-it .ds{font:500 13px/1.45 'Pretendard Variable',Pretendard,sans-serif;color:#7A6A52}
+.mg-sub{display:flex;flex-direction:column;margin:0 0 6px 66px;border-left:1px solid #E6DAC0}
+.mg-sub a{font:500 13.5px/1.4 'Pretendard Variable',Pretendard,sans-serif;color:#5A4A34;text-decoration:none;padding:5px 12px;border-radius:0 8px 8px 0;margin-left:-1px;border-left:2px solid transparent}
+.mg-sub a:hover,.mg-sub a:focus-visible{color:#2A2118;background:#F6ECD6;border-left-color:#B08A3C;outline:none}
+/* ── 왼쪽 섹션 목차 ── */
+.toc{position:fixed;z-index:40;left:max(16px,calc((100vw - 1120px)/2 - 212px));top:96px;width:186px;max-height:calc(100vh - 130px);overflow:auto;scrollbar-width:thin;display:none;padding:16px 14px 14px;background:rgba(255,252,245,.86);backdrop-filter:blur(8px);border:1px solid #E6DAC0;border-radius:14px;box-shadow:0 8px 24px rgba(60,40,10,.08);opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
+.toc.on{display:block}
+.toc.show{opacity:1;transform:none}
+.toc:not(.show){pointer-events:none}
+.toc-pt{display:block;text-decoration:none;color:#2A2118;padding:0 4px 12px;margin-bottom:8px;border-bottom:1px solid #EADFC6}
+.toc-pt .k{display:block;font:900 11px/1 'Cinzel','Hahmlet',serif;letter-spacing:.16em;color:#B08A3C}
+.toc-pt b{display:block;font:800 17px/1.3 'Hahmlet',serif;margin-top:6px}
+.toc ol{list-style:none;margin:0;padding:0;position:relative}
+.toc ol::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:#E6DAC0}
+.toc li{position:relative}
+.toc .ti{position:relative;display:block;padding:7px 6px 7px 20px;border-radius:8px;text-decoration:none;color:#6A5A44;font:600 14px/1.4 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;transition:color .15s,background .15s}
+.toc .ti::before{content:"";position:absolute;left:1px;top:13px;width:9px;height:9px;border-radius:50%;background:#FBF7EE;border:1.5px solid #CDBB93;box-sizing:border-box;transition:background .2s,border-color .2s,transform .2s}
+.toc .ti .no{display:block;font:800 12px/1 'Pretendard Variable',Pretendard,sans-serif;color:#B08A3C;margin-bottom:3px}
+.toc .ti:hover{color:#2A2118;background:#F6ECD6}
+.toc li.on>.ti{color:#2A2118;font-weight:800}
+.toc li.on>.ti::before{background:#B08A3C;border-color:#B08A3C;transform:scale(1.15)}
+.toc .ts{display:none;padding:0 0 4px 20px}
+.toc li.on>.ts{display:block}
+.toc .ts a{display:block;padding:4px 6px;font:500 12.5px/1.4 'Pretendard Variable',Pretendard,sans-serif;color:#8A7A60;text-decoration:none;border-radius:6px}
+.toc .ts a:hover{color:#2A2118;background:#F6ECD6}
+.toc .ts a.on{color:#7A5A20;font-weight:700}
+.toc-nav{display:flex;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid #EADFC6}
+.toc-nav a{flex:1;text-align:center;font:600 12px/1 'Pretendard Variable',Pretendard,sans-serif;color:#6A5A44;text-decoration:none;border:1px solid #E3D3AE;background:#fff;border-radius:999px;padding:8px 4px}
+.toc-nav a:hover{border-color:#B08A3C;color:#2A2118}
+.toc-nav a.dis{visibility:hidden}
+.toc-top{display:none}
+/* 좁은 화면: 왼쪽에 「목차」 손잡이, 누르면 서랍처럼 열림 */
+.toc-tab{position:fixed;z-index:41;left:0;top:50%;transform:translateY(-50%);display:none;writing-mode:vertical-rl;font:700 13px/1 'Pretendard Variable',Pretendard,sans-serif;letter-spacing:.2em;color:#FFF6DE;background:#2A2118;border:0;border-radius:0 10px 10px 0;padding:14px 9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.toc-dim{position:fixed;inset:0;z-index:39;background:rgba(30,20,8,.25);display:none}
+@media (max-width:1499px){
+  .toc{left:0;top:58px;max-height:calc(100vh - 58px);height:calc(100vh - 58px);width:260px;border-radius:0 14px 14px 0;border-left:0;transform:translateX(-105%);opacity:1;background:#FFFCF5;padding:20px 16px}
+  .toc.show{transform:translateX(-105%)}
+  body.toc-open .toc{transform:none}
+  body.toc-open .toc-dim{display:block}
+  .toc-tab.on{display:block}
+  body.toc-open .toc-tab{display:none}
+  .toc:not(.show){pointer-events:auto}
+  .toc-top{display:block;position:absolute;right:10px;top:10px;border:0;background:none;font-size:22px;line-height:1;color:#8A7A60;cursor:pointer}
+}
+@media (max-width:860px){
+  .mg-wrap{display:none}
+  .pt-tabs button .cv{display:none}
+  .toc{top:0;height:100vh;max-height:100vh;z-index:80}
+  .toc-dim{z-index:79}
+}
+[id^="p1-s"],[id^="p2-s"],[id^="p3-s"],[id^="p4-s"],[id^="p5-s"],[id^="p6-s"],[id^="p7-s"]{scroll-margin-top:90px}
 </style>
 '''
 
 def tabs():
-    return ''.join(f'<button type="button" data-p="{n}"><b>{n}</b>{e(name)}</button>' for n, name, *_ in PARTS)
+    return ''.join(f'<button type="button" data-p="{n}" aria-haspopup="true" aria-expanded="false"><b>{n}</b>{e(name)}<i class="cv" aria-hidden="true"></i></button>' for n, name, *_ in PARTS)
 
 def card(i):
     n, name, title, sub, img = PARTS[i]
@@ -205,11 +328,49 @@ def nextbox(i):
                    '<a href="../#works">포트폴리오로 돌아가기</a></div>')
     return f'<section class="pt-next"><div class="wrap">{big}{sub_btn}</div></section>'
 
+def _label(i, it):
+    name = it['name']; title = it['title']
+    if name == PARTS[i][1] and title:      # 「4-1 광장 놀이」처럼 PART 이름과 같으면 아래 제목을 이름으로
+        return title, ''
+    return name, title
+
+def mega(i):
+    n, name, title, sub, img = PARTS[i]
+    pn = int(n)
+    li = []
+    for it in TOC[i]:
+        nm, ds = _label(i, it)
+        subs = ''.join(f'<a href="#{s_["id"]}" data-p="{n}" data-s="{s_["id"]}">{e(s_["name"])}</a>' for s_ in it['subs'])
+        li.append(f'<li><a class="mg-it" href="#{it["id"]}" data-p="{n}" data-s="{it["id"]}"><span class="no">{e(it["no"])}</span>'
+                  f'<span class="nm">{e(nm)}</span>' + (f'<span class="ds">{e(ds)}</span>' if ds else '<span class="ds"></span>') + '</a>'
+                  + (f'<div class="mg-sub">{subs}</div>' if subs else '') + '</li>')
+    one = ' one' if len(TOC[i]) < 2 else ''
+    return (f'<div class="mg" data-mp="{n}" role="menu"><a class="mg-hero" href="#p{pn}" data-p="{n}"><img src="{IMG}{img}" alt="" loading="lazy">'
+            f'<span class="k">PART {n}</span><b>{e(name)}</b><small>{e(title)}</small><em>PART 처음부터 보기 →</em></a>'
+            f'<ol class="mg-list{one}">{"".join(li)}</ol></div>')
+
+def toc_block(i):
+    n, name, *_ = PARTS[i]
+    li = []
+    for it in TOC[i]:
+        nm, _ds = _label(i, it)
+        subs = ''.join(f'<a href="#{s_["id"]}" data-p="{n}" data-s="{s_["id"]}">{e(s_["name"])}</a>' for s_ in it['subs'])
+        li.append(f'<li data-s="{it["id"]}"><a class="ti" href="#{it["id"]}" data-p="{n}" data-s="{it["id"]}"><span class="no">{e(it["no"])}</span>{e(nm)}</a>'
+                  + (f'<div class="ts">{subs}</div>' if subs else '') + '</li>')
+    prv = (f'<a href="#p{i}" data-p="{PARTS[i-1][0]}" title="PART {PARTS[i-1][0]}. {e(PARTS[i-1][1])}">← 이전</a>' if i > 0 else '<a class="dis">←</a>')
+    nxt = (f'<a href="#p{i+2}" data-p="{PARTS[i+1][0]}" title="PART {PARTS[i+1][0]}. {e(PARTS[i+1][1])}">다음 →</a>' if i + 1 < len(PARTS) else '<a href="#" data-p="home">처음으로</a>')
+    return (f'<div class="toc-in" data-tp="{int(n)}" hidden><a class="toc-pt" href="#p{int(n)}" data-p="{n}"><span class="k">PART {n}</span><b>{e(name)}</b></a>'
+            f'<ol>{"".join(li)}</ol><div class="toc-nav">{prv}{nxt}</div></div>')
+
+toc_html = ('<button type="button" class="toc-tab" aria-controls="ptToc">목차</button><div class="toc-dim"></div>'
+            '<aside class="toc" id="ptToc" aria-label="이 PART의 목차"><button type="button" class="toc-top" aria-label="목차 닫기">×</button>'
+            + ''.join(toc_block(i) for i in range(len(PARTS))) + '</aside>')
+
 bar = (f'<div class="pt-bar"><div class="in">'
        f'<button class="pt-home" type="button" data-p="home">숨어 사는 소환사들</button>'
        f'<nav class="pt-tabs" aria-label="PART">{tabs()}</nav>'
        f'<div class="pt-side"><button type="button" class="rail-ct">✉ 연락처</button><a href="../#works">포트폴리오</a></div>'
-       f'</div></div>')
+       f'</div><div class="mg-wrap">{"".join(mega(i) for i in range(len(PARTS)))}</div></div>')
 
 home = ('<div class="pv on" id="pv-home">'
         f'<section class="pt-cover"><img src="{IMG}cover-hq.jpg" alt=""><div class="t">'
@@ -229,8 +390,17 @@ JS = '''
 (function(){
   var pvs={},cur='home';
   document.querySelectorAll('.pv').forEach(function(v){pvs[v.id.slice(3)]=v;});
-  function go(k,push,to,from){
-    if(!pvs[k])k='home';var prev=cur;cur=k;
+  var bar=document.querySelector('.pt-bar');
+  function barH(){return bar?bar.offsetHeight:0;}
+  function toSec(id,smooth){
+    var el=document.getElementById(id);if(!el)return;
+    var y=el.getBoundingClientRect().top+scrollY-barH()-28;
+    window.scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});
+  }
+  function go(k,push,to,sec){
+    if(!pvs[k])k='home';var prev=cur;
+    if(sec&&k===prev){closeMg();closeToc();toSec(sec,true);if(push)history.pushState(null,'','#'+sec);spy();return;}
+    cur=k;
     Object.keys(pvs).forEach(function(x){pvs[x].classList.toggle('on',x===k);});
     document.querySelectorAll('.pt-tabs button').forEach(function(b){b.classList.toggle('on',String(+b.dataset.p)===k);});
     if(to==='list'){
@@ -240,14 +410,16 @@ JS = '''
       var L=document.querySelector('.pt-list'),bar=document.querySelector('.pt-bar');
       window.scrollTo(0,L.getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:0)+40);
     }else window.scrollTo(0,0);
-    if(push)history.pushState(null,'',k==='home'?location.pathname:'#p'+k);
+    if(push)history.pushState(null,'',k==='home'?location.pathname:'#'+(sec||'p'+k));
     dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'));
+    closeMg();closeToc();setToc(k);
+    if(sec)requestAnimationFrame(function(){requestAnimationFrame(function(){toSec(sec,false);spy();});});
   }
   function key(v){return v==='home'?'home':String(+v);}
   document.addEventListener('click',function(ev){
     var b=ev.target.closest('[data-p]');if(!b)return;
     if(b.classList.contains('pc')&&!b.classList.contains('on')){ev.preventDefault();act(b);return;}
-    ev.preventDefault();go(key(b.dataset.p),true,b.dataset.to);
+    ev.preventDefault();go(key(b.dataset.p),true,b.dataset.to,b.dataset.s);
   });
   /* PART 카드: 마우스를 올리면 펼침 */
   var cards=[].slice.call(document.querySelectorAll('.pc'));
@@ -257,7 +429,67 @@ JS = '''
     c.addEventListener('mouseleave',function(){clearTimeout(t);});
     c.addEventListener('focus',function(){act(c);});
   });
-  function fromHash(){var m=location.hash.match(/^#p(\\d)$/);go(m?m[1]:'home',false);}
+  /* ── 상단 탭 드롭다운: 마우스를 올리거나 키보드로 고르면 그 PART의 섹션 목록이 뜸 ── */
+  var mgs={},openK=null,tO,tC,canHover=matchMedia('(hover:hover) and (min-width:861px)');
+  document.querySelectorAll('.mg').forEach(function(m){mgs[m.dataset.mp]=m;});
+  var tabBtns=[].slice.call(document.querySelectorAll('.pt-tabs button'));
+  function openMg(k){
+    if(openK===k)return;closeMg(true);openK=k;var m=mgs[k];if(!m)return;
+    m.classList.add('on');requestAnimationFrame(function(){m.classList.add('show');});
+    tabBtns.forEach(function(b){b.setAttribute('aria-expanded',b.dataset.p===k?'true':'false');});
+  }
+  function closeMg(){
+    clearTimeout(tO);clearTimeout(tC);
+    Object.keys(mgs).forEach(function(x){mgs[x].classList.remove('on','show');});
+    tabBtns.forEach(function(b){b.setAttribute('aria-expanded','false');});openK=null;
+  }
+  tabBtns.forEach(function(b){
+    b.addEventListener('mouseenter',function(){if(!canHover.matches)return;clearTimeout(tC);clearTimeout(tO);
+      tO=setTimeout(function(){openMg(b.dataset.p);},openK?0:110);});
+    b.addEventListener('mouseleave',function(){clearTimeout(tO);tC=setTimeout(closeMg,260);});
+    b.addEventListener('keydown',function(ev){
+      if(ev.key==='ArrowDown'){ev.preventDefault();openMg(b.dataset.p);var f=mgs[b.dataset.p]&&mgs[b.dataset.p].querySelector('.mg-it,.mg-hero');if(f)f.focus();}
+    });
+  });
+  Object.keys(mgs).forEach(function(x){var m=mgs[x];
+    m.addEventListener('mouseenter',function(){clearTimeout(tC);});
+    m.addEventListener('mouseleave',function(){tC=setTimeout(closeMg,260);});
+  });
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){if(openK){var b=tabBtns.filter(function(x){return x.dataset.p===openK;})[0];closeMg();if(b)b.focus();}closeToc();}});
+  document.addEventListener('focusin',function(ev){if(openK&&!ev.target.closest('.pt-bar'))closeMg();});
+
+  /* ── 왼쪽 목차: 지금 보고 있는 섹션을 따라 표시 ── */
+  var toc=document.getElementById('ptToc'),tab=document.querySelector('.toc-tab'),dim=document.querySelector('.toc-dim');
+  var tocIns={};document.querySelectorAll('.toc-in').forEach(function(t){tocIns[t.dataset.tp]=t;});
+  var secs=[];
+  function setToc(k){
+    var t=tocIns[k];
+    Object.keys(tocIns).forEach(function(x){tocIns[x].hidden=(x!==k);});
+    toc.classList.toggle('on',!!t);tab.classList.toggle('on',!!t);
+    toc.classList.remove('show');
+    secs=t?[].slice.call(t.querySelectorAll('[data-s]')).filter(function(a){return a.tagName==='A';}).map(function(a){
+      return {a:a,el:document.getElementById(a.dataset.s),li:a.closest('li')};}).filter(function(x){return x.el;}):[];
+    spy();
+  }
+  var spyRaf;
+  function spy(){
+    cancelAnimationFrame(spyRaf);spyRaf=requestAnimationFrame(function(){
+      /* 넓은 화면: PART 머리 그림이 지나간 뒤에 목차가 나타남(그림 위 제목을 가리지 않게) */
+      var hd=document.querySelector('.pv.on .pt-head');
+      toc.classList.toggle('show',!hd||hd.getBoundingClientRect().bottom<barH()+60);
+      if(!secs.length)return;var line=barH()+120,hit=null;
+      secs.forEach(function(x){if(x.el.getBoundingClientRect().top<=line)hit=x;});
+      if(!hit)hit=secs[0];
+      var li=hit.li;
+      secs.forEach(function(x){x.li.classList.toggle('on',x.li===li);if(x.a.parentNode.classList.contains('ts'))x.a.classList.toggle('on',x===hit);});
+    });
+  }
+  addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);
+  function closeToc(){document.body.classList.remove('toc-open');}
+  tab.addEventListener('click',function(){document.body.classList.add('toc-open');});
+  dim.addEventListener('click',closeToc);
+  toc.querySelector('.toc-top').addEventListener('click',closeToc);
+  function fromHash(){var m=location.hash.match(/^#p(\\d)(-s\\d+(?:-\\d+)?)?$/);go(m?m[1]:'home',false,null,m&&m[2]?'p'+m[1]+m[2]:null);}
   addEventListener('popstate',fromHash);
   fromHash();
 })();
@@ -267,7 +499,7 @@ JS = '''
 head_html = src[:head_end]
 head_html = head_html.replace('</head>', CSS + '</head>', 1)
 head_html = head_html.replace('<title>', '<title>PART별 보기, ', 1)
-out = head_html + ''.join(keep_top) + bar + home + views + ''.join(tail) + JS + src[body_end:]
+out = head_html + ''.join(keep_top) + bar + toc_html + home + views + ''.join(tail) + JS + src[body_end:]
 # 흐린 배경 그림을 칸 크기 틀(.ex-bgw)로 감쌈 (원본 original.html은 그대로)
 out = re.sub(r'<div class="ex-bg" aria-hidden="true">(<img [^>]*>)</div>',
              r'<div class="ex-bgw" aria-hidden="true"><div class="ex-bg">\1</div></div>', out)
