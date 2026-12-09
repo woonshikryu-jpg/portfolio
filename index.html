@@ -470,6 +470,21 @@ body.notes .h1 .nt{left:auto;right:0}body.notes .stats .nt{left:auto;right:0;top
   body.notes .nt{max-width:260px}
   .scroll-cue{display:none}
 }
+
+/* 팀 프로젝트: 걸린 시간 배지, 평가, 레이스 맵 수정 흐름 */
+.ab-time{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#22262D;color:#fff;font-size:11.5px;font-weight:700;vertical-align:1px}
+.ab-d>p:not(.ab-dt){margin:0;font-size:14px;line-height:1.75;color:#4A5058}.ab-d .ab-eval{margin:10px 0 0!important;font-size:13px!important;font-weight:700;color:#2E8A7C!important}
+.ab-d .ab-eval::before{content:"✓ "}
+.ab-race{border-top:1px solid #EDECE8;padding:20px 26px 22px}
+.ab-flow{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;counter-reset:f}
+.ab-flow li{position:relative;background:#F6F5F1;border-radius:14px;padding:14px 18px}
+.ab-flow li:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:1;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #E6E5E0;color:#8A9099;font-size:12px}
+.ab-flow small{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--sub)}
+.ab-flow b{display:block;margin:2px 0 2px;font-size:15.5px}
+.ab-flow span{font-size:13.5px;color:#4A5058}
+.ab-flow li.bad{background:#FFF3EE}.ab-flow li.bad small{color:#C2552E}
+.ab-flow li.good{background:#EEF7F4;box-shadow:inset 0 0 0 1.5px #9FD3C6}.ab-flow li.good small{color:#2E8A7C}
+@media (max-width:860px){.ab-flow{grid-template-columns:1fr}.ab-flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%)}.ab-race{padding:18px}}
 </style></head>
 <body>
 <header class="top"><div class="in">
@@ -570,28 +585,38 @@ body.notes .h1 .nt{left:auto;right:0}body.notes .stats .nt{left:auto;right:0;top
             <div class="ab-proj-h">
               <div><p class="ab-k">R.A.M.P</p><p class="ab-ps">마법 테마 파티게임, PC</p></div>
               <dl class="ab-meta">
-                <div><dt>기간</dt><dd>2026.09.22 – 12.03</dd></div>
+                <div><dt>기간</dt><dd>약 2개월 (2026.09.22 – 12.03)</dd></div>
                 <div><dt>팀</dt><dd>5명</dd></div>
-                <div><dt>역할</dt><dd>레벨 디자인, 캐릭터 디자인</dd></div>
+                <div><dt>맡은 일</dt><dd>캐릭터, 로비, 2라운드 레이스 맵 기획과 제작</dd></div>
                 <div><dt>도구</dt><dd>Unity, Claude Code</dd></div>
               </dl>
             </div>
-            <div class="ab-did" data-note="한 일을 세 칸으로. 칸마다 무엇을 했는지 제목 한 줄이면 끝나게.">
+            <div class="ab-did" data-note="맡은 일마다 걸린 시간과 평가를 한 칸에. 무엇을, 얼마나 빨리, 어떤 반응을 얻었는지 한눈에.">
               <div class="ab-d">
-                <p class="ab-dt">로비 레벨 디자인</p>
+                <p class="ab-dt">로비 기획, 레벨 디자인 <span class="ab-time">1주일</span></p>
                 <b>팝업 없이, 걸어가면서 배우는 로비</b>
-                <p>의상실 문을 열면 마당 건너 포탈이 정면에 보입니다. 마당 바닥을 낮춰 한눈에 보이게 하고, 그 마당을 조작 연습장으로 만들었습니다. 걸어가는 것만으로 꾸미기, 연습, 게임 시작을 차례로 지납니다.</p>
+                <p>의상실 문을 열면 마당 건너 포탈이 정면에 보입니다. 마당을 조작 연습장으로 만들어, 걸어가는 것만으로 꾸미기, 연습, 게임 시작을 차례로 지납니다.</p>
+                <p class="ab-eval">기획부터 개발까지 1주일, 좋은 평가</p>
               </div>
               <div class="ab-d">
-                <p class="ab-dt">전투 기믹 제안, 반영</p>
-                <b>일정 시간마다 열리는 수문</b>
-                <p>고지대 점령전의 흐름이 굳지 않도록, 수문이 열리면 캐릭터가 아래로 떨어지는 환경 기믹을 제안해 게임에 반영됐습니다.</p>
+                <p class="ab-dt">캐릭터 기획, 개발, 애니메이션 <span class="ab-time">3일</span></p>
+                <b>있는 에셋을 골라, 필요한 만큼 고쳐서</b>
+                <p>학원이 가진 Unity 에셋 중 콘셉트에 맞는 캐릭터와 애니메이션을 골라, 필요한 부분을 수정해 완성했습니다.</p>
+                <p class="ab-eval">3일 만에 완성, 좋은 평가</p>
               </div>
               <div class="ab-d">
-                <p class="ab-dt">전투 시스템 제안</p>
-                <b>체력 대신 기절 수치</b>
-                <p>쓰러뜨리는 대신 기절시키는 전투로 파티게임다운 차별점을 만들고, 캐릭터와 애니메이션 방향도 함께 정했습니다.</p>
+                <p class="ab-dt">전투 제안, 반영</p>
+                <b>수문 기믹, 기절 수치 전투</b>
+                <p>고지대 점령전에 일정 시간마다 수문이 열려 캐릭터가 떨어지는 기믹과, 체력 대신 기절 수치로 싸우는 전투를 제안해 게임에 반영됐습니다.</p>
               </div>
+            </div>
+            <div class="ab-race" data-note="실패와 수정을 숨기지 않고 흐름으로. 테스트 결과를 듣고 다시 만든 과정이 기획자의 일이라서.">
+              <p class="ab-dt">2라운드 레이스 맵 기획, 레벨 디자인 <span class="ab-time">1주일 + 1주일</span></p>
+              <ol class="ab-flow">
+                <li><small>M2</small><b>장애물 통과형 레이스 맵</b><span>1주일 만에 완성</span></li>
+                <li class="bad"><small>플레이테스트</small><b>"어렵다"는 평이 많음</b><span>팀 회의에서 새로 만들기로</span></li>
+                <li class="good"><small>M3</small><b>작은 순환형 장애물 레이스</b><span>다시 1주일, 테스트에서 "더 낫다"</span></li>
+              </ol>
             </div>
             <details class="ab-more">
               <summary>프로젝트에서 배운 점</summary>
