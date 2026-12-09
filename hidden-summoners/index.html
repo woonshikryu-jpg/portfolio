@@ -851,6 +851,14 @@ h3.sub{font:800 22px/1.3 'Hahmlet',serif;color:#2A2118;margin:34px 0 12px}
 .ld.ab .ld-k{color:#9A2B2B}
 .ld .ld-th .ld-k,.ld .ld-th .ld-v{padding-top:12px;padding-bottom:10px;font:800 13.5px/1.3 'Pretendard Variable',Pretendard,sans-serif;color:#8A5A1E;letter-spacing:.02em}
 @media(max-width:800px){.ld{padding:4px 18px 8px}.ld-r{grid-template-columns:1fr}.ld-k{border-right:0;padding:16px 0 4px}.ld-v{padding:0 0 16px}.ld-th{display:none}}
+/* v167 보상: 핵심과 덧붙임을 한 칸에 이어서(설명이 둘로 갈라져 보이지 않게) */
+.pr-c.rwbox .pr-cell.rw{grid-template-columns:220px minmax(0,1fr);row-gap:10px}
+.pr-c.rwbox .pr-cell.rw .h{grid-row:1/3}
+.pr-c.rwbox .pr-cell.rw .m,.pr-c.rwbox .pr-cell.rw .x{grid-column:2}
+.pr-c.rwbox .pr-cell.rw .x .pr-foot{font-weight:500}
+.pr-c.rwbox .pr-cell.rw .m .pr-pts{max-width:420px}
+.pr-c.rwbox .pr-cell.rw:nth-child(3) .h{grid-row:auto}
+@media(max-width:900px){.pr-c.rwbox .pr-cell.rw{grid-template-columns:1fr}.pr-c.rwbox .pr-cell.rw .h{grid-row:auto}.pr-c.rwbox .pr-cell.rw .m,.pr-c.rwbox .pr-cell.rw .x{grid-column:1}}
 /* v157 포인트 줄: 꾸밈 그림 3장을 줄 전체 너비로 크게 */
 .pr-c.rwbox .pr-cell.rw:nth-child(3) .x{grid-column:1/-1}
 .pr-c.rwbox .pr-cell.rw:nth-child(3) .pr-deco{gap:16px}
@@ -1709,7 +1717,7 @@ h3.sub{font:800 22px/1.3 'Hahmlet',serif;color:#2A2118;margin:34px 0 12px}
   <div class="rk-b rk-two">
    <div class="rk-g"><svg viewBox="0 0 200 70" aria-hidden="true"><path d="M4 66 H196" stroke="#D9CFB8" stroke-width="2"/><path d="M6 60 L40 14 L58 58 L96 12 L112 52 L150 14 L168 50 L194 20" fill="none" stroke="#2F5D8A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>기운 <small>쓰면 빨라지고, 안 쓰면 다시 찬다</small></b><p>배터리처럼 오르내린다. 언제 쓰는지가 성격마다 다르고, 경주 중에는 온보드 화면에서만 보인다.</p></div></div>
    <div class="rk-g"><svg viewBox="0 0 200 70" aria-hidden="true"><path d="M4 66 H196" stroke="#D9CFB8" stroke-width="2"/><path d="M6 8 H44 L56 22 H92 L108 34 H140 L160 50 H194" fill="none" stroke="#E0662B" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="8" y="32" font-size="13" font-weight="800" fill="#7A6A4A">100</text></svg><div><b>체력 <small>닳기만 하고 다시 차지 않는다</small></b><p>바람을 맞고 기운을 쓸수록 닳는다. 많이 남을수록 기운이 세게 든다. 앞 포로 뒤에 붙으면 덜 닳고, 경주 중에는 보이지 않는다.</p></div></div>
-   <p class="rk-p rk-full">그래서 앞에서 거리를 벌린 포로와 뒤에서 힘을 아낀 포로가 결승선까지 엎치락뒤치락한다.</p>
+   <p class="rk-p rk-full">앞에서 거리를 벌린 포로와 뒤에서 힘을 아낀 포로가 결승선까지 엎치락뒤치락한다.</p>
   </div>
  </div>
 </div>
