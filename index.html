@@ -70,10 +70,9 @@ button{font:inherit;color:inherit}
 
 /* 단계별로 나타나는 칸 */
 [data-lv]{display:none}
-body.l2 [data-lv="2"],body.l3 [data-lv="2"],body.l3 [data-lv="3"]{display:block;animation:rise .5s ease both}
+body.l2 [data-lv="2"],body.l3 [data-lv="2"],body.l3 [data-lv="3"],body.l4 [data-lv="2"],body.l4 [data-lv="3"],body.l4 [data-lv="4"]{display:block;animation:rise .5s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
-body.l3 .next.n1,body.l2 .next.n1{display:none}
-body.l3 .next.n2{display:none}
+body.l2 .next.n1,body.l3 .next.n1,body.l4 .next.n1,body.l3 .next.n2,body.l4 .next.n2,body.l4 .next.n3{display:none}
 .lvhead{margin:64px 0 4px;display:flex;align-items:baseline;gap:14px;padding-top:28px;border-top:2px solid var(--ink)}
 .lvhead b{font-family:var(--disp);font-size:15px;font-weight:700;color:var(--blue)}
 .lvhead span{font-size:15px;color:var(--sub)}
@@ -200,30 +199,31 @@ body.l3 .next.n2{display:none}
 </style></head>
 <body class="l1">
 <header class="top"><div class="wrap">
-  <p class="q">보실 시간에 맞춰 보여 드릴게요.<small>그대로 두셔도 1분이면 핵심이 다 보입니다. 더 궁금하시면 오른쪽으로 옮겨 주세요.</small></p>
+  <p class="q">몇 분 있으세요?<small>보실 수 있는 시간만큼만 보여 드립니다. 바쁘시면 30초면 충분합니다.</small></p>
   <div class="who"><img src="assets/img/client/profile.jpg" alt="유운식 사진"><div><b>유운식</b>게임 기획자</div><a href="mailto:wolf1205@naver.com">메일 보내기</a></div>
   <div class="ruler" role="radiogroup" aria-label="보는 분량">
     <span class="ln"></span><span class="fill" id="fill" style="width:0"></span>
-    <button class="stop on" type="button" role="radio" aria-checked="true" data-go="1" style="left:0"><span>1분<small>작품 한눈에</small></span><i></i></button>
-    <button class="stop" type="button" role="radio" aria-checked="false" data-go="2" style="left:50%"><span>5분<small>기준, 걸어온 길, 팀 프로젝트</small></span><i></i></button>
-    <button class="stop" type="button" role="radio" aria-checked="false" data-go="3" style="right:0"><span>전부<small>자기소개서, 이력</small></span><i></i></button>
+    <button class="stop on" type="button" role="radio" aria-checked="true" data-go="1" style="left:0"><span>30초</span><i></i></button>
+    <button class="stop" type="button" role="radio" aria-checked="false" data-go="2" style="left:33.333%"><span>3분</span><i></i></button>
+    <button class="stop" type="button" role="radio" aria-checked="false" data-go="3" style="left:66.666%"><span>10분</span><i></i></button>
+    <button class="stop" type="button" role="radio" aria-checked="false" data-go="4" style="right:0"><span>전부</span><i></i></button>
   </div>
 </div></header>
 
 <main class="wrap">
   <section class="lv1" id="works">
     <h1 class="h1">처음 보는 경험을, 배울 것 없이 더 편하게.</h1>
-    <p class="lead">기존을 조금 고치기보다, 없던 경험을 더하되 배우는 부담은 없게 기획합니다.</p>
-    <div class="works"><a class="wk" href="hidden-summoners/"><span class="wk-img"><img src="assets/img/client/hidden-summoners.jpg" alt=""></span><span class="wk-b"><small>LoL 신규 콘텐츠 제안서</small><b>숨어 사는 소환사들</b><span class="ln n"><i>새로운 것</i>판과 판 사이에 쉬어 가는 광장, 져도 기여가 남는 학회 리그</span><span class="ln e"><i>편해진 것</i>결과 화면에서 바로 광장으로, 조작은 협곡 그대로</span></span></a><a class="wk" href="hidden-summoners/poro-race/"><span class="wk-img"><img src="assets/img/lol/poro-race.jpg" alt=""></span><span class="wk-b"><small>상세 기획서, 프로토타입</small><b>포로 경주</b><span class="ln n"><i>새로운 것</i>보기만 해도 내가 고른 포로와 응원이 남는 관전형 레이스</span><span class="ln e"><i>편해진 것</i>30초에 한 마리만 고르면 나머지는 자동 중계</span></span></a><a class="wk" href="suryeonrok2.html"><span class="wk-img"><img src="assets/img/client/suryeonrok.jpg" alt=""></span><span class="wk-b"><small>방치형 RPG 시스템 기획서</small><b>수련록</b><span class="ln n"><i>새로운 것</i>강화 대신 수련, 숫자 대신 몸의 변화로 보이는 성장</span><span class="ln e"><i>편해진 것</i>끄기 전 한 번만 정하면 끝, 바쁜 날은 "어제처럼" 한 번</span></span></a></div>
+    <p class="lead">30초 분량: 작품 3개와 팀 프로젝트, 기획 기준</p>
+    <div class="works"><a class="wk" href="hidden-summoners/"><span class="wk-img"><img src="assets/img/client/hidden-summoners.jpg" alt=""></span><span class="wk-b"><small>LoL 신규 콘텐츠 제안서</small><b>숨어 사는 소환사들</b><span class="ln n"><i>새로운 것</i>판과 판 사이에 쉬어 가는 광장</span><span class="ln e"><i>편해진 것</i>결과 화면에서 바로 광장으로</span></span></a><a class="wk" href="hidden-summoners/poro-race/"><span class="wk-img"><img src="assets/img/lol/poro-race.jpg" alt=""></span><span class="wk-b"><small>상세 기획서, 프로토타입</small><b>포로 경주</b><span class="ln n"><i>새로운 것</i>보기만 해도 내 응원이 남는 관전형 레이스</span><span class="ln e"><i>편해진 것</i>30초에 한 마리만 고르면 자동 중계</span></span></a><a class="wk" href="suryeonrok2.html"><span class="wk-img"><img src="assets/img/client/suryeonrok.jpg" alt=""></span><span class="wk-b"><small>방치형 RPG 시스템 기획서</small><b>수련록</b><span class="ln n"><i>새로운 것</i>강화 대신 수련, 숫자 대신 몸의 변화</span><span class="ln e"><i>편해진 것</i>끄기 전 한 번만 정하면 끝</span></span></a></div>
     <div class="duo">
       <div class="box"><b>팀 프로젝트 R.A.M.P</b><p>로비 3일, 캐릭터 3일. 레이스 맵은 테스트에서 "어렵다"는 평을 듣고 1주일 만에 다시 만들어 "더 낫다"는 평가.</p></div>
-      <div class="box"><b>공부한 기간, 약 8개월</b><p>그 바탕으로 LoL 제안서 2주, 방치형 RPG 기획서 3일.</p></div>
+      <div class="box"><b>기획 기준</b><p>같으면 비교당하고, 다르면 눈에 띄고, 편하면 넘어옵니다.</p></div>
     </div>
-    <div class="next n1"><span>여기까지가 1분 분량입니다. 기획 기준과 걸어온 길, 팀 프로젝트가 궁금하시면</span><button type="button" data-go="2">5분 분량 펼치기</button></div>
+    <div class="next n1"><span>30초 분량은 여기까지입니다. 걸어온 길과 팀 프로젝트가 궁금하시면</span><button type="button" data-go="2">3분 분량 펼치기</button></div>
   </section>
 
   <div data-lv="2" id="lv2">
-    <div class="lvhead"><b>5분</b><span>기획 기준, 걸어온 길, 팀 프로젝트</span></div>
+    <div class="lvhead"><b>3분</b><span>기획 기준, 걸어온 길, 팀 프로젝트</span></div>
     <section class="ab-sec" id="ab-rule"><h2 class="h2">기획 기준</h2>
       <ol class="rule"><li><i>같으면</i><b>비교당한다</b><p>같은 기준으로는 먼저 자리 잡은 게임을 이기기 어렵습니다.</p></li><li><i>다르면</i><b>눈에 띈다</b><p>기존에 없던 경험이 유저가 와 볼 이유가 됩니다.</p></li><li class="on"><i>편하면</i><b>넘어온다</b><p>새로 배울 것이 없어야 낯선 경험에도 부담 없이 들어옵니다.</p></li></ol>
     </section>
@@ -284,11 +284,11 @@ body.l3 .next.n2{display:none}
             </details>
           </div>
         </section>
-    <div class="next n2"><span>자기소개서와 이력까지 보시려면</span><button type="button" data-go="3">전부 펼치기</button></div>
+    <div class="next n2"><span>자기소개서까지 보시려면</span><button type="button" data-go="3">10분 분량 펼치기</button></div>
   </div>
 
   <div data-lv="3" id="lv3">
-    <div class="lvhead"><b>전부</b><span>자기소개서, 이력과 도구, 플레이한 게임</span></div>
+    <div class="lvhead"><b>10분</b><span>자기소개서</span></div>
     <section class="ab-sec" id="ab-letter">
           <h2 class="h2">자기소개서</h2>
           <div class="ab-letter">
@@ -310,6 +310,11 @@ body.l3 .next.n2{display:none}
             </article>
           </div>
         </section>
+    <div class="next n3"><span>이력과 도구, 플레이한 게임까지 보시려면</span><button type="button" data-go="4">전부 펼치기</button></div>
+  </div>
+
+  <div data-lv="4" id="lv4">
+    <div class="lvhead"><b>전부</b><span>이력과 도구, 플레이한 게임</span></div>
     <div class="pair">
     <section class="ab-sec" id="ab-cv">
           <h2 class="h2">이력과 도구</h2>
@@ -374,14 +379,14 @@ body.l3 .next.n2{display:none}
   var lv=1,stops=[].slice.call(document.querySelectorAll('.stop')),fill=document.getElementById('fill');
   function set(n,scroll){var up=n>lv;lv=n;document.body.className='l'+n;
     stops.forEach(function(s){var k=+s.dataset.go;s.classList.toggle('on',k===n);s.classList.toggle('done',k<n);s.setAttribute('aria-checked',k===n?'true':'false');});
-    fill.style.width=(n-1)*50+'%';
+    fill.style.width=(n-1)*33.333+'%';
     if(scroll&&up){var t=document.getElementById('lv'+n);if(t)setTimeout(function(){var y=t.getBoundingClientRect().top+window.scrollY-document.querySelector('.top').offsetHeight-12;window.scrollTo({top:y,behavior:'smooth'});},60);}
     try{history.replaceState(null,'',n>1?'#lv'+n:location.pathname);}catch(e){}
   }
   document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){set(+b.dataset.go,true);});});
   /* 링크로 칸을 바로 열 때(#ab-letter 등)는 그 칸이 들어 있는 단계를 펼침 */
   var h=location.hash.slice(1);
-  if(h==='lv2')set(2);else if(h==='lv3')set(3);
+  if(/^lv[234]$/.test(h))set(+h.slice(2));
   else if(h&&h!=='works'&&h!=='intro'&&h!=='resume'){var el=document.getElementById(h);if(el){var box=el.closest('[data-lv]');if(box){set(+box.dataset.lv);setTimeout(function(){el.scrollIntoView();},50);}}}
   /* 이력서 버튼(관심 장르 · 플레이 기기 · 프로그램): 누르면 아래에 플레이한 게임 · 경험이 펼쳐짐 */
   document.querySelectorAll('[data-pops]').forEach(function(card){
