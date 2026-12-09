@@ -317,6 +317,47 @@ button{font:inherit;color:inherit}
   .ab-most{border-left:0;padding-left:0}
   .ab-lt{padding-left:26px}
 }
+
+/* 소개 첫 화면 숫자 */
+.ab-stats{list-style:none;margin:0 0 30px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.ab-stats li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.8);border:1px solid #E6E8EE;border-radius:14px;padding:10px 16px 10px 14px}
+.ab-stats b{font-size:24px;font-weight:700;letter-spacing:-.03em;color:var(--acc)}
+.ab-stats span{font-size:12.5px;line-height:1.45;color:var(--sub)}
+/* 걸어온 길 */
+.ab-road-lead{margin:-4px 0 18px;font-size:16px;color:#3A3F47}
+.ab-road-lead b{color:var(--ink)}
+.ab-road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr) 1.35fr;gap:12px;position:relative}
+.ab-road::before{content:"";position:absolute;left:12px;right:12px;top:21px;height:2px;background:repeating-linear-gradient(90deg,#CBD3EC 0 6px,transparent 6px 12px)}
+.ab-road li{position:relative;padding-top:40px}
+.ab-road li::before{content:"";position:absolute;left:14px;top:15px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #AFBBE3}
+.ab-road li>*{position:relative}
+.ab-road li{background:none}
+.ab-road .when{display:block;font-size:12.5px;color:var(--sub);margin:0 0 2px}
+.ab-road b{display:block;font-size:17px;margin:0 0 6px}
+.ab-road p{margin:0;font-size:14px;line-height:1.7;color:#4A5058}
+.ab-road em{font-style:normal;font-weight:700;color:var(--ink)}
+.ab-road li.hl::before{background:#4FA79A;border-color:#4FA79A}
+.ab-road li.now::before{width:18px;height:18px;top:13px;background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 5px var(--acc-soft)}
+.ab-road li.now{background:#fff;border:1.5px solid var(--acc);border-radius:16px;padding:40px 18px 16px;margin-top:-4px}
+.ab-road li.now::before{left:18px}
+.ab-road li.now em{color:var(--acc)}
+/* 자기소개서: 항상 펼침, 왼쪽 제목과 한 줄 요약, 오른쪽 본문 */
+.ab-l{display:grid;grid-template-columns:300px 1fr;gap:40px;padding:30px 34px}
+.ab-l+.ab-l{border-top:1px solid #EDECE8}
+.ab-lh{position:sticky;top:130px;align-self:start}
+.ab-ln{margin:0 0 6px;font-size:13px;color:var(--sub)}
+.ab-ln i{font-style:normal;font-family:var(--mono);color:var(--acc);margin-right:8px}
+.ab-lh h3{margin:0 0 12px;font-size:20px;line-height:1.4;letter-spacing:-.02em}
+.ab-ls{margin:0;padding:12px 14px;border-radius:12px;background:var(--acc-soft);font-size:14px;line-height:1.7;color:#2E4A9E}
+.ab-l .ab-lt{padding:0;max-width:760px}
+@media (max-width:860px){
+  .ab-road{grid-template-columns:1fr;gap:4px}
+  .ab-road::before{left:20px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:repeating-linear-gradient(180deg,#CBD3EC 0 6px,transparent 6px 12px)}
+  .ab-road li{padding:8px 0 14px 46px}.ab-road li::before{left:14px;top:12px}
+  .ab-road li.now{padding:14px 16px 14px 46px;margin:0}.ab-road li.now::before{left:12px;top:16px}
+  .ab-l{grid-template-columns:1fr;gap:14px;padding:22px 20px}.ab-lh{position:static}
+  .ab-stats li{flex:1 1 100%}
+}
 </style></head>
 <body>
 <header class="top"><div class="in">
@@ -331,7 +372,7 @@ button{font:inherit;color:inherit}
 <!-- 소개 = 포트폴리오식 자기소개(2026-12-09). 이력서(Figma PDF) 내용은 그대로 담되, 기획 원칙과 작품 근거를 앞에 둠 -->
 <main class="view" id="v-intro">
   <nav class="ab-nav" aria-label="소개 목차"><div class="in">
-    <a href="#ab-top" class="on">소개</a><a href="#ab-rule">기획 원칙</a><a href="#ab-proj">팀 프로젝트</a><a href="#ab-cv">이력과 도구</a><a href="#ab-play">플레이한 게임</a><a href="#ab-letter">자기소개서</a>
+    <a href="#ab-top" class="on">소개</a><a href="#ab-rule">기획 원칙</a><a href="#ab-road">걸어온 길</a><a href="#ab-proj">팀 프로젝트</a><a href="#ab-cv">이력과 도구</a><a href="#ab-play">플레이한 게임</a><a href="#ab-letter">자기소개서</a>
   </div></nav>
   <header class="ab-hero" id="ab-top"><div class="in">
     <figure class="ab-photo">
@@ -345,6 +386,11 @@ button{font:inherit;color:inherit}
       <h1 class="ab-h1">처음 보는 경험을,<br><em>배울 것 없이 더 편하게.</em></h1>
       <p class="ab-lead">경영학을 공부하며 배운 것이 하나 있습니다. 기존과 같으면 비교당하고, 달라야 눈에 띄고, 편해야 넘어옵니다. 그래서 기존 시스템을 조금 고치기보다, <b>없던 경험을 더하되 배우는 부담은 없게</b> 기획합니다.</p>
       <p class="ab-btns"><a class="ab-btn pri" href="hidden-summoners/">대표 기획서 보기</a><a class="ab-btn" href="#works" data-go-works>포트폴리오 전체</a></p>
+      <ul class="ab-stats">
+        <li><b>약 8개월</b><span>게임 기획 공부<br>2026.03 말 – 12월 초</span></li>
+        <li><b>3편</b><span>기획서, 제안서<br>프로토타입 1개</span></li>
+        <li><b>1위</b><span>첫 엘리트 승마 대회<br>C클래스 110cm</span></li>
+      </ul>
       <div class="ab-info">
         <dl><dt>Contact.</dt>
           <div><dd class="k">이메일</dd><dd><a href="mailto:wolf1205@naver.com">wolf1205@naver.com</a></dd></div>
@@ -389,9 +435,22 @@ button{font:inherit;color:inherit}
           </div>
         </section>
 
+        <!-- 02 걸어온 길: 빨리 배우는 사람이라는 근거 -->
+        <section class="ab-sec" id="ab-road">
+          <h2 class="ab-h2"><span>02</span>걸어온 길</h2>
+          <p class="ab-road-lead"><b>무엇을 배우든, 짧은 시간에 결과를 냈습니다.</b> 마장에서도, 게임 기획에서도 그랬습니다.</p>
+          <ol class="ab-road">
+            <li><span class="when">초등학생</span><b>축구 선수</b><p>수원에서 축구를 시작해 선수로 뛰었습니다. 부상으로 그만뒀습니다.</p></li>
+            <li><span class="when">초등학생</span><b>그림</b><p>학교 밖 그림 대회에서 장려상을 받았습니다.</p></li>
+            <li class="hl"><span class="when">중학교 3학년 – 고등학생</span><b>승마 선수, 유소년 코치</b><p>처음 나간 엘리트 대회 <em>C클래스 110cm 장애물 비월 1위</em>. 승마장 유소년 선수들의 코치도 맡았습니다.</p></li>
+            <li><span class="when">대학</span><b>경영학과</b><p>승마장의 경영이 기울고 정리되는 과정을 겪은 뒤 진학. 돈을 버는 구조와 심리학 책에 가장 오래 머물렀습니다.</p></li>
+            <li class="now"><span class="when">2026.03 말 – 12월 초</span><b>게임 기획</b><p><em>약 8개월</em> 동안 기획서 3편, 포로 경주 프로토타입, 팀 프로젝트 R.A.M.P를 만들었습니다.</p></li>
+          </ol>
+        </section>
+
         <!-- 02 팀 프로젝트: 이력서의 프로젝트 경험 + 강점 + 자소서 02의 로비 이야기를 한 칸에 -->
         <section class="ab-sec" id="ab-proj">
-          <h2 class="ab-h2"><span>02</span>팀 프로젝트</h2>
+          <h2 class="ab-h2"><span>03</span>팀 프로젝트</h2>
           <div class="ab-proj">
             <div class="ab-proj-h">
               <div><p class="ab-k">R.A.M.P</p><p class="ab-ps">마법 테마 파티게임, PC</p></div>
@@ -431,7 +490,7 @@ button{font:inherit;color:inherit}
 
         <!-- 03 이력과 도구 -->
         <section class="ab-sec" id="ab-cv">
-          <h2 class="ab-h2"><span>03</span>이력과 도구</h2>
+          <h2 class="ab-h2"><span>04</span>이력과 도구</h2>
           <div class="ab-two">
             <div class="ab-card">
               <p class="ab-dt">학력</p>
@@ -456,7 +515,7 @@ button{font:inherit;color:inherit}
 
         <!-- 04 플레이한 게임 -->
         <section class="ab-sec" id="ab-play">
-          <h2 class="ab-h2"><span>04</span>플레이한 게임</h2>
+          <h2 class="ab-h2"><span>05</span>플레이한 게임</h2>
           <div class="ab-card" data-pops>
             <div class="ab-play">
               <div>
@@ -487,32 +546,24 @@ button{font:inherit;color:inherit}
 
         <!-- 05 자기소개서: 전문은 펼쳐서 -->
         <section class="ab-sec" id="ab-letter">
-          <h2 class="ab-h2"><span>05</span>자기소개서</h2>
+          <h2 class="ab-h2"><span>06</span>자기소개서</h2>
           <div class="ab-letter">
-            <details open>
-              <summary><i>01</i><span>지원 동기</span><b>"새로우면서 편한 놀이를 고민하다"</b></summary>
-              <div class="ab-lt">
-                <p>카트라이더와 버블파이터를 하며 온라인 게임을 처음 접했고, 이후 오버워치와 리그 오브 레전드까지 여러 PvP 게임을 즐겼습니다. 경쟁에서 이겼을 때의 짜릿함과 팀원과 함께 승리를 만들어 낸 기쁨을 느끼는 한편, 패배의 스트레스와 양 팀의 실력 차이가 클 때 느껴지는 아쉬움도 경험했습니다.</p>
-                <p>그러던 중 함께 플레이하던 사람들이 하나둘 게임을 떠나는 모습을 보았습니다. 특히 오랫동안 많은 유저에게 사랑받아 온 리그 오브 레전드에서도 유저가 떠나는 변화를 보며, 경쟁 게임이 꾸준히 성장하려면 무엇이 필요한지 고민하게 됐습니다. 경쟁의 재미를 지키면서도 유저가 오래 머물 수 있는 게임에는 무엇이 필요한지 생각했고, 그 답을 직접 찾아 게임에 담는 기획자가 되고 싶어졌습니다.</p>
-                <p>그 답의 실마리는 경영학을 공부하며 찾았습니다. 기존과 같은 기준으로는 먼저 자리 잡은 쪽을 이기기 어렵고, 고객은 달라야 눈길을 주고 편해야 넘어옵니다. 그래서 저는 기존 시스템을 조금 고치기보다, <b>없던 경험을 더하되 배우는 부담은 없게</b> 기획합니다. 리그 오브 레전드에 쉬어 가는 광장을 더한 제안서도, 강화 대신 수련으로 성장하는 방치형 RPG 기획서도 이 원칙에서 출발했습니다.</p>
-              </div>
-            </details>
-            <details>
-              <summary><i>02</i><span>경험과 역할</span><b>"팝업 없이, 걸어가면서 배우는 로비"</b></summary>
-              <div class="ab-lt">
-                <p>마법 테마 파티게임 팀 프로젝트에서 로비 레벨 디자인을 담당했습니다. 로비는 'PEAK'의 공항 로비를 참고하여, 플레이어가 공간을 이동하는 과정에서 다음 행동을 자연스럽게 파악할 수 있도록 설계했습니다. 커스터마이징, 기본 조작 연습, 게임 시작이라는 세 가지 기능을 하나의 흐름으로 연결하기 위해 의상실부터 포탈까지 이어지는 '마법사의 저택'을 구상했습니다.</p>
+            <article class="ab-l">
+              <div class="ab-lh"><p class="ab-ln"><i>01</i>지원 동기</p><h3>"새로우면서 편한 놀이를 고민하다"</h3><p class="ab-ls">승마장을 정리하며 배운 경영의 답을, 가장 좋아하던 게임에 담습니다.</p></div>
+              <div class="ab-lt"><p>카트라이더와 버블파이터를 하며 온라인 게임을 처음 접했고, 이후 오버워치와 리그 오브 레전드까지 여러 PvP 게임을 즐겼습니다. 경쟁에서 이겼을 때의 짜릿함과 팀원과 함께 승리를 만들어 낸 기쁨을 느끼는 한편, 패배의 스트레스와 양 팀의 실력 차이가 클 때 느껴지는 아쉬움도 경험했습니다.</p><p>그러던 중 함께 플레이하던 사람들이 하나둘 게임을 떠나는 모습을 보았습니다. 특히 오랫동안 많은 유저에게 사랑받아 온 리그 오브 레전드에서도 유저가 떠나는 변화를 보며, 경쟁의 재미를 지키면서도 유저가 오래 머물 수 있는 게임에는 무엇이 필요한지 고민하게 됐습니다.</p><p>제가 이 질문을 경영의 눈으로 보게 된 데는 이유가 있습니다. 중학교 3학년부터 아버지가 운영하시던 승마장에서 선수이자 유소년 코치로 지냈고, 고등학생 때 승마장의 경영이 기울어 정리되는 과정을 가까이서 겪었습니다. 좋은 것을 가지고 있어도 사람들이 찾아오지 않으면 지킬 수 없다는 것을 그때 배웠고, 경영학과에 진학했습니다. 대학에서는 돈을 버는 구조와, 도서관에서 찾아 읽은 심리학 책에 가장 오래 머물렀습니다.</p><p>그 공부에서 얻은 답은 이렇습니다. 기존과 같은 기준으로는 먼저 자리 잡은 쪽을 이기기 어렵고, 고객은 달라야 눈길을 주고 편해야 넘어옵니다. 그래서 저는 기존 시스템을 조금 고치기보다, <b>없던 경험을 더하되 배우는 부담은 없게</b> 기획합니다. 가장 좋아하던 게임에 이 답을 담고 싶어 2026년 3월 말 게임 기획 공부를 시작했고, <b>약 8개월</b> 동안 리그 오브 레전드 신규 콘텐츠 제안서와 방치형 RPG 기획서를 이 원칙으로 만들었습니다.</p></div>
+            </article>
+            <article class="ab-l">
+              <div class="ab-lh"><p class="ab-ln"><i>02</i>경험과 역할</p><h3>"팝업 없이, 걸어가면서 배우는 로비"</h3><p class="ab-ls">안내문 대신 동선으로, 걷기만 해도 다음 할 일이 보이는 로비를 만들었습니다.</p></div>
+              <div class="ab-lt"><p>마법 테마 파티게임 팀 프로젝트에서 로비 레벨 디자인을 담당했습니다. 로비는 'PEAK'의 공항 로비를 참고하여, 플레이어가 공간을 이동하는 과정에서 다음 행동을 자연스럽게 파악할 수 있도록 설계했습니다. 커스터마이징, 기본 조작 연습, 게임 시작이라는 세 가지 기능을 하나의 흐름으로 연결하기 위해 의상실부터 포탈까지 이어지는 '마법사의 저택'을 구상했습니다.</p>
                 <p>의상실에서 커스터마이징을 마치고 문을 열면, 마당 건너편에 자리한 커다란 포탈이 정면에 들어옵니다. 두 공간 사이의 마당은 기본 조작을 익히는 수련장으로 구성하고, 바닥을 낮춰 의상실 문 앞에서도 전체 공간과 포탈의 위치를 한눈에 파악할 수 있도록 했습니다. 플레이어는 계단을 내려가 수련장을 가로지르며 이동과 조작을 경험하고, 반대편 계단을 올라 포탈 관문에 도달하면 자연스럽게 게임을 시작하게 됩니다.</p>
-                <p>이처럼 각 공간의 기능과 배치를 하나의 동선으로 연결해, 플레이어가 이동하는 것만으로도 로비의 구조와 진행 순서를 이해할 수 있도록 설계했습니다.</p>
-              </div>
-            </details>
-            <details>
-              <summary><i>03</i><span>입사 후 목표</span><b>"다시 찾고, 함께하고 싶은 게임"</b></summary>
-              <div class="ab-lt">
-                <p>제가 만들고 싶은 게임은 유저가 직접 뛰어들어 성취감을 느낄 수 있는 게임입니다. 어려운 과제를 해결했을 때의 보람, 팀원과 힘을 합쳐 이겼을 때의 기쁨, 경쟁 끝에 승리를 거머쥐었을 때의 짜릿함을 유저가 직접 경험하게 하고 싶습니다.</p>
+                <p>이처럼 각 공간의 기능과 배치를 하나의 동선으로 연결해, 플레이어가 이동하는 것만으로도 로비의 구조와 진행 순서를 이해할 수 있도록 설계했습니다.</p></div>
+            </article>
+            <article class="ab-l">
+              <div class="ab-lh"><p class="ab-ln"><i>03</i>입사 후 목표</p><h3>"다시 찾고, 함께하고 싶은 게임"</h3><p class="ab-ls">경쟁의 재미와 쉬어 갈 자리가 함께 있는, 다시 돌아오고 싶은 게임을 만들겠습니다.</p></div>
+              <div class="ab-lt"><p>제가 만들고 싶은 게임은 유저가 직접 뛰어들어 성취감을 느낄 수 있는 게임입니다. 어려운 과제를 해결했을 때의 보람, 팀원과 힘을 합쳐 이겼을 때의 기쁨, 경쟁 끝에 승리를 거머쥐었을 때의 짜릿함을 유저가 직접 경험하게 하고 싶습니다.</p>
                 <p>하지만 경쟁이 늘 즐겁기만 한 것은 아닙니다. 때로는 지치거나 결과가 허무하게 느껴질 수도 있습니다. 그래서 승패를 겨루는 재미와 함께, 잠시 쉬어 가며 다시 도전할 힘을 얻을 수 있는 경험도 만들고 싶습니다. 입사 후에는 플레이 테스트와 데이터를 통해 유저가 즐거움을 느끼는 순간뿐 아니라 불편함을 느끼거나 게임을 떠나는 지점도 세심하게 살피겠습니다.</p>
-                <p>단순히 오래 플레이하는 게임을 넘어, 포켓몬이나 리그 오브 레전드처럼 게임에서 쌓은 추억과 이야기가 사람들 사이에서 오래 회자되는 게임을 만들고 싶습니다. 유저가 게임의 변화와 성장을 함께 지켜보며 애정을 쌓고, 다시 돌아오고 싶어지는 게임을 만드는 기획자가 되겠습니다.</p>
-              </div>
-            </details>
+                <p>단순히 오래 플레이하는 게임을 넘어, 포켓몬이나 리그 오브 레전드처럼 게임에서 쌓은 추억과 이야기가 사람들 사이에서 오래 회자되는 게임을 만들고 싶습니다. 유저가 게임의 변화와 성장을 함께 지켜보며 애정을 쌓고, 다시 돌아오고 싶어지는 게임을 만드는 기획자가 되겠습니다.</p></div>
+            </article>
           </div>
         </section>
   </div></section>
