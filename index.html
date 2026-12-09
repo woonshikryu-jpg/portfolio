@@ -177,27 +177,40 @@ button{font:inherit;color:inherit}
 .gcard dd{margin:0;word-break:keep-all}
 @media (hover:none){.gcard{width:min(300px,calc(100vw - 24px))}}
 
-/* ── 소개(2026-12-09 포트폴리오식): 첫인상 → 기획 원칙과 작품 근거 → 팀 프로젝트 → 이력, 도구 → 플레이한 게임 → 자기소개서 ── */
-.ab .cv{max-width:900px}
-.ab [id]{scroll-margin-top:86px}
-.ab-hero{display:grid;grid-template-columns:1fr 210px;gap:40px;align-items:center;background:#fff;border:1px solid #E6E5E0;border-radius:24px;padding:40px 44px;margin:0 0 56px}
-.ab-who{margin:0 0 14px;font-size:15px;color:var(--sub)}
-.ab-who b{color:var(--ink);font-weight:700;margin-left:2px}
-.ab-who span{margin-left:10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:#A0A5AD}
-.ab-h1{margin:0 0 18px;font-size:clamp(30px,3.6vw,42px);line-height:1.28;font-weight:700;letter-spacing:-.035em}
-.ab-h1 em{font-style:normal;color:var(--acc)}
-.ab-lead{margin:0 0 24px;font-size:16px;line-height:1.85;color:#3A3F47}
+/* ── 소개(2026-12-09 포트폴리오식): 위 목차 바 + 화면 전체를 쓰는 첫인상 + 넓은 본문 ── */
+#v-intro{background:#F7F7F4}
+.ab-nav{position:sticky;top:62px;z-index:9;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.ab-nav .in{max-width:1320px;margin:0 auto;padding:0 28px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.ab-nav a{flex:none;padding:11px 14px;font-size:14px;color:var(--sub);border-bottom:2px solid transparent}
+.ab-nav a:hover{color:var(--ink)}
+.ab-nav a.on{color:var(--ink);font-weight:700;border-bottom-color:var(--acc)}
+.ab [id],#ab-top{scroll-margin-top:110px}
+.ab-hero{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 88% 10%,#E4E9FB 0,rgba(228,233,251,0) 70%),radial-gradient(50% 70% at 70% 100%,#E3F2EE 0,rgba(227,242,238,0) 70%),#FBFBF9;border-bottom:1px solid var(--line)}
+.ab-hero .in{max-width:1320px;margin:0 auto;padding:64px 28px 72px;display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:72px;align-items:center}
+.ab-photo{position:relative;margin:0 0 0 18px}
+.ab-tilt{position:absolute;inset:0;border-radius:24px;background:linear-gradient(150deg,#6E8BEA,#8FD3C3);transform:translate(-14px,10px) rotate(-5deg)}
+.ab-photo img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:22px;border:4px solid #fff;box-shadow:0 18px 40px rgba(40,60,120,.18);display:block}
+.ab-badge{position:absolute;right:-18px;bottom:22px;background:#22262D;color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.1em;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.ab-chip{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:8px;background:var(--acc-soft);color:var(--acc);font-size:13px;font-weight:700}
+.ab-name{margin:0 0 6px;font-size:17px;color:var(--sub)}
+.ab-h1{margin:0 0 22px;font-size:clamp(34px,4.4vw,58px);line-height:1.22;font-weight:700;letter-spacing:-.04em}
+.ab-h1 em{font-style:normal;background:linear-gradient(90deg,#3F63D6,#4FA79A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ab-lead{max-width:640px;margin:0 0 26px;font-size:16.5px;line-height:1.85;color:#3A3F47}
 .ab-lead b{color:var(--ink)}
-.ab-contact{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.ab-contact li{display:flex;align-items:center;gap:8px;background:#F6F5F1;border-radius:999px;padding:6px 14px 6px 12px;font-size:14px}
-.ab-contact small{font-size:12px;color:var(--sub)}
-.ab-contact a{font-weight:500}
-.ab-contact a:hover{color:var(--acc)}
-.ab-photo{margin:0;text-align:center}
-.ab-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block}
-.ab-photo figcaption{margin-top:10px;font-size:13px;color:var(--sub);display:flex;justify-content:center;gap:10px}
-.ab-photo figcaption b{font-weight:500;color:var(--ink)}
-
+.ab-btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+.ab-btn{padding:11px 20px;border-radius:10px;font-size:15px;font-weight:700;background:#fff;border:1px solid #E1E3E8}
+.ab-btn:hover{border-color:var(--acc);color:var(--acc)}
+.ab-btn.pri{background:#22262D;border-color:#22262D;color:#fff}
+.ab-btn.pri:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.ab-info{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;max-width:720px}
+.ab-info dl{margin:0}
+.ab-info dt{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--acc)}
+.ab-info div{display:grid;grid-template-columns:70px 1fr;padding:3px 0;font-size:15px}
+.ab-info dd{margin:0}
+.ab-info dd.k{color:#9AA0A8;font-size:14px}
+.ab-info a:hover{color:var(--acc)}
+.ab .ab-body{max-width:1320px;margin:0 auto}
+.ab{padding-top:64px}
 .ab-sec{margin:0 0 56px}
 .ab-h2{display:flex;align-items:baseline;gap:12px;margin:0 0 18px;font-size:24px;font-weight:700;letter-spacing:-.02em}
 .ab-h2 span{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--acc)}
@@ -288,8 +301,11 @@ button{font:inherit;color:inherit}
 .ab-lt p:last-child{margin:0}
 
 @media (max-width:860px){
-  .ab-hero{grid-template-columns:1fr;padding:26px 22px;gap:22px}
-  .ab-photo{order:-1;max-width:150px}
+  .ab-hero .in{grid-template-columns:1fr;padding:32px 20px 40px;gap:30px}
+  .ab-photo{max-width:200px;margin:14px auto 0}
+  .ab-badge{right:-10px}
+  .ab-info{grid-template-columns:1fr}
+  .ab-nav{top:96px}.ab-nav .in{padding:0 12px}
   .ab-steps,.ab-did,.ab-two,.ab-play,.ab-more-in{grid-template-columns:1fr}
   .ab-steps li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%)}
   .ab-wh{display:none}
@@ -314,36 +330,34 @@ button{font:inherit;color:inherit}
 
 <!-- 소개 = 포트폴리오식 자기소개(2026-12-09). 이력서(Figma PDF) 내용은 그대로 담되, 기획 원칙과 작품 근거를 앞에 둠 -->
 <main class="view" id="v-intro">
-  <section class="sec ab">
-    <div class="cv-wrap">
-      <nav class="toc" aria-label="소개 목차">
-        <a href="#ab-top" class="on"><i>00</i>소개</a>
-        <a href="#ab-rule"><i>01</i>기획 원칙</a>
-        <a href="#ab-proj"><i>02</i>팀 프로젝트</a>
-        <a href="#ab-cv"><i>03</i>이력과 도구</a>
-        <a href="#ab-play"><i>04</i>플레이한 게임</a>
-        <a href="#ab-letter"><i>05</i>자기소개서</a>
-      </nav>
-      <article class="cv">
-
-        <!-- 00 첫인상: 이름, 한 줄 원칙, 연락처 -->
-        <header class="ab-hero" id="ab-top">
-          <div class="ab-hero-t">
-            <p class="ab-who">게임 기획자 <b>유운식</b><span>Ryu Woonshik</span></p>
-            <h1 class="ab-h1">처음 보는 경험을,<br><em>배울 것 없이</em> 더 편하게.</h1>
-            <p class="ab-lead">경영학을 공부하며 배운 것이 하나 있습니다. 기존과 같으면 비교당하고, 달라야 눈에 띄고, 편해야 넘어옵니다. 그래서 기존 시스템을 조금 고치기보다, <b>없던 경험을 더하되 배우는 부담은 없게</b> 기획합니다.</p>
-            <ul class="ab-contact">
-              <li><small>이메일</small><a href="mailto:wolf1205@naver.com">wolf1205@naver.com</a></li>
-              <li><small>연락처</small><a href="tel:"></a></li>
-              <li><small>포트폴리오</small><a href="https://woonshikryu-jpg.github.io/portfolio/" data-go-works>woonshikryu-jpg.github.io/portfolio</a></li>
-            </ul>
-          </div>
-          <figure class="ab-photo">
-            <img src="assets/img/client/profile.jpg" alt="유운식 사진">
-            <figcaption><b>1998.12.05</b><span>경기도 화성시</span></figcaption>
-          </figure>
-        </header>
-
+  <nav class="ab-nav" aria-label="소개 목차"><div class="in">
+    <a href="#ab-top" class="on">소개</a><a href="#ab-rule">기획 원칙</a><a href="#ab-proj">팀 프로젝트</a><a href="#ab-cv">이력과 도구</a><a href="#ab-play">플레이한 게임</a><a href="#ab-letter">자기소개서</a>
+  </div></nav>
+  <header class="ab-hero" id="ab-top"><div class="in">
+    <figure class="ab-photo">
+      <span class="ab-tilt" aria-hidden="true"></span>
+      <img src="assets/img/client/profile.jpg" alt="유운식 사진">
+      <span class="ab-badge">GAME DESIGNER</span>
+    </figure>
+    <div class="ab-hero-t">
+      <p class="ab-chip">신규 콘텐츠, 시스템 기획</p>
+      <p class="ab-name">유운식</p>
+      <h1 class="ab-h1">처음 보는 경험을,<br><em>배울 것 없이 더 편하게.</em></h1>
+      <p class="ab-lead">경영학을 공부하며 배운 것이 하나 있습니다. 기존과 같으면 비교당하고, 달라야 눈에 띄고, 편해야 넘어옵니다. 그래서 기존 시스템을 조금 고치기보다, <b>없던 경험을 더하되 배우는 부담은 없게</b> 기획합니다.</p>
+      <p class="ab-btns"><a class="ab-btn pri" href="hidden-summoners/">대표 기획서 보기</a><a class="ab-btn" href="#works" data-go-works>포트폴리오 전체</a></p>
+      <div class="ab-info">
+        <dl><dt>Contact.</dt>
+          <div><dd class="k">이메일</dd><dd><a href="mailto:wolf1205@naver.com">wolf1205@naver.com</a></dd></div>
+          <div><dd class="k">연락처</dd><dd><a href="tel:"></a></dd></div>
+        </dl>
+        <dl><dt>Profile.</dt>
+          <div><dd class="k">생년월일</dd><dd>1998.12.05</dd></div>
+          <div><dd class="k">학력</dd><dd>협성대학교 경영학과, 경일게임아카데미</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div></header>
+  <section class="sec ab"><div class="ab-body">
         <!-- 01 기획 원칙: 세 단계 + 작품마다 근거 -->
         <section class="ab-sec" id="ab-rule">
           <h2 class="ab-h2"><span>01</span>기획 원칙</h2>
@@ -501,10 +515,7 @@ button{font:inherit;color:inherit}
             </details>
           </div>
         </section>
-
-      </article>
-    </div>
-  </section>
+  </div></section>
 </main>
 
 <!-- 포트폴리오: 펼쳐지는 카드 목록 -->
@@ -572,10 +583,13 @@ button{font:inherit;color:inherit}
   });
 
   /* 소개 목차: 누르면 해당 칸으로, 스크롤하면 현재 칸 표시 */
-  var toc=[].slice.call(document.querySelectorAll('.toc a'));
+  var toc=[].slice.call(document.querySelectorAll('.ab-nav a'));
   toc.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});});});
-  function spy(){if(!document.getElementById('v-intro').classList.contains('on'))return;var cur=toc[0];toc.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<200)cur=a;});toc.forEach(function(a){a.classList.toggle('on',a===cur);});}
+  function spy(){if(!document.getElementById('v-intro').classList.contains('on'))return;var cur=toc[0];toc.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<160)cur=a;});toc.forEach(function(a){a.classList.toggle('on',a===cur);});}
   window.addEventListener('scroll',spy,{passive:true});
+  /* 소개 목차 바를 상단 메뉴 바로 아래에 붙임(화면 폭마다 메뉴 높이가 다름) */
+  function navTop(){var n=document.querySelector('.ab-nav');if(n)n.style.top=document.querySelector('.top').offsetHeight+'px';}
+  navTop();window.addEventListener('resize',navTop);
   /* 이력서 버튼(관심 장르 · 플레이 기기 · 프로그램): 누르면 아래에 플레이한 게임 · 경험이 펼쳐짐 */
   document.querySelectorAll('[data-pops]').forEach(function(card){
     var pop=card.querySelector('.pop'),bs=[].slice.call(card.querySelectorAll('[data-pop]')),open=null;
