@@ -817,16 +817,16 @@ h3.sub{font:800 22px/1.3 'Hahmlet',serif;color:#2A2118;margin:34px 0 12px}
 .pr-c.rwbox .pr-cell.rw .x .pr-foot{font-size:16.5px;line-height:1.7;color:#2E2A24;font-weight:600}
 .pr-c.rwbox .pr-cell.rw .x .pr-cap{margin-top:8px}
 @media(max-width:900px){.pr-c.rwbox .pr-cell.rw{grid-template-columns:1fr;gap:12px;padding:20px 0}}
-/* v160 큐 안내를 「한 판, 약 3분」 안으로, 순위 판에 세로줄(출전표 칸 끝선에 맞춤) */
-.pr-q{margin:8px 0 0;background:rgba(255,253,248,.97);border:1px solid #E6DCC6;border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:4px}
-.pr-q b{font-size:19px;color:#1F2A44}
-.pr-q span{font-size:16.5px;line-height:1.65;color:#2E2A24}
-.rk{position:relative}
-.rk::before{content:"";position:absolute;top:0;bottom:0;left:calc(23.077% + 5.5px);width:2px;background:#2F5D8A;opacity:.55}
-.rk-r{grid-template-columns:calc(23.077% - 13px) minmax(0,1fr);gap:0}
-.rk-r>.rk-l{padding-right:20px}
-.rk-r>.rk-b{padding-left:38px}
-@media(max-width:900px){.rk::before{display:none}.rk-r{grid-template-columns:1fr;gap:16px}.rk-r>.rk-b{padding-left:0}}
+/* v161 큐 안내는 시간 막대 칸과 같은 글자 크기, 순위 판은 두 칸으로 나누고 시간 막대와 같은 간격 */
+.pr-q{margin:6px 0 0;background:#fff;border:1px solid #E6DCC6;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.pr-q b{font-size:15px;color:#2A2118}
+.pr-q span{font-size:13px;line-height:1.6;color:#2A2118;opacity:.8}
+.rk{background:linear-gradient(90deg,rgba(255,253,248,.97) calc(23.077% - 1.85px),transparent calc(23.077% - 1.85px),transparent calc(23.077% + 2.15px),rgba(255,253,248,.97) calc(23.077% + 2.15px));border-radius:12px;box-shadow:none;padding:0}
+.rk-r{grid-template-columns:calc(23.077% - 1.85px) minmax(0,1fr);column-gap:4px;padding:0;border-top:0}
+.rk-r>.rk-l{padding:30px 22px 30px 34px}
+.rk-r>.rk-b{padding:30px 34px 30px 38px}
+.rk-r+.rk-r>.rk-l,.rk-r+.rk-r>.rk-b{border-top:1px solid #E7DECA}
+@media(max-width:900px){.rk{background:rgba(255,253,248,.97);padding:0 20px}.rk-r{grid-template-columns:1fr;gap:0}.rk-r>.rk-l{padding:24px 0 12px}.rk-r>.rk-b{padding:0 0 24px}.rk-r+.rk-r>.rk-b{border-top:0}}
 /* v157 포인트 줄: 꾸밈 그림 3장을 줄 전체 너비로 크게 */
 .pr-c.rwbox .pr-cell.rw:nth-child(3) .x{grid-column:1/-1}
 .pr-c.rwbox .pr-cell.rw:nth-child(3) .pr-deco{gap:16px}
