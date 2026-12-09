@@ -45,10 +45,10 @@ img{display:block;max-width:100%}
 .hero .bg.on{opacity:1;transform:scale(1)}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(247,249,252,.97) 0,rgba(247,249,252,.9) 30%,rgba(247,249,252,.35) 56%,rgba(247,249,252,0) 72%),linear-gradient(0deg,rgba(247,249,252,.96) 0,rgba(247,249,252,0) 32%)}
 .hero .in{position:relative;z-index:2;width:100%;max-width:1400px;margin:0 auto;padding:130px 32px 44px}
-.who{display:flex;align-items:center;gap:14px;margin:0 0 26px;font-size:15px;color:var(--sub)}
-.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid #fff;box-shadow:0 4px 14px rgba(20,30,60,.15)}
+.who{display:flex;align-items:center;gap:16px;margin:0 0 26px;font-size:17px;font-weight:600;color:var(--ink)}
+.who img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 18px rgba(20,30,60,.18)}
 .who b{color:var(--ink);font-size:17px;margin-right:4px}
-.h1{margin:0 0 30px;font-size:clamp(40px,5.2vw,76px);line-height:1.1;font-weight:800;letter-spacing:-.045em;max-width:760px}
+.h1{transition:opacity .35s;margin:0 0 30px;font-size:clamp(40px,5.2vw,76px);line-height:1.1;font-weight:800;letter-spacing:-.045em;max-width:760px}
 .now{max-width:560px;margin:0 0 26px}
 .now small{display:block;font-size:13.5px;color:var(--sub)}
 .now strong{display:block;font-size:26px;letter-spacing:-.02em;margin:2px 0 10px}
@@ -270,10 +270,10 @@ img{display:block;max-width:100%}
 
 <section class="hero" id="works"><img class="bg on" src="assets/img/client/hidden-summoners.jpg" alt=""><img class="bg" src="assets/img/lol/poro-race.jpg" alt=""><img class="bg" src="assets/img/client/suryeonrok.jpg" alt="">
   <div class="in">
-    <p class="who"><img src="assets/img/client/profile.jpg" alt=""><span><b>유운식</b>게임 기획자</span></p>
-    <h1 class="h1">처음 보는 경험을,<br>배울 것 없이 더 편하게.</h1>
+    <p class="who"><img src="assets/img/client/profile-face.jpg" alt="유운식 얼굴 사진"><span>게임 기획자</span></p>
+    <h1 class="h1" id="nh">처음 보는 경험을,<br>배울 것 없이 더 편하게.</h1>
     <div class="now" aria-live="polite"><small id="nk"></small><strong id="nt"></strong><span class="ln n"><i>새로운 것</i><span id="nn"></span></span><span class="ln e"><i>편해진 것</i><span id="ne"></span></span></div>
-    <div class="acts"><a class="play" id="np" href="#">기획서 열기</a><a class="more" href="#cases">작품 자세히 보기</a></div>
+    <div class="acts"><a class="play" id="np" href="#">기획서 열기</a></div>
     <div class="tiles" role="tablist" aria-label="작품 고르기"><button class="tile on" type="button" data-i="0"><img src="assets/img/client/hidden-summoners.jpg" alt=""><span>숨어 사는 소환사들</span></button><button class="tile" type="button" data-i="1"><img src="assets/img/lol/poro-race.jpg" alt=""><span>포로 경주</span></button><button class="tile" type="button" data-i="2"><img src="assets/img/client/suryeonrok.jpg" alt=""><span>수련록</span></button></div>
   </div>
 </section>
@@ -379,9 +379,9 @@ img{display:block;max-width:100%}
   
   <section class="ab-sec" id="ab-letter">
           <h2 class="h2">자기소개서</h2>
-          <div class="ab-letter">
+          <div class="ab-letter"><article class="ab-l" id="to-co" hidden><div class="ab-lh"><p class="ab-ln">지원 동기</p><h3 id="to-t"></h3><p class="ab-ls" id="to-s"></p></div><div class="ab-lt" id="to-b"></div></article>
             <article class="ab-l">
-              <div class="ab-lh"><p class="ab-ln"><i>01</i>지원 동기</p><h3>"새로우면서 편한 놀이를 고민하다"</h3><p class="ab-ls">유저가 떠나는 지점을 찾고, 그 자리에 새롭고 편한 경험을 더합니다.</p></div>
+              <div class="ab-lh"><p class="ab-ln"><i>01</i>기획 관점</p><h3>"새로우면서 편한 놀이를 고민하다"</h3><p class="ab-ls">유저가 떠나는 지점을 찾고, 그 자리에 새롭고 편한 경험을 더합니다.</p></div>
               <div class="ab-lt"><p>카트라이더와 버블파이터를 하며 온라인 게임을 처음 접했고, 이후 오버워치와 리그 오브 레전드까지 여러 PvP 게임을 즐겼습니다. 경쟁에서 이겼을 때의 짜릿함과 팀원과 함께 승리를 만들어 낸 기쁨을 느끼는 한편, 패배의 스트레스와 양 팀의 실력 차이가 클 때 느껴지는 아쉬움도 경험했습니다.</p><p>그러던 중 함께 플레이하던 사람들이 하나둘 게임을 떠나는 모습을 보았습니다. 특히 오랫동안 많은 유저에게 사랑받아 온 리그 오브 레전드에서도 유저가 떠나는 변화를 보며, 경쟁의 재미를 지키면서도 유저가 오래 머물 수 있는 게임에는 무엇이 필요한지 고민하게 됐습니다.</p><p>경영학을 공부하며 얻은 기준은, 사람은 기존과 다를 때 눈길을 주고 편할 때 넘어온다는 것입니다. 그래서 저는 유저가 떠나는 지점을 먼저 찾고, 그 자리에 <b>없던 경험을 더하되 배우는 부담은 없게</b> 기획합니다. 리그 오브 레전드 제안서는 판이 끝나도 쉴 곳이 없어 지치는 지점에서, 방치형 RPG 기획서는 제가 2주를 못 넘기고 접었던 지점에서 출발했습니다.</p></div>
             </article>
             <article class="ab-l">
@@ -463,12 +463,12 @@ img{display:block;max-width:100%}
 
 <script>
 (function(){
-  var W=[{"id": "w1", "img": "assets/img/client/hidden-summoners.jpg", "t": "숨어 사는 소환사들", "k": "LoL 신규 콘텐츠 제안서", "n": "판과 판 사이에 쉬어 가는 광장", "e": "결과 화면에서 바로 광장으로", "href": "hidden-summoners/", "go": "제안서 열기"}, {"id": "w2", "img": "assets/img/lol/poro-race.jpg", "t": "포로 경주", "k": "상세 기획서, 프로토타입", "n": "보기만 해도 내 응원이 남는 관전형 레이스", "e": "30초에 한 마리만 고르면 자동 중계", "href": "hidden-summoners/poro-race/", "go": "기획서 열기"}, {"id": "w3", "img": "assets/img/client/suryeonrok.jpg", "t": "수련록", "k": "방치형 RPG 시스템 기획서", "n": "강화 대신 수련, 숫자 대신 몸의 변화", "e": "끄기 전 한 번만 정하면 끝", "href": "suryeonrok2.html", "go": "기획서 열기"}];
+  var W=[{"h": "판이 끝나면,<br>쉬어 갈 광장으로.", "id": "w1", "img": "assets/img/client/hidden-summoners.jpg", "t": "숨어 사는 소환사들", "k": "LoL 신규 콘텐츠 제안서", "n": "판과 판 사이에 쉬어 가는 광장", "e": "결과 화면에서 바로 광장으로", "href": "hidden-summoners/", "go": "제안서 열기"}, {"h": "보기만 해도,<br>내 응원이 남는다.", "id": "w2", "img": "assets/img/lol/poro-race.jpg", "t": "포로 경주", "k": "상세 기획서, 프로토타입", "n": "보기만 해도 내 응원이 남는 관전형 레이스", "e": "30초에 한 마리만 고르면 자동 중계", "href": "hidden-summoners/poro-race/", "go": "기획서 열기"}, {"h": "강화 대신 수련,<br>숫자 대신 몸.", "id": "w3", "img": "assets/img/client/suryeonrok.jpg", "t": "수련록", "k": "방치형 RPG 시스템 기획서", "n": "강화 대신 수련, 숫자 대신 몸의 변화", "e": "끄기 전 한 번만 정하면 끝", "href": "suryeonrok2.html", "go": "기획서 열기"}];
   /* 첫 화면: 작품 고르기 */
   var bgs=[].slice.call(document.querySelectorAll('.hero .bg')),tiles=[].slice.call(document.querySelectorAll('.tile')),cur=0,auto;
   function pick(i){cur=i;var w=W[i];bgs.forEach(function(b,k){b.classList.toggle('on',k===i);});tiles.forEach(function(t,k){t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i);});
-    nk.textContent=w.k;nt.textContent=w.t;nn.textContent=w.n;ne.textContent=w.e;np.href=w.href;np.textContent=w.go;}
-  var nk=document.getElementById('nk'),nt=document.getElementById('nt'),nn=document.getElementById('nn'),ne=document.getElementById('ne'),np=document.getElementById('np');
+    nh.innerHTML=w.h;nk.textContent=w.k;nt.textContent=w.t;nn.textContent=w.n;ne.textContent=w.e;np.href=w.href;np.textContent=w.go;}
+  var nh=document.getElementById('nh'),nk=document.getElementById('nk'),nt=document.getElementById('nt'),nn=document.getElementById('nn'),ne=document.getElementById('ne'),np=document.getElementById('np');
   pick(0);
   function start(){auto=setInterval(function(){pick((cur+1)%W.length);},6000);}
   tiles.forEach(function(t,i){t.addEventListener('click',function(){clearInterval(auto);pick(i);});t.addEventListener('mouseenter',function(){clearInterval(auto);pick(i);});});
@@ -487,6 +487,17 @@ img{display:block;max-width:100%}
     sg.style.setProperty('--d',(0.55*o).toFixed(3));sg.style.setProperty('--o',o.toFixed(3));}
   var top=document.getElementById('top');
   window.addEventListener('scroll',function(){stage();spy();top.classList.toggle('sc',scrollY>30);},{passive:true});stage();
+
+  /* 회사별 지원 동기: 링크 끝(#to=...)에 담긴 글만 보여 줌. 사이트에는 어떤 회사 글도 저장되지 않음 */
+  (function(){var m=location.hash.match(/to=([A-Za-z0-9_-]+)/);if(!m)return;
+    try{var b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+      var d=JSON.parse(decodeURIComponent(escape(atob(b))));var a=document.getElementById('to-co');
+      document.getElementById('to-t').textContent=d.t||'';document.getElementById('to-s').textContent=d.s||'';
+      var box=document.getElementById('to-b');(d.b||'').split(/\n\s*\n/).forEach(function(p){if(p.trim()){var e=document.createElement('p');e.textContent=p.trim();box.appendChild(e);}});
+      if(!d.s)document.getElementById('to-s').remove();a.hidden=false;
+      var n=1;document.querySelectorAll('.ab-letter .ab-l:not([hidden]) .ab-ln').forEach(function(l){var i=l.querySelector('i');if(!i){i=document.createElement('i');l.prepend(i);}i.textContent=('0'+n++).slice(-2);});
+    }catch(e){}
+  })();
 
   /* 그림 크게 보기 */
   var lb=document.getElementById('lb');

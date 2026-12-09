@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>링크 만들기</title>
+<style>body{font-family:system-ui,"Malgun Gothic",sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#18202E}label{display:block;font-weight:700;margin:18px 0 6px}input,textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #D5DAE2;border-radius:10px;font:inherit}textarea{min-height:220px;line-height:1.7}button{margin-top:18px;padding:12px 20px;border:0;border-radius:999px;background:#18202E;color:#fff;font-weight:700;cursor:pointer}#out{margin-top:18px;word-break:break-all;background:#F3F5F8;border-radius:10px;padding:12px;font-size:13px}small{color:#5D6676}</style></head>
+<body>
+<h1>회사별 링크 만들기</h1>
+<p><small>여기 적은 글은 저장되지 않습니다. 만든 링크 안에만 들어 있어서, 그 링크를 받은 회사에만 보입니다.</small></p>
+<label>제목</label><input id="t" placeholder='예: "넥슨의 캐주얼 게임에 새롭고 편한 경험을 더하고 싶습니다"'>
+<label>한 줄 요약 (선택)</label><input id="s">
+<label>본문 (문단 사이는 빈 줄)</label><textarea id="b"></textarea>
+<button id="go" type="button">링크 만들기</button>
+<div id="out" hidden></div>
+<script>
+document.getElementById('go').onclick=function(){
+  var d={t:t.value.trim(),s:s.value.trim(),b:b.value.trim()};
+  var x=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  var u='https://woonshikryu-jpg.github.io/portfolio/#to='+x;
+  out.hidden=false;out.innerHTML='<b>이 링크를 지원서에 넣으세요</b><br><a href="'+u+'" target="_blank">'+u+'</a>';
+  navigator.clipboard&&navigator.clipboard.writeText(u);
+};
+</script>
+</body></html>
