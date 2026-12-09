@@ -235,18 +235,6 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
   <div class="crs"><div class="crs-h"><span class="sec-k">코스</span><b>서킷 3종, 매 판 하나</b></div><div class="crs-l"><p>F1 서킷처럼 좌우 코너와 긴 직선이 섞여 있습니다.</p><p>한 바퀴 4,000m를 한 번만 돌고, 코너는 90~150°로 크게 꺾입니다.</p><p>서킷마다 <b>길 폭</b>이 달라, 나란히 달릴 수 있는 포로 수가 다릅니다.</p></div><div class="lgd"><span><i style="background:#E59A3C"></i>직선</span><span><i style="background:#2BA36B"></i>코너</span><span><i style="background:#6FB7E8"></i>고속 코너<small>크고 완만해 전속력으로 도는 코너, 적성은 코너로 셈</small></span><span><i style="background:#111"></i>출발, 결승선</span></div></div>
   <div class="g3" id="circs"></div>
 
-  <div class="diag" style="margin-top:14px">
-    <svg viewBox="0 0 900 150" aria-label="출발선은 8마리 폭, 그 뒤로도 8마리가 나란히 달릴 수 있는 주로">
-      <path d="M20,10 L170,10 Q300,10 360,45 L880,45 L880,105 L360,105 Q300,140 170,140 L20,140 Z" fill="#E6ECF4" stroke="#8E9BAD" stroke-width="2"/>
-      <line x1="170" y1="10" x2="170" y2="140" stroke="#111" stroke-width="4"/>
-      <g id="gridDots"></g>
-      <text x="40" y="78" font-size="13" font-weight="800" fill="#5B6573">출발선</text>
-      <text x="218" y="82" font-size="13" font-weight="800" fill="#5B6573">출발 후 30~160m에서 좁아짐 →</text>
-      <text x="610" y="130" font-size="13" font-weight="800" fill="#5B6573">여기부터 끝까지 8마리 폭(22~26m)</text>
-    </svg>
-    <div class="cap">출발선만 8마리가 나란히 설 수 있게 넓고(30m), 출발 후 30~160m 구간에서 서킷 폭(22~26m)으로 조금 좁아집니다. 서킷 폭도 8마리가 나란히 설 수 있어, 막히면 옆 줄로 옮겨 빠져나옵니다. 첫 코너 전부터 자리싸움이 시작되고, 바깥에서 출발한 포로는 안쪽 무리에 막힙니다.</div>
-  </div>
-
   <h3><span class="sec-k">적성</span>어디서 힘이 잘 나나 — 2종</h3>
   <p style="margin:0 0 10px;color:#3B4453;font-size:14.5px">적성은 <b>서킷의 어느 구간에서 힘을 잘 쓰는지</b>를 알려 줍니다. 맞는 구간에서는 조금 더 빠르고, <b>기운을 쓰면 훨씬 세게</b> 나가며, 옆으로 비키는 것도 빨라 추월이 쉽습니다. 크게 휘는 고속 코너는 어느 쪽에도 맞지 않는 공통 구간입니다.</p>
   <div class="apt">
@@ -307,7 +295,7 @@ details summary{cursor:pointer;color:var(--sub);font-weight:700}
     </svg>
     <div class="cap">포로들은 코너 안쪽 <b>레일</b>(서킷이 주로 꺾이는 쪽 가장자리)을 따라 한 줄로 달립니다. 앞 포로보다 빨리 가고 싶을 때 — 성격 계획대로 기운을 쓸 때, 결승 직선, 앞 포로가 10% 넘게 느릴 때 — 만 <b>한 줄 바깥으로 나가</b> 추월하고, 앞 포로를 몸 길이 1.4배 넘게 앞서면 다시 레일로 들어옵니다. 그래서 “레일의 기차”와 “바깥으로 치고 나오는 추월”이 또렷이 갈려 보입니다.</div>
   </div>
-  <div class="bx mt"><div class="bx-t"><b>자리싸움 규칙</b><span>레일의 기차, 바깥으로 추월</span></div><div class="bcells c3"><div class="bcell"><b>길 폭</b><p>출발선 30m, 출발 후 서킷 폭으로 좁아진다. 고속 26m, 균형 24m, 테크니컬 22m. 모두 8마리가 나란히 달릴 만큼 넓어 바깥 줄이 늘 비어 있다.</p></div><div class="bcell"><b>레일, 기차</b><p>레일 쪽 줄이 비면 한 줄씩 들어간다. 앞 포로에 붙으면 그 속도로 따라간다. 막힘이 아니라 기차다.</p></div><div class="bcell"><b>추월</b><p>추월하고 싶을 때만 바깥으로 빈 줄을 찾아 나간다(최대 6줄). 맞는 구간이면 1.6배 빨리 비킨다. 대가는 바깥 길과 맞바람.</p></div><div class="bcell"><b>인코스</b><p>코너 안쪽은 길이 짧아 레일 기차가 유리하다. 코너형은 바깥 길 손해가 30%뿐이라 바깥 추월도 노린다.</p></div><div class="bcell"><b>바람</b><p>직선, 고속 코너에서 맞는 바람만큼 느려지고 체력도 닳는다. 뒤에 붙은 포로가 자연스럽게 따라붙는다.</p></div><div class="bcell"><b>컨디션</b><p>판마다 속도 ±2%, 체력 소모 ±10%, 0.1초마다 ±1.5% 흔들린다.</p></div></div></div>
+  <div class="bx mt"><div class="bx-t"><b>자리싸움 규칙</b><span>레일의 기차, 바깥으로 추월</span></div><div class="bcells c3"><div class="bcell"><b>길 폭</b><p>고속 26m, 균형 24m, 테크니컬 22m(출발선만 30m). 어디서나 8마리가 나란히 달릴 만큼 넓어 바깥 줄이 늘 비어 있다.</p></div><div class="bcell"><b>레일, 기차</b><p>레일 쪽 줄이 비면 한 줄씩 들어간다. 앞 포로에 붙으면 그 속도로 따라간다. 막힘이 아니라 기차다.</p></div><div class="bcell"><b>추월</b><p>추월하고 싶을 때만 바깥으로 빈 줄을 찾아 나간다(최대 6줄). 맞는 구간이면 1.6배 빨리 비킨다. 대가는 바깥 길과 맞바람.</p></div><div class="bcell"><b>인코스</b><p>코너 안쪽은 길이 짧아 레일 기차가 유리하다. 코너형은 바깥 길 손해가 30%뿐이라 바깥 추월도 노린다.</p></div><div class="bcell"><b>바람</b><p>직선, 고속 코너에서 맞는 바람만큼 느려지고 체력도 닳는다. 뒤에 붙은 포로가 자연스럽게 따라붙는다.</p></div><div class="bcell"><b>컨디션</b><p>판마다 속도 ±2%, 체력 소모 ±10%, 0.1초마다 ±1.5% 흔들린다.</p></div></div></div>
 </section></div><section class="pt-next"><p class="lab">다음 PART</p><a class="nx" href="#p3" data-p="03"><img src="../../assets/img/lol/../poro/part-3.jpg" alt="" loading="lazy"><div class="t"><p class="k">PART 03. 관객과 화면</p><h3>응원은 결과가 아니라 화면을 바꾼다</h3><p>관객, 보상, 중계 화면</p><span class="go">다음 PART 보기 →</span></div></a><div class="sub"><button type="button" data-p="home" data-to="list">PART 목록으로</button></div></section></div><div class="pv" id="pv-3"><header class="pt-head"><img src="../../assets/img/lol/../poro/part-3.jpg" alt=""><div class="t"><p class="k">PART 03. 관객과 화면</p><h1>응원은 결과가 아니라 화면을 바꾼다</h1><p>관객, 보상, 중계 화면</p></div></header><div class="pv-body"><section id="act">
   <div class="no">1. 관객이 할 수 있는 것과 보상</div>
   <h2>응원은 <em>결과</em>가 아니라 <em>화면</em>을 바꾼다</h2>
@@ -609,7 +597,7 @@ const SIM = {"circuits": [{"key": "fast", "name": "고속 서킷", "curve": 17, 
       ['한 바퀴, 바퀴 수', `${P.L.toLocaleString()} ${u('m')} × ${P.laps}바퀴`, '서킷 3종 중 하나가 매 판 공개, 코너가 크게 꺾임'],
       ['기본 속도', `${P.v0} ${u('m/초')}`, '우승 기록 약 80초'],
       ['속도 변화', `0.1초마다 목표의 ${pc(P.accel)}씩 따라감`, '갑자기 빨라지거나 멈추지 않게'],
-      ['길 폭', `출발 ${P.track.start} ${u('m')} → 고속 26, 균형 24, 테크니컬 22 ${u('m')} (8마리 나란히)`, `출발 뒤 ${P.track.taper[0]}~${P.track.taper[1]}m 구간에서 좁아짐`],
+      ['길 폭', `출발 ${P.track.start} ${u('m')} → 고속 26, 균형 24, 테크니컬 22 ${u('m')} (8마리 나란히)`, `출발선만 조금 넓고 ${P.track.taper[1]}m 안에 서킷 폭으로`],
       ['포로 크기, 옆 이동', `길이 ${P.body.len}, 폭 ${P.body.wid} ${u('m')}, 옆으로 ${P.body.side} ${u('m/초')}`, '한 줄 = 몸 폭의 1.15배'],
       ['컨디션, 흔들림', `판마다 속도 ±${pc(P.form)}, 체력 소모 ±${pc(H.form)}, 0.1초마다 ±${(P.noise * 100).toFixed(1)}% ${u('속도')}`, '같은 출전표라도 결과가 달라짐']]],
     ['적성', '#D9822B', '어디서 힘이 잘 나나', [
@@ -666,7 +654,6 @@ document.getElementById('circs').innerHTML = E.CIRCUITS.map((c, i) => { const si
   return `<div class="circ">${circSvg(c)}<div class="nm">${c.name}</div><div class="ds">${c.desc}</div><div class="chips"><span class="hi">나란히 약 ${Math.round(c.width / 2.8)}마리</span><span class="hi">결승 직선 ${Math.round(c.home)}m</span><span>코너 ${c.corners}개</span><span>고속 코너 ${c.fastCorners}개</span><span>코너 비율 ${Math.round(c.curveRatio * 100)}%</span></div>
   <div class="fav">유리: <b>${f.ap[0][0]}형</b>(${f.ap[0][1]}%), <b>${f.st[0][0]}</b>(${f.st[0][1]}%), <b>${f.st[1][0]}</b>(${f.st[1][1]}%)<br><span style="color:var(--sub)">불리: ${f.st[3][0]}(${f.st[3][1]}%) — 서킷마다 4,000판 돌린 1등 확률(<a href="#bal">PART 04 밸런스 검증</a>)</span></div></div>`; }).join('');
 // 출발 그리드 점
-document.getElementById('gridDots').innerHTML = Array.from({ length: 8 }, (_, k) => `<circle cx="${150 - (k % 2) * 14}" cy="${21 + k * 15.4}" r="6" fill="#fff" stroke="#8E9BAD" stroke-width="1.5"/>`).join('') + [[420, 60], [420, 75], [420, 90], [470, 68], [470, 84], [515, 75], [560, 60], [560, 90]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#8E9BAD" stroke-width="1.5"/>`).join('');
 // 길막 세 장면
 (function () {
   const lane = (x, y0) => `<rect x="${x}" y="${y0}" width="270" height="120" rx="12" fill="#E6ECF4" stroke="#8E9BAD" stroke-width="1.5"/>`;
