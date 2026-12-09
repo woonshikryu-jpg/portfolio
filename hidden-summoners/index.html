@@ -817,10 +817,16 @@ h3.sub{font:800 22px/1.3 'Hahmlet',serif;color:#2A2118;margin:34px 0 12px}
 .pr-c.rwbox .pr-cell.rw .x .pr-foot{font-size:16.5px;line-height:1.7;color:#2E2A24;font-weight:600}
 .pr-c.rwbox .pr-cell.rw .x .pr-cap{margin-top:8px}
 @media(max-width:900px){.pr-c.rwbox .pr-cell.rw{grid-template-columns:1fr;gap:12px;padding:20px 0}}
-/* v158 큐 안내 문장: 잘 보이게 */
-.pr-page .pr-note{display:block;margin-top:18px;background:rgba(255,253,248,.97);border-radius:18px;box-shadow:0 10px 40px rgba(40,30,10,.12);padding:22px 34px;font-size:18px;line-height:1.7;color:#2E2A24}
-.pr-page .pr-note b{display:block;font-size:22px;color:#1F2A44;margin-bottom:4px}
-@media(max-width:900px){.pr-page .pr-note{padding:20px;font-size:16.5px}.pr-page .pr-note b{font-size:19px}}
+/* v160 큐 안내를 「한 판, 약 3분」 안으로, 순위 판에 세로줄(출전표 칸 끝선에 맞춤) */
+.pr-q{margin:8px 0 0;background:rgba(255,253,248,.97);border:1px solid #E6DCC6;border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+.pr-q b{font-size:19px;color:#1F2A44}
+.pr-q span{font-size:16.5px;line-height:1.65;color:#2E2A24}
+.rk{position:relative}
+.rk::before{content:"";position:absolute;top:0;bottom:0;left:calc(23.077% + 5.5px);width:2px;background:#2F5D8A;opacity:.55}
+.rk-r{grid-template-columns:calc(23.077% - 13px) minmax(0,1fr);gap:0}
+.rk-r>.rk-l{padding-right:20px}
+.rk-r>.rk-b{padding-left:38px}
+@media(max-width:900px){.rk::before{display:none}.rk-r{grid-template-columns:1fr;gap:16px}.rk-r>.rk-b{padding-left:0}}
 /* v157 포인트 줄: 꾸밈 그림 3장을 줄 전체 너비로 크게 */
 .pr-c.rwbox .pr-cell.rw:nth-child(3) .x{grid-column:1/-1}
 .pr-c.rwbox .pr-cell.rw:nth-child(3) .pr-deco{gap:16px}
@@ -1594,7 +1600,7 @@ h3.sub{font:800 22px/1.3 'Hahmlet',serif;color:#2A2118;margin:34px 0 12px}
       </div>
     </div></div><div class="fi" style="grid-column:1/-1"><div class="pr-page"><div class="pr">
 <h4 id="p5-s2-4" class="pr-h">한 판, 약 3분 <small>포로 서킷에서 5분마다, 포로 8마리</small></h4>
-<div class="pr-time"><div style="flex:30"><b>출전표, 고르기</b><span>30초</span></div><div class="mid" style="flex:80"><b>경주</b><span>약 80초, 서킷 한 바퀴 4,000m</span></div><div style="flex:20"><b>결과, 정산</b><span>20초</span></div></div>
+<div class="pr-time"><div style="flex:30"><b>출전표, 고르기</b><span>30초</span></div><div class="mid" style="flex:80"><b>경주</b><span>약 80초, 서킷 한 바퀴 4,000m</span></div><div style="flex:20"><b>결과, 정산</b><span>20초</span></div></div><p class="pr-q"><b>큐가 잡히면 언제든 떠나도 됩니다.</b><span>고른 포로는 그대로 남아 경주가 끝나면 자동으로 정산되니, 큐를 기다리는 동안 부담 없이 참여할 수 있습니다.</span></p>
 <h4 id="p5-s2-5" class="pr-h">무엇이 순위를 가르나</h4>
 <div class="rk">
  <div class="rk-r">
@@ -1642,7 +1648,7 @@ h3.sub{font:800 22px/1.3 'Hahmlet',serif;color:#2A2118;margin:34px 0 12px}
   </div>
  </div>
 </div>
-<div class="pr-g1"><div class="pr-c wide rwbox"><div class="pr-t"><b>보상</b><span>내 포로의 순위로 받는다</span></div><div class="pr-cells c3"><div class="pr-cell rw"><div class="h"><b><i class="rn">1</i>다크호스</b><span class="rw-sub">남들이 안 고른 포로를 믿었다면</span></div><div class="m"><p class="pr-big">고른 사람이 가장 적은 <em>4마리</em>는 🐎 다크호스. 다크호스로 1등을 맞히면 학회 기여 <em>+3</em>을 더 받는다.</p></div><div class="x"><p class="pr-foot">모두가 인기 포로로 몰리지 않게, 소신 있는 선택에 보상한다.</p></div></div><div class="pr-cell rw"><div class="h"><b><i class="rn">2</i>학회 기여</b><span class="rw-sub">내 포로의 순위만큼 학회 점수</span></div><div class="m"><div class="pr-pts"><span><b>5</b>1등</span><span><b>2</b>2~3등</span><span><b>1</b>4~8등</span></div></div><div class="x"><p class="pr-foot">주간 순위표(1등을 맞힌 횟수) 상위 10%는 학회 기여 +20.</p></div></div><div class="pr-cell rw"><div class="h"><b><i class="rn">3</i>포인트</b><span class="rw-sub">학회 기여와 같은 만큼 쌓인다</span></div><div class="m"><p class="pr-big">포로 경주 포인트로 <em>광장 꾸밈</em>을 교환한다. 돈으로 살 수 없고 현금으로 바꿀 수 없다.</p></div><div class="x"><div class="pr-deco" id="poroDeco"><figure><img src="../assets/img/lol/deco-grow.jpg" alt="실제 게임 화면: 연습용 봇 옆에 크게 커진 초가스" loading="lazy"><b>강철의 영약</b><span>내 챔피언이 커진다</span></figure><figure><img src="../assets/img/lol/deco-shrink.jpg" alt="실제 게임 화면: 같은 챔피언의 큰 모습과 작은 모습" loading="lazy"><b>축소의 영약</b><span>포로만큼 작아진다</span></figure><figure><img src="../assets/img/lol/deco-ghost.jpg" alt="실제 게임 화면: 유체화로 푸른 잔상이 감싼 이즈리얼" loading="lazy"><b>유체화 발자국</b><span>걸음마다 빛이 남는다</span></figure></div><p class="pr-cap">실제 게임 화면, 협곡의 크기 변화와 유체화 효과를 광장 꾸밈으로 빌려 온다</p></div></div></div></div></div><span class="pr-note"><b>큐가 잡히면 언제든 떠나도 됩니다.</b> 고른 포로는 그대로 남아 경주가 끝나면 자동으로 정산되니, 큐를 기다리는 동안 부담 없이 참여할 수 있습니다.</span></div><div class="poro-cta"><div><b>포로 경주는 상세 기획서와 프로토타입까지 만들었습니다</b><span>서킷, 적성, 성격, 수치, 예외 처리, 서킷별 4,000판 밸런스 시뮬레이션, 그리고 F1 중계처럼 카메라 7대로 보는 경주</span></div><a class="pc-doc" href="/portfolio/hidden-summoners/poro-race/">상세 기획서 →</a><a class="pc-play" href="/portfolio/hidden-summoners/poro-race/play.html">▶ 직접 해 보기</a></div></div></div>
+<div class="pr-g1"><div class="pr-c wide rwbox"><div class="pr-t"><b>보상</b><span>내 포로의 순위로 받는다</span></div><div class="pr-cells c3"><div class="pr-cell rw"><div class="h"><b><i class="rn">1</i>다크호스</b><span class="rw-sub">남들이 안 고른 포로를 믿었다면</span></div><div class="m"><p class="pr-big">고른 사람이 가장 적은 <em>4마리</em>는 🐎 다크호스. 다크호스로 1등을 맞히면 학회 기여 <em>+3</em>을 더 받는다.</p></div><div class="x"><p class="pr-foot">모두가 인기 포로로 몰리지 않게, 소신 있는 선택에 보상한다.</p></div></div><div class="pr-cell rw"><div class="h"><b><i class="rn">2</i>학회 기여</b><span class="rw-sub">내 포로의 순위만큼 학회 점수</span></div><div class="m"><div class="pr-pts"><span><b>5</b>1등</span><span><b>2</b>2~3등</span><span><b>1</b>4~8등</span></div></div><div class="x"><p class="pr-foot">주간 순위표(1등을 맞힌 횟수) 상위 10%는 학회 기여 +20.</p></div></div><div class="pr-cell rw"><div class="h"><b><i class="rn">3</i>포인트</b><span class="rw-sub">학회 기여와 같은 만큼 쌓인다</span></div><div class="m"><p class="pr-big">포로 경주 포인트로 <em>광장 꾸밈</em>을 교환한다. 돈으로 살 수 없고 현금으로 바꿀 수 없다.</p></div><div class="x"><div class="pr-deco" id="poroDeco"><figure><img src="../assets/img/lol/deco-grow.jpg" alt="실제 게임 화면: 연습용 봇 옆에 크게 커진 초가스" loading="lazy"><b>강철의 영약</b><span>내 챔피언이 커진다</span></figure><figure><img src="../assets/img/lol/deco-shrink.jpg" alt="실제 게임 화면: 같은 챔피언의 큰 모습과 작은 모습" loading="lazy"><b>축소의 영약</b><span>포로만큼 작아진다</span></figure><figure><img src="../assets/img/lol/deco-ghost.jpg" alt="실제 게임 화면: 유체화로 푸른 잔상이 감싼 이즈리얼" loading="lazy"><b>유체화 발자국</b><span>걸음마다 빛이 남는다</span></figure></div><p class="pr-cap">실제 게임 화면, 협곡의 크기 변화와 유체화 효과를 광장 꾸밈으로 빌려 온다</p></div></div></div></div></div></div><div class="poro-cta"><div><b>포로 경주는 상세 기획서와 프로토타입까지 만들었습니다</b><span>서킷, 적성, 성격, 수치, 예외 처리, 서킷별 4,000판 밸런스 시뮬레이션, 그리고 F1 중계처럼 카메라 7대로 보는 경주</span></div><a class="pc-doc" href="/portfolio/hidden-summoners/poro-race/">상세 기획서 →</a><a class="pc-play" href="/portfolio/hidden-summoners/poro-race/play.html">▶ 직접 해 보기</a></div></div></div>
   </div>
 </section></div>
 
