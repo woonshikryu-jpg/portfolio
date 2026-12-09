@@ -84,7 +84,7 @@ img{display:block;max-width:100%}
 .sec-s{margin:0 0 56px;font-size:17px;color:var(--sub)}
 .case{padding:0 0 96px}
 .case-h{display:grid;grid-template-columns:1fr 1fr;gap:12px 56px;align-items:end;margin:0 0 28px}
-.case-k{grid-column:1/-1;margin:0;font-size:14px;font-weight:700;color:var(--blue)}
+.case-k{grid-column:1/-1;margin:0;font-size:18px;font-weight:700;color:var(--blue)}
 .case-h h3{margin:0;font-size:clamp(30px,3.2vw,44px);line-height:1.2;font-weight:800;letter-spacing:-.04em}
 .case-l{margin:0;font-size:16.5px;line-height:1.8;color:#3A4252}
 .gal{display:grid;gap:14px}
@@ -100,7 +100,17 @@ img{display:block;max-width:100%}
 .ne i{display:block;font-style:normal;font-size:13px;font-weight:800;margin-bottom:4px}
 .ne .n{background:var(--blue-s)}.ne .n i{color:var(--blue)}
 .ne .e{background:var(--mint-s)}.ne .e i{color:var(--mint)}
-.case-f{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.pv{margin:0;display:grid;gap:10px}
+.pv div{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline}
+.pv dt{font-size:14px;font-weight:800;padding:3px 10px;border-radius:999px;background:#E3E7EE;color:#5A6273}
+.pv dd{margin:0;font-size:19px;line-height:1.5;font-weight:600;color:#5A6273;letter-spacing:-.02em}
+.pv .on dt{background:var(--blue);color:#fff}.pv .on dd{color:var(--ink);font-weight:800}
+.gal.ba figcaption{left:0;right:0;bottom:0;border-radius:0;padding:12px 16px;background:rgba(17,20,24,.82);color:#fff;font-size:15px;display:flex;gap:10px;align-items:center}
+.gal.ba figcaption i{font-style:normal;font-size:12.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.2)}
+.gal.ba figcaption.on{background:var(--blue)}.gal.ba figcaption.on i{background:#fff;color:var(--blue)}
+.gal.ba figure:nth-child(2)::after{content:"↓";position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);z-index:3;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--blue);font-weight:800;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.gal.ba figure:nth-child(2){overflow:visible}.gal.ba figure:nth-child(2):hover img{transform:none}.gal.ba figure:nth-child(2) img{border-radius:16px}.gal.ba figure:nth-child(2) figcaption{border-radius:0 0 16px 16px}
+.case-f{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:20px}
 .case-f p{margin:0 auto 0 0;font-size:15px;color:#3A4252}
 .case-f p b{margin-right:12px;color:var(--ink)}
 .btn{font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff}
@@ -259,7 +269,7 @@ img{display:block;max-width:100%}
   <p class="sec-s">네 가지 방식으로 기획합니다. 근거는 모두 아래 작품에 있습니다.</p>
   <div class="sg">
     <article><b>이탈 지점에서 출발합니다</b><p>유저가 왜 떠나는지를 먼저 문제로 정의하고, 그 자리에 없던 경험을 놓습니다.</p>
-      <ul><li><a href="#case-lol">결과 화면 다음엔 계속하기뿐 → 판 사이 쉬어 가는 광장</a></li><li><a href="#case-sr">첫날과 열흘째 하는 일이 같다 → 매일 고르는 수련</a></li></ul></article>
+      <ul><li><a href="#case-lol">결과 화면 다음엔 계속하기뿐 → 한 판과 한 판 사이 쉬어 가는 광장</a></li><li><a href="#case-sr">첫날과 열흘째 하는 일이 같다 → 매일 고르는 수련</a></li></ul></article>
     <article><b>배울 것 없이 쓰게 만듭니다</b><p>새 경험도 이미 아는 조작과 이름 위에 올려, 처음 해도 바로 쓸 수 있게 합니다.</p>
       <ul><li><a href="#case-lol">광장 조작은 협곡 그대로, 새로 배울 것 없음</a></li><li><a href="#ab-proj">안내문 없이 걷기만 해도 다음 할 일이 보이는 로비</a></li></ul></article>
     <article><b>숫자와 플레이로 확인합니다</b><p>감이 아니라 시뮬레이션과 프로토타입으로 의도대로 움직이는지 확인합니다.</p>
@@ -278,22 +288,22 @@ img{display:block;max-width:100%}
     <h2 class="sec-t">작품</h2><p class="sec-s">무엇이 새롭고, 무엇이 편해졌는지 그림으로 먼저 보여 드립니다.</p>
     
 <article class="case" id="case-lol">
-  <header class="case-h"><p class="case-k">리그 오브 레전드 신규 콘텐츠 제안서, 2주</p><h3>판이 끝나면, 쉬어 갈 광장으로.</h3>
-  <p class="case-l">30분을 쏟고도 남는 건 점수 하나, 결과 화면 다음은 "계속하기"뿐이었습니다. 판과 판 사이에 쉬어 가는 광장 모드와, 져도 기여가 남는 학회 리그를 더했습니다.</p></header>
-  <div class="gal g3"><figure class="big"><img src="assets/img/client/hidden-summoners.jpg" alt="숨어 사는 소환사들 대표 그림"></figure><figure><img src="assets/img/lol/result-continue.png" alt="실제 LoL 결과 화면, 누를 수 있는 건 계속하기뿐"><figcaption>지금: 결과 화면 다음은 계속하기뿐</figcaption></figure><figure><img src="assets/img/lol/plaza-map3.jpg" alt="학회 본단 광장 맵 구상"><figcaption>제안: 판 사이에 들르는 광장</figcaption></figure></div>
-  <div class="case-f"><p><b>유운식 담당</b>문제 정의, 시스템 기획, 화면 구상, 보상 수치까지 혼자 기획</p><a class="btn" href="hidden-summoners/">제안서 열기</a></div>
+  <header class="case-h"><p class="case-k">리그 오브 레전드 신규 콘텐츠 제안서</p><h3>한 판이 끝나면, 쉬어 갈 광장으로.</h3>
+  <dl class="pv"><div><dt>지금</dt><dd>30분을 쏟아도, 결과 화면 다음엔 「계속하기」뿐</dd></div><div class="on"><dt>제안</dt><dd>쉬어 가는 광장, 져도 기여가 남는 학회 리그</dd></div></dl></header>
+  <div class="gal g3 ba"><figure class="big"><img src="assets/img/client/hidden-summoners.jpg" alt="숨어 사는 소환사들 대표 그림"></figure><figure><img src="assets/img/lol/result-continue.png" alt="실제 LoL 결과 화면, 누를 수 있는 건 계속하기뿐"><figcaption><i>지금</i>LoL 결과 화면, 누를 곳은 계속하기뿐</figcaption></figure><figure><img src="assets/img/lol/plaza-map3.jpg" alt="학회 본단 광장 맵 구상"><figcaption class="on"><i>제안</i>결과 화면에서 바로 광장으로</figcaption></figure></div>
+  <div class="case-f"><a class="btn" href="hidden-summoners/">제안서 열기</a></div>
 </article>
 <article class="case" id="case-poro">
   <header class="case-h"><p class="case-k">위 제안서의 상세 기획서와 프로토타입</p><h3>보기만 해도, 내 응원이 남는다.</h3>
   <p class="case-l">영상은 보기만 하고 끝납니다. 포로 8마리 중 한 마리를 고르면 그 포로의 응원단이 되고, 응원은 결과가 아니라 중계 화면을 바꿉니다. 서킷마다 4,000판을 시뮬레이션해 수치를 맞췄습니다.</p></header>
   <div class="gal g3"><figure class="big"><img src="assets/img/lol/poro-race.jpg" alt="포로 경주 대표 그림"></figure><figure><img src="assets/img/poro/ui-1-card.jpg" alt="출전표 화면"><figcaption>30초: 출전표에서 한 마리 고르기</figcaption></figure><figure><img src="assets/img/poro/ui-3-result.jpg" alt="결과 화면"><figcaption>20초: 결과와 숨겨 둔 기록 공개</figcaption></figure></div>
-  <div class="case-f"><p><b>유운식 담당</b>규칙, 화면, 수치, 예외 처리 기획과 시뮬레이션, 플레이 프로토타입</p><a class="btn" href="hidden-summoners/poro-race/">기획서 열기</a><a class="btn ghost" href="hidden-summoners/poro-race/play.html">프로토타입 해 보기</a></div>
+  <div class="case-f"><a class="btn" href="hidden-summoners/poro-race/">기획서 열기</a><a class="btn ghost" href="hidden-summoners/poro-race/play.html">프로토타입 해 보기</a></div>
 </article>
 <article class="case" id="case-sr">
-  <header class="case-h"><p class="case-k">방치형 RPG 시스템 기획서, 3일</p><h3>강화 대신 수련, 숫자 대신 몸.</h3>
+  <header class="case-h"><p class="case-k">방치형 RPG 시스템 기획서</p><h3>강화 대신 수련, 숫자 대신 몸.</h3>
   <p class="case-l">첫날과 열흘째 하는 일이 같아 2주를 못 넘기고 접던 방치형 RPG. 끄기 전 다섯 가지 수련의 비율을 정하면 자는 동안 몸이 바뀌고, 어떤 수련을 골라도 저마다의 정점에 닿습니다.</p></header>
   <div class="gal g1"><figure class="big"><img src="assets/img/client/suryeonrok.jpg" alt="수련록 대표 그림"></figure></div>
-  <div class="case-f"><p><b>유운식 담당</b>핵심 루프, 성장 체계, 화면 설계, 과금 원칙, 검증 계획</p><a class="btn" href="suryeonrok2.html">기획서 열기</a></div>
+  <div class="case-f"><a class="btn" href="suryeonrok2.html">기획서 열기</a></div>
 </article>
   </div></section>
   <div class="wrap lvsec"><section class="ab-sec" id="ab-proj">
@@ -354,7 +364,7 @@ img{display:block;max-width:100%}
           <div class="ab-letter"><article class="ab-l" id="to-co" hidden><div class="ab-lh"><p class="ab-ln">지원 동기</p><h3 id="to-t"></h3><p class="ab-ls" id="to-s"></p></div><div class="ab-lt" id="to-b"></div></article>
             <article class="ab-l">
               <div class="ab-lh"><p class="ab-ln"><i>01</i>기획 관점</p><h3>"새로우면서 편한 놀이를 고민하다"</h3><p class="ab-ls">유저가 떠나는 지점을 찾고, 그 자리에 새롭고 편한 경험을 더합니다.</p></div>
-              <div class="ab-lt"><p>카트라이더와 버블파이터를 하며 온라인 게임을 처음 접했고, 이후 오버워치와 리그 오브 레전드까지 여러 PvP 게임을 즐겼습니다. 경쟁에서 이겼을 때의 짜릿함과 팀원과 함께 승리를 만들어 낸 기쁨을 느끼는 한편, 패배의 스트레스와 양 팀의 실력 차이가 클 때 느껴지는 아쉬움도 경험했습니다.</p><p>그러던 중 함께 플레이하던 사람들이 하나둘 게임을 떠나는 모습을 보았습니다. 특히 오랫동안 많은 유저에게 사랑받아 온 리그 오브 레전드에서도 유저가 떠나는 변화를 보며, 경쟁의 재미를 지키면서도 유저가 오래 머물 수 있는 게임에는 무엇이 필요한지 고민하게 됐습니다.</p><p>경영학을 공부하며 얻은 기준은, 사람은 기존과 다를 때 눈길을 주고 편할 때 넘어온다는 것입니다. 그래서 저는 유저가 떠나는 지점을 먼저 찾고, 그 자리에 <b>없던 경험을 더하되 배우는 부담은 없게</b> 기획합니다. 리그 오브 레전드 제안서는 판이 끝나도 쉴 곳이 없어 지치는 지점에서, 방치형 RPG 기획서는 제가 2주를 못 넘기고 접었던 지점에서 출발했습니다.</p></div>
+              <div class="ab-lt"><p>카트라이더와 버블파이터를 하며 온라인 게임을 처음 접했고, 이후 오버워치와 리그 오브 레전드까지 여러 PvP 게임을 즐겼습니다. 경쟁에서 이겼을 때의 짜릿함과 팀원과 함께 승리를 만들어 낸 기쁨을 느끼는 한편, 패배의 스트레스와 양 팀의 실력 차이가 클 때 느껴지는 아쉬움도 경험했습니다.</p><p>그러던 중 함께 플레이하던 사람들이 하나둘 게임을 떠나는 모습을 보았습니다. 특히 오랫동안 많은 유저에게 사랑받아 온 리그 오브 레전드에서도 유저가 떠나는 변화를 보며, 경쟁의 재미를 지키면서도 유저가 오래 머물 수 있는 게임에는 무엇이 필요한지 고민하게 됐습니다.</p><p>경영학을 공부하며 얻은 기준은, 사람은 기존과 다를 때 눈길을 주고 편할 때 넘어온다는 것입니다. 그래서 저는 유저가 떠나는 지점을 먼저 찾고, 그 자리에 <b>없던 경험을 더하되 배우는 부담은 없게</b> 기획합니다. 리그 오브 레전드 제안서는 한 판이 끝나도 쉴 곳이 없어 지치는 지점에서, 방치형 RPG 기획서는 제가 2주를 못 넘기고 접었던 지점에서 출발했습니다.</p></div>
             </article>
             <article class="ab-l">
               <div class="ab-lh"><p class="ab-ln"><i>02</i>경험과 역할</p><h3>"팝업 없이, 걸어가면서 배우는 로비"</h3><p class="ab-ls">안내문 대신 동선으로, 걷기만 해도 다음 할 일이 보이는 로비를 만들었습니다.</p></div>
