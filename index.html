@@ -47,7 +47,7 @@ img{display:block;max-width:100%}
 .hero .in{position:relative;z-index:2;width:100%;max-width:1400px;margin:0 auto;padding:130px 32px 44px}
 .who{display:flex;align-items:flex-end;gap:20px;margin:0 0 26px;font-size:17px;font-weight:600;color:var(--ink)}
 .who img{width:112px;height:150px;border-radius:14px;object-fit:cover;object-position:50% 12%;border:4px solid #fff;box-shadow:0 8px 22px rgba(20,30,60,.2)}
-.who p{margin:0 0 4px;font-size:16.5px;font-weight:500;line-height:1.65;color:#2E3543}.who p b{display:block;margin-bottom:4px;font-size:15px;font-weight:700;color:var(--blue)}
+.who p{margin:0 0 4px;font-size:16.5px;font-weight:500;line-height:1.65;color:#2E3543}.who p small{display:block;font-size:15px;font-weight:700;color:var(--blue)}.who p b{display:block;margin:0 0 6px;font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.2}
 .h1{transition:opacity .35s;margin:0 0 30px;font-size:clamp(40px,5.2vw,76px);line-height:1.1;font-weight:800;letter-spacing:-.045em;max-width:760px}
 .now{max-width:620px;margin:0}
 .now small{display:inline-block;font-size:15px;font-weight:700;color:var(--blue);background:rgba(255,255,255,.85);padding:4px 12px;border-radius:999px}
@@ -251,8 +251,9 @@ img{display:block;max-width:100%}
 </style></head>
 <body class="l1">
 <header class="top" id="top"><div class="in">
-  <a class="logo" href="#">유운식</a>
+  <span class="logo" aria-hidden="true"></span>
   <nav class="tabs" aria-label="바로가기">
+    <a class="tb" href="#top-main">메인</a>
     <a class="tb" href="#about">소개</a>
     <div class="dd"><a class="tb" href="#cases">작품<i class="cv" aria-hidden="true"></i></a>
       <div class="menu"><a href="#case-lol"><img src="assets/img/client/hidden-summoners.jpg" alt=""><span><b>숨어 사는 소환사들</b>LoL 신규 콘텐츠 제안서</span></a><a href="#case-poro"><img src="assets/img/lol/poro-race.jpg" alt=""><span><b>포로 경주</b>상세 기획서, 프로토타입</span></a><a href="#case-sr"><img src="assets/img/client/suryeonrok.jpg" alt=""><span><b>수련록</b>방치형 RPG 시스템 기획서</span></a></div></div>
@@ -264,9 +265,9 @@ img{display:block;max-width:100%}
   <a class="mailb" href="mailto:wolf1205@naver.com">메일 보내기</a>
 </div></header>
 
-<section class="hero" id="works"><img class="bg on" src="assets/img/client/hidden-summoners.jpg" alt=""><img class="bg" src="assets/img/lol/poro-race.jpg" alt=""><img class="bg" src="assets/img/client/suryeonrok.jpg" alt="">
+<section class="hero" id="works"><span id="top-main"></span><img class="bg on" src="assets/img/client/hidden-summoners.jpg" alt=""><img class="bg" src="assets/img/lol/poro-race.jpg" alt=""><img class="bg" src="assets/img/client/suryeonrok.jpg" alt="">
   <div class="in">
-    <div class="who" id="about"><img src="assets/img/client/profile.jpg" alt="유운식 사진"><p><b>게임 기획자</b>유저가 떠나는 지점을 찾고, 그 자리에 없던 경험을 더하되<br>배우는 부담은 없게 기획합니다.</p></div>
+    <div class="who" id="about"><img src="assets/img/client/profile.jpg" alt="유운식 사진"><p><small>게임 기획자</small><b>유운식</b>유저가 떠나는 지점을 찾고, 그 자리에 없던 경험을 더하되<br>배우는 부담은 없게 기획합니다.</p></div>
     <h1 class="h1" id="nh">처음 보는 경험을,<br>배울 것 없이 더 편하게.</h1>
     <div class="now" aria-live="polite"><small id="nk"></small><strong id="nt"></strong><p id="nd"></p></div>
         <div class="tiles" aria-label="작품"><a class="tile on" href="hidden-summoners/" data-i="0"><img src="assets/img/client/hidden-summoners.jpg" alt=""><span>숨어 사는 소환사들</span><em>클릭하면 제안서로 이동</em></a><a class="tile" href="hidden-summoners/poro-race/" data-i="1"><img src="assets/img/lol/poro-race.jpg" alt=""><span>포로 경주</span><em>클릭하면 기획서로 이동</em></a><a class="tile" href="suryeonrok2.html" data-i="2"><img src="assets/img/client/suryeonrok.jpg" alt=""><span>수련록</span><em>클릭하면 기획서로 이동</em></a></div>
@@ -455,7 +456,7 @@ img{display:block;max-width:100%}
 
   /* 위 바로가기: 지금 보는 칸 표시 */
   var tabs=[].slice.call(document.querySelectorAll('.tb'));
-  function spy(){var c=null;tabs.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<120)c=a;});tabs.forEach(function(a){a.classList.toggle('on',a===c);});}
+  function spy(){var c=tabs[0];tabs.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<120)c=a;});tabs.forEach(function(a){a.classList.toggle('on',a===c);});}
   document.querySelectorAll('.dd').forEach(function(d){d.addEventListener('mouseleave',function(){d.classList.remove('open');});d.querySelector('.tb').addEventListener('click',function(e){if(matchMedia('(hover: none)').matches&&!d.classList.contains('open')){e.preventDefault();d.classList.add('open');}});d.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){d.classList.remove('open');});});});
 
   /* 스크롤하면 그림이 펼쳐짐 */
@@ -465,7 +466,7 @@ img{display:block;max-width:100%}
     sg.style.setProperty('--w',(72+28*a)+'%');sg.style.setProperty('--h',(62+38*a)+'vh');sg.style.setProperty('--g',(14*(1-a))+'px');sg.style.setProperty('--r',(18*(1-a))+'px');
     sg.style.setProperty('--d',(0.55*o).toFixed(3));sg.style.setProperty('--o',o.toFixed(3));}
   var top=document.getElementById('top');
-  window.addEventListener('scroll',function(){stage();spy();top.classList.toggle('sc',scrollY>30);},{passive:true});stage();
+  window.addEventListener('scroll',function(){stage();spy();top.classList.toggle('sc',scrollY>30);},{passive:true});stage();spy();
 
   /* 회사별 지원 동기: 링크 끝(#to=...)에 담긴 글만 보여 줌. 사이트에는 어떤 회사 글도 저장되지 않음 */
   (function(){var m=location.hash.match(/to=([A-Za-z0-9_-]+)/);if(!m)return;
