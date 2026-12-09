@@ -176,6 +176,131 @@ button{font:inherit;color:inherit}
 .gcard dt{font-size:12px;font-weight:700;color:var(--acc)}
 .gcard dd{margin:0;word-break:keep-all}
 @media (hover:none){.gcard{width:min(300px,calc(100vw - 24px))}}
+
+/* ── 소개(2026-12-09 포트폴리오식): 첫인상 → 기획 원칙과 작품 근거 → 팀 프로젝트 → 이력, 도구 → 플레이한 게임 → 자기소개서 ── */
+.ab .cv{max-width:900px}
+.ab [id]{scroll-margin-top:86px}
+.ab-hero{display:grid;grid-template-columns:1fr 210px;gap:40px;align-items:center;background:#fff;border:1px solid #E6E5E0;border-radius:24px;padding:40px 44px;margin:0 0 56px}
+.ab-who{margin:0 0 14px;font-size:15px;color:var(--sub)}
+.ab-who b{color:var(--ink);font-weight:700;margin-left:2px}
+.ab-who span{margin-left:10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:#A0A5AD}
+.ab-h1{margin:0 0 18px;font-size:clamp(30px,3.6vw,42px);line-height:1.28;font-weight:700;letter-spacing:-.035em}
+.ab-h1 em{font-style:normal;color:var(--acc)}
+.ab-lead{margin:0 0 24px;font-size:16px;line-height:1.85;color:#3A3F47}
+.ab-lead b{color:var(--ink)}
+.ab-contact{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ab-contact li{display:flex;align-items:center;gap:8px;background:#F6F5F1;border-radius:999px;padding:6px 14px 6px 12px;font-size:14px}
+.ab-contact small{font-size:12px;color:var(--sub)}
+.ab-contact a{font-weight:500}
+.ab-contact a:hover{color:var(--acc)}
+.ab-photo{margin:0;text-align:center}
+.ab-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block}
+.ab-photo figcaption{margin-top:10px;font-size:13px;color:var(--sub);display:flex;justify-content:center;gap:10px}
+.ab-photo figcaption b{font-weight:500;color:var(--ink)}
+
+.ab-sec{margin:0 0 56px}
+.ab-h2{display:flex;align-items:baseline;gap:12px;margin:0 0 18px;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.ab-h2 span{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--acc)}
+.ab-dt{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--acc)}
+.ab-dt small{margin-left:8px;font-weight:400;color:#A0A5AD}
+.ab-card{background:#fff;border:1px solid #E6E5E0;border-radius:18px;padding:22px 26px}
+
+/* 기획 원칙: 세 단계 */
+.ab-steps{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ab-steps li{position:relative;background:#fff;border:1px solid #E6E5E0;border-radius:18px;padding:20px 22px}
+.ab-steps li:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:1;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#F6F5F1;color:#A0A5AD;font-size:13px}
+.ab-steps i{display:block;font-style:normal;font-size:14px;color:var(--sub)}
+.ab-steps b{display:block;margin:2px 0 8px;font-size:22px;letter-spacing:-.02em}
+.ab-steps p{margin:0;font-size:14px;line-height:1.7;color:#4A5058}
+.ab-steps li.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.ab-steps li.on i,.ab-steps li.on p{color:rgba(255,255,255,.88)}
+
+/* 작품별 근거 표 */
+.ab-works{background:#fff;border:1px solid #E6E5E0;border-radius:18px;overflow:hidden}
+.ab-wh,.ab-w{display:grid;grid-template-columns:200px 1fr 1fr 24px;gap:18px;align-items:center;padding:16px 24px}
+.ab-wh{background:#F6F5F1;font-size:13px;font-weight:700;color:var(--sub);padding-top:12px;padding-bottom:12px}
+.ab-wh span:nth-child(3){color:var(--acc)}
+.ab-w{border-top:1px solid #EDECE8;font-size:15px;line-height:1.65;transition:background .2s}
+.ab-w:hover{background:#FAFAF8}
+.ab-wn small{display:block;font-size:12px;color:var(--sub);line-height:1.4}
+.ab-wn b{display:block;font-size:17px;font-weight:700;margin-top:2px}
+.ab-new{color:#3A3F47}
+.ab-new b{color:var(--ink)}
+.ab-easy{color:#3A3F47}
+.ab-easy b{color:var(--acc)}
+.ab-go{font-style:normal;color:#C4C8CF;transition:transform .2s,color .2s}
+.ab-w:hover .ab-go{color:var(--acc);transform:translateX(3px)}
+
+/* 팀 프로젝트 */
+.ab-proj{background:#fff;border:1px solid #E6E5E0;border-radius:18px;overflow:hidden}
+.ab-proj-h{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:22px 26px;border-bottom:1px solid #EDECE8}
+.ab-k{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}
+.ab-ps{margin:0;font-size:14px;color:var(--sub)}
+.ab-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0}
+.ab-meta div{display:flex;gap:8px;font-size:14px}
+.ab-meta dt{color:var(--sub)}
+.ab-meta dd{margin:0;font-weight:500}
+.ab-did{display:grid;grid-template-columns:repeat(3,1fr)}
+.ab-d{padding:22px 26px}
+.ab-d+.ab-d{border-left:1px solid #EDECE8}
+.ab-d b{display:block;margin:0 0 8px;font-size:17px;line-height:1.45}
+.ab-d p:last-child{margin:0;font-size:14px;line-height:1.75;color:#4A5058}
+.ab-more{border-top:1px solid #EDECE8}
+.ab-more summary,.ab-letter summary{cursor:pointer;list-style:none}
+.ab-more summary::-webkit-details-marker,.ab-letter summary::-webkit-details-marker{display:none}
+.ab-more summary{padding:14px 26px;font-size:14px;font-weight:700;color:var(--sub)}
+.ab-more summary::after,.ab-letter summary::after{content:"+";margin-left:8px;color:var(--acc);font-weight:700}
+.ab-more[open] summary::after,.ab-letter details[open] summary::after{content:"−"}
+.ab-more summary:hover{color:var(--ink)}
+.ab-more-in{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 26px 22px}
+.ab-more-in>div{background:#F6F5F1;border-radius:14px;padding:16px 20px}
+.ab-more-in b{display:block;margin:0 0 6px;font-size:15.5px}
+.ab-more-in p:last-child{margin:0;font-size:14px;line-height:1.8;color:#4A5058}
+
+/* 이력과 도구 */
+.ab-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ab .tl{padding:6px 0 0 24px}
+.ab .tl-i::before{left:-24px}
+.ab .tl-i:not(:last-child)::after{left:-20px}
+.ab .tl-i h3{font-size:16.5px}
+.ab .tools{gap:6px}
+.ab .tools button,.ab .tools span{font-size:14px;padding:6px 14px}
+.ab-tools2{margin-top:8px!important}
+.ab-tools2 span{font-weight:500!important;color:var(--sub)}
+
+/* 플레이한 게임 */
+.ab-play{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ab-most{border-left:1px solid #EDECE8;padding-left:26px}
+.ab-most p{margin:0 0 10px;font-size:15px;line-height:1.7}
+.ab-most small{display:block;font-size:12px;color:var(--sub)}
+
+/* 자기소개서 */
+.ab-letter{background:#fff;border:1px solid #E6E5E0;border-radius:18px;overflow:hidden}
+.ab-letter details+details{border-top:1px solid #EDECE8}
+.ab-letter summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:20px 26px}
+.ab-letter summary i{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--acc)}
+.ab-letter summary span{font-size:14px;color:var(--sub)}
+.ab-letter summary b{font-size:17px;font-weight:700}
+.ab-letter summary::after{margin-left:auto}
+.ab-letter summary:hover b{color:var(--acc)}
+.ab-lt{padding:0 26px 22px 52px}
+.ab-lt p{margin:0 0 10px;font-size:15px;line-height:1.9;color:#2E333A}
+.ab-lt p:last-child{margin:0}
+
+@media (max-width:860px){
+  .ab-hero{grid-template-columns:1fr;padding:26px 22px;gap:22px}
+  .ab-photo{order:-1;max-width:150px}
+  .ab-steps,.ab-did,.ab-two,.ab-play,.ab-more-in{grid-template-columns:1fr}
+  .ab-steps li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%)}
+  .ab-wh{display:none}
+  .ab-w{grid-template-columns:1fr;gap:6px;padding:16px 20px}
+  .ab-new::before{content:"새로운 것  ";font-size:12px;color:var(--sub)}
+  .ab-easy::before{content:"더 편해진 것  ";font-size:12px;color:var(--acc)}
+  .ab-go{display:none}
+  .ab-d+.ab-d{border-left:0;border-top:1px solid #EDECE8}
+  .ab-most{border-left:0;padding-left:0}
+  .ab-lt{padding-left:26px}
+}
 </style></head>
 <body>
 <header class="top"><div class="in">
@@ -187,135 +312,196 @@ button{font:inherit;color:inherit}
   <a class="mail" href="mailto:wolf1205@naver.com">wolf1205@naver.com</a>
 </div></header>
 
-<!-- 소개 = 이력서(Figma PDF 3쪽)의 내용을 그대로 HTML로. 2026-12-03 PDF 그림 대신 글로 -->
+<!-- 소개 = 포트폴리오식 자기소개(2026-12-09). 이력서(Figma PDF) 내용은 그대로 담되, 기획 원칙과 작품 근거를 앞에 둠 -->
 <main class="view" id="v-intro">
-  <section class="sec">
+  <section class="sec ab">
     <div class="cv-wrap">
       <nav class="toc" aria-label="소개 목차">
-        <a href="#cv-basic" class="on"><i>00</i>기본 정보</a>
-        <a href="#cv-edu"><i>01</i>학력 및 경력</a>
-        <a href="#cv-proj"><i>02</i>프로젝트 경험</a>
-        <a href="#cv-insight"><i>03</i>팀 프로젝트 인사이트</a>
-        <a href="#cv-letter"><i>04</i>자기소개서</a>
+        <a href="#ab-top" class="on"><i>00</i>소개</a>
+        <a href="#ab-rule"><i>01</i>기획 원칙</a>
+        <a href="#ab-proj"><i>02</i>팀 프로젝트</a>
+        <a href="#ab-cv"><i>03</i>이력과 도구</a>
+        <a href="#ab-play"><i>04</i>플레이한 게임</a>
+        <a href="#ab-letter"><i>05</i>자기소개서</a>
       </nav>
       <article class="cv">
-        <p class="cv-mark"><span></span>GAME DESIGNER RESUME</p>
-        <h1 class="cv-hero">놀이의 <em>가치</em>를<br>확장하는 게임 기획자, 유운식 입니다.</h1>
 
-        <div class="cv-id" id="cv-basic">
-          <img src="assets/img/client/profile.jpg" alt="유운식 증명사진">
-          <dl class="card cv-info">
-            <div><dt><small>NAME</small>이름</dt><dd>유운식</dd></div>
-            <div><dt><small>BIRTH</small>생년월일</dt><dd>1998.12.05</dd></div>
-            <div><dt><small>PHONE</small>연락처</dt><dd><a href="tel:"></a></dd></div>
-            <div><dt><small>EMAIL</small>이메일</dt><dd><a href="mailto:wolf1205@naver.com">wolf1205@naver.com</a></dd></div>
-            <div><dt><small>LOCATION</small>거주지</dt><dd>경기도 화성시 만세구</dd></div>
-            <div><dt><small>LINK</small>포트폴리오</dt><dd><a href="https://woonshikryu-jpg.github.io/portfolio/" data-go-works>https://woonshikryu-jpg.github.io/portfolio/</a></dd></div>
-          </dl>
-        </div>
-
-        <div class="card cv-genre" data-pops>
-          <div class="gr">
-            <div><p class="lab"><b>FAVORITE GENRES</b> · <span class="ko">관심 장르</span></p>
-              <p class="pills"><button type="button" data-pop="g-cas">캐주얼</button><button type="button" data-pop="g-moba">MOBA</button><button type="button" data-pop="g-puz">퍼즐</button><button type="button" data-pop="g-idle">방치형 RPG</button><button type="button" data-pop="g-tps">TPS</button><button type="button" class="etc" data-pop="g-etc">그 외 플레이</button></p>
-              <p class="lab" style="margin-top:16px"><b>PLATFORM</b> · <span class="ko">플레이 기기</span></p>
-              <p class="pills"><button type="button" data-pop="p-pc">PC</button><button type="button" data-pop="p-mo">모바일</button><button type="button" data-pop="p-co">콘솔 (닌텐도)</button></p></div>
-            <div class="mp"><small>MOST PLAYED</small><p class="mp-h">PC</p><p class="mp-l"><button type="button" class="tx" data-pop="g-moba" data-game="lol">리그 오브 레전드</button> · <button type="button" class="tx" data-pop="g-etc" data-game="overwatch">오버워치</button> · <button type="button" class="tx" data-pop="g-cas" data-game="bubblefighter">버블파이터</button> · <button type="button" class="tx" data-pop="g-cas" data-game="kartrider">카트라이더</button></p><p class="mp-h">모바일</p><p class="mp-l"><button type="button" class="tx" data-pop="g-etc" data-game="tft">전략적 팀 전투</button> · <button type="button" class="tx" data-pop="g-etc" data-game="marble">모두의 마블</button> · <button type="button" class="tx" data-pop="g-idle" data-game="soulhunter">소울헌터 키우기</button> · <button type="button" class="tx" data-pop="g-idle" data-game="soulstrike">소울 스트라이크</button> · <button type="button" class="tx" data-pop="g-etc" data-game="genshin">원신</button></p></div>
+        <!-- 00 첫인상: 이름, 한 줄 원칙, 연락처 -->
+        <header class="ab-hero" id="ab-top">
+          <div class="ab-hero-t">
+            <p class="ab-who">게임 기획자 <b>유운식</b><span>Ryu Woonshik</span></p>
+            <h1 class="ab-h1">처음 보는 경험을,<br><em>배울 것 없이</em> 더 편하게.</h1>
+            <p class="ab-lead">경영학을 공부하며 배운 것이 하나 있습니다. 기존과 같으면 비교당하고, 달라야 눈에 띄고, 편해야 넘어옵니다. 그래서 기존 시스템을 조금 고치기보다, <b>없던 경험을 더하되 배우는 부담은 없게</b> 기획합니다.</p>
+            <ul class="ab-contact">
+              <li><small>이메일</small><a href="mailto:wolf1205@naver.com">wolf1205@naver.com</a></li>
+              <li><small>연락처</small><a href="tel:"></a></li>
+              <li><small>포트폴리오</small><a href="https://woonshikryu-jpg.github.io/portfolio/" data-go-works>woonshikryu-jpg.github.io/portfolio</a></li>
+            </ul>
           </div>
-          <!-- MOST PLAYED 게임별 상세 카드. 작성된 플레이 정보만 표시합니다. -->
-          <div class="gdata" hidden>
-            <div data-g="lol"><b>리그 오브 레전드</b><small>PC · MOBA</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="overwatch"><b>오버워치</b><small>PC · FPS</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="bubblefighter"><b>버블파이터</b><small>PC · 캐주얼 · 서비스 종료</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="kartrider"><b>카트라이더</b><small>PC · 캐주얼 · 서비스 종료</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="tft"><b>전략적 팀 전투</b><small>모바일 · 오토배틀러</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="marble"><b>모두의 마블</b><small>모바일 · 보드</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="soulhunter"><b>소울헌터 키우기</b><small>모바일 · 방치형 RPG</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="soulstrike"><b>소울 스트라이크</b><small>모바일 · 방치형 RPG</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
-            <div data-g="genshin"><b>원신</b><small>모바일 · 오픈월드</small><dl><div><dt>플레이 타임</dt><dd></dd></div><div><dt>기획 관점</dt><dd></dd></div></dl></div>
+          <figure class="ab-photo">
+            <img src="assets/img/client/profile.jpg" alt="유운식 사진">
+            <figcaption><b>1998.12.05</b><span>경기도 화성시</span></figcaption>
+          </figure>
+        </header>
+
+        <!-- 01 기획 원칙: 세 단계 + 작품마다 근거 -->
+        <section class="ab-sec" id="ab-rule">
+          <h2 class="ab-h2"><span>01</span>기획 원칙</h2>
+          <ol class="ab-steps">
+            <li><i>같으면</i><b>비교당한다</b><p>같은 기준으로는 먼저 자리 잡은 게임을 이기기 어렵습니다.</p></li>
+            <li><i>다르면</i><b>눈에 띈다</b><p>기존에 없던 경험이 유저가 와 볼 이유가 됩니다.</p></li>
+            <li class="on"><i>편하면</i><b>넘어온다</b><p>새로 배울 것이 없어야 낯선 경험에도 부담 없이 들어옵니다.</p></li>
+          </ol>
+          <div class="ab-works">
+            <div class="ab-wh"><span>작품</span><span>새로운 것</span><span>더 편해진 것</span></div>
+            <a class="ab-w" href="hidden-summoners/">
+              <span class="ab-wn"><small>리그 오브 레전드 신규 콘텐츠 제안서</small><b>숨어 사는 소환사들</b></span>
+              <span class="ab-new">판과 판 사이에 <b>쉬어 가는 광장</b>, 져도 기여가 남는 <b>학회 리그</b></span>
+              <span class="ab-easy">결과 화면에서 바로 광장으로, 조작은 협곡 그대로라 <b>새로 배울 것 없음</b></span>
+              <i class="ab-go" aria-hidden="true">→</i>
+            </a>
+            <a class="ab-w" href="hidden-summoners/poro-race/">
+              <span class="ab-wn"><small>위 제안서의 상세 기획서, 프로토타입</small><b>포로 경주</b></span>
+              <span class="ab-new">보기만 해도 내가 고른 포로와 응원이 남는 <b>관전형 레이스</b></span>
+              <span class="ab-easy">30초 동안 한 마리만 고르면 나머지는 <b>자동 중계</b>, 한 판 약 3분</span>
+              <i class="ab-go" aria-hidden="true">→</i>
+            </a>
+            <a class="ab-w" href="suryeonrok2.html">
+              <span class="ab-wn"><small>방치형 RPG 시스템 기획서</small><b>수련록</b></span>
+              <span class="ab-new">강화 대신 <b>수련</b>, 전투력 숫자 대신 <b>몸의 변화</b>로 보이는 성장</span>
+              <span class="ab-easy">끄기 전 한 번만 정하면 끝, 바쁜 날은 <b>"어제처럼"</b> 한 번</span>
+              <i class="ab-go" aria-hidden="true">→</i>
+            </a>
           </div>
-          <div class="pop" hidden>
-            <div data-id="g-idle"><p class="pop-t">방치형 RPG</p><ul class="games"><li>소울헌터 키우기<i>모바일</i></li><li>소울 스트라이크<i>모바일</i></li></ul></div>
-            <div data-id="g-tps"><p class="pop-t">TPS</p><ul class="games"><li>배틀그라운드<i>PC</i></li></ul></div>
-            <div data-id="g-puz"><p class="pop-t">퍼즐</p><ul class="games"><li>모뉴먼트 밸리 1<i>모바일</i></li><li>캔디 크러쉬 사가<i>모바일</i></li><li>브레인 도트<i>모바일</i></li><li>레이튼 교수와 이상한 마을<i>콘솔</i></li></ul></div>
-            <div data-id="g-moba"><p class="pop-t">MOBA</p><ul class="games"><li>리그 오브 레전드<i>PC</i></li></ul></div>
-            <div data-id="g-cas"><p class="pop-t">캐주얼</p><ul class="games"><li>카트라이더<i>PC</i></li><li>버블파이터<i>PC</i></li><li>카트라이더 러쉬플러스<i>모바일</i></li><li>마리오 &amp; 소닉 AT 베이징 올림픽<i>콘솔</i></li></ul></div>
-            <div data-id="g-etc"><p class="pop-t">그 외 플레이</p><ul class="games"><li>오버워치<i>FPS · PC</i></li><li>전략적 팀 전투 (TFT)<i>오토배틀러 · PC · 모바일</i></li><li>원신<i>오픈월드 · PC · 모바일</i></li><li>모두의 마블<i>보드 · 모바일</i></li><li>포켓몬스터 DP<i>RPG · 콘솔</i></li></ul></div>
-            <div data-id="p-pc"><p class="pop-t">PC</p><ul class="games"><li>리그 오브 레전드<i>MOBA</i></li><li>TFT (전략적 팀 전투)<i>오토배틀러</i></li><li>오버워치<i>FPS</i></li><li>배틀그라운드<i>TPS</i></li><li>원신<i>오픈월드</i></li><li>카트라이더<i>캐주얼</i></li><li>버블파이터<i>캐주얼</i></li></ul></div>
-            <div data-id="p-mo"><p class="pop-t">모바일</p><ul class="games"><li>전략적 팀 전투 (TFT)<i>오토배틀러</i></li><li>모두의 마블<i>보드</i></li><li>소울헌터 키우기<i>방치형 RPG</i></li><li>소울 스트라이크<i>방치형 RPG</i></li><li>원신<i>오픈월드</i></li><li>모뉴먼트 밸리 1<i>퍼즐</i></li><li>캔디 크러쉬 사가<i>퍼즐</i></li><li>브레인 도트<i>퍼즐</i></li><li>카트라이더 러쉬플러스<i>캐주얼</i></li></ul></div>
-            <div data-id="p-co"><p class="pop-t">콘솔 · 닌텐도</p><ul class="games"><li>포켓몬스터 DP<i>닌텐도</i></li><li>레이튼 교수와 이상한 마을<i>닌텐도</i></li><li>마리오 &amp; 소닉 AT 베이징 올림픽<i>닌텐도</i></li></ul></div>          </div>
-        </div>
+        </section>
 
-        <p class="kick" id="cv-edu">01 — EDUCATION &amp; EXPERIENCE</p>
-        <h2 class="cv-h">학력 및 경력</h2>
-        <div class="card tl">
-          <div class="tl-i"><p class="tl-m"><span class="tg">EDUCATION</span>2026.03 – 2026.12</p><h3>경일게임아카데미(디벨로켓)</h3><p class="tl-s">Unity기반 스타트업 게임개발자 양성A · AI 기술 활용</p></div>
-          <div class="tl-i o"><p class="tl-m"><span class="tg">EDUCATION</span>2018.03 – 2026.02</p><h3>협성대학교</h3><p class="tl-s">경영학과 · 학사</p></div>
-        </div>
-        <div class="card" data-pops>
-          <p class="lab"><b>PROGRAMS</b> · <span class="ko">활용 가능 프로그램</span></p>
-          <p class="tools"><button type="button" data-pop="t-unity">Unity</button><button type="button" data-pop="t-figma">Figma</button><span>Excel</span><span>Canva</span><span>Word</span></p>
-          <hr>
-          <p class="tools"><button type="button" data-pop="t-cc">Claude · Claude Code</button><span>ChatGPT · Codex</span><span>Gemini</span><button type="button" data-pop="t-gh">GitHub</button></p>
-          <div class="pop" hidden>
-            <div data-id="t-unity"><p class="pop-t">Unity</p><p>팀 프로젝트 <b>R.A.M.P</b>(5명 · 파티플레이 · PC) 개발에 사용 — 로비 맵 · 레이스 맵 레벨 디자인, 캐릭터 디자인 · 애니메이션</p></div>
-            <div data-id="t-figma"><p class="pop-t">Figma</p><p><b>UI 기획서</b> · <b>와이어프레임</b> 제작<br>지금 보고 계신 <b>이력서</b>(A4 3쪽) 디자인</p></div>
-            <div data-id="t-cc"><p class="pop-t">Claude · Claude Code</p><p>팀 프로젝트 <b>R.A.M.P</b>의 Unity 개발에 사용<br>이 <b>포트폴리오 사이트</b>와 기획서 · 제안서 HTML 페이지 제작에 사용</p></div>
-            <div data-id="t-gh"><p class="pop-t">GitHub</p><p>이 <b>포트폴리오 사이트</b>를 GitHub 저장소로 관리하고 GitHub Pages로 배포</p></div>
+        <!-- 02 팀 프로젝트: 이력서의 프로젝트 경험 + 강점 + 자소서 02의 로비 이야기를 한 칸에 -->
+        <section class="ab-sec" id="ab-proj">
+          <h2 class="ab-h2"><span>02</span>팀 프로젝트</h2>
+          <div class="ab-proj">
+            <div class="ab-proj-h">
+              <div><p class="ab-k">R.A.M.P</p><p class="ab-ps">마법 테마 파티게임, PC</p></div>
+              <dl class="ab-meta">
+                <div><dt>기간</dt><dd>2026.09.22 – 12.03</dd></div>
+                <div><dt>팀</dt><dd>5명</dd></div>
+                <div><dt>역할</dt><dd>레벨 디자인, 캐릭터 디자인</dd></div>
+                <div><dt>도구</dt><dd>Unity, Claude Code</dd></div>
+              </dl>
+            </div>
+            <div class="ab-did">
+              <div class="ab-d">
+                <p class="ab-dt">로비 레벨 디자인</p>
+                <b>팝업 없이, 걸어가면서 배우는 로비</b>
+                <p>의상실 문을 열면 마당 건너 포탈이 정면에 보입니다. 마당 바닥을 낮춰 한눈에 보이게 하고, 그 마당을 조작 연습장으로 만들었습니다. 걸어가는 것만으로 꾸미기, 연습, 게임 시작을 차례로 지납니다.</p>
+              </div>
+              <div class="ab-d">
+                <p class="ab-dt">전투 기믹 제안, 반영</p>
+                <b>일정 시간마다 열리는 수문</b>
+                <p>고지대 점령전의 흐름이 굳지 않도록, 수문이 열리면 캐릭터가 아래로 떨어지는 환경 기믹을 제안해 게임에 반영됐습니다.</p>
+              </div>
+              <div class="ab-d">
+                <p class="ab-dt">전투 시스템 제안</p>
+                <b>체력 대신 기절 수치</b>
+                <p>쓰러뜨리는 대신 기절시키는 전투로 파티게임다운 차별점을 만들고, 캐릭터와 애니메이션 방향도 함께 정했습니다.</p>
+              </div>
+            </div>
+            <details class="ab-more">
+              <summary>프로젝트에서 배운 점</summary>
+              <div class="ab-more-in">
+                <div><p class="ab-dt">강점</p><b>개선점을 구체적인 기획으로 발전시키다</b><p>작업 과정에서 플레이 경험을 지속적으로 점검하고, 개선이 필요한 부분은 구체적인 대안으로 발전시키는 데 강점이 있습니다. 수문 기믹과 기절 수치 전투가 그렇게 나온 제안입니다.</p></div>
+                <div><p class="ab-dt">보완점</p><b>빠른 실행과 충분한 논의 사이에서 배운 협업</b><p>아이디어를 빠르게 구체화하는 편이라, 제 대안을 먼저 만들어 함께 플레이해 볼지, 팀원들이 각자의 대안을 고민할 시간을 가진 뒤 다시 논의할지 판단하기 어려웠습니다. 팀원들이 생각을 충분히 나누고 함께 검토하는 과정이 더 나은 기획안으로 이어진다는 것을 배웠고, 이제는 팀원들의 관점을 먼저 충분히 듣습니다.</p></div>
+              </div>
+            </details>
           </div>
-        </div>
+        </section>
 
-        <p class="kick" id="cv-proj">02 — PROJECT · EXPERIENCE</p>
-        <h2 class="cv-h">프로젝트 경험</h2>
-        <div class="card">
-          <p class="lab">TEAM PROJECT · <span class="ko">팀 프로젝트</span> <b class="pn">[R.A.M.P]</b></p>
-          <div class="fields">
-            <div><small>기간</small><p>2026.09.22 – 2026.12.03(경일게임아카데미)</p></div>
-            <div><small>장르 · 플랫폼</small><p>파티플레이 · PC</p></div>
-            <div><small>팀 구성</small><p>5 명</p></div>
-            <div><small>사용 툴</small><p>Unity · Claude Code</p></div>
-            <div class="w"><small>담당 역할</small><p>레벨 디자인, 캐릭터 디자인</p></div>
-            <div class="w"><small>주요 작업 · 성과</small><p>로비 맵·레이스 맵 레벨 디자인, 캐릭터 디자인·애니메이션<br>기절 수치 전투 시스템, 고지대 점령전 수문 기믹 제안·반영</p></div>
+        <!-- 03 이력과 도구 -->
+        <section class="ab-sec" id="ab-cv">
+          <h2 class="ab-h2"><span>03</span>이력과 도구</h2>
+          <div class="ab-two">
+            <div class="ab-card">
+              <p class="ab-dt">학력</p>
+              <div class="tl">
+                <div class="tl-i"><p class="tl-m">2026.03 – 2026.12</p><h3>경일게임아카데미(디벨로켓)</h3><p class="tl-s">Unity 기반 스타트업 게임개발자 양성, AI 기술 활용</p></div>
+                <div class="tl-i o"><p class="tl-m">2018.03 – 2026.02</p><h3>협성대학교 경영학과</h3><p class="tl-s">학사</p></div>
+              </div>
+            </div>
+            <div class="ab-card" data-pops>
+              <p class="ab-dt">도구 <small>눌러서 어디에 썼는지 보기</small></p>
+              <p class="tools"><button type="button" data-pop="t-unity">Unity</button><button type="button" data-pop="t-figma">Figma</button><button type="button" data-pop="t-cc">Claude Code</button><button type="button" data-pop="t-gh">GitHub</button></p>
+              <p class="tools ab-tools2"><span>Excel</span><span>Canva</span><span>Word</span><span>ChatGPT, Codex</span><span>Gemini</span></p>
+              <div class="pop" hidden>
+                <div data-id="t-unity"><p class="pop-t">Unity</p><p>팀 프로젝트 <b>R.A.M.P</b> 개발. 로비 맵, 레이스 맵 레벨 디자인, 캐릭터 디자인과 애니메이션</p></div>
+                <div data-id="t-figma"><p class="pop-t">Figma</p><p><b>UI 기획서</b>, <b>와이어프레임</b> 제작, 이력서(A4 3쪽) 디자인</p></div>
+                <div data-id="t-cc"><p class="pop-t">Claude, Claude Code</p><p>팀 프로젝트 <b>R.A.M.P</b>의 Unity 개발, 이 <b>포트폴리오 사이트</b>와 기획서, 제안서 페이지 제작</p></div>
+                <div data-id="t-gh"><p class="pop-t">GitHub</p><p>이 <b>포트폴리오 사이트</b>를 저장소로 관리하고 GitHub Pages로 배포</p></div>
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <p class="kick" id="cv-insight">03 — TEAM PROJECT INSIGHT</p>
-        <h2 class="cv-h">팀 프로젝트 인사이트</h2>
-        <div class="card ins blue">
-          <p class="lab dark">STRENGTH · <span class="ko">팀에서 발휘한 강점</span></p>
-          <h3>[개선점을 구체적인 기획으로 발전시키다]</h3>
-          <p class="body">작업 과정에서 플레이 경험을 지속적으로 점검하고, 개선이 필요한 부분은 구체적인 대안으로 발전시키는 데 강점이 있습니다. R.A.M.P 프로젝트에서는 고지대 점령전의 전투 흐름에 변화를 주기 위해 일정 시간마다 수문이 열리고 캐릭터가 아래로 떨어지는 환경 기믹을 제안했으며, 실제 게임 기획에 반영되었습니다. 또한 체력 대신 기절 수치를 활용하는 전투 시스템과 캐릭터 및 애니메이션의 전반적인 방향을 제시하며 게임의 차별화된 플레이 경험을 구체화하는 데 기여했습니다.</p>
-        </div>
-        <div class="card ins">
-          <p class="lab dark">WEAKNESS · <span class="ko">팀에서 드러난 보완점</span></p>
-          <h3>[빠른 실행과 충분한 논의 사이에서 배운 협업]</h3>
-          <p class="body">아이디어를 빠르게 구체화하는 편이라, 의견을 나누는 과정에서도 실행 가능한 방향을 먼저 제시하곤 했습니다. 다만 기획을 직접 구현하는 역할을 맡고 있어, 제가 제안한 대안을 먼저 만들어 함께 플레이해볼지, 아니면 팀원들이 각자의 대안을 고민할 시간을 가진 뒤 다시 논의할지 판단하는 과정에서 어려움을 겪었습니다. 프로젝트를 거치며 팀원들이 각자의 생각을 충분히 나누고 함께 검토하는 과정이 더 나은 기획안으로 이어진다는 점을 배웠습니다. 이후에는 제 생각을 먼저 확정하기보다 팀원들의 관점을 충분히 듣고, 각자의 아이디어를 바탕으로 더 나은 기획안으로 발전시키는 데 집중하고 있습니다.</p>
-        </div>
+        <!-- 04 플레이한 게임 -->
+        <section class="ab-sec" id="ab-play">
+          <h2 class="ab-h2"><span>04</span>플레이한 게임</h2>
+          <div class="ab-card" data-pops>
+            <div class="ab-play">
+              <div>
+                <p class="ab-dt">관심 장르</p>
+                <p class="pills"><button type="button" data-pop="g-cas">캐주얼</button><button type="button" data-pop="g-moba">MOBA</button><button type="button" data-pop="g-puz">퍼즐</button><button type="button" data-pop="g-idle">방치형 RPG</button><button type="button" data-pop="g-tps">TPS</button><button type="button" class="etc" data-pop="g-etc">그 외 플레이</button></p>
+                <p class="ab-dt" style="margin-top:16px">플레이 기기</p>
+                <p class="pills"><button type="button" data-pop="p-pc">PC</button><button type="button" data-pop="p-mo">모바일</button><button type="button" data-pop="p-co">콘솔(닌텐도)</button></p>
+              </div>
+              <div class="ab-most">
+                <p class="ab-dt">가장 많이 한 게임</p>
+                <p><small>PC</small>리그 오브 레전드, 오버워치, 버블파이터, 카트라이더</p>
+                <p><small>모바일</small>전략적 팀 전투, 모두의 마블, 소울헌터 키우기, 소울 스트라이크, 원신</p>
+              </div>
+            </div>
+            <div class="pop" hidden>
+              <div data-id="g-idle"><p class="pop-t">방치형 RPG</p><ul class="games"><li>소울헌터 키우기<i>모바일</i></li><li>소울 스트라이크<i>모바일</i></li></ul></div>
+              <div data-id="g-tps"><p class="pop-t">TPS</p><ul class="games"><li>배틀그라운드<i>PC</i></li></ul></div>
+              <div data-id="g-puz"><p class="pop-t">퍼즐</p><ul class="games"><li>모뉴먼트 밸리 1<i>모바일</i></li><li>캔디 크러쉬 사가<i>모바일</i></li><li>브레인 도트<i>모바일</i></li><li>레이튼 교수와 이상한 마을<i>콘솔</i></li></ul></div>
+              <div data-id="g-moba"><p class="pop-t">MOBA</p><ul class="games"><li>리그 오브 레전드<i>PC</i></li></ul></div>
+              <div data-id="g-cas"><p class="pop-t">캐주얼</p><ul class="games"><li>카트라이더<i>PC</i></li><li>버블파이터<i>PC</i></li><li>카트라이더 러쉬플러스<i>모바일</i></li><li>마리오 &amp; 소닉 AT 베이징 올림픽<i>콘솔</i></li></ul></div>
+              <div data-id="g-etc"><p class="pop-t">그 외 플레이</p><ul class="games"><li>오버워치<i>FPS, PC</i></li><li>전략적 팀 전투(TFT)<i>오토배틀러, PC, 모바일</i></li><li>원신<i>오픈월드, PC, 모바일</i></li><li>모두의 마블<i>보드, 모바일</i></li><li>포켓몬스터 DP<i>RPG, 콘솔</i></li></ul></div>
+              <div data-id="p-pc"><p class="pop-t">PC</p><ul class="games"><li>리그 오브 레전드<i>MOBA</i></li><li>전략적 팀 전투(TFT)<i>오토배틀러</i></li><li>오버워치<i>FPS</i></li><li>배틀그라운드<i>TPS</i></li><li>원신<i>오픈월드</i></li><li>카트라이더<i>캐주얼</i></li><li>버블파이터<i>캐주얼</i></li></ul></div>
+              <div data-id="p-mo"><p class="pop-t">모바일</p><ul class="games"><li>전략적 팀 전투(TFT)<i>오토배틀러</i></li><li>모두의 마블<i>보드</i></li><li>소울헌터 키우기<i>방치형 RPG</i></li><li>소울 스트라이크<i>방치형 RPG</i></li><li>원신<i>오픈월드</i></li><li>모뉴먼트 밸리 1<i>퍼즐</i></li><li>캔디 크러쉬 사가<i>퍼즐</i></li><li>브레인 도트<i>퍼즐</i></li><li>카트라이더 러쉬플러스<i>캐주얼</i></li></ul></div>
+              <div data-id="p-co"><p class="pop-t">콘솔, 닌텐도</p><ul class="games"><li>포켓몬스터 DP<i>닌텐도</i></li><li>레이튼 교수와 이상한 마을<i>닌텐도</i></li><li>마리오 &amp; 소닉 AT 베이징 올림픽<i>닌텐도</i></li></ul></div>
+            </div>
+          </div>
+        </section>
 
-        <p class="kick" id="cv-letter">04 — COVER LETTER</p>
-        <h2 class="cv-h">자기소개서</h2>
-        <div class="card letter">
-          <section>
-            <h3><i>01</i>지원 동기 · 게임 기획자를 꿈꾸게 된 계기</h3>
-            <p class="q">「경쟁의 즐거움과 휴식이 공존하는 게임을 고민하다」</p>
-            <p>카트라이더와 버블파이터를 하며 온라인 게임을 처음 접했고, 이후 오버워치와 리그 오브 레전드까지 여러 PvP 게임을 즐겼습니다. 경쟁에서 이겼을 때의 짜릿함과 팀원과 함께 승리를 만들어 낸 기쁨을 느끼는 한편, 패배의 스트레스와 양 팀의 실력 차이가 클 때 느껴지는 아쉬움도 경험했습니다.</p>
-            <p>그러던 중 함께 플레이하던 사람들이 하나둘 게임을 떠나는 모습을 보았습니다. 특히 오랫동안 많은 유저에게 사랑받아 온 리그 오브 레전드에서도 유저가 떠나는 변화를 보며, 경쟁 게임이 꾸준히 성장하려면 무엇이 필요한지 고민하게 됐습니다. 경쟁의 재미를 지키면서도 유저가 오래 머물 수 있는 게임에는 무엇이 필요한지 생각했고, 그 답을 직접 찾아 게임에 담는 기획자가 되고 싶어졌습니다.</p>
-          </section>
-          <section>
-            <h3><i>02</i>경험과 역할 · 처음 온 유저를 위한 공간 설계</h3>
-            <p class="q">「팝업 없이, 걸어가면서 배우는 로비」</p>
-            <p>마법 테마 파티게임 팀 프로젝트에서 로비 레벨 디자인을 담당했습니다. 로비는 'PEAK'의 공항 로비를 참고하여, 플레이어가 공간을 이동하는 과정에서 다음 행동을 자연스럽게 파악할 수 있도록 설계했습니다. 커스터마이징, 기본 조작 연습, 게임 시작이라는 세 가지 기능을 하나의 흐름으로 연결하기 위해 의상실부터 포탈까지 이어지는 '마법사의 저택'을 구상했습니다.</p>
-            <p>의상실에서 커스터마이징을 마치고 문을 열면, 마당 건너편에 자리한 커다란 포탈이 정면에 들어옵니다. 두 공간 사이의 마당은 기본 조작을 익히는 수련장으로 구성하고, 바닥을 낮춰 의상실 문 앞에서도 전체 공간과 포탈의 위치를 한눈에 파악할 수 있도록 했습니다. 플레이어는 계단을 내려가 수련장을 가로지르며 이동과 조작을 경험하고, 반대편 계단을 올라 포탈 관문에 도달하면 자연스럽게 게임을 시작하게 됩니다.</p>
-            <p>이처럼 각 공간의 기능과 배치를 하나의 동선으로 연결해, 플레이어가 이동하는 것만으로도 로비의 구조와 진행 순서를 이해할 수 있도록 설계했습니다.</p>
-          </section>
-          <section>
-            <h3><i>03</i>입사 후 목표 · 만들고 싶은 재미</h3>
-            <p class="q">「다시 찾고, 함께하고 싶은 게임」</p>
-            <p>제가 만들고 싶은 게임은 유저가 직접 뛰어들어 성취감을 느낄 수 있는 게임입니다. 어려운 과제를 해결했을 때의 보람, 팀원과 힘을 합쳐 이겼을 때의 기쁨, 경쟁 끝에 승리를 거머쥐었을 때의 짜릿함을 유저가 직접 경험하게 하고 싶습니다.</p>
-            <p>하지만 경쟁이 늘 즐겁기만 한 것은 아닙니다. 때로는 지치거나 결과가 허무하게 느껴질 수도 있습니다. 그래서 승패를 겨루는 재미와 함께, 잠시 쉬어 가며 다시 도전할 힘을 얻을 수 있는 경험도 만들고 싶습니다. 입사 후에는 플레이 테스트와 데이터를 통해 유저가 즐거움을 느끼는 순간뿐 아니라 불편함을 느끼거나 게임을 떠나는 지점도 세심하게 살피겠습니다.</p>
-            <p>단순히 오래 플레이하는 게임을 넘어, 포켓몬이나 리그 오브 레전드처럼 게임에서 쌓은 추억과 이야기가 사람들 사이에서 오래 회자되는 게임을 만들고 싶습니다. 유저가 게임의 변화와 성장을 함께 지켜보며 애정을 쌓고, 다시 돌아오고 싶어지는 게임을 만드는 기획자가 되겠습니다.</p>
-          </section>
-        </div>
+        <!-- 05 자기소개서: 전문은 펼쳐서 -->
+        <section class="ab-sec" id="ab-letter">
+          <h2 class="ab-h2"><span>05</span>자기소개서</h2>
+          <div class="ab-letter">
+            <details open>
+              <summary><i>01</i><span>지원 동기</span><b>"새로우면서 편한 놀이를 고민하다"</b></summary>
+              <div class="ab-lt">
+                <p>카트라이더와 버블파이터를 하며 온라인 게임을 처음 접했고, 이후 오버워치와 리그 오브 레전드까지 여러 PvP 게임을 즐겼습니다. 경쟁에서 이겼을 때의 짜릿함과 팀원과 함께 승리를 만들어 낸 기쁨을 느끼는 한편, 패배의 스트레스와 양 팀의 실력 차이가 클 때 느껴지는 아쉬움도 경험했습니다.</p>
+                <p>그러던 중 함께 플레이하던 사람들이 하나둘 게임을 떠나는 모습을 보았습니다. 특히 오랫동안 많은 유저에게 사랑받아 온 리그 오브 레전드에서도 유저가 떠나는 변화를 보며, 경쟁 게임이 꾸준히 성장하려면 무엇이 필요한지 고민하게 됐습니다. 경쟁의 재미를 지키면서도 유저가 오래 머물 수 있는 게임에는 무엇이 필요한지 생각했고, 그 답을 직접 찾아 게임에 담는 기획자가 되고 싶어졌습니다.</p>
+                <p>그 답의 실마리는 경영학을 공부하며 찾았습니다. 기존과 같은 기준으로는 먼저 자리 잡은 쪽을 이기기 어렵고, 고객은 달라야 눈길을 주고 편해야 넘어옵니다. 그래서 저는 기존 시스템을 조금 고치기보다, <b>없던 경험을 더하되 배우는 부담은 없게</b> 기획합니다. 리그 오브 레전드에 쉬어 가는 광장을 더한 제안서도, 강화 대신 수련으로 성장하는 방치형 RPG 기획서도 이 원칙에서 출발했습니다.</p>
+              </div>
+            </details>
+            <details>
+              <summary><i>02</i><span>경험과 역할</span><b>"팝업 없이, 걸어가면서 배우는 로비"</b></summary>
+              <div class="ab-lt">
+                <p>마법 테마 파티게임 팀 프로젝트에서 로비 레벨 디자인을 담당했습니다. 로비는 'PEAK'의 공항 로비를 참고하여, 플레이어가 공간을 이동하는 과정에서 다음 행동을 자연스럽게 파악할 수 있도록 설계했습니다. 커스터마이징, 기본 조작 연습, 게임 시작이라는 세 가지 기능을 하나의 흐름으로 연결하기 위해 의상실부터 포탈까지 이어지는 '마법사의 저택'을 구상했습니다.</p>
+                <p>의상실에서 커스터마이징을 마치고 문을 열면, 마당 건너편에 자리한 커다란 포탈이 정면에 들어옵니다. 두 공간 사이의 마당은 기본 조작을 익히는 수련장으로 구성하고, 바닥을 낮춰 의상실 문 앞에서도 전체 공간과 포탈의 위치를 한눈에 파악할 수 있도록 했습니다. 플레이어는 계단을 내려가 수련장을 가로지르며 이동과 조작을 경험하고, 반대편 계단을 올라 포탈 관문에 도달하면 자연스럽게 게임을 시작하게 됩니다.</p>
+                <p>이처럼 각 공간의 기능과 배치를 하나의 동선으로 연결해, 플레이어가 이동하는 것만으로도 로비의 구조와 진행 순서를 이해할 수 있도록 설계했습니다.</p>
+              </div>
+            </details>
+            <details>
+              <summary><i>03</i><span>입사 후 목표</span><b>"다시 찾고, 함께하고 싶은 게임"</b></summary>
+              <div class="ab-lt">
+                <p>제가 만들고 싶은 게임은 유저가 직접 뛰어들어 성취감을 느낄 수 있는 게임입니다. 어려운 과제를 해결했을 때의 보람, 팀원과 힘을 합쳐 이겼을 때의 기쁨, 경쟁 끝에 승리를 거머쥐었을 때의 짜릿함을 유저가 직접 경험하게 하고 싶습니다.</p>
+                <p>하지만 경쟁이 늘 즐겁기만 한 것은 아닙니다. 때로는 지치거나 결과가 허무하게 느껴질 수도 있습니다. 그래서 승패를 겨루는 재미와 함께, 잠시 쉬어 가며 다시 도전할 힘을 얻을 수 있는 경험도 만들고 싶습니다. 입사 후에는 플레이 테스트와 데이터를 통해 유저가 즐거움을 느끼는 순간뿐 아니라 불편함을 느끼거나 게임을 떠나는 지점도 세심하게 살피겠습니다.</p>
+                <p>단순히 오래 플레이하는 게임을 넘어, 포켓몬이나 리그 오브 레전드처럼 게임에서 쌓은 추억과 이야기가 사람들 사이에서 오래 회자되는 게임을 만들고 싶습니다. 유저가 게임의 변화와 성장을 함께 지켜보며 애정을 쌓고, 다시 돌아오고 싶어지는 게임을 만드는 기획자가 되겠습니다.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
       </article>
     </div>
   </section>
