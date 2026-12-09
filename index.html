@@ -58,6 +58,19 @@ img{display:block;max-width:100%}
 .me p{margin:0 0 2px}
 .top:not(.sc) .mailb{background:#fff;color:var(--ink)}
 /* 기획의 강점 */
+.why{background:var(--bg);padding:110px 0}
+.why .wrap{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:72px;align-items:center}
+.why-ph{margin:0}
+.why-ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px;display:block}
+.why-ph figcaption{margin-top:16px}
+.why-ph small{display:block;font-size:15px;font-weight:700;color:var(--sub)}
+.why-ph b{display:block;margin-top:2px;font-size:28px;font-weight:800;letter-spacing:-.03em}
+.why-tx{max-width:640px}
+.why-tx p{margin:0 0 20px;font-size:19px;line-height:1.85;color:#2B3342}
+.why-tx p b{color:var(--ink);font-weight:800}
+.why-tx .why-q{font-size:clamp(26px,2.6vw,34px);line-height:1.4;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-bottom:28px}
+.why-tx .why-go{margin:32px 0 0;padding-top:22px;border-top:1px solid var(--line);font-size:17px;font-weight:700;color:var(--blue)}
+@media(max-width:860px){.why{padding:72px 0}.why .wrap{grid-template-columns:1fr;gap:32px}.why-ph{max-width:260px}.why-tx p{font-size:17px}}
 .strong{background:#fff;padding:110px 0 100px}
 .sg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .sg article{background:var(--bg);border-radius:20px;padding:28px 30px}
@@ -244,7 +257,7 @@ img{display:block;max-width:100%}
   <span class="logo" aria-hidden="true"></span>
   <nav class="tabs" aria-label="바로가기">
     <a class="tb" href="#top-main">메인</a>
-    <a class="tb" href="#about">소개</a>
+    <a class="tb" href="#why">소개</a>
     <div class="dd"><a class="tb" href="#cases">작품<i class="cv" aria-hidden="true"></i></a>
       <div class="menu"><a href="#case-lol"><img src="assets/img/client/hidden-summoners.jpg" alt=""><span><b>숨어 사는 소환사들</b>LoL 신규 콘텐츠 제안서</span></a><a href="#case-poro"><img src="assets/img/lol/poro-race.jpg" alt=""><span><b>포로 경주</b>상세 기획서, 프로토타입</span></a><a href="#case-sr"><img src="assets/img/client/suryeonrok.jpg" alt=""><span><b>수련록</b>방치형 RPG 시스템 기획서</span></a></div></div>
     <a class="tb" href="#ab-proj">팀 프로젝트</a>
@@ -263,9 +276,20 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
+<section class="why" id="why"><div class="wrap">
+  <figure class="why-ph"><img src="assets/img/client/profile.jpg" alt="유운식 사진"><figcaption><small>게임 기획자</small><b>유운식</b></figcaption></figure>
+  <div class="why-tx">
+    <p class="why-q">게임은 많고, 유저의 시간은 정해져 있습니다.</p>
+    <p>이미 있는 게임과 같으면, 유저는 익숙한 쪽과 비교하고 원래 하던 게임에 남습니다. 옮겨 올 이유가 없으니까요.</p>
+    <p>그래서 달라야 눈에 띕니다. 하지만 다르기만 하면 배울 것이 늘어, 처음 몇 판 만에 떠납니다. 결국 유저를 넘어오게 하는 건 <b>“이게 더 편하다”</b>는 감각입니다.</p>
+    <p>경영학을 공부하며 이 기준을 얻었습니다. 그래서 저는 유저가 떠나는 지점을 먼저 찾고, 그 자리에 <b>없던 경험을 더하되 배울 것은 없게</b> 기획합니다.</p>
+    <p class="why-go">이 기준을 작품에서 어떻게 지켰는지, 네 가지 강점으로 보여 드리겠습니다.</p>
+  </div>
+</div></section>
+
 <section class="strong" id="about"><div class="wrap">
   <h2 class="sec-t">기획의 강점</h2>
-  <p class="sec-s">네 가지 방식으로 기획합니다. 근거는 모두 아래 작품에 있습니다.</p>
+  <p class="sec-s">위 기준을 지키는 네 가지 방식입니다. 근거는 모두 아래 작품에 있습니다.</p>
   <div class="sg">
     <article><b>이탈 지점에서 출발합니다</b><p>유저가 왜 떠나는지를 먼저 문제로 정의하고, 그 자리에 없던 경험을 놓습니다.</p>
       <ul><li><a href="#case-lol">결과 화면 다음엔 계속하기뿐 → 한 판과 한 판 사이 쉬어 가는 광장</a></li><li><a href="#case-sr">첫날과 열흘째 하는 일이 같다 → 매일 고르는 수련</a></li></ul></article>
