@@ -859,6 +859,29 @@ h3.sub{font:800 22px/1.3 'Hahmlet',serif;color:#2A2118;margin:34px 0 12px}
 .pr-c.rwbox .pr-cell.rw .m .pr-pts{max-width:420px}
 .pr-c.rwbox .pr-cell.rw:nth-child(3) .h{grid-row:auto}
 @media(max-width:900px){.pr-c.rwbox .pr-cell.rw{grid-template-columns:1fr}.pr-c.rwbox .pr-cell.rw .h{grid-row:auto}.pr-c.rwbox .pr-cell.rw .m,.pr-c.rwbox .pr-cell.rw .x{grid-column:1}}
+/* v169 2-1 해결 방향: 흰 판 + 문제 | 해결 줄 */
+#pillars .pl2-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+#pillars .pl2{background:var(--u-bg,rgba(255,255,255,.9));border:1px solid var(--u-bd,#E6E8EB);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+#pillars .pl2-img{position:relative;height:220px;overflow:hidden}
+#pillars .pl2-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+#pillars .pl2:hover .pl2-img img{transform:scale(1.03)}
+#pillars .pl2-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,20,24,0) 40%,rgba(17,20,24,.75))}
+#pillars .pl2-img h3{position:absolute;left:24px;bottom:18px;z-index:1;margin:0;font:800 30px/1.2 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;color:#fff;letter-spacing:-.02em}
+#pillars .pl2-r{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 24px;border-top:1px solid #E6E8EB}
+#pillars .pl2-img+.pl2-r{border-top:0}
+#pillars .pl2-r .k{font:800 15px/1.7 'Pretendard Variable',Pretendard,sans-serif;color:#5B6470}
+#pillars .pl2-r.on .k{color:var(--accent,#2F7A3A)}
+#pillars .pl2-r p{margin:0;font:500 16px/1.7 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;color:#2E3440}
+#pillars .pl2-r.on p{color:#111418;font-weight:600}
+#pillars .pl2-at{margin-top:auto;padding:14px 24px 18px;border-top:1px solid #E6E8EB;font:600 14px/1.5 'Pretendard Variable',Pretendard,sans-serif;color:#5B6470;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#pillars .pl2-at a{color:#111418;text-decoration:none;border-bottom:1px solid #C9CED6}
+#pillars .pl2-at a:hover{border-bottom-color:#111418}
+#pillars .pl-band em{color:var(--accent,#2F7A3A);font-weight:800}
+#pillars .pl2-meet{margin-top:14px;background:var(--u-bg,rgba(255,255,255,.9));border:1px solid var(--u-bd,#E6E8EB);border-radius:14px;padding:6px 0 4px}
+#pillars .pl2-meet .h{padding:14px 24px 10px;font:800 17px/1.4 'Pretendard Variable',Pretendard,sans-serif;color:#111418}
+#pillars .pl2-meet .pl2-r{grid-template-columns:150px minmax(0,1fr)}
+#pillars .pl2-meet .pl2-r .k{color:#111418}
+@media(max-width:800px){#pillars .pl2-grid{grid-template-columns:1fr}#pillars .pl2-meet .pl2-r,#pillars .pl2-r{grid-template-columns:1fr;gap:4px}}
 /* v157 포인트 줄: 꾸밈 그림 3장을 줄 전체 너비로 크게 */
 .pr-c.rwbox .pr-cell.rw:nth-child(3) .x{grid-column:1/-1}
 .pr-c.rwbox .pr-cell.rw:nth-child(3) .pr-deco{gap:16px}
@@ -1152,12 +1175,9 @@ h3.sub{font:800 22px/1.3 'Hahmlet',serif;color:#2A2118;margin:34px 0 12px}
     <div class="sec-head kp2">
       <div><div class="hk"><span class="hn">2-1</span>해결 방향</div><h2>노력한 만큼 돌려받는 <em class="kw kp2">학회</em>,<br>쉬어 가는 <em class="kw kp2">광장</em></h2></div>
     </div>
-    <div class="grid g2 pl-grid">
-      <div class="pl-col"><div class="card pl-card"><img class="pl-bg" src="../assets/img/lol/demacia-hq.jpg" alt="" loading="lazy"><span class="num">1</span><span class="pl-q">문제: 돌아오는 게 적다</span><h3>학회 리그</h3></div><div class="pl-desc"><p>쏟은 만큼 남는다. 진 판도 우리 학회의 기록이 되고, 잘 싸운 패배는 더 남는다. 같은 양이 내 개인 보상으로도 쌓이고, 학회는 다음 시즌으로 이어진다.</p><span class="pl-at">PART 03. 보상 체계 확장</span></div></div>
-      <div class="pl-col"><div class="card pl-card"><img class="pl-bg" src="../assets/img/lol/plaza-map3.jpg" alt="" loading="lazy" style="object-position:50% 60%"><span class="num">2</span><span class="pl-q">문제: 쉴 곳이 없다</span><h3>광장</h3></div><div class="pl-desc"><p>결과 화면의 “쉬어 가기”로 광장에 나와, 포로 경주와 1:1 결투장으로 열을 식힌다. 큐가 잡히면 언제든 다시 협곡으로.</p><span class="pl-at">PART 04. 신규 모드 설계, PART 05. 콘텐츠 설계</span></div></div>
-    </div>
-    <div class="cs-band pl-band">학회는 한 판에 <em>의미</em>를, 광장은 한 판과 한 판 사이에 <em>쉼</em>을 준다.</div>
-    <p class="pl-note">학회와 광장은 한곳에서 만납니다. 광장이 곧 학회 본단이라, 쉬러 나온 곳에서 우리 학회의 순위와 풍경을 봅니다. 쏟는 게 크다는 문제는 학회와 광장이 함께 덜어 줍니다. 한 판과 한 판 사이에 쉬고, 같은 학회원이 팀 안에 보입니다.</p>
+    <div class="pl2-grid"><article class="pl2"><div class="pl2-img"><img src="../assets/img/lol/demacia-hq.jpg" alt="" loading="lazy"><h3>학회 리그</h3></div><div class="pl2-r"><div class="k">문제</div><p>30분을 쏟고 패배하면 남는 건 랭크 점수 하락뿐. 들인 시간에 비해 돌아오는 게 적다.</p></div><div class="pl2-r on"><div class="k">해결</div><p>한 판마다 학회 기여가 쌓인다. 패배해도 참여한 만큼, 잘 싸운 패배는 더 받고, 같은 만큼 내 개인 보상으로도 남는다. 학회 기록은 다음 시즌으로 이어진다.</p></div><div class="pl2-at">자세히 <a href="#p3">PART 03 보상 체계 확장</a></div></article><article class="pl2"><div class="pl2-img"><img src="../assets/img/lol/plaza-map3.jpg" alt="" loading="lazy" style="object-position:50% 60%"><h3>광장</h3></div><div class="pl2-r"><div class="k">문제</div><p>결과 화면 다음은 바로 “계속하기”. 피로와 감정을 안은 채 다음 판에 들어간다.</p></div><div class="pl2-r on"><div class="k">해결</div><p>결과 화면의 “쉬어 가기”로 광장에 나와, 포로 경주와 1:1 결투장으로 열을 식힌다. 큐는 광장에서도 돌아가, 잡히면 바로 협곡으로 돌아간다.</p></div><div class="pl2-at">자세히 <a href="#p4">PART 04 신규 모드 설계</a><a href="#p5">PART 05 콘텐츠 설계</a></div></article></div>
+    <div class="cs-band pl-band">학회는 한 판에 <em>남는 것</em>을, 광장은 한 판과 한 판 사이에 <em>쉴 곳</em>을 준다.</div>
+    <div class="pl2-meet"><div class="h">둘은 한곳에서 만난다</div><div class="pl2-r"><div class="k">광장 = 학회 본단</div><p>쉬러 나온 곳에서 우리 학회의 순위와 풍경을 본다. 쉬는 시간도 학회 안에서 보낸다.</p></div><div class="pl2-r"><div class="k">쏟는 게 크다</div><p>세 번째 문제는 둘이 함께 덜어 준다. 한 판과 한 판 사이에 쉬고 들어가고, 같은 학회원이 팀 안에 보여 남 때문에 무너진다는 느낌이 줄어든다.</p></div></div>
   </div>
 </section>
 <section class="r-ionia" id="loop">
