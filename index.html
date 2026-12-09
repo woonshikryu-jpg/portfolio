@@ -45,13 +45,14 @@ img{display:block;max-width:100%}
 .hero .bg.on{opacity:1;transform:scale(1)}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(247,249,252,.97) 0,rgba(247,249,252,.9) 30%,rgba(247,249,252,.35) 56%,rgba(247,249,252,0) 72%),linear-gradient(0deg,rgba(247,249,252,.96) 0,rgba(247,249,252,0) 32%)}
 .hero .in{position:relative;z-index:2;width:100%;max-width:1400px;margin:0 auto;padding:130px 32px 44px}
-.who{display:flex;align-items:center;gap:16px;margin:0 0 26px;font-size:17px;font-weight:600;color:var(--ink)}
-.who img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 18px rgba(20,30,60,.18)}
+.who{display:flex;align-items:flex-end;gap:18px;margin:0 0 26px;font-size:17px;font-weight:600;color:var(--ink)}
+.who img{width:112px;height:150px;border-radius:14px;object-fit:cover;object-position:50% 12%;border:4px solid #fff;box-shadow:0 8px 22px rgba(20,30,60,.2)}
 .who b{color:var(--ink);font-size:17px;margin-right:4px}
 .h1{transition:opacity .35s;margin:0 0 30px;font-size:clamp(40px,5.2vw,76px);line-height:1.1;font-weight:800;letter-spacing:-.045em;max-width:760px}
-.now{max-width:560px;margin:0 0 26px}
-.now small{display:block;font-size:13.5px;color:var(--sub)}
-.now strong{display:block;font-size:26px;letter-spacing:-.02em;margin:2px 0 10px}
+.now{max-width:620px;margin:0}
+.now small{display:inline-block;font-size:15px;font-weight:700;color:var(--blue);background:rgba(255,255,255,.85);padding:4px 12px;border-radius:999px}
+.now strong{display:block;font-size:34px;letter-spacing:-.03em;margin:10px 0 8px}
+.now p{margin:0;font-size:19px;line-height:1.65;color:#2E3543}
 .ln{display:block;font-size:15.5px;line-height:1.6;color:#3A4252;margin-top:4px}
 .ln i{font-style:normal;font-weight:700;margin-right:10px}
 .ln.n i{color:var(--blue)}.ln.e i{color:var(--mint)}
@@ -62,10 +63,14 @@ img{display:block;max-width:100%}
 .more{font-weight:700;font-size:15.5px;padding:15px 22px;border-radius:12px;background:rgba(255,255,255,.85);border:0;cursor:pointer}
 .more:hover{background:#fff}
 .tiles{position:absolute;right:32px;bottom:44px;display:flex;gap:12px}
-.tile{position:relative;width:200px;height:112px;border:3px solid transparent;border-radius:14px;overflow:hidden;padding:0;cursor:pointer;box-shadow:0 10px 24px rgba(20,30,60,.22);background:#000;transition:transform .2s,border-color .2s}
+.tile{display:block;position:relative;width:220px;height:124px;border:3px solid transparent;border-radius:14px;overflow:hidden;padding:0;cursor:pointer;box-shadow:0 10px 24px rgba(20,30,60,.22);background:#000;transition:transform .2s,border-color .2s}
 .tile img{width:100%;height:100%;object-fit:cover;opacity:.72;transition:opacity .2s}
 .tile span{position:absolute;left:12px;bottom:9px;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-.tile:hover{transform:translateY(-3px)}.tile:hover img{opacity:.9}
+.tile:hover{transform:translateY(-4px)}.tile:hover img{opacity:.55}
+.tile em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;font-style:normal;font-weight:800;font-size:15px;color:#fff;background:rgba(15,20,32,.35);opacity:0;transition:opacity .2s}
+.tile em::after{content:"";width:9px;height:9px;border-top:2px solid #fff;border-right:2px solid #fff;transform:rotate(45deg)}
+.tile:hover em,.tile:focus-visible em{opacity:1}
+.tile:hover span{opacity:0}
 .tile.on{border-color:var(--gold)}.tile.on img{opacity:1}
 
 /* 사진과 목차 */
@@ -270,11 +275,10 @@ img{display:block;max-width:100%}
 
 <section class="hero" id="works"><img class="bg on" src="assets/img/client/hidden-summoners.jpg" alt=""><img class="bg" src="assets/img/lol/poro-race.jpg" alt=""><img class="bg" src="assets/img/client/suryeonrok.jpg" alt="">
   <div class="in">
-    <p class="who"><img src="assets/img/client/profile-face.jpg" alt="유운식 얼굴 사진"><span>게임 기획자</span></p>
+    <p class="who"><img src="assets/img/client/profile.jpg" alt="유운식 사진"><span>게임 기획자</span></p>
     <h1 class="h1" id="nh">처음 보는 경험을,<br>배울 것 없이 더 편하게.</h1>
-    <div class="now" aria-live="polite"><small id="nk"></small><strong id="nt"></strong><span class="ln n"><i>새로운 것</i><span id="nn"></span></span><span class="ln e"><i>편해진 것</i><span id="ne"></span></span></div>
-    <div class="acts"><a class="play" id="np" href="#">기획서 열기</a></div>
-    <div class="tiles" role="tablist" aria-label="작품 고르기"><button class="tile on" type="button" data-i="0"><img src="assets/img/client/hidden-summoners.jpg" alt=""><span>숨어 사는 소환사들</span></button><button class="tile" type="button" data-i="1"><img src="assets/img/lol/poro-race.jpg" alt=""><span>포로 경주</span></button><button class="tile" type="button" data-i="2"><img src="assets/img/client/suryeonrok.jpg" alt=""><span>수련록</span></button></div>
+    <div class="now" aria-live="polite"><small id="nk"></small><strong id="nt"></strong><p id="nd"></p></div>
+        <div class="tiles" aria-label="작품"><a class="tile on" href="hidden-summoners/" data-i="0"><img src="assets/img/client/hidden-summoners.jpg" alt=""><span>숨어 사는 소환사들</span><em>클릭하면 제안서로 이동</em></a><a class="tile" href="hidden-summoners/poro-race/" data-i="1"><img src="assets/img/lol/poro-race.jpg" alt=""><span>포로 경주</span><em>클릭하면 기획서로 이동</em></a><a class="tile" href="suryeonrok2.html" data-i="2"><img src="assets/img/client/suryeonrok.jpg" alt=""><span>수련록</span><em>클릭하면 기획서로 이동</em></a></div>
   </div>
 </section>
 
@@ -306,21 +310,18 @@ img{display:block;max-width:100%}
   <header class="case-h"><p class="case-k">리그 오브 레전드 신규 콘텐츠 제안서, 2주</p><h3>판이 끝나면, 쉬어 갈 광장으로.</h3>
   <p class="case-l">30분을 쏟고도 남는 건 점수 하나, 결과 화면 다음은 "계속하기"뿐이었습니다. 판과 판 사이에 쉬어 가는 광장 모드와, 져도 기여가 남는 학회 리그를 더했습니다.</p></header>
   <div class="gal g3"><figure class="big"><img src="assets/img/client/hidden-summoners.jpg" alt="숨어 사는 소환사들 대표 그림"></figure><figure><img src="assets/img/lol/result-continue.png" alt="실제 LoL 결과 화면, 누를 수 있는 건 계속하기뿐"><figcaption>지금: 결과 화면 다음은 계속하기뿐</figcaption></figure><figure><img src="assets/img/lol/plaza-map3.jpg" alt="학회 본단 광장 맵 구상"><figcaption>제안: 판 사이에 들르는 광장</figcaption></figure></div>
-  <div class="ne"><div class="n"><i>새로운 것</i>쉬어 가는 광장, 져도 남는 학회 기여</div><div class="e"><i>편해진 것</i>결과 화면에서 바로 광장으로, 조작은 협곡 그대로</div></div>
   <div class="case-f"><p><b>유운식 담당</b>문제 정의, 시스템 기획, 화면 구상, 보상 수치까지 혼자 기획</p><a class="btn" href="hidden-summoners/">제안서 열기</a></div>
 </article>
 <article class="case" id="case-poro">
   <header class="case-h"><p class="case-k">위 제안서의 상세 기획서와 프로토타입</p><h3>보기만 해도, 내 응원이 남는다.</h3>
   <p class="case-l">영상은 보기만 하고 끝납니다. 포로 8마리 중 한 마리를 고르면 그 포로의 응원단이 되고, 응원은 결과가 아니라 중계 화면을 바꿉니다. 서킷마다 4,000판을 시뮬레이션해 수치를 맞췄습니다.</p></header>
   <div class="gal g3"><figure class="big"><img src="assets/img/lol/poro-race.jpg" alt="포로 경주 대표 그림"></figure><figure><img src="assets/img/poro/ui-1-card.jpg" alt="출전표 화면"><figcaption>30초: 출전표에서 한 마리 고르기</figcaption></figure><figure><img src="assets/img/poro/ui-3-result.jpg" alt="결과 화면"><figcaption>20초: 결과와 숨겨 둔 기록 공개</figcaption></figure></div>
-  <div class="ne"><div class="n"><i>새로운 것</i>보기만 해도 내가 고른 포로와 응원이 남는 관전형 레이스</div><div class="e"><i>편해진 것</i>한 마리만 고르면 나머지는 자동 중계, 한 판 약 3분</div></div>
   <div class="case-f"><p><b>유운식 담당</b>규칙, 화면, 수치, 예외 처리 기획과 시뮬레이션, 플레이 프로토타입</p><a class="btn" href="hidden-summoners/poro-race/">기획서 열기</a><a class="btn ghost" href="hidden-summoners/poro-race/play.html">프로토타입 해 보기</a></div>
 </article>
 <article class="case" id="case-sr">
   <header class="case-h"><p class="case-k">방치형 RPG 시스템 기획서, 3일</p><h3>강화 대신 수련, 숫자 대신 몸.</h3>
   <p class="case-l">첫날과 열흘째 하는 일이 같아 2주를 못 넘기고 접던 방치형 RPG. 끄기 전 다섯 가지 수련의 비율을 정하면 자는 동안 몸이 바뀌고, 어떤 수련을 골라도 저마다의 정점에 닿습니다.</p></header>
   <div class="gal g1"><figure class="big"><img src="assets/img/client/suryeonrok.jpg" alt="수련록 대표 그림"></figure></div>
-  <div class="ne"><div class="n"><i>새로운 것</i>강화 대신 수련, 전투력 숫자 대신 몸의 변화로 보이는 성장</div><div class="e"><i>편해진 것</i>끄기 전 한 번만 정하면 끝, 바쁜 날은 "어제처럼" 한 번</div></div>
   <div class="case-f"><p><b>유운식 담당</b>핵심 루프, 성장 체계, 화면 설계, 과금 원칙, 검증 계획</p><a class="btn" href="suryeonrok2.html">기획서 열기</a></div>
 </article>
   </div></section>
@@ -463,15 +464,15 @@ img{display:block;max-width:100%}
 
 <script>
 (function(){
-  var W=[{"h": "판이 끝나면,<br>쉬어 갈 광장으로.", "id": "w1", "img": "assets/img/client/hidden-summoners.jpg", "t": "숨어 사는 소환사들", "k": "LoL 신규 콘텐츠 제안서", "n": "판과 판 사이에 쉬어 가는 광장", "e": "결과 화면에서 바로 광장으로", "href": "hidden-summoners/", "go": "제안서 열기"}, {"h": "보기만 해도,<br>내 응원이 남는다.", "id": "w2", "img": "assets/img/lol/poro-race.jpg", "t": "포로 경주", "k": "상세 기획서, 프로토타입", "n": "보기만 해도 내 응원이 남는 관전형 레이스", "e": "30초에 한 마리만 고르면 자동 중계", "href": "hidden-summoners/poro-race/", "go": "기획서 열기"}, {"h": "강화 대신 수련,<br>숫자 대신 몸.", "id": "w3", "img": "assets/img/client/suryeonrok.jpg", "t": "수련록", "k": "방치형 RPG 시스템 기획서", "n": "강화 대신 수련, 숫자 대신 몸의 변화", "e": "끄기 전 한 번만 정하면 끝", "href": "suryeonrok2.html", "go": "기획서 열기"}];
+  var W=[{"h": "판이 끝나면,<br>쉬어 갈 광장으로.", "d": "결과 화면 다음에 계속하기만 있던 롤에, 판과 판 사이 쉬어 가는 광장 모드와 져도 기여가 남는 학회 리그를 더합니다.", "id": "w1", "img": "assets/img/client/hidden-summoners.jpg", "t": "숨어 사는 소환사들", "k": "LoL 신규 콘텐츠 제안서", "n": "판과 판 사이에 쉬어 가는 광장", "e": "결과 화면에서 바로 광장으로", "href": "hidden-summoners/", "go": "제안서 열기"}, {"h": "보기만 해도,<br>내 응원이 남는다.", "d": "포로 8마리 중 한 마리를 고르면 그 포로의 응원단이 되고, 약 3분 동안 자동 중계로 경주를 지켜봅니다.", "id": "w2", "img": "assets/img/lol/poro-race.jpg", "t": "포로 경주", "k": "상세 기획서, 프로토타입", "n": "보기만 해도 내 응원이 남는 관전형 레이스", "e": "30초에 한 마리만 고르면 자동 중계", "href": "hidden-summoners/poro-race/", "go": "기획서 열기"}, {"h": "강화 대신 수련,<br>숫자 대신 몸.", "d": "끄기 전 다섯 가지 수련의 비율만 정하면, 자는 동안 몸이 바뀌어 전투력 숫자 대신 몸으로 성장이 보입니다.", "id": "w3", "img": "assets/img/client/suryeonrok.jpg", "t": "수련록", "k": "방치형 RPG 시스템 기획서", "n": "강화 대신 수련, 숫자 대신 몸의 변화", "e": "끄기 전 한 번만 정하면 끝", "href": "suryeonrok2.html", "go": "기획서 열기"}];
   /* 첫 화면: 작품 고르기 */
   var bgs=[].slice.call(document.querySelectorAll('.hero .bg')),tiles=[].slice.call(document.querySelectorAll('.tile')),cur=0,auto;
   function pick(i){cur=i;var w=W[i];bgs.forEach(function(b,k){b.classList.toggle('on',k===i);});tiles.forEach(function(t,k){t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i);});
-    nh.innerHTML=w.h;nk.textContent=w.k;nt.textContent=w.t;nn.textContent=w.n;ne.textContent=w.e;np.href=w.href;np.textContent=w.go;}
-  var nh=document.getElementById('nh'),nk=document.getElementById('nk'),nt=document.getElementById('nt'),nn=document.getElementById('nn'),ne=document.getElementById('ne'),np=document.getElementById('np');
+    nh.innerHTML=w.h;nk.textContent=w.k;nt.textContent=w.t;nd.textContent=w.d;}
+  var nh=document.getElementById('nh'),nk=document.getElementById('nk'),nt=document.getElementById('nt'),nd=document.getElementById('nd');
   pick(0);
   function start(){auto=setInterval(function(){pick((cur+1)%W.length);},6000);}
-  tiles.forEach(function(t,i){t.addEventListener('click',function(){clearInterval(auto);pick(i);});t.addEventListener('mouseenter',function(){clearInterval(auto);pick(i);});});
+  tiles.forEach(function(t,i){t.addEventListener('mouseenter',function(){clearInterval(auto);pick(i);});t.addEventListener('focus',function(){clearInterval(auto);pick(i);});});
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start();
 
   /* 위 바로가기: 지금 보는 칸 표시 */
