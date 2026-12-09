@@ -328,6 +328,48 @@ CSS = '''
   .toc-dim{z-index:79}
 }
 [id^="p1-s"],[id^="p2-s"],[id^="p3-s"],[id^="p4-s"],[id^="p5-s"],[id^="p6-s"],[id^="p7-s"]{scroll-margin-top:90px}
+/* ── v168 위 메뉴, 왼쪽 목차도 본문과 같은 테마(흰 판, 회색 테두리, 프리텐다드, 짙은 남색 강조) ── */
+body{background:#EEF0F3}
+.pt-bar{background:rgba(255,255,255,.92);border-bottom-color:#E6E8EB}
+.pt-home{font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;color:#111418}
+.pt-tabs button{border-color:#E6E8EB;color:#3A424C;box-shadow:none}
+.pt-tabs button b{color:#8A929E}
+.pt-tabs button:hover,.pt-tabs button[aria-expanded="true"]:not(.on){background:#F4F5F7;border-color:#C9CED6;color:#111418}
+.pt-tabs button.on{background:#111418;border-color:#111418;color:#fff}
+.pt-tabs button.on b{color:#AEB6C2}
+.pt-side a,.pt-side button,.pt-side .rail-ct{border-color:#E6E8EB!important;color:#3A424C!important}
+.pt-side a:hover,.pt-side button:hover,.pt-side .rail-ct:hover{border-color:#C9CED6!important;color:#111418!important}
+.mg{background:#fff;border-color:#E6E8EB;box-shadow:0 18px 44px rgba(17,20,24,.14),0 2px 6px rgba(17,20,24,.05)}
+.mg-it{color:#111418}
+.mg-it:hover,.mg-it:focus-visible{background:#F4F5F7}
+.mg-it .no{color:#3A424C;background:#EEF1F5}
+.mg-it .ds{color:#5B6470}
+.mg-sub{border-left-color:#E6E8EB}
+.mg-sub a{color:#3A424C}
+.mg-sub a:hover,.mg-sub a:focus-visible{color:#111418;background:#F4F5F7;border-left-color:#111418}
+.pt-list{background:#EEF0F3}
+.pt-list h2{font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;color:#111418}
+.pt-list .lead{color:#5B6470}
+.toc{background:rgba(255,255,255,.92);border-color:#E6E8EB;box-shadow:0 8px 24px rgba(17,20,24,.08)}
+.toc-pt{color:#111418;border-bottom-color:#E6E8EB}
+.toc-pt .k{font-family:'Pretendard Variable',Pretendard,sans-serif;font-weight:800;letter-spacing:.12em;color:#8A929E}
+.toc-pt b{font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif}
+.toc ol::before{background:#E6E8EB}
+.toc .ti{color:#5B6470}
+.toc .ti::before{background:#fff;border-color:#C9CED6}
+.toc .ti .no{color:#8A929E}
+.toc .ti:hover,.toc .ts a:hover{color:#111418;background:#F4F5F7}
+.toc li.on>.ti{color:#111418}
+.toc li.on>.ti::before{background:#111418;border-color:#111418}
+.toc .ts a{color:#7A828E}
+.toc .ts a.on{color:#111418}
+.toc-nav{border-top-color:#E6E8EB}
+.toc-nav a{color:#3A424C;border-color:#E6E8EB}
+.toc-nav a:hover{border-color:#C9CED6;color:#111418}
+.toc-tab{background:#111418;color:#fff}
+.toc-dim{background:rgba(17,20,24,.25)}
+.toc-top{color:#8A929E}
+@media (max-width:1499px){.toc{background:#fff}}
 </style>
 '''
 
