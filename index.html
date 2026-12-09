@@ -45,9 +45,9 @@ img{display:block;max-width:100%}
 .hero .bg.on{opacity:1;transform:scale(1)}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(247,249,252,.97) 0,rgba(247,249,252,.9) 30%,rgba(247,249,252,.35) 56%,rgba(247,249,252,0) 72%),linear-gradient(0deg,rgba(247,249,252,.96) 0,rgba(247,249,252,0) 32%)}
 .hero .in{position:relative;z-index:2;width:100%;max-width:1400px;margin:0 auto;padding:130px 32px 44px}
-.who{display:flex;align-items:flex-end;gap:18px;margin:0 0 26px;font-size:17px;font-weight:600;color:var(--ink)}
+.who{display:flex;align-items:flex-end;gap:20px;margin:0 0 26px;font-size:17px;font-weight:600;color:var(--ink)}
 .who img{width:112px;height:150px;border-radius:14px;object-fit:cover;object-position:50% 12%;border:4px solid #fff;box-shadow:0 8px 22px rgba(20,30,60,.2)}
-.who b{color:var(--ink);font-size:17px;margin-right:4px}
+.who p{margin:0 0 4px;font-size:16.5px;font-weight:500;line-height:1.65;color:#2E3543}.who p b{display:block;margin-bottom:4px;font-size:15px;font-weight:700;color:var(--blue)}
 .h1{transition:opacity .35s;margin:0 0 30px;font-size:clamp(40px,5.2vw,76px);line-height:1.1;font-weight:800;letter-spacing:-.045em;max-width:760px}
 .now{max-width:620px;margin:0}
 .now small{display:inline-block;font-size:15px;font-weight:700;color:var(--blue);background:rgba(255,255,255,.85);padding:4px 12px;border-radius:999px}
@@ -74,14 +74,6 @@ img{display:block;max-width:100%}
 .tile.on{border-color:var(--gold)}.tile.on img{opacity:1}
 
 /* 사진과 목차 */
-.prof{background:#fff;padding:110px 0}
-.prof .wrap{display:grid;grid-template-columns:360px 1fr;gap:72px;align-items:start}
-.prof .ph{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:4px}
-.prof .nm{margin:22px 0 0;font-size:34px;font-weight:800;letter-spacing:-.03em}
-.prof .rl{margin:2px 0 14px;font-size:15px;color:var(--sub)}
-.prof .bio{margin:0 0 16px;font-size:16px;line-height:1.75;color:#3A4252}
-.prof .ct a{display:inline-block;margin:0 14px 6px 0;font-size:15px;border-bottom:1.5px solid var(--ink)}
-.prof .ct a:hover{color:var(--blue);border-color:var(--blue)}
 .idx h2{margin:0 0 34px;font-size:clamp(34px,3.6vw,50px);line-height:1.2;font-weight:800;letter-spacing:-.04em}
 .idx ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
 .idx li a{display:block;padding:20px 0 22px;border-top:1px solid var(--line);transition:padding .2s}
@@ -239,8 +231,7 @@ img{display:block;max-width:100%}
 @media (max-width:1080px){
   .tiles{position:static;margin-top:26px}
   .hero .in{padding-bottom:36px}
-  .prof .wrap{grid-template-columns:1fr;gap:40px}.prof .ph{max-width:320px}
-  .case-h,.ne,.idx ol{grid-template-columns:1fr}
+  .prof .wrap{grid-template-columns:1fr;gap:40px}  .case-h,.ne,.idx ol{grid-template-columns:1fr}
   .gal.g3{grid-template-columns:1fr;grid-template-rows:auto;height:auto}.gal.g3 .big{grid-row:auto}.gal figure{height:260px}.gal.g1{height:300px}
   .ab-road,.ab-did,.ab-flow,.pair,.ab-more-in{grid-template-columns:1fr}
   .ab-d+.ab-d{border-left:0;border-top:1px solid var(--line)}
@@ -275,27 +266,14 @@ img{display:block;max-width:100%}
 
 <section class="hero" id="works"><img class="bg on" src="assets/img/client/hidden-summoners.jpg" alt=""><img class="bg" src="assets/img/lol/poro-race.jpg" alt=""><img class="bg" src="assets/img/client/suryeonrok.jpg" alt="">
   <div class="in">
-    <p class="who"><img src="assets/img/client/profile.jpg" alt="유운식 사진"><span>게임 기획자</span></p>
+    <div class="who" id="about"><img src="assets/img/client/profile.jpg" alt="유운식 사진"><p><b>게임 기획자</b>유저가 떠나는 지점을 찾고, 그 자리에 없던 경험을 더하되<br>배우는 부담은 없게 기획합니다.</p></div>
     <h1 class="h1" id="nh">처음 보는 경험을,<br>배울 것 없이 더 편하게.</h1>
     <div class="now" aria-live="polite"><small id="nk"></small><strong id="nt"></strong><p id="nd"></p></div>
         <div class="tiles" aria-label="작품"><a class="tile on" href="hidden-summoners/" data-i="0"><img src="assets/img/client/hidden-summoners.jpg" alt=""><span>숨어 사는 소환사들</span><em>클릭하면 제안서로 이동</em></a><a class="tile" href="hidden-summoners/poro-race/" data-i="1"><img src="assets/img/lol/poro-race.jpg" alt=""><span>포로 경주</span><em>클릭하면 기획서로 이동</em></a><a class="tile" href="suryeonrok2.html" data-i="2"><img src="assets/img/client/suryeonrok.jpg" alt=""><span>수련록</span><em>클릭하면 기획서로 이동</em></a></div>
   </div>
 </section>
 
-<section class="prof" id="about"><div class="wrap">
-  <div><img class="ph" src="assets/img/client/profile.jpg" alt="유운식 사진">
-    <p class="nm">유운식</p><p class="rl">게임 기획자, 레벨 디자인</p>
-    <p class="bio">유저가 떠나는 지점을 찾고, 그 자리에 없던 경험을 더하되 배우는 부담은 없게 기획합니다.</p>
-    <p class="ct"><a href="mailto:wolf1205@naver.com">wolf1205@naver.com</a></p></div>
-  <nav class="idx" aria-label="목차"><h2>유운식의 기획을<br>살펴보세요.</h2><ol>
-    <li><a href="#case-lol"><b>숨어 사는 소환사들</b><span>LoL 신규 콘텐츠 제안서, 2주</span></a></li>
-    <li><a href="#case-poro"><b>포로 경주</b><span>상세 기획서와 프로토타입</span></a></li>
-    <li><a href="#case-sr"><b>수련록</b><span>방치형 RPG 시스템 기획서, 3일</span></a></li>
-    <li><a href="#ab-proj"><b>팀 프로젝트 R.A.M.P</b><span>로비, 캐릭터, 레이스 맵</span></a></li>
-    <li><a href="#ab-letter"><b>자기소개서</b><span>왜, 어떻게, 앞으로</span></a></li>
-    <li><a href="#ab-cv"><b>이력과 도구</b><span>학력, Unity, Figma, Claude Code</span></a></li>
-  </ol></nav>
-</div></section>
+
 
 
 <div id="lv2">
