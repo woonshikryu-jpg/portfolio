@@ -309,6 +309,29 @@ img{display:block;max-width:100%}
 .why .wrap{max-width:1040px!important;margin:0 auto!important;grid-template-columns:200px minmax(0,1fr)!important;gap:72px!important;align-items:start!important}
 .why-ph{position:sticky;top:110px;margin-top:8px!important}
 .why-tx{max-width:none!important}}
+/* 소개: 큰 인사, 한 줄 정체성, 짧은 소개, 키워드, 경력과 학력 */
+.ab2{background:#F6F7F9;padding:130px 24px 120px}
+.ab2-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(260px,400px) minmax(0,1fr);gap:72px;align-items:center}
+.ab2-ph{margin:0;position:relative;padding:22px;border-radius:32px;background:linear-gradient(150deg,#E4ECFF,#F3F6FF 55%,#FFF4E8)}
+.ab2-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:22px;box-shadow:0 24px 48px -28px rgba(20,30,60,.45)}
+.ab2-lab{margin:0;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--blue)}
+.ab2-h{margin:14px 0 0;font-size:clamp(44px,5vw,76px);line-height:1.08;font-weight:850;letter-spacing:-.045em;color:var(--ink)}
+.ab2-id{margin:26px 0 0;font-size:clamp(19px,1.6vw,23px);font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.ab2-p{margin:14px 0 0;max-width:620px;font-size:17px;line-height:1.85;color:#4A5263}
+.ab2-tag{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.ab2-tag span{font-size:14px;font-weight:700;color:var(--blue);background:#fff;border:1px solid #D9E2F8;border-radius:999px;padding:7px 14px}
+.ab2-info{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:40px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.ab2-info h4{margin:0 0 12px;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--blue)}
+.ab2-info p{margin:0 0 9px;font-size:14.5px;line-height:1.55;color:#2B3342}
+.ab2-info i{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:#8A92A0;margin-bottom:1px}
+@media(max-width:900px){.ab2{padding:80px 20px}.ab2-in{grid-template-columns:1fr;gap:36px}.ab2-ph{max-width:280px;padding:14px}.ab2-info{grid-template-columns:1fr;gap:20px}}
+.ab2-h{font-size:clamp(36px,3.6vw,56px)!important;line-height:1.2!important;margin-top:0!important}
+.ab2-more{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:36px 0 0;padding-top:26px;border-top:1px solid var(--line)}
+.ab2-more p{margin:0;font-size:15.5px;line-height:1.8;color:#4A5263}
+.ab2-more b{color:var(--ink);font-weight:800}
+@media(max-width:900px){.ab2-more{grid-template-columns:1fr;gap:14px}}
+@media(min-width:901px){.ab2-in{grid-template-columns:260px minmax(0,1fr)!important;max-width:1060px!important}.ab2-ph{padding:14px!important;border-radius:26px!important}.ab2-ph img{border-radius:16px!important}}
+@media(max-width:900px){.ab2-ph{max-width:200px!important}}
 </style></head>
 <body class="l1">
 <header class="top" id="top"><div class="in">
@@ -333,14 +356,16 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
-<section class="why" id="why"><div class="wrap">
-  <figure class="why-ph"><img src="assets/img/client/profile.jpg" alt="유운식 사진"><figcaption><small>게임 기획자</small><b>유운식</b></figcaption></figure>
-  <div class="why-tx">
-    <p class="why-q">새로움은 사람을 부르고,<br>편리함은 사람을 붙잡습니다.</p>
-    <p class="w-dim">익숙한 것만 반복되면 무료해지고, <br>처음부터 배울 게 많으면 시도조차 하지 않게 됩니다.</p>
-    <p class="w-core">새로우면서도 쉽게 시작할 수 있다면 사람들은 <em>시도해 보고</em>, <br>그 시간이 즐거웠다면 <em>다시 찾기</em> 마련입니다. <br>그리고 매번 찾기 편하다면, 매일 찾아오는 <em>단골</em>이 됩니다.</p>
-    <p class="w-dim">사람이 스스로 찾아오는 활동은 모두 이렇게 이어집니다. <br>그래서 저는 늘 <b>다르면서 편한 것</b>을 찾기 위해 노력합니다.</p>
-    <p class="w-dim">특정 타깃이 아니라 사람이라면 누구나 느낄 수 있는 만족이기에, <br>한 게임을 넘어 <b>문화로 자랄 힘</b>이 된다고 믿습니다.</p>
+<section class="ab2" id="why"><div class="ab2-in">
+  <figure class="ab2-ph"><img src="assets/img/client/profile.jpg" alt="유운식 사진"></figure>
+  <div class="ab2-tx">
+    <h2 class="ab2-h">새로움은 사람을 부르고,<br>편리함은 사람을 붙잡습니다.</h2>
+    <p class="ab2-id">게임 기획자 유운식입니다.</p>
+    <p class="ab2-p">익숙한 것만 반복되면 무료해지고, 처음부터 배울 게 많으면 시도조차 하지 않게 됩니다. 새로우면서도 쉽게 시작할 수 있다면 사람들은 시도해 보고, 그 시간이 즐거웠다면 다시 찾기 마련입니다. 그리고 매번 찾기 편하다면, 매일 찾아오는 단골이 됩니다.</p>
+    <div class="ab2-more">
+      <p>사람이 스스로 찾아오는 활동은 모두 이렇게 이어집니다. 그래서 저는 늘 <b>다르면서 편한 것</b>을 찾기 위해 노력합니다.</p>
+      <p>특정 타깃이 아니라 사람이라면 누구나 느낄 수 있는 만족이기에, 한 게임을 넘어 <b>문화로 자랄 힘</b>이 된다고 믿습니다.</p>
+    </div>
   </div>
 </div></section>
 
