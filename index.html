@@ -287,6 +287,17 @@ img{display:block;max-width:100%}
 .why-st b{display:inline-block;min-width:64px;margin-right:10px;color:var(--ink);font-weight:800}
 .why-tx .why-end{font-size:18px;line-height:1.8}
 @media(max-width:860px){.why-ph{max-width:200px}.why-st b{display:block;margin:0 0 2px}.why-st div{font-size:16px}}
+@media(min-width:861px){.why .wrap{grid-template-columns:minmax(150px,200px) minmax(0,1fr)!important;align-items:center!important}}
+.why-tx{max-width:760px!important}
+.why-fl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 30px}
+.why-fl div{position:relative;background:#fff;border-radius:18px;padding:22px 22px 24px;box-shadow:0 1px 0 var(--line)}
+.why-fl div:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:2;width:26px;height:26px;border-radius:50%;background:var(--bg);color:var(--blue);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.why-fl small{display:block;font-size:15px;font-weight:600;color:#5A6273;margin-bottom:6px}
+.why-fl b{display:block;font-size:clamp(24px,2.1vw,30px);font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.why-fl .on{background:var(--blue)}
+.why-fl .on small{color:rgba(255,255,255,.8)}
+.why-fl .on b{color:#fff}
+@media(max-width:860px){.why-ph{max-width:160px!important}.why-fl{grid-template-columns:1fr;gap:12px}.why-fl div:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%)}}
 </style></head>
 <body class="l1">
 <header class="top" id="top"><div class="in">
@@ -315,13 +326,13 @@ img{display:block;max-width:100%}
   <figure class="why-ph"><img src="assets/img/client/profile.jpg" alt="유운식 사진"><figcaption><small>게임 기획자</small><b>유운식</b></figcaption></figure>
   <div class="why-tx">
     <p class="why-q">새로움은 사람을 부르고,<br>편리함은 사람을 붙잡습니다.</p>
-    <p class="why-lead">익숙한 것만 반복되면 지루해지고, 처음부터 배울 게 많으면 시작조차 하지 않습니다.</p>
-    <ol class="why-st">
-      <li><i>1</i><div><b>시도</b>새로우면서도 쉽게 시작할 수 있다면, 사람들은 한번 해 봅니다.</div></li>
-      <li><i>2</i><div><b>재방문</b>그 시간이 즐거웠다면, 다시 찾기 마련입니다.</div></li>
-      <li><i>3</i><div><b>단골</b>매번 찾기도 편하다면, 매일 찾아오는 단골이 됩니다.</div></li>
-    </ol>
-    <p class="why-end">그래서 저는 늘 <b>다르면서 편한 것</b>을 찾습니다. 누구나 느낄 수 있는 만족이라, 한 게임을 넘어 <b>문화로 자랄 힘</b>이 된다고 믿습니다.</p>
+    <p class="why-lead">사람은 지루하면 떠나고, 배울 게 많으면 시작조차 하지 않습니다.</p>
+    <div class="why-fl">
+      <div><small>새롭고 쉬우면</small><b>해 보고,</b></div>
+      <div><small>그 시간이 즐거우면</small><b>다시 찾고,</b></div>
+      <div class="on"><small>매번 찾기 편하면</small><b>단골이 됩니다.</b></div>
+    </div>
+    <p class="why-end">게임도 다르지 않습니다. 그래서 저는 늘 <b>다르면서 편한 것</b>을 찾습니다. 누구나 느끼는 만족이기에, 한 게임을 넘어 <b>문화로 자랄 힘</b>이 된다고 믿습니다.</p>
   </div>
 </div></section>
 
@@ -331,7 +342,7 @@ img{display:block;max-width:100%}
     <h2 class="sec-t">작품</h2><p class="sec-s">그림을 누르면 바로 기획서가 열립니다.</p>
     <div class="wk one">
       <article class="wk-c" id="case-lol">
-        <div class="wk-im"><img src="assets/img/client/hidden-summoners.jpg" alt="숨어 사는 소환사들 대표 그림"><span class="wk-go">제안서 열기 →</span></div>
+        <div class="wk-im"><img src="assets/img/client/hidden-summoners.jpg" alt="숨어 사는 소환사들 대표 그림"></div>
         <div class="wk-tx"><p class="wk-k">리그 오브 레전드 신규 콘텐츠 제안서</p>
           <h3><a class="wk-a" href="hidden-summoners/">한 판이 끝나면, 쉬어 갈 광장으로.</a></h3>
           <p class="wk-d">패배해도 30분의 노력이 보상으로 남는 학회 리그와, 지친 마음을 회복하는 학회 광장을 제안합니다. 광장의 놀이인 포로 경주의 상세 기획서와 프로토타입도 이 안에서 볼 수 있습니다.</p>
