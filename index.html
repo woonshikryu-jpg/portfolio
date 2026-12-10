@@ -276,6 +276,17 @@ img{display:block;max-width:100%}
 .wk.one{grid-template-columns:1fr}.wk.one .wk-c{flex-direction:row}.wk.one .wk-im{flex:0 0 58%;aspect-ratio:auto;min-height:380px}.wk.one .wk-tx{padding:40px 44px;justify-content:center}.wk.one .wk-tx h3{font-size:clamp(28px,2.8vw,40px)}
 @media (max-width:900px){.wk.one .wk-c{flex-direction:column}.wk.one .wk-im{flex:none;aspect-ratio:16/10;min-height:0}.wk.one .wk-tx{padding:26px 28px 28px}}
 .mgrid,.main .mgrid{grid-template-columns:1fr!important;grid-template-rows:1fr!important}
+@media(min-width:861px){.why .wrap{grid-template-columns:minmax(180px,250px) minmax(0,1fr)!important;gap:64px!important;align-items:start!important}}
+.why-tx{max-width:680px}
+.why-tx .why-q{font-size:clamp(28px,2.8vw,38px)!important;line-height:1.35!important;margin-bottom:22px!important}
+.why-tx .why-lead{font-size:18px;color:#4A5263;margin-bottom:26px}
+.why-st{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
+.why-st li{display:flex;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 1px 0 var(--line)}
+.why-st i{flex:0 0 34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.why-st div{font-size:17.5px;line-height:1.6;color:#2B3342}
+.why-st b{display:inline-block;min-width:64px;margin-right:10px;color:var(--ink);font-weight:800}
+.why-tx .why-end{font-size:18px;line-height:1.8}
+@media(max-width:860px){.why-ph{max-width:200px}.why-st b{display:block;margin:0 0 2px}.why-st div{font-size:16px}}
 </style></head>
 <body class="l1">
 <header class="top" id="top"><div class="in">
@@ -303,30 +314,16 @@ img{display:block;max-width:100%}
 <section class="why" id="why"><div class="wrap">
   <figure class="why-ph"><img src="assets/img/client/profile.jpg" alt="유운식 사진"><figcaption><small>게임 기획자</small><b>유운식</b></figcaption></figure>
   <div class="why-tx">
-    <p class="why-q">새로움은 사람을 부르고, 편리함은 사람을 붙잡습니다.</p>
-    <p>익숙한 것만 반복되면 무료해지고, 처음부터 배울 게 많으면 시도조차 하지 않게 됩니다.</p>
-    <p>새로우면서도 쉽게 시작할 수 있다면 사람들은 시도해 보고, 그 시간이 즐거웠다면 다시 찾기 마련입니다. 그리고 매번 찾기 편하다면, 매일 찾아오는 <b>단골</b>이 됩니다.</p>
-    <p>사람이 스스로 찾아오는 활동은 모두 이렇게 이어집니다. 그래서 저는 늘 <b>다르면서 편한 것</b>을 찾기 위해 노력합니다.</p>
-    <p>특정 타깃이 아니라 사람이라면 누구나 느낄 수 있는 만족이기에, 한 게임을 넘어 <b>문화로 자랄 힘</b>이 된다고 믿습니다.</p>
-    <p class="why-go">이 생각을 작품에서 어떻게 지켰는지 보여 드리겠습니다.</p>
+    <p class="why-q">새로움은 사람을 부르고,<br>편리함은 사람을 붙잡습니다.</p>
+    <p class="why-lead">익숙한 것만 반복되면 지루해지고, 처음부터 배울 게 많으면 시작조차 하지 않습니다.</p>
+    <ol class="why-st">
+      <li><i>1</i><div><b>시도</b>새로우면서도 쉽게 시작할 수 있다면, 사람들은 한번 해 봅니다.</div></li>
+      <li><i>2</i><div><b>재방문</b>그 시간이 즐거웠다면, 다시 찾기 마련입니다.</div></li>
+      <li><i>3</i><div><b>단골</b>매번 찾기도 편하다면, 매일 찾아오는 단골이 됩니다.</div></li>
+    </ol>
+    <p class="why-end">그래서 저는 늘 <b>다르면서 편한 것</b>을 찾습니다. 누구나 느낄 수 있는 만족이라, 한 게임을 넘어 <b>문화로 자랄 힘</b>이 된다고 믿습니다.</p>
   </div>
 </div></section>
-
-<section class="strong" id="about"><div class="wrap">
-  <h2 class="sec-t">작품으로 지킨 생각</h2>
-  <p class="sec-s">쉽게 시작하게, 즐거워서 다시 찾게, 매일 찾는 단골이 되게. 근거는 모두 아래 작품에 있습니다.</p>
-  <div class="sg s3">
-    <article><b>쉽게 시작하게</b><p>새 경험도 이미 아는 조작과 이름 위에 올려, 처음 해도 배울 것 없이 시작할 수 있게 합니다.</p>
-      <ul><li><a href="#case-lol">광장 조작은 협곡 그대로, 새로 배울 것 없음</a></li><li><a href="#ab-proj">안내문 없이 걷기만 해도 다음 할 일이 보이는 로비</a></li></ul></article>
-    <article><b>즐거워서 다시 찾게</b><p>그 시간이 즐거워야 다시 찾습니다. 즐겁지 않던 순간을 머물고 싶은 시간으로 바꿉니다.</p>
-      <ul><li><a href="#case-lol">결과 화면 다음엔 계속하기뿐 → 한 판과 한 판 사이 쉬어 가는 광장</a></li><li><a href="#case-lol">보기만 하던 경주 → 내 응원이 남는 포로 경주</a></li></ul></article>
-    <article><b>매일 찾는 단골이 되게</b><p>매번 찾기 편하고, 올 때마다 남는 것이 있어야 단골이 됩니다.</p>
-      <ul><li><a href="#case-lol">져도 기여가 남고, 시즌이 지나도 소속과 기록이 남는 학회 리그</a></li></ul></article>
-  </div>
-</div></section>
-
-
-
 
 <div id="lv2">
   
