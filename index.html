@@ -153,6 +153,16 @@ img{display:block;max-width:100%}
 .ab-ps{margin:6px 0 0;font-size:14px;color:var(--sub)}
 .ab-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0}
 .ab-meta div{display:flex;gap:8px;font-size:14px}.ab-meta dt{color:var(--sub)}.ab-meta dd{margin:0;font-weight:500}
+/* 팀 프로젝트 머리 (2026-12-11): 왼쪽 정보, 오른쪽 플레이 영상 */
+.ab-proj-h{display:grid!important;grid-template-columns:260px 1fr;gap:32px!important;align-items:stretch!important;padding:28px 28px 28px 30px!important}
+.ab-side{display:flex;flex-direction:column;gap:28px}
+.ab-side .ab-meta{flex-direction:column;flex-wrap:nowrap;gap:16px;padding-top:24px;border-top:1px solid var(--line)}
+.ab-side .ab-meta div{flex-direction:column;gap:3px;font-size:15px}
+.ab-side .ab-meta dt{font-size:12.5px;font-weight:700}
+.ab-side .ab-meta dd{line-height:1.5}
+.ab-vid{border-radius:14px;overflow:hidden;background:#0F1420;aspect-ratio:16/9}
+.ab-vid video{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.ab-proj-h{grid-template-columns:1fr;padding:22px!important}}
 .ab-did{display:grid;grid-template-columns:repeat(3,1fr)}
 .ab-d{padding:22px 26px}.ab-d+.ab-d{border-left:1px solid var(--line)}
 .ab-dt{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--blue)}
@@ -353,6 +363,12 @@ img{display:block;max-width:100%}
 .ab2-p{font-size:clamp(19px,1.55vw,22px)!important;line-height:1.8!important;max-width:720px!important;color:#3A4252!important}
 @media(max-width:900px){.ab2-id{font-size:21px!important}.ab2-p{font-size:17.5px!important}}
 .mtx h1{font-size:clamp(30px,3.9vw,60px)!important;line-height:1.3!important;word-break:keep-all}
+/* 첫 문장 강조 (2026-12-11): 나머지는 살짝 흐리게, 키워드는 진한 흰색 + 금색 밑줄 */
+.mtx h1{color:rgba(255,255,255,.8);text-shadow:0 2px 18px rgba(8,12,22,.45)}
+.mtx h1 em{font-style:normal;color:#fff;background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 92%/0 .11em;animation:hl .7s cubic-bezier(.65,0,.25,1) 2.3s forwards}
+.mtx h1 br+em{animation-delay:2.7s}
+@keyframes hl{to{background-size:100% .11em}}
+@media(prefers-reduced-motion:reduce){.mtx h1 em{animation:none;background-size:100% .11em}}
 .ab2-h + .ab2-p{margin-top:28px!important}
 .ab2-me{margin-top:22px!important;color:var(--ink)!important;font-weight:600}
 @media(min-width:901px){.ab2-p{max-width:none!important;font-size:clamp(18px,1.4vw,20px)!important}}
@@ -389,7 +405,7 @@ img{display:block;max-width:100%}
 <section class="main" id="top-main">
   <div class="mgrid" aria-hidden="true"><img src="assets/img/client/hidden-summoners.jpg" alt=""></div>
   <div class="mov">
-    <div class="mtx"><h1>새로움은 사람들의 관심을 불러오고,<br>편안함은 사람들의 발걸음을 붙잡습니다.</h1></div>
+    <div class="mtx"><h1><em>새로움</em>은 사람들의 관심을 불러오고,<br><em>편안함</em>은 사람들의 발걸음을 붙잡습니다.</h1></div>
   </div>
 </section>
 
@@ -420,13 +436,16 @@ img{display:block;max-width:100%}
           <h2 class="h2">팀 프로젝트</h2>
           <div class="ab-proj">
             <div class="ab-proj-h">
-              <div><p class="ab-k">R.A.M.P</p><p class="ab-ps">마법 테마 파티게임, PC</p></div>
-              <dl class="ab-meta">
-                <div><dt>기간</dt><dd>약 2개월 (2026.09.22 – 12.03)</dd></div>
-                <div><dt>팀</dt><dd>5명</dd></div>
-                <div><dt>맡은 일</dt><dd>캐릭터, 로비, 2라운드 레이스 맵 기획과 제작</dd></div>
-                <div><dt>도구</dt><dd>Unity, Claude Code</dd></div>
-              </dl>
+              <div class="ab-side">
+                <div><p class="ab-k">R.A.M.P</p><p class="ab-ps">마법 테마 파티게임, PC</p></div>
+                <dl class="ab-meta">
+                  <div><dt>기간</dt><dd>약 2개월<br>2026.09.22 – 12.03</dd></div>
+                  <div><dt>팀</dt><dd>5명</dd></div>
+                  <div><dt>맡은 일</dt><dd>캐릭터, 로비, 2라운드 레이스 맵 기획과 제작</dd></div>
+                  <div><dt>도구</dt><dd>Unity, Blender, Claude Code</dd></div>
+                </dl>
+              </div>
+              <div class="ab-vid"><video src="assets/video/ramp-play.mp4" poster="assets/video/ramp-play.jpg" controls preload="metadata" playsinline aria-label="R.A.M.P 플레이 영상"></video></div>
             </div>
             <div class="ab-did">
               <div class="ab-d">
@@ -506,10 +525,11 @@ img{display:block;max-width:100%}
             </div>
             <div class="ab-card" data-pops>
               <p class="ab-dt">도구 <small>눌러서 어디에 썼는지 보기</small></p>
-              <p class="tools"><button type="button" data-pop="t-unity">Unity</button><button type="button" data-pop="t-figma">Figma</button><button type="button" data-pop="t-cc">Claude Code</button><button type="button" data-pop="t-gh">GitHub</button></p>
+              <p class="tools"><button type="button" data-pop="t-unity">Unity</button><button type="button" data-pop="t-blender">Blender</button><button type="button" data-pop="t-figma">Figma</button><button type="button" data-pop="t-cc">Claude Code</button><button type="button" data-pop="t-gh">GitHub</button></p>
               <p class="tools ab-tools2"><span>Excel</span><span>Canva</span><span>Word</span><span>ChatGPT, Codex</span><span>Gemini</span></p>
               <div class="pop" hidden>
                 <div data-id="t-unity"><p class="pop-t">Unity</p><p>팀 프로젝트 <b>R.A.M.P</b> 개발. 로비 맵, 레이스 맵 레벨 디자인, 캐릭터 디자인과 애니메이션</p></div>
+                <div data-id="t-blender"><p class="pop-t">Blender</p><p>팀 프로젝트 <b>R.A.M.P</b> 로비 맵의 건물 에셋 제작</p></div>
                 <div data-id="t-figma"><p class="pop-t">Figma</p><p><b>UI 기획서</b>, <b>와이어프레임</b> 제작, 이력서(A4 3쪽) 디자인</p></div>
                 <div data-id="t-cc"><p class="pop-t">Claude, Claude Code</p><p>팀 프로젝트 <b>R.A.M.P</b>의 Unity 개발, 이 <b>포트폴리오 사이트</b>와 기획서, 제안서 페이지 제작</p></div>
                 <div data-id="t-gh"><p class="pop-t">GitHub</p><p>이 <b>포트폴리오 사이트</b>를 저장소로 관리하고 GitHub Pages로 배포</p></div>
