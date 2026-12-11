@@ -366,12 +366,10 @@ img{display:block;max-width:100%}
 .ab2-p{font-size:clamp(19px,1.55vw,22px)!important;line-height:1.8!important;max-width:720px!important;color:#3A4252!important}
 @media(max-width:900px){.ab2-id{font-size:21px!important}.ab2-p{font-size:17.5px!important}}
 .mtx h1{font-size:clamp(30px,3.9vw,60px)!important;line-height:1.3!important;word-break:keep-all}
-/* 첫 문장 강조 (2026-12-11): 나머지는 살짝 흐리게, 키워드는 진한 흰색 + 금색 밑줄 */
-.mtx h1{color:rgba(255,255,255,.8);text-shadow:0 2px 18px rgba(8,12,22,.45)}
-.mtx h1 em{font-style:normal;color:#fff;background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 92%/0 .11em;animation:hl .7s cubic-bezier(.65,0,.25,1) 2.3s forwards}
-.mtx h1 br+em{animation-delay:2.7s}
-@keyframes hl{to{background-size:100% .11em}}
-@media(prefers-reduced-motion:reduce){.mtx h1 em{animation:none;background-size:100% .11em}}
+/* 첫 문장 강조 (2026-12-11): 키워드는 금색, 관심·발걸음은 진한 흰색, 나머지는 살짝 흐리게 */
+.mtx h1{color:rgba(255,255,255,.78);text-shadow:0 2px 18px rgba(8,12,22,.5)}
+.mtx h1 em{font-style:normal;color:var(--gold)}
+.mtx h1 strong{font-weight:inherit;color:#fff}
 .ab2-h + .ab2-p{margin-top:28px!important}
 .ab2-me{margin-top:22px!important;color:var(--ink)!important;font-weight:600}
 @media(min-width:901px){.ab2-p{max-width:none!important;font-size:clamp(18px,1.4vw,20px)!important}}
@@ -408,7 +406,7 @@ img{display:block;max-width:100%}
 <section class="main" id="top-main">
   <div class="mgrid" aria-hidden="true"><img src="assets/img/client/hidden-summoners.jpg" alt=""></div>
   <div class="mov">
-    <div class="mtx"><h1><em>새로움</em>은 사람들의 관심을 불러오고,<br><em>편안함</em>은 사람들의 발걸음을 붙잡습니다.</h1></div>
+    <div class="mtx"><h1><em>새로움</em>은 사람들의 <strong>관심</strong>을 불러오고,<br><em>편안함</em>은 사람들의 <strong>발걸음</strong>을 붙잡습니다.</h1></div>
   </div>
 </section>
 
@@ -528,7 +526,7 @@ img{display:block;max-width:100%}
               <p class="tools ab-tools2"><span>Excel</span><span>Canva</span><span>Word</span><span>ChatGPT, Codex</span><span>Gemini</span></p>
               <div class="pop" hidden>
                 <div data-id="t-unity"><p class="pop-t">Unity</p><p>팀 프로젝트 <b>R.A.M.P</b> 개발. 로비 맵, 레이스 맵 레벨 디자인, 캐릭터 디자인과 애니메이션</p></div>
-                <div data-id="t-blender"><p class="pop-t">Blender</p><p>팀 프로젝트 <b>R.A.M.P</b> 로비 맵의 건물 에셋 제작</p></div>
+                <div data-id="t-blender"><p class="pop-t">Blender</p><p>팀 프로젝트 <b>R.A.M.P</b> 로비 맵의 건물 에셋과 레이스 맵 에셋 제작</p></div>
                 <div data-id="t-figma"><p class="pop-t">Figma</p><p><b>UI 기획서</b>, <b>와이어프레임</b> 제작, 이력서(A4 3쪽) 디자인</p></div>
                 <div data-id="t-cc"><p class="pop-t">Claude, Claude Code</p><p>팀 프로젝트 <b>R.A.M.P</b>의 Unity 개발, 이 <b>포트폴리오 사이트</b>와 기획서, 제안서 페이지 제작</p></div>
                 <div data-id="t-gh"><p class="pop-t">GitHub</p><p>이 <b>포트폴리오 사이트</b>를 저장소로 관리하고 GitHub Pages로 배포</p></div>
