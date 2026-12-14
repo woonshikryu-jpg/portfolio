@@ -56,6 +56,28 @@ with sync_playwright() as p:
             const walk=(rl)=>{for(const r of rl){ if(r.cssRules)walk(r.cssRules); if(r.style&&r.style.cssText.includes('vh')){ for(let i=0;i<r.style.length;i++){const p=r.style[i];const v=r.style.getPropertyValue(p);if(v.includes('vh'))r.style.setProperty(p,f(v),r.style.getPropertyPriority(p));}}}};walk(rs);}
           document.querySelectorAll('[style*="vh"]').forEach(e=>e.setAttribute('style',f(e.getAttribute('style'))));}""")
         pg.add_style_tag(content=CSS)
+        # 12/15: 스크롤 스토리(그림 + 단계 글)를 PDF에서는 그림 바로 옆에 해당 설명이 오게 짝지어 배치
+        pg.evaluate("""()=>{document.querySelectorAll('.story').forEach(st=>{
+          const wvs=[...st.querySelectorAll('.story-vis .wv')], steps=[...st.querySelectorAll('.story-steps .step')];
+          if(!steps.length) return;
+          if(wvs.length){
+            const box=document.createElement('div'); box.className='pdf-rows';
+            steps.forEach((s,i)=>{const r=document.createElement('div'); r.className='pdf-row'; const w=wvs[i]; if(w){r.appendChild(w)} else {r.classList.add('solo')} r.appendChild(s); box.appendChild(r)});
+            st.innerHTML=''; st.appendChild(box); st.classList.add('pdf-story');
+          } else { st.classList.add('pdf-loop'); }
+        })}""")
+        pg.add_style_tag(content='''
+.story.pdf-story{display:block!important}
+.pdf-row{display:grid!important;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;margin:0 0 40px}
+.pdf-row.solo{grid-template-columns:1fr}
+.pdf-row .wv{position:static!important;opacity:1!important;transform:none!important;display:block!important;margin:0!important}
+.pdf-row .wv img{max-height:none!important;width:100%!important;height:auto!important}
+.pdf-row .step{min-height:0!important;padding:0!important;opacity:1!important;transform:none!important}
+.story.pdf-loop{display:block!important}
+.story.pdf-loop .story-vis{position:static!important;height:auto!important;max-width:980px;margin:0 auto 22px!important}
+.story.pdf-loop .story-steps{display:grid!important;grid-template-columns:repeat(4,1fr);gap:16px}
+.story.pdf-loop .step{min-height:0!important;padding:14px 16px!important;opacity:1!important;transform:none!important;background:rgba(255,255,255,.9);border:1px solid #E6E8EB;border-radius:14px}
+''')
         if k!='7': pg.add_style_tag(content='.fn-foot{display:none!important}')
         pg.evaluate("document.querySelectorAll('.step,.wv,.fi,.reveal').forEach(e=>e.classList.add('on','in','shown'))")
         pg.evaluate("scrollTo(0,0)"); pg.wait_for_timeout(1500)
