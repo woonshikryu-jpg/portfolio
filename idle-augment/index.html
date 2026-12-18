@@ -834,35 +834,7 @@ table.tbl{font-size:14.5px}
   }
   window.AUG={st:st,EL:EL,ic:ic,synergy:synergy};
 
-  /* ---------- edge effects: gutters and screen edges only ---------- */
-  var edge=document.createElement('div');edge.className='edge-glow';document.body.appendChild(edge);
-  var cv=document.createElement('canvas');cv.id='fx';document.body.insertBefore(cv,document.body.firstChild);
-  var x=cv.getContext('2d'),W=0,H=0,G=0,dpr=Math.min(2,window.devicePixelRatio||1),P=[];
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function size(){W=innerWidth;H=innerHeight;G=Math.max(0,(W-1160)/2-8);cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
-  size();addEventListener('resize',function(){size();rebuild();});
-  function gx(){var side=Math.random()<.5;var w=Math.min(G,180);return side?Math.random()*w:W-Math.random()*w;}
-  function mk(el,init){var p={el:el,x:gx(),r:Math.random()*1.6+.8,a:Math.random()*.35+.2,ph:Math.random()*6.28};
-    if(el==='fire'){p.y=init?Math.random()*H:H+6;p.vy=-(Math.random()*.35+.18);}
-    else if(el==='ice'){p.y=init?Math.random()*H:-6;p.vy=Math.random()*.25+.12;p.r+=.8;}
-    else{p.y=Math.random()*H;p.vy=0;p.life=0;p.max=50+Math.random()*90;}
-    return p;}
-  function rebuild(){
-    var cnt={fire:0,ice:0,bolt:0};st.picks.forEach(function(p){cnt[p.el]++;});
-    P=[];if(G>24){Object.keys(cnt).forEach(function(e){for(var k=0;k<cnt[e]*14;k++)P.push(mk(e,true));});}
-    var sh=[];st.picks.forEach(function(p,i){var c=EL[p.el].rgb;sh.push('inset 0 0 '+(60+i*26)+'px -'+(30-i*4)+'px rgba('+c+','+(.22+i*.05)+')');});
-    edge.style.boxShadow=sh.join(',')||'none';
-  }
-  function frame(){
-    x.clearRect(0,0,W,H);
-    for(var k=0;k<P.length;k++){var p=P[k],c=EL[p.el].rgb;p.ph+=.02;
-      if(p.el==='bolt'){p.life++;var q=p.life/p.max,al=(q<.2?q*5:1-q)*p.a;if(p.life>p.max){P[k]=mk('bolt');continue;}x.fillStyle='rgba('+c+','+al+')';x.beginPath();x.arc(p.x+(Math.random()-.5),p.y,p.r,0,6.283);x.fill();continue;}
-      p.y+=p.vy;p.x+=Math.sin(p.ph)*.15;if(p.y<-8||p.y>H+8){P[k]=mk(p.el);continue;}
-      var edgeFade=Math.min(1,Math.min(p.x,W-p.x)<0?0:1);
-      x.fillStyle='rgba('+c+','+(p.a*edgeFade)+')';x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill();}
-    requestAnimationFrame(frame);
-  }
-  rebuild();if(!reduce)requestAnimationFrame(frame);
+  function rebuild(){}
 
   /* ---------- hud: 4 small card slots ---------- */
   var hud=document.createElement('div');hud.className='aug-hud';hud.innerHTML='<span class="sl"></span><button type="button" class="rs" title="고른 카드 비우기" aria-label="고른 카드 비우기">↺</button>';document.body.appendChild(hud);
