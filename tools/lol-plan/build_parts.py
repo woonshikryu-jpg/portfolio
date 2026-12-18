@@ -139,6 +139,15 @@ e = html.escape
 
 CSS = '''
 <style id="parts-css">
+.bk-btn{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;display:inline-flex;align-items:center;gap:10px;max-width:min(560px,calc(100vw - 150px));cursor:pointer;border:0;border-radius:999px;background:#111418;color:#fff;padding:12px 20px 12px 18px;font:700 14px/1 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 10px 30px rgba(17,19,24,.3)}
+.bk-btn[hidden]{display:none}
+.bk-btn b{flex:none;font-weight:800}
+.bk-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#C9CDD6;font-weight:600}
+.bk-btn:hover{background:#000}
+@media(max-width:860px){.bk-btn{left:14px;transform:none;bottom:18px;max-width:calc(100vw - 110px);font-size:13px;padding:11px 16px}}
+@media print{.bk-btn{display:none!important}}
+
+
 /* ── PART별 보기(복사본) ── */
 .credit{top:auto!important;bottom:14px}
 .finale.fn-foot{position:relative!important;height:auto!important;padding:30px 20px!important;flex-direction:column;gap:12px}
@@ -443,7 +452,7 @@ def toc_block(i):
     return (f'<div class="toc-in" data-tp="{int(n)}" hidden><a class="toc-pt" href="#p{int(n)}" data-p="{n}"><span class="k">PART {n}</span><b>{e(name)}</b></a>'
             f'<ol>{"".join(li)}</ol><div class="toc-nav">{prv}{nxt}</div></div>')
 
-toc_html = ('<button type="button" class="toc-tab" aria-controls="ptToc">목차</button><div class="toc-dim"></div>'
+toc_html = ('<button type="button" class="bk-btn" hidden><b>← 이전 위치로</b><span></span></button><button type="button" class="toc-tab" aria-controls="ptToc">목차</button><div class="toc-dim"></div>'
             '<aside class="toc" id="ptToc" aria-label="이 PART의 목차"><button type="button" class="toc-top" aria-label="목차 닫기">×</button>'
             + ''.join(toc_block(i) for i in range(len(PARTS))) + '</aside>')
 
@@ -500,7 +509,23 @@ JS = '''
   document.addEventListener('click',function(ev){
     var b=ev.target.closest('[data-p]');if(!b)return;
     if(b.classList.contains('pc')&&!b.classList.contains('on')){ev.preventDefault();act(b);return;}
-    ev.preventDefault();go(key(b.dataset.p),true,b.dataset.to,b.dataset.s);
+    ev.preventDefault();pushBack();go(key(b.dataset.p),true,b.dataset.to,b.dataset.s);
+  });
+  /* 이전 위치로 돌아가기 (12/18 사용자 요청) */
+  var back=[],bk=document.querySelector('.bk-btn');
+  function here(){
+    if(cur==='home')return '처음 화면';
+    var a=document.querySelector('.toc-in:not([hidden]) li.on > a');
+    var t=a?[].map.call(a.childNodes,function(n){return n.textContent.trim();}).filter(Boolean).join(' ').replace(/\\s+/g,' '):'';
+    if(!t){var tb=document.querySelector('.pt-tabs button.on');t=tb?tb.textContent.replace(/\\s+/g,' ').trim():'';}
+    return t;
+  }
+  function paintBack(){if(!bk)return;var b=back[back.length-1];bk.hidden=!b;if(b)bk.querySelector('span').textContent=b.t;}
+  function pushBack(){back.push({k:cur,y:scrollY,h:location.hash,t:here()});if(back.length>30)back.shift();paintBack();}
+  if(bk)bk.addEventListener('click',function(){
+    var b=back.pop();if(!b)return;paintBack();
+    go(b.k,false);history.pushState(null,'',b.h||location.pathname);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){window.scrollTo({top:b.y,behavior:'auto'});spy();});});
   });
   /* PART 카드: 마우스를 올리면 펼침 */
   var cards=[].slice.call(document.querySelectorAll('.pc'));
