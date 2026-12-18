@@ -146,6 +146,10 @@ CSS = '''
 .bk-btn:hover{background:#000}
 @media(max-width:860px){.bk-btn{left:14px;transform:none;bottom:18px;max-width:calc(100vw - 110px);font-size:13px;padding:11px 16px}}
 @media print{.bk-btn{display:none!important}}
+.bk-btn{left:auto!important;right:0!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;flex-direction:column;align-items:flex-start!important;gap:5px!important;max-width:210px!important;padding:12px 14px 12px 16px!important;border-radius:12px 0 0 12px!important;font-size:13px!important;animation:none!important;text-align:left}
+.bk-btn span{max-width:180px;font-size:12px}
+@media(max-width:860px){.bk-btn{top:auto!important;bottom:84px!important;transform:none!important;max-width:170px!important;padding:10px 12px!important}.bk-btn span{max-width:146px}}
+
 
 
 /* ── PART별 보기(복사본) ── */
