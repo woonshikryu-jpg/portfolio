@@ -134,33 +134,28 @@ body.dr-open .dr-dim{opacity:1;visibility:visible}
 .route{padding:96px 0 40px}
 .route-h{display:flex;justify-content:space-between;align-items:end;gap:20px}
 .route-h h2{margin-top:12px;font:900 clamp(28px,3.2vw,40px)/1.2 var(--f);letter-spacing:-.035em;color:var(--ink)}
-.route-h>p{font:500 15px/1.6 var(--f);color:var(--mute);max-width:360px;text-align:right}
-.line{position:relative;margin-top:44px;display:grid;grid-template-columns:repeat(9,1fr)}
-.line::before{content:'';position:absolute;left:5.5%;right:5.5%;top:21px;height:2px;background:#D5D7DC}
-.line .prog{position:absolute;left:5.5%;top:21px;height:2px;background:var(--a);width:0;transition:width .35s ease}
-.stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;padding-bottom:6px}
-.stop .c{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg);border:2px solid #C9CBD1;font:800 13px/1 var(--f);color:var(--mute);transition:.2s}
-.stop .n{font:700 13px/1.35 var(--f);color:var(--mute);text-align:center;transition:color .2s}
-.stop.boss .c{border-radius:12px;transform:rotate(45deg);width:40px;height:40px}
-.stop.boss .c span{transform:rotate(-45deg)}
-.stop:hover .c{border-color:var(--ink);color:var(--ink)}
-.stop.sel .c{background:var(--a);border-color:var(--a);color:#fff;box-shadow:0 0 0 6px var(--a2)}
-.stop.sel .n,.stop:hover .n{color:var(--ink)}
-.preview{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.pr{display:none;grid-template-columns:1fr 1fr;min-height:300px}.pr.on{display:grid}
-.pr-l{padding:38px 40px;display:flex;flex-direction:column;gap:16px;border-right:1px solid var(--line2)}
-.pr-l .big{font:900 72px/1 var(--f);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-.pr-l .k{font:800 12px/1 var(--f);letter-spacing:.12em;color:var(--a)}
-.pr-l h3{font:900 clamp(22px,2.4vw,30px)/1.3 var(--f);letter-spacing:-.03em;color:var(--ink)}
-.pr-l .btn{margin-top:auto;align-self:flex-start}
-.pr-r{padding:34px 40px}
-.pr-r p{font:700 12px/1 var(--f);color:var(--mute);letter-spacing:.06em;margin-bottom:12px}
-.pr-r ol{list-style:none;margin:0;padding:0}
-.pr-r li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line2);font:600 14.5px/1.45 var(--f);color:var(--body)}
-.pr-r li:last-child{border-bottom:0}
-.pr-r li span{flex:none;font:700 12px/1.8 var(--f);color:var(--a);min-width:30px}
-.route-help{margin-top:12px;font:600 13px/1.5 var(--f);color:var(--mute)}
-
+.route-h>p{font:500 15px/1.7 var(--f);color:var(--mute);max-width:420px;text-align:right}.route-h>p b{color:var(--ink)}
+.toc{margin-top:36px;border-top:1px solid var(--ink)}
+.toc-r{position:relative;display:grid;grid-template-columns:110px 1fr auto auto;align-items:center;gap:24px;padding:24px 20px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:background .18s}
+.toc-r:hover{background:#fff}
+.tn{font:900 44px/1 var(--f);letter-spacing:-.04em;color:#C3C6CD;transition:color .18s}
+.tn.w{font-size:24px;letter-spacing:-.02em}
+.toc-r:hover .tn{color:var(--ink)}
+.tt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tk{display:flex;align-items:center;gap:10px;font:700 13px/1.3 var(--f);color:var(--mute);letter-spacing:.02em}
+.th{font:800 20px/1.4 var(--f);letter-spacing:-.025em;color:var(--ink)}
+.tb{font-style:normal;display:none;font:800 11.5px/1 var(--f);padding:5px 9px;border-radius:999px}
+.tc{font:600 13px/1 var(--f);color:var(--mute);white-space:nowrap}
+.tg{display:inline-flex;align-items:center;gap:8px;font:700 14px/1 var(--f);color:var(--ink);padding:12px 18px;border-radius:999px;border:1px solid #CFD1D6;white-space:nowrap;transition:.18s}
+.tg i{font-style:normal;transition:transform .18s}
+.toc-r:hover .tg{background:var(--ink);border-color:var(--ink);color:#fff}
+.toc-r:hover .tg i{transform:translateX(3px)}
+.toc-r.next{background:#fff;box-shadow:inset 4px 0 0 var(--a)}
+.toc-r.next .tn{color:var(--a)}
+.toc-r.next .tb{display:inline-block;background:var(--a);color:#fff}
+.toc-r.next .tg{background:var(--a);border-color:var(--a);color:#fff}
+.toc-r.read .tn{color:#9AA6EC}
+.toc-r.read:not(.next) .tb{display:inline-block;background:var(--a2);color:var(--a3)}
 /* part view */
 .pv:not(#pv-home){padding-top:64px}
 .part-band{padding:64px 0 46px;border-bottom:1px solid var(--line);background:#fff}
@@ -402,7 +397,6 @@ table.tbl{font-size:14.5px}
 
 @media(max-width:980px){
   .hero-grid{grid-template-columns:1fr;gap:36px}
-  .pr.on{grid-template-columns:1fr}.pr-l{border-right:0;border-bottom:1px solid var(--line2)}
   .ph-grid{grid-template-columns:1fr;gap:10px}.part-big{font-size:84px}
   .slots.c4{grid-template-columns:repeat(2,1fr)}
   .mock-wrap{grid-template-columns:1fr;justify-items:center}
@@ -416,12 +410,10 @@ table.tbl{font-size:14.5px}
   .w.pick:nth-child(even) b{bottom:76px}
   .vgrid{grid-template-columns:1fr}.val,.val+.val{padding:22px 0;margin:0;border-left:0;border-bottom:1px solid var(--line)}
   .route-h{flex-direction:column;align-items:flex-start}.route-h>p{text-align:left}
-  .line{grid-template-columns:1fr;gap:0}
-  .line::before{left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto}
-  .line .prog{display:none}
-  .stop{flex-direction:row;gap:16px;padding:6px 0}
-  .stop .n{text-align:left}
-  .pr-l,.pr-r{padding:26px 22px}
+  .toc-r{grid-template-columns:52px 1fr auto;gap:14px;padding:18px 12px}
+  .tn{font-size:28px}.tn.w{font-size:15px}
+  .th{font-size:16px}.tc{display:none}
+  .tg{padding:10px 12px;font-size:0}.tg i{font-size:16px}
   .slots.c2,.slots.c3{grid-template-columns:1fr}
   .sub{padding:24px 20px 26px}
   .sub-h h3,.sub-no{font-size:20px}
@@ -507,9 +499,8 @@ table.tbl{font-size:14.5px}
   <div class="vgrid"><div class="val"><span class="val-n">01</span><span class="val-k">유저 가치</span><h3>전투마다 다른 전략</h3><p>같은 캐릭터도 한 전투에 고른 증강체에 따라 전투마다 다른 방식으로 싸운다.</p></div><div class="val"><span class="val-n">02</span><span class="val-k">유저 가치</span><h3>끝까지 보고 싶은 전투</h3><p>1웨이브와 보스 앞의 전투 모습이 달라, 변해 가는 과정 자체가 볼거리가 된다.</p></div><div class="val"><span class="val-n">03</span><span class="val-k">회사 가치</span><h3>방치형 RPG의 새 무기</h3><p>자동전투의 편함은 그대로 두고 재미를 더해, 기존 게임에 붙여 쓸 수 있다. 증강체는 팔지 않아 공정성도 지킨다.</p></div></div>
 </div></section>
 <section class="route" id="route"><div class="wrap">
-  <div class="route-h"><div><p class="eyebrow">Contents</p><h2>한 챕터를 깨듯,<br>PART를 하나씩 연다</h2></div><p>정거장을 고르면 아래에서 미리 보고, 누르면 그 PART만 열립니다.</p></div>
-  <div class="line"><span class="prog"></span><a class="stop" data-k="p1" href="#p1"><span class="c"><span>01</span></span><span class="n">문제 정의</span></a><a class="stop" data-k="p2" href="#p2"><span class="c"><span>02</span></span><span class="n">해결 방향</span></a><a class="stop" data-k="p3" href="#p3"><span class="c"><span>03</span></span><span class="n">전투 시스템 설계</span></a><a class="stop" data-k="p4" href="#p4"><span class="c"><span>04</span></span><span class="n">보는 재미 설계</span></a><a class="stop" data-k="p5" href="#p5"><span class="c"><span>05</span></span><span class="n">유저별 설계</span></a><a class="stop" data-k="p6" href="#p6"><span class="c"><span>06</span></span><span class="n">검증과 확장</span></a><a class="stop" data-k="p7" href="#p7"><span class="c"><span>07</span></span><span class="n">정리</span></a><a class="stop" data-k="proof" href="#proof"><span class="c"><span>PR</span></span><span class="n">증명</span></a><a class="stop boss" data-k="detail" href="#detail"><span class="c"><span>★</span></span><span class="n">샘플 챕터</span></a></div>
-  <div class="preview"><div class="pr" data-k="p1"><div class="pr-l"><span class="big">01</span><p class="k">PART 01. 문제 정의</p><h3>전투는 자동인데,<br>재미까지 자동으로 빠졌다</h3><a class="btn" href="#p1">이 PART 열기 <i>→</i></a></div><div class="pr-r"><p>이 PART의 항목</p><ol><li><span>1-1</span>자동전투는 결과 확인 화면이 됐다</li><li><span>1-2</span>한 전투의 처음과 끝이 같다</li><li><span>1-3</span>업계 분석과 유저 반응</li><li><span>1-4</span>만약, 자동전투는 그대로 두고 한 전투 안에서 전투가 변해 간다면?</li><li><span>1-5</span>유사 사례 분석</li><li><span>1-6</span>예상 반론과 대응</li></ol></div></div><div class="pr" data-k="p2"><div class="pr-l"><span class="big">02</span><p class="k">PART 02. 해결 방향</p><h3>고르는 재미는 전투마다,<br>보는 재미는 웨이브마다</h3><a class="btn" href="#p2">이 PART 열기 <i>→</i></a></div><div class="pr-r"><p>이 PART의 항목</p><ol><li><span>2-1</span>문제별 해결 방안</li><li><span>2-2</span>유저 플레이 흐름</li><li><span>2-3</span>기존 시스템 유지와 추가 범위</li></ol></div></div><div class="pr" data-k="p3"><div class="pr-l"><span class="big">03</span><p class="k">PART 03. 전투 시스템 설계</p><h3>전투 밖에서만 크던 캐릭터가,<br>전투 안에서도 큰다</h3><a class="btn" href="#p3">이 PART 열기 <i>→</i></a></div><div class="pr-r"><p>이 PART의 항목</p><ol><li><span>3-1</span>챕터 공략과 자동 파밍</li><li><span>3-2</span>기본 규칙</li><li><span>3-3</span>선택 시점과 주기</li><li><span>3-4</span>전투 내 성장 곡선</li><li><span>3-5</span>증강체 등급과 등장 확률</li><li><span>3-6</span>증강체 효과 구성</li><li><span></span>그 밖에 6개 항목</li></ol></div></div><div class="pr" data-k="p4"><div class="pr-l"><span class="big">04</span><p class="k">PART 04. 보는 재미 설계</p><h3>같은 전투 안에서도,<br>처음과 끝의 전투가 다르다</h3><a class="btn" href="#p4">이 PART 열기 <i>→</i></a></div><div class="pr-r"><p>이 PART의 항목</p><ol><li><span>4-1</span>전투 진행에 따른 화면 변화</li><li><span>4-2</span>증강체 종류별 화면 변화</li><li><span>4-3</span>필드 효과 설계</li><li><span>4-4</span>보상 시각화</li><li><span>4-5</span>증강체 선택 UI</li><li><span>4-6</span>이펙트 가독성 관리</li></ol></div></div><div class="pr" data-k="p5"><div class="pr-l"><span class="big">05</span><p class="k">PART 05. 유저별 설계</p><h3>하나의 전투로,<br>네 가지 유저를 맞이한다</h3><a class="btn" href="#p5">이 PART 열기 <i>→</i></a></div><div class="pr-r"><p>이 PART의 항목</p><ol><li><span>5-1</span>타깃 유저별 준비</li><li><span>5-2</span>라이트 유저: 편의성</li><li><span>5-3</span>세팅형 유저: 전략 깊이</li><li><span>5-4</span>수집형 유저: 도감과 발견</li><li><span>5-5</span>경쟁형 유저: 동일 조건 랭킹</li></ol></div></div><div class="pr" data-k="p6"><div class="pr-l"><span class="big">06</span><p class="k">PART 06. 검증과 확장</p><h3>숫자가 증명해야,<br>다음 단계로 간다</h3><a class="btn" href="#p6">이 PART 열기 <i>→</i></a></div><div class="pr-r"><p>이 PART의 항목</p><ol><li><span>6-1</span>1단계 적용 범위: 기존 방치형 RPG의 신규 챕터</li><li><span>6-2</span>핵심 지표와 단계 전환 기준</li><li><span>6-3</span>사업적 기대 효과</li><li><span>6-4</span>예상 우려와 대응</li><li><span>6-5</span>단계별 확장 계획</li></ol></div></div><div class="pr" data-k="p7"><div class="pr-l"><span class="big">07</span><p class="k">PART 07. 정리</p><h3></h3><a class="btn" href="#p7">이 PART 열기 <i>→</i></a></div><div class="pr-r"><p>이 PART의 항목</p><ol><li><span>7-1</span>문제와 해결 요약</li><li><span>7-2</span>핵심 메시지</li></ol></div></div><div class="pr" data-k="proof"><div class="pr-l"><span class="big">증명</span><p class="k">PROOF. 상세 기획서와 프로토타입</p><h3>핵심 놀이 하나를,<br>샘플 챕터로 증명한다</h3><a class="btn" href="#proof">이 PART 열기 <i>→</i></a></div><div class="pr-r"><p>이 PART의 항목</p><ol><li><span></span>상세 기획서, 프로토타입, 시뮬레이션으로 증명하는 계획</li></ol></div></div><div class="pr" data-k="detail"><div class="pr-l"><span class="big">샘플</span><p class="k">DETAIL. 상세 기획서: 샘플 챕터</p><h3>잿불의 숲,<br>규칙이 실제로 굴러가는 한 챕터</h3><a class="btn" href="#detail">이 PART 열기 <i>→</i></a></div><div class="pr-r"><p>이 PART의 항목</p><ol><li><span>C-1</span>챕터 개요</li><li><span>C-2</span>웨이브 구성</li><li><span>C-3</span>필드 오브젝트 배치</li><li><span>C-4</span>보스 패턴: 잿불 군주</li><li><span>C-5</span>챕터 증강체 구성</li><li><span>C-6</span>난이도 검증 (예시 계산)</li><li><span></span>그 밖에 1개 항목</li></ol></div></div></div>
+  <div class="route-h"><div><p class="eyebrow">Contents</p><h2>PART 목록</h2></div><p>처음이라면 <b>PART 01</b>부터 읽으면 됩니다.<br>줄을 누르면 그 PART가 열리고, 읽은 PART에는 표시가 남습니다.</p></div>
+  <div class="toc"><a class="toc-r" data-k="p1" href="#p1"><span class="tn">01</span><span class="tt"><span class="tk">PART 01. 문제 정의<em class="tb"></em></span><span class="th">전투는 자동인데, 재미까지 자동으로 빠졌다</span></span><span class="tc">항목 6개</span><span class="tg">열기 <i>→</i></span></a><a class="toc-r" data-k="p2" href="#p2"><span class="tn">02</span><span class="tt"><span class="tk">PART 02. 해결 방향<em class="tb"></em></span><span class="th">고르는 재미는 전투마다, 보는 재미는 웨이브마다</span></span><span class="tc">항목 3개</span><span class="tg">열기 <i>→</i></span></a><a class="toc-r" data-k="p3" href="#p3"><span class="tn">03</span><span class="tt"><span class="tk">PART 03. 전투 시스템 설계<em class="tb"></em></span><span class="th">전투 밖에서만 크던 캐릭터가, 전투 안에서도 큰다</span></span><span class="tc">항목 12개</span><span class="tg">열기 <i>→</i></span></a><a class="toc-r" data-k="p4" href="#p4"><span class="tn">04</span><span class="tt"><span class="tk">PART 04. 보는 재미 설계<em class="tb"></em></span><span class="th">같은 전투 안에서도, 처음과 끝의 전투가 다르다</span></span><span class="tc">항목 6개</span><span class="tg">열기 <i>→</i></span></a><a class="toc-r" data-k="p5" href="#p5"><span class="tn">05</span><span class="tt"><span class="tk">PART 05. 유저별 설계<em class="tb"></em></span><span class="th">하나의 전투로, 네 가지 유저를 맞이한다</span></span><span class="tc">항목 5개</span><span class="tg">열기 <i>→</i></span></a><a class="toc-r" data-k="p6" href="#p6"><span class="tn">06</span><span class="tt"><span class="tk">PART 06. 검증과 확장<em class="tb"></em></span><span class="th">숫자가 증명해야, 다음 단계로 간다</span></span><span class="tc">항목 5개</span><span class="tg">열기 <i>→</i></span></a><a class="toc-r" data-k="p7" href="#p7"><span class="tn">07</span><span class="tt"><span class="tk">PART 07. 정리<em class="tb"></em></span><span class="th"></span></span><span class="tc">항목 2개</span><span class="tg">열기 <i>→</i></span></a><a class="toc-r" data-k="proof" href="#proof"><span class="tn w">증명</span><span class="tt"><span class="tk">PROOF. 상세 기획서와 프로토타입<em class="tb"></em></span><span class="th">핵심 놀이 하나를, 샘플 챕터로 증명한다</span></span><span class="tc">증명 계획</span><span class="tg">열기 <i>→</i></span></a><a class="toc-r" data-k="detail" href="#detail"><span class="tn w">샘플</span><span class="tt"><span class="tk">DETAIL. 상세 기획서: 샘플 챕터<em class="tb"></em></span><span class="th">잿불의 숲, 규칙이 실제로 굴러가는 한 챕터</span></span><span class="tc">항목 7개</span><span class="tg">열기 <i>→</i></span></a></div>
 </div></section>
 </div>
 
@@ -624,6 +615,7 @@ table.tbl{font-size:14.5px}
     document.querySelectorAll('.st').forEach(function(d,i){d.classList.toggle('on',i===idx);d.classList.toggle('done',idx>=0&&i<idx);});
     document.querySelectorAll('.dr-in').forEach(function(d){d.hidden=d.dataset.k!==k;});
     body.classList.toggle('inpart',k!=='home');
+    if(typeof markRead==='function')markRead(k);
     reveal();onScroll();
   }
   function route(hash,smooth){
@@ -636,13 +628,14 @@ table.tbl{font-size:14.5px}
     if(v)show(v.dataset.k);
     requestAnimationFrame(function(){requestAnimationFrame(function(){scrollToEl(el,smooth&&!changed);});});
   }
-  var stops=[].slice.call(document.querySelectorAll('.stop')),prs=[].slice.call(document.querySelectorAll('.pr')),prog=document.querySelector('.line .prog');
-  function sel(k){var j=-1;stops.forEach(function(n,i){var on=n.dataset.k===k;n.classList.toggle('sel',on);if(on)j=i;});prs.forEach(function(s){s.classList.toggle('on',s.dataset.k===k);});
-    if(prog&&j>=0){var a=stops[0].querySelector('.c').getBoundingClientRect(),b=stops[j].querySelector('.c').getBoundingClientRect();prog.style.width=(b.left-a.left)+'px';}}
-  stops.forEach(function(n){n.addEventListener('mouseenter',function(){sel(n.dataset.k);});n.addEventListener('focus',function(){sel(n.dataset.k);});});
+  var rows=[].slice.call(document.querySelectorAll('.toc-r')),read={};
+  try{read=JSON.parse(localStorage.getItem('ia-read')||'{}')||{};}catch(e){read={};}
+  function paintToc(){var nx=null;rows.forEach(function(r){var k=r.dataset.k,isR=!!read[k];r.classList.toggle('read',isR);r.classList.remove('next');var b=r.querySelector('.tb');if(b)b.textContent=isR?'읽음':'';if(!isR&&!nx)nx=r;});
+    if(nx){nx.classList.add('next');var b=nx.querySelector('.tb');if(b)b.textContent=Object.keys(read).length?'다음 읽을 PART':'여기서 시작';}}
+  function markRead(k){if(k==='home'||read[k])return;read[k]=1;try{localStorage.setItem('ia-read',JSON.stringify(read));}catch(e){}paintToc();}
+  paintToc();
   document.addEventListener('click',function(ev){
     var a=ev.target.closest('a[href^="#"]');if(!a)return;
-    if(a.classList.contains('stop')&&!a.classList.contains('sel')&&!matchMedia('(hover:hover)').matches){ev.preventDefault();sel(a.dataset.k);return;}
     ev.preventDefault();var hsh=a.getAttribute('href');
     history.pushState(null,'',hsh==='#top'?location.pathname:hsh);route(hsh,true);
     if(document.activeElement)document.activeElement.blur();
@@ -670,8 +663,6 @@ table.tbl{font-size:14.5px}
   }
   addEventListener('beforeprint',function(){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in');});});
   route(location.hash,false);
-  sel(stops.length?stops[0].dataset.k:'');
-  addEventListener('resize',function(){var s=document.querySelector('.stop.sel');if(s)sel(s.dataset.k);});
 })();
 </script>
 </body>
