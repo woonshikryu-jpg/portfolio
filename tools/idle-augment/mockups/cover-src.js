@@ -38,7 +38,7 @@ function jitter(geo, amt, keepTop) {
   const p = geo.attributes.position, v = new THREE.Vector3(), seen = new Map();
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i);
-    const k = v.x.toFixed(3) + ',' + v.y.toFixed(3) + ',' + v.z.toFixed(3);
+    const q = n => (Math.round(n * 500) + 0); const k = q(v.x) + ',' + q(v.y) + ',' + q(v.z);
     if (!seen.has(k)) seen.set(k, [rnd(-amt, amt), keepTop && v.y > 0 ? 0 : rnd(-amt, amt), rnd(-amt, amt)]);
     const d = seen.get(k); p.setXYZ(i, v.x + d[0], v.y + d[1], v.z + d[2]);
   }
@@ -57,23 +57,102 @@ edge.position.y = -.85; edge.receiveShadow = true; island.add(edge);
 const under = new THREE.Mesh(jitter(new THREE.ConeGeometry(5.4, 6.5, 11, 4), .45), flat(0x6e5d52));
 under.rotation.x = Math.PI; under.position.y = -4.6; island.add(under);
 // sand ring path
-const path = new THREE.Mesh(new THREE.RingGeometry(2.1, 2.9, 22, 1), flat(0xc9b38a));
-path.rotation.x = -Math.PI / 2; path.position.y = .36; path.receiveShadow = true; island.add(path);
-// trees + rocks
-const treeMats = [flat(0x4f8a4b), flat(0x3f7845), flat(0x6a9a4a)];
-for (let i = 0; i < 11; i++) {
-  const a = i / 11 * Math.PI * 2 + rnd(-.2, .2), r = rnd(4.1, 5.2), g = new THREE.Group();
-  const s = rnd(.7, 1.15);
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.09, .13, .6, 5), flat(0x6b4b35)); trunk.position.y = .3;
-  const c1 = new THREE.Mesh(jitter(new THREE.ConeGeometry(.6, 1.2, 6), .06), treeMats[i % 3]); c1.position.y = 1;
-  const c2 = new THREE.Mesh(jitter(new THREE.ConeGeometry(.45, .9, 6), .05), treeMats[(i + 1) % 3]); c2.position.y = 1.55;
-  [trunk, c1, c2].forEach(m => { m.castShadow = true; g.add(m); });
-  g.scale.setScalar(s); g.position.set(Math.cos(a) * r, .35, Math.sin(a) * r); g.rotation.y = rnd(0, 6);
-  if (i % 3 === 1) continue; island.add(g);
+
+// ---- idle RPG map ----
+const Y0 = .36;
+// road curve: portal (west) -> camp (east)
+const road = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-4.6, Y0, -1.2), new THREE.Vector3(-3.2, Y0, .9), new THREE.Vector3(-1.4, Y0, 1.6),
+  new THREE.Vector3(.2, Y0, .2), new THREE.Vector3(1.4, Y0, -1.4), new THREE.Vector3(2.9, Y0, -.9)
+]);
+{ // road strip
+  const N = 80, W = .62, pos = [], idx = [];
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, pt = road.getPointAt(u), tg = road.getTangentAt(u), nx = -tg.z, nz = tg.x;
+    const w = W * (1 + Math.sin(u * 17) * .08);
+    pos.push(pt.x + nx * w, Y0 + .012, pt.z + nz * w, pt.x - nx * w, Y0 + .012, pt.z - nz * w);
+    if (i < N) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, flat(0xc8a878)); m.receiveShadow = true; island.add(m);
+  for (let i = 0; i < 26; i++) { // pebbles along road
+    const u = rnd(.05, .95), pt = road.getPointAt(u), tg = road.getTangentAt(u), side = Math.random() < .5 ? 1 : -1;
+    const st = new THREE.Mesh(new THREE.DodecahedronGeometry(rnd(.05, .1), 0), flat(0xa89a86));
+    st.position.set(pt.x - tg.z * .72 * side, Y0 + .04, pt.z + tg.x * .72 * side); island.add(st);
+  }
 }
-for (let i = 0; i < 9; i++) {
-  const a = rnd(0, 6.28), r = rnd(3.3, 5.3);
-  const m = new THREE.Mesh(jitter(new THREE.DodecahedronGeometry(rnd(.18, .42), 0), .05), flat(0x9a948c));
+// grass patches
+for (let i = 0; i < 18; i++) {
+  const a = rnd(0, 6.28), r = rnd(.5, 5.2), m = new THREE.Mesh(new THREE.CircleGeometry(rnd(.35, .8), 7), flat(i % 2 ? 0x77a052 : 0x92b866));
+  m.rotation.x = -Math.PI / 2; m.position.set(Math.cos(a) * r, Y0 + .006, Math.sin(a) * r); m.receiveShadow = true; island.add(m);
+}
+// portal (monster gate)
+const portal = new THREE.Group(); const P0 = road.getPointAt(0);
+portal.position.set(P0.x - .3, Y0, P0.z - .2); portal.lookAt(road.getPointAt(.06).x, Y0, road.getPointAt(.06).z); island.add(portal);
+const stone = flat(0x8d8a95);
+for (const sx of [-.75, .75]) { const pl = new THREE.Mesh(jitter(new THREE.BoxGeometry(.38, 1.9, .38), .04), stone); pl.position.set(sx, .95, 0); pl.castShadow = true; portal.add(pl); }
+const lint = new THREE.Mesh(jitter(new THREE.BoxGeometry(2.1, .36, .46), .04), stone); lint.position.y = 2.02; lint.castShadow = true; portal.add(lint);
+const gateMat = new THREE.MeshBasicMaterial({ color: 0x9b6bff, transparent: true, opacity: .85, side: THREE.DoubleSide });
+const gate = new THREE.Mesh(new THREE.CircleGeometry(.6, 24), gateMat); gate.scale.y = 1.35; gate.position.set(0, .95, 0); portal.add(gate);
+const gateLight = new THREE.PointLight(0x9b6bff, 5, 5, 1.6); gateLight.position.set(0, 1, .4); portal.add(gateLight);
+for (const sx of [-1.05, 1.05]) { const c = new THREE.Mesh(new THREE.OctahedronGeometry(.16, 0), new THREE.MeshStandardMaterial({ color: 0xb68cff, emissive: 0x7a4dff, emissiveIntensity: .9, flatShading: true })); c.position.set(sx, .2, .1); portal.add(c); }
+// camp (hero base) at road end
+const CAMP = road.getPointAt(1).clone().add(new THREE.Vector3(.5, 0, -.1));
+const tent = new THREE.Mesh(new THREE.ConeGeometry(.75, 1.1, 4), flat(0xd9c39a)); tent.position.set(CAMP.x + 1.1, Y0 + .55, CAMP.z + 1.1); tent.rotation.y = .4; tent.castShadow = true; island.add(tent);
+const flap = new THREE.Mesh(new THREE.ConeGeometry(.3, .55, 3), flat(0x7a5a3c)); flap.position.set(CAMP.x + .75, Y0 + .27, CAMP.z + .85); flap.rotation.y = .4; island.add(flap);
+const pole = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1.8, 5), flat(0x6b4b35)); pole.position.set(CAMP.x - .6, Y0 + .9, CAMP.z + 1.0); pole.castShadow = true; island.add(pole);
+const flag = new THREE.Mesh(new THREE.PlaneGeometry(.62, .38, 6, 1), new THREE.MeshStandardMaterial({ color: 0x2f6fd6, side: THREE.DoubleSide, flatShading: true })); flag.position.set(CAMP.x - .29, Y0 + 1.6, CAMP.z + 1.0); flag.castShadow = true; island.add(flag);
+const chest = new THREE.Group(); chest.position.set(CAMP.x + 1.25, Y0, CAMP.z - .65); chest.rotation.y = -.5; island.add(chest);
+const cb = new THREE.Mesh(new THREE.BoxGeometry(.5, .3, .34), flat(0x8a5a32)); cb.position.y = .15; cb.castShadow = true; chest.add(cb);
+const cl = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .5, 8, 1, false, 0, Math.PI), flat(0x9c6a3c)); cl.rotation.z = Math.PI / 2; cl.position.y = .3; chest.add(cl);
+const band = new THREE.Mesh(new THREE.BoxGeometry(.52, .05, .36), flat(0xe0b64a, { metalness: .5, roughness: .4 })); band.position.y = .22; chest.add(band);
+const torches = [];
+for (const [dx, dz] of [[-.75, -.7], [.85, -.95]]) {
+  const tg = new THREE.Group(); tg.position.set(CAMP.x + dx, Y0, CAMP.z + dz); island.add(tg);
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(.04, .05, .8, 5), flat(0x5e4130)); st.position.y = .4; st.castShadow = true; tg.add(st);
+  const fl = new THREE.Mesh(new THREE.OctahedronGeometry(.11, 0), new THREE.MeshBasicMaterial({ color: 0xffb347 })); fl.position.y = .88; tg.add(fl);
+  const L = new THREE.PointLight(0xff9a3c, 2.2, 3.2, 1.8); L.position.y = 1; tg.add(L); torches.push({ fl, L });
+}
+for (let i = 0; i < 9; i++) { // fence arc behind camp
+  const a = -1.9 + i * .38, r = 1.85, x = CAMP.x + Math.cos(a) * r * 1.1, z = CAMP.z + Math.sin(a) * r;
+  const post = new THREE.Mesh(new THREE.BoxGeometry(.08, .42, .08), flat(0x7a5a3c)); post.position.set(x, Y0 + .21, z); post.castShadow = true; island.add(post);
+  if (i < 8) { const a2 = a + .19, rail = new THREE.Mesh(new THREE.BoxGeometry(.06, .05, .72), flat(0x8c6a48)); rail.position.set(CAMP.x + Math.cos(a2) * r * 1.1, Y0 + .3, CAMP.z + Math.sin(a2) * r); rail.lookAt(CAMP.x + Math.cos(a + .38) * r * 1.1, Y0 + .3, CAMP.z + Math.sin(a + .38) * r); island.add(rail); }
+}
+// pond
+const pond = new THREE.Mesh(new THREE.CircleGeometry(.95, 9), new THREE.MeshStandardMaterial({ color: 0x4fa3c7, roughness: .15, metalness: .1, flatShading: true }));
+pond.rotation.x = -Math.PI / 2; pond.position.set(-1.2, Y0 + .02, -2.7); pond.scale.set(1.3, 1, 1); island.add(pond);
+const shore = new THREE.Mesh(new THREE.RingGeometry(.95, 1.12, 9), flat(0xb9a57c)); shore.rotation.x = -Math.PI / 2; shore.scale.set(1.3, 1, 1); shore.position.set(-1.2, Y0 + .015, -2.7); island.add(shore);
+for (let i = 0; i < 3; i++) { const lp = new THREE.Mesh(new THREE.CircleGeometry(.14, 6), flat(0x5f9a4a)); lp.rotation.x = -Math.PI / 2; lp.position.set(-1.2 + rnd(-.8, .8), Y0 + .03, -2.7 + rnd(-.5, .5)); island.add(lp); }
+// ruins
+for (const [x, z, h] of [[-3.4, -2.6, 1.1], [-2.8, -3.3, .6], [-4.1, -1.9, .45]]) {
+  const c = new THREE.Mesh(jitter(new THREE.CylinderGeometry(.22, .25, h, 7), .03), flat(0xb5ada0)); c.position.set(x, Y0 + h / 2, z); c.castShadow = true; island.add(c);
+}
+const fallen = new THREE.Mesh(jitter(new THREE.CylinderGeometry(.2, .2, 1, 7), .03), flat(0xaba395)); fallen.rotation.z = Math.PI / 2; fallen.rotation.y = .6; fallen.position.set(-3.1, Y0 + .18, -1.95); fallen.castShadow = true; island.add(fallen);
+// trees (clusters away from road)
+const treeMats = [flat(0x4f8a4b), flat(0x3f7845), flat(0x6a9a4a)];
+function tree(x, z, s) {
+  const g = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.09, .13, .6, 5), flat(0x6b4b35)); trunk.position.y = .3;
+  const c1 = new THREE.Mesh(jitter(new THREE.ConeGeometry(.6, 1.2, 6), .06), treeMats[(x * 7 | 0) & 1]); c1.position.y = 1;
+  const c2 = new THREE.Mesh(jitter(new THREE.ConeGeometry(.45, .9, 6), .05), treeMats[2]); c2.position.y = 1.55;
+  [trunk, c1, c2].forEach(m => { m.castShadow = true; g.add(m); });
+  g.scale.setScalar(s); g.position.set(x, Y0, z); g.rotation.y = rnd(0, 6); island.add(g);
+}
+[[1.2, 3.6, 1], [2.1, 4.2, .8], [.2, 4.6, .9], [3.6, 2.6, .85], [-2.2, 3.9, 1.05], [-3.4, 3.1, .8], [3.7, -3.0, .9], [2.6, -3.9, 1.1], [1.4, -4.6, .8], [-.4, -4.4, .95], [4.6, .6, .8], [-4.9, 1.6, .75]].forEach(([x, z, s]) => tree(x, z, s));
+// mushrooms + flowers
+for (let i = 0; i < 7; i++) {
+  const g = new THREE.Group(), a = rnd(0, 6.28), r = rnd(2.6, 5); g.position.set(Math.cos(a) * r, Y0, Math.sin(a) * r);
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(.04, .05, .16, 5), flat(0xf1e6d2)); st.position.y = .08; g.add(st);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(.12, 6, 3, 0, 6.28, 0, 1.6), flat(i % 2 ? 0xd9534f : 0xe88f3a)); cap.position.y = .15; g.add(cap); island.add(g);
+}
+const fcols = [0xffe17a, 0xff9fb6, 0xffffff, 0xb59bff];
+for (let i = 0; i < 40; i++) {
+  const a = rnd(0, 6.28), r = rnd(1, 5.4), f = new THREE.Mesh(new THREE.SphereGeometry(.045, 5, 3), new THREE.MeshStandardMaterial({ color: fcols[i % 4], flatShading: true }));
+  f.position.set(Math.cos(a) * r, Y0 + .06, Math.sin(a) * r); island.add(f);
+}
+for (let i = 0; i < 6; i++) {
+  const a = rnd(0, 6.28), r = rnd(3.5, 5.3);
+  const m = new THREE.Mesh(jitter(new THREE.DodecahedronGeometry(rnd(.18, .36), 0), .05), flat(0x9a948c));
   m.position.set(Math.cos(a) * r, .4, Math.sin(a) * r); m.castShadow = true; island.add(m);
 }
 // floating rocks
@@ -86,27 +165,26 @@ for (let i = 0; i < 5; i++) {
 }
 // core crystal (주인공 자리)
 const ped = new THREE.Mesh(jitter(new THREE.CylinderGeometry(.75, .95, .55, 7), .04), flat(0xb7ab98));
-ped.position.y = .62; ped.castShadow = true; ped.receiveShadow = true; island.add(ped);
+ped.position.set(CAMP.x, .62, CAMP.z); ped.castShadow = true; ped.receiveShadow = true; island.add(ped);
 const coreMat = new THREE.MeshStandardMaterial({ color: 0xfff1d0, emissive: 0xffc870, emissiveIntensity: 1.1, flatShading: true, roughness: .25, metalness: .1 });
 const core = new THREE.Mesh(new THREE.OctahedronGeometry(.55, 0), coreMat);
-core.scale.y = 1.6; core.position.y = 2.0; core.castShadow = true; island.add(core);
-const coreLight = new THREE.PointLight(0xffc870, 6, 9, 1.6); coreLight.position.y = 2; island.add(coreLight);
+core.scale.y = 1.6; core.position.set(CAMP.x, 2.0, CAMP.z); core.castShadow = true; island.add(core);
+const coreLight = new THREE.PointLight(0xffc870, 6, 9, 1.6); coreLight.position.set(CAMP.x, 2, CAMP.z); island.add(coreLight);
 const halo = new THREE.Mesh(new THREE.RingGeometry(.95, 1.05, 40), new THREE.MeshBasicMaterial({ color: 0xffd58a, transparent: true, opacity: .55, side: THREE.DoubleSide }));
-halo.rotation.x = -Math.PI / 2; halo.position.y = .92; island.add(halo);
+halo.rotation.x = -Math.PI / 2; halo.position.set(CAMP.x, .92, CAMP.z); island.add(halo);
 
 // enemies
 const enemies = [];
 const eGeo = new THREE.IcosahedronGeometry(.46, 0);
 function spawn(boss) {
-  const a = rnd(0, 6.28), r = boss ? 5 : rnd(4.6, 5.4);
   const mat = flat(boss ? 0x6a2a3a : 0x4b3a6e, { emissive: 0x000000 });
   const m = new THREE.Mesh(eGeo, mat); m.castShadow = true;
   const s = boss ? 2.4 : rnd(.8, 1.05); m.scale.setScalar(s);
-  m.position.set(Math.cos(a) * r, .38 + .46 * s, Math.sin(a) * r);
+  m.position.copy(road.getPointAt(0)); burst(m.position, 0xb68cff, 8, 1.5, .5, 1);
   const eye = new THREE.Mesh(new THREE.SphereGeometry(.06, 6, 4), new THREE.MeshBasicMaterial({ color: boss ? 0xff5a6e : 0xffe7a0 }));
   eye.position.set(0, .08, .3); m.add(eye);
   island.add(m);
-  enemies.push({ m, hp: boss ? 60 : 3, max: boss ? 60 : 3, sp: boss ? .28 : rnd(.45, .7), burn: 0, chill: 0, frozen: 0, boss, ph: rnd(0, 6), dead: 0, s });
+  enemies.push({ u: 0, off: rnd(-.32, .32), m, hp: boss ? 60 : 3, max: boss ? 60 : 3, sp: boss ? .28 : rnd(.45, .7), burn: 0, chill: 0, frozen: 0, boss, ph: rnd(0, 6), dead: 0, s });
 }
 
 // particles
@@ -121,7 +199,7 @@ function burst(pos, color, n = 10, spd = 2.5, life = .7, up = 1) {
 }
 const rings = [];
 function ring(pos, color, size = 2) {
-  const m = new THREE.Mesh(new THREE.RingGeometry(.8, 1, 40), new THREE.MeshBasicMaterial({ color, transparent: true, side: THREE.DoubleSide }));
+  const m = new THREE.Mesh(new THREE.RingGeometry(.8, 1, 40), new THREE.MeshBasicMaterial({ color, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
   m.rotation.x = -Math.PI / 2; m.position.set(pos.x, .42, pos.z); island.add(m); rings.push({ m, t: 0, size });
 }
 
@@ -224,7 +302,7 @@ function tick() {
   fireT -= dt;
   const live = enemies.filter(e => !e.dead);
   if (fireT <= 0 && live.length) {
-    live.sort((a, b) => a.m.position.lengthSq() - b.m.position.lengthSq());
+    live.sort((a, b) => b.u - a.u);
     fire(live[0]); fireT = .55 - Math.min(picks.length, 4) * .05;
   }
 
@@ -233,11 +311,13 @@ function tick() {
     if (e.dead) { e.dead += dt; e.m.scale.multiplyScalar(.86); if (e.dead > .4) island.remove(e.m); continue; }
     const slow = e.frozen > 0 ? 0 : 1 - Math.min(e.chill, 2) * .25;
     if (e.frozen > 0) e.frozen -= dt;
-    tmp.copy(e.m.position).setY(0);
-    const d = tmp.length();
-    if (d > 1.5) { tmp.normalize().multiplyScalar(-e.sp * slow * dt); e.m.position.add(tmp); }
+    const stopAt = .9 - (e.off + .32) * .08;
+    if (e.u < stopAt) e.u = Math.min(stopAt, e.u + e.sp * slow * dt / 9.5);
+    const pt = road.getPointAt(e.u), tg = road.getTangentAt(e.u);
+    e.m.position.x = pt.x - tg.z * e.off; e.m.position.z = pt.z + tg.x * e.off;
+    if (e.u >= stopAt && Math.random() < dt * .6) { burst(e.m.position, 0xffe7a0, 3, 1.2, .3, 1); }
     e.m.position.y = .38 + .46 * e.s + (e.frozen > 0 ? 0 : Math.abs(Math.sin(t * 6 + e.ph)) * .18 * e.s);
-    e.m.lookAt(0, e.m.position.y, 0);
+    e.m.lookAt(core.position.x, e.m.position.y, core.position.z);
     const mat = e.m.material;
     mat.color.set(e.frozen > 0 ? 0xbfe8ff : e.boss ? 0x6a2a3a : 0x4b3a6e);
     mat.emissive.set(e.burn ? 0x8a3008 : e.frozen > 0 ? 0x1d4a66 : 0x140c24);
@@ -275,7 +355,10 @@ function tick() {
   if (aug.ice) { snowT -= raw; if (snowT <= 0) { snowT = .06 / aug.ice; burst(new THREE.Vector3(rnd(-6, 6), 6, rnd(-6, 6)), 0xeaf7ff, 1, .3, 3.2, -1); parts[parts.length - 1].v.set(rnd(-.2, .2), -1.6, rnd(-.2, .2)); } }
   if (aug.fire) { emberT -= raw; if (emberT <= 0) { emberT = .08 / aug.fire; const a = rnd(0, 6.28), r = rnd(1, 5); burst(new THREE.Vector3(Math.cos(a) * r, .5, Math.sin(a) * r), 0xffa14a, 1, .2, 2.2, 1); const q = parts[parts.length - 1]; q.v.set(rnd(-.2, .2), 1.4, rnd(-.2, .2)); q.g = 0; } }
 
-  core.rotation.y += raw * 1.2; core.position.y = 2 + Math.sin(t * 2) * .12;
+  gate.rotation.z += raw * .8; gateMat.opacity = .7 + Math.sin(t * 3) * .15; gateLight.intensity = 4 + Math.sin(t * 3) * 1.2;
+  torches.forEach((o, i) => { const f = 1 + Math.sin(t * 13 + i * 2) * .12 + Math.sin(t * 7.3 + i) * .08; o.fl.scale.setScalar(f); o.L.intensity = 2.2 * f; });
+  { const fp = flag.geometry.attributes.position; for (let i = 0; i < fp.count; i++) { const x = fp.getX(i); fp.setZ(i, Math.sin(x * 9 + t * 5) * .05 * (x + .31)); } fp.needsUpdate = true; }
+  core.rotation.y += raw * 1.2; core.position.y = 2 + Math.sin(t * 2) * .12; coreLight.position.y = core.position.y;
   halo.scale.setScalar(1 + Math.sin(t * 3) * .05);
   island.position.y = Math.sin(t * .8) * .15;
   floaters.forEach(f => { f.position.y = f.userData.y + Math.sin(t * .9 + f.userData.p) * .35; f.rotation.y += raw * .2; });
