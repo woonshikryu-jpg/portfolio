@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 const $ = s => document.querySelector(s);
 const cvs = $('#gl');
@@ -12,20 +11,15 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x16283a, 26, 60);
-const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
-camera.position.set(3, 10.5, 21);
-const controls = new OrbitControls(camera, cvs);
-controls.target.set(0, .6, 0);
-controls.enableDamping = true; controls.dampingFactor = .06;
-controls.enablePan = false; controls.enableZoom = false;
-controls.minPolarAngle = .7; controls.maxPolarAngle = 1.25;
-controls.minAzimuthAngle = -.9; controls.maxAzimuthAngle = .9;
+scene.fog = new THREE.Fog(0x1a2e44, 40, 140);
+const camera = new THREE.PerspectiveCamera(22, 1, 0.1, 300);
+camera.position.set(0, 4.6, 26); camera.lookAt(0, 1.4, 0);
+const controls = { update() {} };
 
 scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x40302a, 1.2));
 const sun = new THREE.DirectionalLight(0xffe0b5, 2.6);
-sun.position.set(6, 14, 8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 8, bottom: -8, near: 1, far: 40 });
+sun.position.set(5, 12, 16); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 8, bottom: -8, near: 1, far: 50 });
 sun.shadow.bias = -.0008; sun.shadow.normalBias = .03; scene.add(sun);
 const rim = new THREE.DirectionalLight(0x7fc8ff, 1.1); rim.position.set(-10, 6, -10); scene.add(rim);
 
@@ -45,12 +39,12 @@ const flat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, flatShadi
 
 // ---------- the land strip ----------
 const world = new THREE.Group(); scene.add(world);
-const L = 15, D = 6, Y0 = .35;
+const L = 40, D = 6, Y0 = .35;
 const GRASS = new THREE.Color(0x86ad5e), FROST = new THREE.Color(0xd6ecf5), SCORCH = new THREE.Color(0x8a6a44);
 const topMat = flat(GRASS.clone());
 const top = new THREE.Mesh(jitter(new THREE.BoxGeometry(L, .7, D, 12, 1, 4), .14, true), topMat); top.receiveShadow = true; world.add(top);
 const cliff = new THREE.Mesh(jitter(new THREE.BoxGeometry(L - .3, 1.4, D - .3, 12, 2, 4), .22), flat(0x9b8164)); cliff.position.y = -1.05; world.add(cliff);
-for (let i = 0; i < 9; i++) { const c = new THREE.Mesh(jitter(new THREE.ConeGeometry(rnd(1.2, 1.9), rnd(2.5, 4.5), 7), .3), flat(0x6e5d52)); c.rotation.x = Math.PI; c.position.set(-L / 2 + 1.2 + i * 2.2 + rnd(-.4, .4), -2.6 - rnd(0, 1), rnd(-1.6, 1.6)); world.add(c); }
+const cliff2 = new THREE.Mesh(jitter(new THREE.BoxGeometry(L, 6, D - .6, 24, 3, 2), .25), flat(0x6e5d52)); cliff2.position.y = -4.6; world.add(cliff2);
 const road = new THREE.Mesh(new THREE.PlaneGeometry(L - .2, 1.7), flat(0xc8a878)); road.rotation.x = -Math.PI / 2; road.position.set(0, Y0 + .01, .5); road.receiveShadow = true; world.add(road);
 for (const z of [-.37, 1.37]) { const e = new THREE.Mesh(new THREE.PlaneGeometry(L - .2, .12), flat(0xa98d62)); e.rotation.x = -Math.PI / 2; e.position.set(0, Y0 + .012, z); world.add(e); }
 
@@ -65,41 +59,37 @@ function tree(s) {
   const c2 = new THREE.Mesh(jitter(new THREE.ConeGeometry(.45, .9, 6), .05), treeMats[2]); c2.position.y = 1.55;
   [t, c1, c2].forEach(m => { m.castShadow = true; g.add(m); }); g.scale.setScalar(s); g.rotation.y = rnd(0, 6); return g;
 }
-for (let i = 0; i < 12; i++) { const g = tree(rnd(.75, 1.15)); g.position.set(0, Y0, rnd(-2.9, -1.3)); addS(g, -L / 2 + i * 1.25 + rnd(-.3, .3)); }
-for (let i = 0; i < 3; i++) { const g = tree(rnd(.5, .65)); g.position.set(0, Y0, rnd(2.6, 2.9)); addS(g, -L / 2 + i * 5.2 + rnd(0, 1)); }
-for (let i = 0; i < 10; i++) { // fence along front
+for (let i = 0; i < 34; i++) { const g = tree(rnd(.75, 1.25)); g.position.set(0, Y0, rnd(-2.9, -1.4)); addS(g, -L / 2 + i * 1.2 + rnd(-.3, .3)); }
+
+for (let i = 0; i < 20; i++) { // fence along front
   const g = new THREE.Group();
   for (const dx of [-.5, .5]) { const p = new THREE.Mesh(new THREE.BoxGeometry(.08, .42, .08), flat(0x7a5a3c)); p.position.set(dx, .21, 0); p.castShadow = true; g.add(p); }
   const r = new THREE.Mesh(new THREE.BoxGeometry(1.05, .05, .06), flat(0x8c6a48)); r.position.y = .3; g.add(r);
-  g.position.set(0, Y0, 1.85); if (i % 3 !== 2) addS(g, -L / 2 + i * 2);
+  g.position.set(0, Y0, -1.05); if (i % 3 !== 2) addS(g, -L / 2 + i * 2);
 }
-for (let i = 0; i < 5; i++) { // lamp posts
+for (let i = 0; i < 10; i++) { // lamp posts
   const g = new THREE.Group();
   const p = new THREE.Mesh(new THREE.CylinderGeometry(.04, .05, 1.1, 5), flat(0x4a3a30)); p.position.y = .55; p.castShadow = true; g.add(p);
   const l = new THREE.Mesh(new THREE.OctahedronGeometry(.1, 0), new THREE.MeshBasicMaterial({ color: 0xffc46a })); l.position.y = 1.15; g.add(l);
-  g.position.set(0, Y0, -.75); addS(g, -L / 2 + 2 + i * 4);
+  g.position.set(0, Y0, -.85); addS(g, -L / 2 + 2 + i * 4);
 }
-for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(jitter(new THREE.DodecahedronGeometry(rnd(.15, .35), 0), .04), flat(0x9a948c)); m.position.set(0, Y0 + .1, Math.random() < .5 ? rnd(-2.8, -1) : rnd(1.6, 2.8)); m.castShadow = true; addS(m, rnd(-L / 2, L / 2)); }
+for (let i = 0; i < 34; i++) { const m = new THREE.Mesh(jitter(new THREE.DodecahedronGeometry(rnd(.15, .35), 0), .04), flat(0x9a948c)); m.position.set(0, Y0 + .1, Math.random() < .5 ? rnd(-2.8, -1) : rnd(1.6, 2.8)); m.castShadow = true; addS(m, rnd(-L / 2, L / 2)); }
 const fcols = [0xffe17a, 0xff9fb6, 0xffffff, 0xb59bff];
-for (let i = 0; i < 60; i++) { const f = new THREE.Mesh(new THREE.SphereGeometry(.045, 5, 3), flat(fcols[i % 4])); f.position.set(0, Y0 + .06, Math.random() < .5 ? rnd(-3, -.6) : rnd(1.5, 3)); addS(f, rnd(-L / 2, L / 2)); }
-for (let i = 0; i < 20; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(rnd(.3, .7), 7), flat(i % 2 ? 0x77a052 : 0x92b866)); m.rotation.x = -Math.PI / 2; m.position.set(0, Y0 + .006, Math.random() < .5 ? rnd(-2.9, -.7) : rnd(1.5, 2.9)); addS(m, rnd(-L / 2, L / 2)); }
-for (let i = 0; i < 24; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(rnd(.1, .25), .02, rnd(.08, .16)), flat(0xb09068)); m.position.set(0, Y0 + .02, rnd(-.2, 1.2)); m.rotation.y = rnd(0, 3); addS(m, rnd(-L / 2, L / 2)); }
-for (let i = 0; i < 4; i++) { // mushrooms
+for (let i = 0; i < 150; i++) { const f = new THREE.Mesh(new THREE.SphereGeometry(.045, 5, 3), flat(fcols[i % 4])); f.position.set(0, Y0 + .06, Math.random() < .5 ? rnd(-3, -.6) : rnd(1.5, 3)); addS(f, rnd(-L / 2, L / 2)); }
+for (let i = 0; i < 50; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(rnd(.3, .7), 7), flat(i % 2 ? 0x77a052 : 0x92b866)); m.rotation.x = -Math.PI / 2; m.position.set(0, Y0 + .006, Math.random() < .5 ? rnd(-2.9, -.7) : rnd(1.5, 2.9)); addS(m, rnd(-L / 2, L / 2)); }
+for (let i = 0; i < 60; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(rnd(.1, .25), .02, rnd(.08, .16)), flat(0xb09068)); m.position.set(0, Y0 + .02, rnd(-.2, 1.2)); m.rotation.y = rnd(0, 3); addS(m, rnd(-L / 2, L / 2)); }
+for (let i = 0; i < 10; i++) { // mushrooms
   const g = new THREE.Group(); const st = new THREE.Mesh(new THREE.CylinderGeometry(.04, .05, .16, 5), flat(0xf1e6d2)); st.position.y = .08; g.add(st);
   const cap = new THREE.Mesh(new THREE.SphereGeometry(.12, 6, 3, 0, 6.28, 0, 1.6), flat(i % 2 ? 0xd9534f : 0xe88f3a)); cap.position.y = .15; g.add(cap);
   g.position.set(0, Y0, rnd(-2.5, -1.2)); addS(g, rnd(-L / 2, L / 2));
 }
 
-// distant islands (parallax)
+// parallax background layers
 const far = [];
-for (let i = 0; i < 5; i++) {
-  const g = new THREE.Group(); const s = rnd(.6, 1.2);
-  const tp = new THREE.Mesh(jitter(new THREE.CylinderGeometry(1.6, 1.4, .4, 7), .1), flat(0x5f7d57)); g.add(tp);
-  const un = new THREE.Mesh(jitter(new THREE.ConeGeometry(1.4, 2.4, 7), .2), flat(0x3e3a40)); un.rotation.x = Math.PI; un.position.y = -1.4; g.add(un);
-  const tr = tree(.9); tr.position.y = .2; g.add(tr);
-  g.scale.setScalar(s * .7); g.position.set(-24 + i * 12 + rnd(-2, 2), rnd(-3.5, .5), rnd(-34, -26)); scene.add(g); far.push(g);
-}
-
+function layer(z, speed, wrap, make, n) { for (let i = 0; i < n; i++) { const o = make(i); o.position.x = -wrap / 2 + (i + Math.random() * .6) * wrap / n; o.position.z = z; scene.add(o); far.push({ o, speed, wrap }); } }
+layer(-90, .05, 260, i => { const m = new THREE.Mesh(jitter(new THREE.ConeGeometry(rnd(10, 16), rnd(14, 24), 6), 1.2), flat(0x2c4462)); m.position.y = rnd(-6, -2); m.rotation.y = rnd(0, 3); return m; }, 12);
+layer(-55, .15, 170, i => { const m = new THREE.Mesh(jitter(new THREE.ConeGeometry(rnd(7, 11), rnd(9, 15), 6), .8), flat(0x3a5d6e)); m.position.y = rnd(-5.5, -3); m.rotation.y = rnd(0, 3); return m; }, 12);
+layer(-28, .35, 110, i => { const g = new THREE.Group(); const h = new THREE.Mesh(jitter(new THREE.SphereGeometry(rnd(5, 8), 8, 5), .5), flat(0x4f7d5a)); h.scale.y = .45; g.add(h); for (let k = 0; k < 4; k++) { const tr = tree(rnd(1.4, 2.1)); tr.position.set(rnd(-4, 4), 1.4, rnd(-1, 2)); g.add(tr); } g.position.y = -3.2; return g; }, 10);
 // ---------- party ----------
 const skin = flat(0xf2c9a0);
 function head(g, y) { const h = new THREE.Mesh(new THREE.IcosahedronGeometry(.19, 1), skin); h.position.y = y; h.castShadow = true; g.add(h); for (const z of [-.06, .06]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.025, 5, 3), new THREE.MeshBasicMaterial({ color: 0x1b1b22 })); e.position.set(.17, y + .02, z); g.add(e); } return h; }
@@ -134,7 +124,7 @@ function archer() {
   const bow = new THREE.Mesh(new THREE.TorusGeometry(.32, .025, 4, 10, Math.PI), flat(0x8a5a2c)); bow.position.set(.22, .58, .18); bow.rotation.z = -Math.PI / 2; g.add(bow);
   return g;
 }
-const party = [{ g: knight(), x: -2.4, z: .55, role: 'k' }, { g: mage(), x: -3.4, z: .15, role: 'm' }, { g: archer(), x: -3.9, z: .95, role: 'a' }];
+const party = [{ g: knight(), x: -3.2, z: .7, role: 'k' }, { g: mage(), x: -4.3, z: .35, role: 'm' }, { g: archer(), x: -5.2, z: 1.0, role: 'a' }];
 party.forEach(p => { p.g.position.set(p.x, Y0, p.z); p.g.scale.setScalar(1.05); world.add(p.g); p.cd = rnd(0, .5); });
 const HERO = party[0];
 const auraMat = new THREE.MeshBasicMaterial({ color: 0xffd58a, transparent: true, opacity: .0, side: THREE.DoubleSide, depthWrite: false });
@@ -146,8 +136,8 @@ const slimeGeo = new THREE.IcosahedronGeometry(.34, 1); slimeGeo.scale(1, .78, 1
 const SLIME = [0x6cc46a, 0x5fb5c9, 0xd38ad6];
 function spawnGroup() {
   const n = wave >= 15 ? 0 : 3 + Math.min(wave / 4 | 0, 3);
-  for (let i = 0; i < n; i++) spawn(false, 8.5 + i * .9 + rnd(0, .4), rnd(.1, 1.0));
-  if (wave >= 15) spawn(true, 8.6, .55);
+  for (let i = 0; i < n; i++) spawn(false, 9 + i * .95 + rnd(0, .4), rnd(.2, 1.1));
+  if (wave >= 15) spawn(true, 9.5, .6);
 }
 function spawn(boss, x, z) {
   const col = boss ? 0xd8485e : SLIME[wave % 3];
@@ -225,8 +215,8 @@ $('#hint-hold').addEventListener('click', openPicker);
 
 function resize() {
   const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
-  camera.fov = w / h < .8 ? 58 : 30;
-  if (w > 900) camera.setViewOffset(w, h, -w * .2, h * .02, w, h); else camera.setViewOffset(w, h, 0, -h * .06, w, h);
+  const tall = w / h < .8; camera.fov = tall ? 30 : 22;
+  camera.setViewOffset(w, h, tall ? -w * .4 : 0, tall ? -h * .14 : -h * .2, w, h);
   camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize); resize();
@@ -268,7 +258,7 @@ function tick() {
   // scroll world
   const dx = spd * dt;
   for (const o of scroll) { o.position.x -= dx; if (o.position.x < -L / 2 + .2) o.position.x += L - .4; }
-  for (const f of far) { f.position.x -= dx * .12; if (f.position.x < -32) f.position.x += 60; f.position.y += Math.sin(t * .6 + f.position.z) * .002; }
+  for (const f of far) { f.o.position.x -= dx * f.speed; if (f.o.position.x < -f.wrap / 2) f.o.position.x += f.wrap; }
 
   // party animation
   walkT += dt * (walking ? 9 : 0);
@@ -326,7 +316,7 @@ function tick() {
   topMat.color.lerp(target, .02);
   if (aug.ice) { snowT -= raw; if (snowT <= 0) { snowT = .05 / aug.ice; burst(new THREE.Vector3(rnd(-9, 9), 6, rnd(-3, 3)), 0xeaf7ff, 1, .3, 3.2, -1); parts[parts.length - 1].v.set(rnd(-.2, .2), -1.6, rnd(-.2, .2)); } }
   if (aug.fire) { emberT -= raw; if (emberT <= 0) { emberT = .07 / aug.fire; burst(new THREE.Vector3(rnd(-9, 9), Y0 + .2, rnd(-2.8, 2.8)), 0xffa14a, 1, .2, 2.2, 1); const q2 = parts[parts.length - 1]; q2.v.set(rnd(-.2, .2), 1.4, rnd(-.2, .2)); q2.g = 0; } }
-  world.position.y = Math.sin(t * .8) * .1;
+  
 
   controls.update(); renderer.render(scene, camera); requestAnimationFrame(tick);
 }

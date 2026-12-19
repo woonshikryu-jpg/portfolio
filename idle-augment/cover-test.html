@@ -10,19 +10,18 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden}
 body{font-family:'Pre',sans-serif;color:#E9EEF5;word-break:keep-all;
- background:radial-gradient(900px 600px at 72% 62%,rgba(255,176,96,.16),transparent 60%),radial-gradient(1200px 800px at 70% 40%,#22405a 0%,transparent 70%),linear-gradient(180deg,#0b1422 0%,#132538 55%,#1b3347 100%)}
-#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-#gl:active{cursor:grabbing}
+ background:radial-gradient(900px 500px at 78% 30%,rgba(255,190,120,.22),transparent 60%),linear-gradient(180deg,#0e1a2c 0%,#1a3150 45%,#33577a 75%,#5b7f98 100%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
 .ui{position:fixed;inset:0;pointer-events:none}
 .top{position:absolute;left:48px;right:48px;top:34px;display:flex;justify-content:space-between;font:500 13.5px/1 'Pre';color:#93A3B8}
 .top b{color:#fff;font-weight:600}
-.title{position:absolute;left:48px;top:50%;transform:translateY(-54%);max-width:520px}
+.title{position:absolute;left:48px;top:14vh;max-width:620px}
 .title small{display:block;font:500 15px/1 'Pre';color:#93A3B8;margin-bottom:26px}
 .title h1{font:700 clamp(40px,4.6vw,66px)/1.12 'Pre';letter-spacing:-.045em;color:#fff}
 .title p{margin-top:26px;font:500 18px/1.6 'Pre';color:#C9D4E2}
 .title p b{color:#fff;font-weight:600}
 .hud{position:absolute;left:48px;bottom:40px;display:flex;align-items:center;gap:28px}
-.wv{font:500 13px/1 'Pre';color:#93A3B8}.wv b{display:block;margin-top:8px;font:700 30px/1 'Pre';color:#fff;letter-spacing:-.02em}.wv b em{font-style:normal;font-size:16px;color:#6F8197;font-weight:500;margin-left:6px}
+.wv{font:500 13px/1 'Pre';color:#E2E8F0;text-shadow:0 1px 6px rgba(0,0,0,.6)}.wv b{display:block;margin-top:8px;font:700 30px/1 'Pre';color:#fff;letter-spacing:-.02em}.wv b em{font-style:normal;font-size:16px;color:#6F8197;font-weight:500;margin-left:6px}
 #chips{display:flex;gap:8px}
 #chips span,#chips i{width:40px;height:40px;border-radius:10px;display:grid;place-items:center}
 #chips span{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
@@ -81,7 +80,6 @@ body.pick .cd{transform:none}
   </div>
   <div class="hud"><div class="wv">웨이브<b><span id="wv">1</span><em>/ 15</em></b></div><div class="wv">골드<b><span id="gold">0</span></b></div><div id="chips"></div></div>
   <div class="hints">
-    <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>끌어서 둘러보기</span>
     <button class="hint" id="hint-hold" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>길게 눌러 증강체 고르기</button>
   </div>
 </div>
