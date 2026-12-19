@@ -104,3 +104,13 @@ body{background:#fff;color:var(--body);font-family:'Pre',sans-serif}
  .part-band .ph-grid::after{width:110px;height:84px;top:0}
 }
 @media print{.part-band,.route{border-radius:0}.ph,.part-band .ph-grid::after{display:none}}
+
+/* 12/20 사용자: 글꼴을 더 부드럽게(비교안 B) — 같은 프리텐다드, 덜 굵게, 자간을 조금 넓힘. 한국어 줄바꿈은 단어 단위 */
+body{word-break:keep-all}
+.hb-l h1,.hero h1{font-weight:700!important;letter-spacing:-.025em!important}
+.vh h2,.route-h h2,.part-h,.pr-l h3{font-weight:650!important;letter-spacing:-.015em!important}
+.kb-msg{font-weight:650!important;letter-spacing:-.015em!important}
+.sub-h h3,.sub-h .sub-no,.val h3,.dr-pt b,.dd-h b{font-weight:650!important;letter-spacing:-.01em!important}
+.kb-pts p{font-weight:500!important;letter-spacing:-.005em!important}
+.kb-pts .kp-k{font-weight:600!important}
+.kb-pts em,.tp-n,.tc-n{font-weight:600!important}
