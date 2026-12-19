@@ -713,6 +713,34 @@ body.inpart .toc{display:block}
 .bk-btn span{max-width:180px;font-size:12px}
 @media(max-width:860px){.bk-btn{top:auto!important;bottom:84px!important;transform:none!important;max-width:170px!important;padding:10px 12px!important}.bk-btn span{max-width:146px}}
 
+/* 챕터 선택: 본문 편집형(위 굵은 선, 상자 없음)과 맞춤 2026-12-19 */
+.tabs-p{gap:0 14px;margin-top:40px}
+.tab-p{border:0;border-top:2px solid var(--ink);border-radius:0;background:transparent;padding:14px 2px 16px;gap:10px;box-shadow:none!important;transform:none!important;transition:border-color .15s,color .15s}
+.tab-p:hover{border-top-color:var(--a)}
+.tab-p:hover .tp-t{color:var(--ink)}
+.tp-n{font:800 22px/1.1 var(--f);color:#C4C7CE;letter-spacing:-.02em}
+.tp-t{font:700 15px/1.4 var(--f);color:var(--body);letter-spacing:-.02em}
+.tp-b{position:static;order:-1;padding:0;border-radius:0;background:none!important;font:800 11px/1 var(--f);letter-spacing:.04em;color:var(--mute)!important;min-height:11px}
+.tab-p .tp-b{display:block;visibility:hidden}
+.tab-p.read .tp-b,.tab-p.next .tp-b{visibility:visible}
+.tab-p.next .tp-b{color:var(--a)!important}
+.tab-p.read .tp-n{color:#C4C7CE}
+.tab-p.sel{background:transparent;border-top:4px solid var(--a);padding-top:12px}
+.tab-p.sel .tp-n,.tab-p.sel .tp-t{color:var(--a)}
+.tab-p.sel::after{display:none}
+.preview{margin-top:26px;border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+.pr-l{padding:36px 40px 36px 0}
+.pr-r{padding:34px 0 34px 40px}
+.pr-l .btn{border-radius:4px}
+@media (max-width:820px){
+  .tabs-p{gap:0 12px}
+  .tab-p{padding:12px 0 14px}.tab-p.sel{padding-top:10px}
+  .tp-n{font-size:18px}.tp-t{font-size:13px}
+  .pr-l{padding:26px 0;border-right:0}.pr-r{padding:22px 0}
+}
+@media(max-width:1100px){.tabs-p{gap:22px 14px}}
+@media(max-width:820px){.tabs-p{gap:20px 12px}}
+
 </style>
 </head>
 <body>
@@ -787,7 +815,7 @@ body.inpart .toc{display:block}
 <p>난이도는 이 곡선을 기준으로, 다음 기준 세팅에 맞춘다(예시). 증강체는 등급 흐름대로 4개(일반, 일반, 희귀, 희귀), 출전 동료 3명 가운데 1명과 장착 스킬 3개 가운데 1개가 보스의 약점 속성, 필드 효과는 상한(전체 피해의 20%)까지 넣는다. 증강체는 보스를 쉽게 만드는 덤이 아니라, 깨기 위한 전제다.</p>
 <p>챕터 보스는 성장의 벽이 된다. 최고의 조합을 맞추면 필요한 스펙이 한 단계 정도(예시: 10~15%) 낮아지고, 그 이상은 전투 밖 성장이 있어야 깬다. 좋은 조합으로 보스를 거의 잡았다가 지면 "조금만 더 키우면 깬다"는 순간이 성장 동기로 이어진다.</p></div></div></div></article><article class="sub" id="s3-5"><div class="sub-h"><span class="sub-no">3-5</span><h3>증강체 등급과 등장 확률</h3></div><div class="sub-b"><div class="kb noimg"><div class="kb-l"><p class="kb-msg">첫 등급은 운이지만, 보스 앞에서의 힘은 비슷하게 맞춘다</p><ol class="kb-pts n3"><li><em>01</em><span class="kp-k">확률</span><p>일반 60%, 희귀 32%, 전설 8%(예시)</p></li><li><em>02</em><span class="kp-k">흐름</span><p>첫 등급이 높으면 뒤 등급을 낮게 준다</p></li><li><em>03</em><span class="kp-k">보정</span><p>늦게 받는 증강체일수록 수치를 키운다(예시: 11웨이브 뒤 ×1.5)</p></li></ol></div></div><div class="dt"><div class="dt-h"><b>세부 자료</b><span>근거와 수치</span></div><div class="dt-b"><div class="tblwrap"><table class="tbl"><thead><tr><th>등급</th><th>효과</th><th>첫 선택 등장 확률(예시)</th></tr></thead><tbody><tr><td><span class="badge g-common">일반</span></td><td>기본 효과 하나(예: 공격력 +10%)</td><td>60%</td></tr><tr><td><span class="badge g-rare">희귀</span></td><td>속성 효과, 공격 모양 변화, 동료 효과 가운데 하나</td><td>32%</td></tr><tr><td><span class="badge g-legend">전설</span></td><td>속성 효과와 공격 모양 변화를 함께 주어, 전투 전체의 싸움 방식을 바꾼다</td><td>8%</td></tr></tbody></table></div>
 <p>첫 선택(챕터 시작)의 등급은 위 확률로 정하고, 뒤 세 선택은 첫 등급에 맞춰 정해 둔 흐름을 따른다(예시). 첫 등급이 높으면 뒤 등급을 낮게, 첫 등급이 낮으면 뒤 등급을 높게 잡는다. 용병 카드는 희귀 이상 선택에만 섞여 나온다.</p>
-<div class="tblwrap"><table class="tbl wide"><thead><tr><th>첫 선택(확률로 정함)</th><th>2번째 선택</th><th>3번째 선택</th><th>4번째 선택</th><th>등급 점수 합(예시: 일반 1, 희귀 2, 전설 3)</th></tr></thead><tbody><tr><td><span class="badge g-common">일반</span></td><td><span class="badge g-common">일반</span></td><td><span class="badge g-rare">희귀</span></td><td><span class="badge g-rare">희귀</span></td><td>6</td></tr><tr><td><span class="badge g-rare">희귀</span></td><td><span class="badge g-common">일반</span></td><td><span class="badge g-common">일반</span></td><td><span class="badge g-rare">희귀</span></td><td>6</td></tr><tr><td><span class="badge g-legend">전설</span></td><td><span class="badge g-common">일반</span></td><td><span class="badge g-common">일반</span></td><td><span class="badge g-common">일반</span></td><td>6</td></tr></tbody></table></div>
+<div class="tblwrap"><table class="tbl wide"><thead><tr><th>첫 선택(확률로 정함)</th><th>2번째 선택</th><th>3번째 선택</th><th>4번째 선택</th><th>등급 점수 합(예시: 일반 1, 희귀 2, 전설 3)</th><th>보스 앞 점수(보정 후, 예시)</th></tr></thead><tbody><tr><td><span class="badge g-common">일반</span></td><td><span class="badge g-common">일반</span></td><td><span class="badge g-rare">희귀</span></td><td><span class="badge g-rare">희귀</span></td><td>6</td><td>7.9 (1 + 1×1.2 + 2×1.35 + 2×1.5)</td></tr><tr><td><span class="badge g-rare">희귀</span></td><td><span class="badge g-common">일반</span></td><td><span class="badge g-common">일반</span></td><td><span class="badge g-rare">희귀</span></td><td>6</td><td>7.55 (2 + 1×1.2 + 1×1.35 + 2×1.5)</td></tr><tr><td><span class="badge g-legend">전설</span></td><td><span class="badge g-common">일반</span></td><td><span class="badge g-common">일반</span></td><td><span class="badge g-common">일반</span></td><td>6</td><td>7.05 (3 + 1×1.2 + 1×1.35 + 1×1.5)</td></tr></tbody></table></div>
 <p>등급 점수의 합이 같아도, 먼저 받은 증강체는 더 오래 효과를 낸다. 챕터 시작에 받은 전설은 15웨이브 내내 쓰지만, 11웨이브 뒤에 받은 희귀는 4웨이브만 쓴다. 그래서 공평함의 기준을 등급 점수의 합이 아니라 보스 앞에서의 힘으로 잡는다. 늦게 받는 증강체일수록 수치를 키운다(예시: 3웨이브 뒤 ×1.2, 7웨이브 뒤 ×1.35, 11웨이브 뒤 ×1.5). 이 보정을 넣고 보스 앞 증강체 점수를 계산하면 전설 흐름 7.05, 희귀 흐름 7.55, 일반 흐름 7.9로 가장 큰 차이가 약 12%에 그친다(예시 계산). 전설 흐름은 초반이 쉬운 대신 보스 앞에서 앞서지 않고, 일반 흐름은 초반이 힘든 대신 보스 앞에서 따라잡는다. 어떤 흐름이든 보스 앞에서 증강체가 차지하는 몫이 3-4의 35~40% 안에 들게 맞추고, 출시 전 시뮬레이션으로 확인한다(샘플 챕터 후속 작업).</p></div></div></div></article><article class="sub" id="s3-6"><div class="sub-h"><span class="sub-no">3-6</span><h3>증강체 효과 구성</h3></div><div class="sub-b"><div class="kb noimg"><div class="kb-l"><p class="kb-msg">효과는 네 종류, 고르는 즉시 주인공과 동료 모두에게 붙는다</p><ol class="kb-pts n4"><li><em>01</em><span class="kp-k">기본 효과</span><p>공격력, 공격 속도</p></li><li><em>02</em><span class="kp-k">속성 효과</span><p>화상, 빙결, 원소 반응</p></li><li><em>03</em><span class="kp-k">공격 모양</span><p>관통, 파동, 장판</p></li><li><em>04</em><span class="kp-k">동료</span><p>보호막, 용병 카드</p></li></ol></div></div><div class="dt"><div class="dt-h"><b>세부 자료</b><span>근거와 수치</span></div><div class="dt-b"><p>증강체는 카드에 적힌 효과가 고르는 즉시 모두 붙는다. 효과는 기본 효과, 속성 효과, 공격 모양, 동료 네 종류로 나뉘고, 속성은 방치형 RPG에 이미 있는 분류(화염, 냉기, 번개 등)를 그대로 쓴다. 효과는 주인공과 출전 동료 모두에게 붙는다. 기본 효과는 파티 전체의 능력치를, 속성 효과와 공격 모양은 주인공과 동료의 공격을 함께 바꾼다.</p>
 <div class="tblwrap"><table class="tbl"><thead><tr><th>효과 종류</th><th>효과 예시</th></tr></thead><tbody><tr><td>기본 효과</td><td>공격력 +10%, 공격 속도 +10%</td></tr><tr><td>속성 효과</td><td>모든 공격에 화상이 붙고, 화상이 쌓이면 폭발한다</td></tr><tr><td>속성 효과</td><td>공격 속성이 번갈아 바뀌며 원소 반응이 터진다(예: 냉기 뒤 화염이면 증기 폭발)</td></tr><tr><td>공격 모양</td><td>투사체가 적을 관통하며 속성을 옮긴다</td></tr><tr><td>공격 모양</td><td>근접 공격 끝에 베기 파동이 나간다</td></tr><tr><td>공격 모양</td><td>범위 스킬이 끝난 자리에 속성 장판이 남는다</td></tr><tr><td>동료</td><td>동료가 번갈아 보호막을 건다</td></tr></tbody></table></div>
 <div class="callout"><h4>효과는 비율로 준다</h4><p>증강체 효과는 고정값(공격력 +500)이 아니라 비율(공격력 +10%)로 준다. 전투 밖에서 많이 키운 유저일수록 증강체도 세져서, 증강체는 전투 밖 성장을 대신하지 않고 더 크게 만든다.</p></div>
