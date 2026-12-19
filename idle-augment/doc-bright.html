@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>증강체 기획서 디자인 샘플</title>
+<style>
+@font-face{font-family:'Pre';src:url('../assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900}
+@font-face{font-family:'Pop';src:url('fonts/poppins/poppins-latin-500-normal.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'Pop';src:url('fonts/poppins/poppins-latin-600-normal.woff2') format('woff2');font-weight:600}
+@font-face{font-family:'Pop';src:url('fonts/poppins/poppins-latin-700-normal.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'Pop';src:url('fonts/poppins/poppins-latin-800-normal.woff2') format('woff2');font-weight:800}
+:root{--blue:#4F7FF5;--blue2:#5B8DF6;--yellow:#FFE14D;--purple:#7B4FD0;--green:#8BC34A;--ink:#1E2433;--body:#4A5163;--mute:#8C93A3;--line:#E8EBF1;--soft:#F5F6F9}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--body);font:16px/1.75 'Pre',sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.en{font-family:'Pop','Pre',sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px;position:relative}
+/* top */
+.bar{background:linear-gradient(90deg,#1E2A78,#3B4FC4);color:#fff;text-align:center;font:500 13px/1 'Pre';padding:11px 0}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:800 19px/1 'Pop';color:var(--blue);letter-spacing:-.01em;text-decoration:none}.logo i{font-style:normal;color:var(--ink)}
+.top nav{display:flex;gap:40px}.top nav a{font:600 14px/1 'Pre';color:var(--ink);text-decoration:none}.top nav a:hover{color:var(--blue)}
+.pill{font:700 12px/1 'Pop';color:#fff;background:var(--ink);padding:8px 12px;border-radius:999px;text-decoration:none}
+/* hero */
+.hero{position:relative;min-height:640px;padding:60px 0 0}
+.hero .wrap{display:grid;grid-template-columns:5fr 7fr;align-items:center;min-height:580px}
+.hero h1{font:800 clamp(38px,4.4vw,58px)/1.16 'Pre';letter-spacing:-.045em;color:var(--blue)}
+.hero .eyebrow{font:700 15px/1 'Pop';color:var(--ink);letter-spacing:.02em;margin-bottom:22px}
+.hero p{margin-top:24px;font:500 17px/1.7 'Pre';color:#6B7385;max-width:400px}
+.hero .dots{margin-top:40px;display:flex;gap:8px}.hero .dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink)}.hero .dots i:last-child{background:var(--ink)}
+.hero-art{position:relative;height:100%}
+.hero-art img{position:absolute;right:-90px;top:50%;width:760px;transform:translateY(-52%);z-index:2;filter:drop-shadow(0 30px 30px rgba(40,60,120,.15))}
+.blob{position:absolute;border-radius:50%;filter:blur(0)}
+.blob.b1{width:520px;height:520px;right:-180px;top:-40px;background:radial-gradient(circle at 35% 35%,#8FB0FF,#4F7FF5 60%,#3A5BE0);opacity:.95;border-radius:46% 54% 42% 58%/50% 40% 60% 50%}
+.blob.b2{width:180px;height:180px;right:420px;top:-10px;background:radial-gradient(circle at 35% 35%,#D9B8FF,#9A6BFF);border-radius:50% 40% 55% 45%}
+.blob.b3{width:90px;height:90px;right:120px;bottom:20px;background:radial-gradient(circle at 35% 35%,#FFE89A,#FFC93C)}
+.tri{position:absolute;left:-60px;top:330px;width:200px;height:260px;background:var(--blue);clip-path:polygon(0 0,100% 35%,40% 100%,0 85%);z-index:0}
+/* section head */
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.sh h2{font:700 30px/1.1 'Pop';color:var(--ink);letter-spacing:-.01em}
+.sh p{font:500 15px/1.6 'Pre';color:var(--mute)}
+.more-btn{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 'Pre';color:var(--blue);border:1.5px solid var(--blue);border-radius:10px;padding:10px 14px;text-decoration:none}
+/* values */
+.values{padding:110px 0 120px}
+.vrow{margin-top:44px;display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:center}
+.vrow h3{font:700 26px/1.3 'Pre';color:var(--ink);letter-spacing:-.03em}.vrow h3+p{margin-top:12px;font-size:14.5px;color:var(--mute)}
+.vcards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vc{text-align:center}
+.vc .img{height:190px;border-radius:22px;background:var(--soft);display:grid;place-items:center;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.vc .img img{max-height:150px;max-width:80%}
+.vc b{display:block;margin-top:16px;font:700 16px/1.3 'Pre';color:var(--ink)}
+.vc span{display:block;margin-top:6px;font-size:13.5px;line-height:1.6;color:var(--mute);padding:0 8px}
+/* chapter band */
+.band{position:relative;background:var(--blue2);color:#fff;padding:96px 0 230px;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 140px))}
+.band .wm{position:absolute;right:-20px;bottom:150px;font:800 150px/1 'Pop';color:rgba(255,255,255,.12);letter-spacing:-.02em;white-space:nowrap;pointer-events:none}
+.band .sh h2{color:#fff;font-size:34px}.band .sh p{color:rgba(255,255,255,.9);margin-top:14px;font-size:16px}
+.band .kicker{font:600 14px/1 'Pop';color:rgba(255,255,255,.75);margin-bottom:14px}
+.band .art{position:absolute;right:120px;top:40px;width:220px;z-index:3;filter:drop-shadow(0 20px 20px rgba(0,0,0,.18))}
+.cards4{position:relative;z-index:2;margin:-190px auto 0;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;box-shadow:0 30px 60px -30px rgba(30,40,80,.25)}
+.c4{padding:42px 26px 40px;text-align:center;border-right:1px solid var(--line)}.c4:last-child{border-right:0}
+.c4 .n{font:600 34px/1 'Pop'}.c4:nth-child(1) .n{color:#8BC34A}.c4:nth-child(2) .n{color:var(--blue)}.c4:nth-child(3) .n{color:#F0566C}
+.c4 h3{margin-top:18px;font:700 19px/1.4 'Pre';color:var(--ink);letter-spacing:-.02em}
+.c4 p{margin-top:10px;font-size:14px;line-height:1.65;color:var(--mute)}
+.c4 a{display:inline-block;margin-top:18px;font:600 22px/1 'Pop';color:#C9CED8;text-decoration:none}
+/* subsection details */
+.sec{position:relative;padding:120px 0 0}
+.sec .g{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center}
+.sec.flip .txt{order:2}
+.sec .num{font:600 15px/1 'Pop';color:var(--blue)}.sec .num em{font:600 14px/1 'Pre';font-style:normal;color:var(--mute);margin-left:10px}
+.sec h3{margin-top:16px;font:700 clamp(26px,2.5vw,34px)/1.32 'Pre';letter-spacing:-.04em;color:var(--ink)}
+.pts{margin-top:26px;list-style:none;padding:0}
+.pts li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--line)}.pts li:last-child{border-bottom:1px solid var(--line)}
+.pts b{font:700 14.5px/1.6 'Pre';color:var(--ink)}.pts span{font-size:15px;line-height:1.6}
+.fig canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:24px;background:#F3F7FD}
+.fig figcaption{margin-top:14px;font-size:14px;color:var(--mute)}.fig figcaption b{color:var(--ink);margin-right:8px}
+.detail{margin-top:44px;background:var(--soft);border-radius:22px;padding:30px 34px}
+.detail h4{font:700 13px/1 'Pop';color:var(--mute);letter-spacing:.04em;margin-bottom:14px}
+.detail p{font-size:15px;line-height:1.85;margin-bottom:14px}
+.tblw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
+th{text-align:left;font:600 12.5px/1.4 'Pre';color:var(--mute);padding:8px 14px 8px 0;border-bottom:1.5px solid var(--ink)}
+td{padding:12px 14px 12px 0;border-bottom:1px solid #E1E5EC;vertical-align:top}td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.side-art{position:absolute;pointer-events:none;z-index:1}
+.foot{margin-top:150px;background:#24262B;color:#9AA0AC;padding:56px 0;font-size:13px}
+.foot b{color:#fff;font:700 15px/1 'Pop'}
+@media(max-width:900px){
+ .top nav{display:none}.wrap{padding:0 20px}
+ .hero .wrap{grid-template-columns:1fr;min-height:auto}.hero{padding-top:30px}.hero-art{height:360px}.hero-art img{width:520px;right:-120px}.blob.b1{width:340px;height:340px;right:-140px;top:auto;bottom:0}.blob.b2{display:none}.tri{display:none}
+ .vrow{grid-template-columns:1fr}.vcards{grid-template-columns:1fr 1fr}.vc:last-child{display:none}
+ .band .art{width:130px;right:10px;top:20px}.band .wm{font-size:80px}
+ .cards4{grid-template-columns:1fr;margin-left:20px;margin-right:20px}.c4{border-right:0;border-bottom:1px solid var(--line)}
+ .sec .g{grid-template-columns:1fr;gap:28px}.sec.flip .txt{order:0}.detail{padding:22px 18px}table{min-width:540px}
+}
+</style>
+</head>
+<body>
+<div class="bar">방치형 RPG 전투 시스템 개선 기획서  유운식</div>
+<header class="top"><div class="wrap"><a class="logo" href="#">AUGMENT<i>.</i></a>
+<nav><a href="#values">핵심 가치</a><a href="#ch3">전투 시스템</a><a href="#s3-1">세부 설계</a><a href="cover-test.html">프로토타입</a></nav><a class="pill" href="cover-test.html">PLAY</a></div></header>
+
+<section class="hero"><div class="tri"></div><div class="wrap">
+  <div><p class="eyebrow en">IDLE RPG COMBAT</p><h1>보기만 하던 자동전투가,<br>지켜보고 싶은 전투로</h1>
+  <p>한 전투 안에서 고르고 변해 가는 자동전투. 증강체를 고를 때마다 같은 캐릭터가 다른 방식으로 싸운다.</p>
+  <div class="dots"><i></i><i></i></div></div>
+  <div class="hero-art"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><img src="img3d/hero.png" alt="증강체 카드 3장 앞에 선 기사와 슬라임"></div>
+</div></section>
+
+<section class="values" id="values"><div class="wrap">
+  <div class="sh"><h2 class="en">CORE VALUE</h2><a class="more-btn" href="#ch3">→ 전투 시스템 보기</a></div>
+  <div class="vrow"><div><h3>세 가지 가치</h3><p>유저에게 둘, 회사에게 하나</p></div>
+  <div class="vcards">
+    <div class="vc"><div class="img"><img src="img3d/card_ice.png" alt=""></div><b>전투마다 다른 전략</b><span>고른 증강체에 따라 같은 캐릭터도 다르게 싸운다</span></div>
+    <div class="vc"><div class="img"><img src="img3d/slime_boss.png" alt=""></div><b>끝까지 보고 싶은 전투</b><span>1웨이브와 보스 앞의 전투 모습이 달라진다</span></div>
+    <div class="vc"><div class="img"><img src="img3d/coins.png" alt=""></div><b>방치형 RPG의 새 무기</b><span>편함은 그대로, 증강체는 팔지 않아 공정하다</span></div>
+  </div></div>
+</div></section>
+
+<section class="band" id="ch3"><div class="wm en">SYSTEM</div><img class="art" src="img3d/slime_g.png" alt=""><div class="wrap">
+  <p class="kicker en">CHAPTER 03</p>
+  <div class="sh"><div><h2>전투 밖에서만 크던 캐릭터가,<br>전투 안에서도 큰다</h2><p>전투 밖 성장은 그대로 두고, 한 전투 안에서만 쌓였다 사라지는 증강체로 전투 안의 성장을 만든다.</p></div></div>
+</div></section>
+<div class="wrap"><div class="cards4">
+  <div class="c4"><div class="n">1</div><h3>챕터 공략과<br>자동 파밍</h3><p>진행은 직접 고르고, 반복 사냥은 방치로 돈다</p><a href="#s3-1">+</a></div>
+  <div class="c4"><div class="n">2</div><h3>기본 규칙</h3><p>한 전투에 4번, 같은 등급 3장 중 1장</p><a href="#s3-2">+</a></div>
+  <div class="c4"><div class="n">3</div><h3>선택 시점과 주기</h3><p>고르는 시간은 10초, 지켜보는 시간은 2분</p><a href="#s3-3">+</a></div>
+</div></div>
+
+<div class="wrap">
+<article class="sec" id="s3-1"><div class="g">
+  <div class="txt"><p class="num en">3-1<em>챕터 공략과 자동 파밍</em></p><h3>진행은 챕터 공략으로 직접 고르고, 반복 사냥은 지금처럼 방치로 돈다</h3>
+  <ul class="pts"><li><b>챕터 공략</b><span>15웨이브, 증강체 4번, 보스를 잡으면 다음 챕터</span></li><li><b>자동 파밍</b><span>깬 챕터는 저장한 빌드로 자동 반복</span></li><li><b>8~10분</b><span>한 전투의 목표 길이(예시)</span></li></ul></div>
+  <figure class="fig"><canvas data-anim="farm"></canvas><figcaption><b>두 가지 전투</b>못 깬 챕터는 고르며 깨고, 깬 챕터는 같은 빌드로 알아서 돈다</figcaption></figure></div>
+  <div class="detail"><h4 class="en">DETAIL</h4><p>메인 진행은 챕터 단위로 나뉜다. 챕터 하나가 한 전투이고, 1~14웨이브는 일반 몬스터, 15웨이브는 챕터 보스다. 챕터를 시작할 때 하나, 3, 7, 11웨이브를 깬 직후 하나씩, 모두 4번 증강체를 고르고, 보스를 잡으면 다음 챕터가 열린다.</p>
+  <div class="tblw"><table><thead><tr><th>전투</th><th>언제</th><th>증강체</th></tr></thead><tbody><tr><td>챕터 공략</td><td>아직 못 깬 챕터를 깰 때</td><td>챕터 시작과 웨이브 사이에 4번 직접 고른다. 보스를 잡으면 다음 챕터가 열린다</td></tr><tr><td>자동 파밍</td><td>이미 깬 챕터를 반복할 때, 자리를 비웠을 때</td><td>그 챕터를 깰 때 쓴 증강체 조합과 스킬, 동료 세팅(빌드)으로 자동 진행한다</td></tr></tbody></table></div></div>
+</article>
+<article class="sec flip" id="s3-2"><img class="side-art" src="img3d/card_fire.png" style="width:150px;left:-150px;top:150px" alt=""><div class="g">
+  <div class="txt"><p class="num en">3-2<em>기본 규칙</em></p><h3>한 전투에 4번, 같은 등급 카드 3장 중 1장을 고른다</h3>
+  <ul class="pts"><li><b>시점</b><span>챕터 시작, 3, 7, 11웨이브 뒤</span></li><li><b>기준</b><span>센 카드보다 이번 적에게 통하는 카드</span></li><li><b>리롤</b><span>선택마다 무료 1번, 3장 전체 교체</span></li></ul></div>
+  <figure class="fig"><canvas data-anim="pick"></canvas><figcaption><b>고르는 기준</b>이번 챕터 적의 약점을 보고, 통하는 카드를 고른다</figcaption></figure></div>
+  <div class="detail"><h4 class="en">DETAIL</h4><div class="tblw"><table><thead><tr><th>항목</th><th>규칙</th><th>의도</th></tr></thead><tbody><tr><td>선택 시점</td><td>챕터 시작, 그리고 3, 7, 11웨이브를 깬 직후, 한 전투에 4번</td><td>출발, 초반, 중반, 보스 직전에 한 번씩 방향을 정한다</td></tr><tr><td>선택지</td><td>같은 등급 카드 3장 중 1장</td><td>무엇이 센가보다 이번 챕터의 적과 보스에 무엇이 통하는가를 고민한다</td></tr><tr><td>적의 약점</td><td>챕터마다 적과 보스의 약한 속성이 다르고, 챕터를 시작할 때 화면에 보여 준다</td><td>같은 증강체도 챕터에 따라 좋은 선택이 달라진다</td></tr><tr><td>리롤</td><td>선택마다 무료 1번, 3장 전체 교체</td><td>운이 나쁜 전투도 살릴 기회를 준다</td></tr></tbody></table></div></div>
+</article>
+<article class="sec" id="s3-3"><img class="side-art" src="img3d/crystal.png" style="width:110px;right:-120px;top:60px" alt=""><div class="g">
+  <div class="txt"><p class="num en">3-3<em>선택 시점과 주기</em></p><h3>고르는 시간은 10초, 지켜보는 시간은 2분</h3>
+  <ul class="pts"><li><b>10초</b><span>한 번의 선택에 쓰는 시간</span></li><li><b>약 2분</b><span>선택과 선택 사이(3~4웨이브)</span></li><li><b>끝까지</b><span>고른 효과는 전투가 끝날 때까지 유지</span></li></ul></div>
+  <figure class="fig"><canvas data-anim="time"></canvas><figcaption><b>한 전투의 시간</b>짧게 고르고, 고른 효과가 바꾼 전투를 길게 지켜본다</figcaption></figure></div>
+  <div class="detail"><h4 class="en">DETAIL</h4><p>고르는 시간은 짧게, 지켜보는 시간은 충분히 둔다. 고른 효과를 다 보기도 전에 다음 선택이 오면 변화가 체감되지 않는다.</p><div class="tblw"><table><thead><tr><th>정할 시간</th><th>원칙</th><th>예시 수치</th></tr></thead><tbody><tr><td>고르는 시간</td><td>자동전투의 흐름을 끊지 않을 만큼 짧게</td><td>한 번에 10초 안, 카드 3장, 설명은 한 줄</td></tr><tr><td>지켜보는 시간</td><td>다음 선택 전에 고른 효과를 충분히 본다</td><td>선택 사이 약 2분, 3~4웨이브</td></tr><tr><td>유지 시간</td><td>전투 끝까지 쌓여야 변해 가는 과정이 생긴다</td><td>고른 증강체는 전투가 끝날 때까지 유지한다</td></tr></tbody></table></div></div>
+</article>
+</div>
+<footer class="foot"><div class="wrap"><b>AUGMENT.</b>  방치형 RPG 전투 시스템 개선 기획서, 유운식. 디자인 샘플(표지, 핵심 가치, 챕터 03 일부)</div></footer>
+<script>
+(() => {
+const TAU = Math.PI * 2, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL = { night: '#F3F7FD', floor: '#F6E6C4', tile: 'rgba(160,110,50,.16)', ink: '#1F3150', mute: '#6A7895', ice: '#2EA8F0', fire: '#FF7A2E', pierce: '#F2B90F', base: '#1F3150', hero: '#3F74E0', slime: ['#5CC85A', '#38B6D6', '#E07AD8'], amber: '#FF9F1C', boss: '#F0445E' };
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function txt(g, s, x, y, size, color, weight = 600, align = 'left') { g.font = `${weight} ${size}px Pre, sans-serif`; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+function floor(g, W, H) { g.fillStyle = COL.floor; g.fillRect(0, 0, W, H); g.strokeStyle = COL.tile; g.lineWidth = 1; const s = 34; for (let y = -s; y < H + s; y += s * .86) for (let x = -s, k = 0; x < W + s; x += s, k++) { const ox = x + ((y / (s * .86)) % 2 ? s / 2 : 0); g.beginPath(); for (let i = 0; i < 6; i++) { const a = TAU / 6 * i + Math.PI / 6; g.lineTo(ox + Math.cos(a) * s * .55, y + Math.sin(a) * s * .55); } g.closePath(); g.stroke(); } const v = g.createRadialGradient(W / 2, H / 2, H * .2, W / 2, H / 2, H * .8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(120,80,30,.18)'); g.fillStyle = v; g.fillRect(0, 0, W, H); }
+function shadow(g, x, y, r) { g.fillStyle = 'rgba(80,50,20,.22)'; g.beginPath(); g.ellipse(x, y + r * .7, r * 1.05, r * .38, 0, 0, TAU); g.fill(); }
+function slime(g, x, y, r, c, t, frozen) { const s = 1 + Math.sin(t * 6 + x) * .06; shadow(g, x, y, r); g.fillStyle = frozen ? '#BFE9FF' : c; g.beginPath(); g.ellipse(x, y - r * .1, r * s, r * .82 / s, 0, 0, TAU); g.fill(); g.lineWidth = 2; g.strokeStyle = '#1F3150'; g.stroke(); g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.ellipse(x - r * .35, y - r * .45, r * .28, r * .16, -.5, 0, TAU); g.fill(); g.fillStyle = '#141820'; g.beginPath(); g.arc(x - r * .28, y - r * .05, r * .1, 0, TAU); g.arc(x + r * .18, y - r * .05, r * .1, 0, TAU); g.fill(); }
+function hero(g, x, y, r, aura) { shadow(g, x, y, r); if (aura) { g.strokeStyle = aura; g.globalAlpha = .55; g.lineWidth = 2; g.beginPath(); g.arc(x, y + r * .4, r * 2.2, 0, TAU); g.stroke(); g.globalAlpha = 1; } g.fillStyle = COL.hero; rr(g, x - r * .7, y - r * .5, r * 1.4, r * 1.3, r * .45); g.fill(); g.fillStyle = '#F2C9A0'; g.beginPath(); g.arc(x, y - r * .75, r * .52, 0, TAU); g.fill(); g.fillStyle = '#C9CED8'; g.beginPath(); g.arc(x, y - r * .85, r * .55, Math.PI, TAU); g.fill(); g.fillStyle = '#E04A4A'; g.fillRect(x - r * .06, y - r * 1.6, r * .12, r * .35); }
+function icon(g, k, x, y, s, c) { g.save(); g.translate(x, y); g.scale(s / 24, s / 24); g.translate(-12, -12); g.strokeStyle = c; g.lineWidth = 1.8; g.lineCap = g.lineJoin = 'round'; const p = { fire: 'M12 22c4.4 0 7-2.9 7-6.6 0-3.5-2.4-5.4-3.6-8.4-.6 2.2-1.6 3.3-2.9 3.9C12.9 7.6 11.4 4.4 8.6 2c.4 3.6-1.3 5.9-2.6 7.7C4.9 11.3 5 13 5 15.4 5 19.1 7.6 22 12 22z', ice: 'M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5', pierce: 'M3 12h16M13 6l6 6-6 6M3 7l4 5-4 5' }[k]; g.stroke(new Path2D(p)); g.restore(); }
+function card(g, x, y, w, h, k, name, sel, a = 1) { g.save(); g.globalAlpha = a; const c = COL[k]; g.fillStyle = 'rgba(31,49,80,1)'; rr(g, x, y + 5, w, h, 12); g.fill(); g.fillStyle = sel ? '#FFF3C4' : '#FFFFFF'; rr(g, x, y, w, h, 12); g.fill(); g.strokeStyle = sel ? c : '#1F3150'; g.lineWidth = sel ? 3.5 : 2.5; g.stroke(); if (sel) { g.shadowColor = c; g.shadowBlur = 24; g.stroke(); g.shadowBlur = 0; } g.fillStyle = '#4FB6FF'; rr(g, x + 10, y + 10, 30, 15, 7); g.fill(); txt(g, '희귀', x + 25, y + 17.5, 9, '#fff', 800, 'center'); g.fillStyle = 'rgba(31,49,80,.07)'; g.beginPath(); g.arc(x + w / 2, y + h * .42, w * .2, 0, TAU); g.fill(); icon(g, k, x + w / 2, y + h * .42, w * .22, c); txt(g, name, x + w / 2, y + h * .74, Math.max(11, w * .12), '#1F3150', 800, 'center'); g.restore(); }
+
+const anims = {
+  // cover: hero kiting slimes; attack changes as cards picked on the wave bar
+  cover(g, W, H, t) {
+    floor(g, W, H); const T = t % 26, wave = Math.min(15, Math.floor(T / 1.6) + 1);
+    const picks = [0, 3, 7, 11].filter(w => wave > w).length, kinds = ['base', 'ice', 'fire', 'pierce'];
+    const cur = kinds[Math.min(picks, 3)], col = COL[cur];
+    const cx = W * .5 + Math.cos(t * .45) * W * .16, cy = H * .46 + Math.sin(t * .9) * H * .1;
+    for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + t * .25, d = W * (.2 + .05 * Math.sin(t + i)); const x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d * .7; slime(g, x, y, W * .028, COL.slime[i % 3], t, picks >= 1 && i % 3 === 0);
+      if ((Math.floor(t * 3) + i) % 9 === 0) { g.strokeStyle = col; g.lineWidth = picks >= 3 ? 4 : 2.5; g.globalAlpha = .9; g.beginPath(); g.moveTo(cx, cy - 10); g.lineTo(x, y); g.stroke(); g.globalAlpha = 1; if (picks >= 2) { g.fillStyle = 'rgba(255,154,74,.35)'; g.beginPath(); g.arc(x, y, W * .045 * (1 + Math.sin(t * 9) * .2), 0, TAU); g.fill(); } } }
+    hero(g, cx, cy, W * .03, picks ? col : null);
+    // wave bar
+    const bx = W * .08, bw = W * .84, by = H * .88; g.fillStyle = 'rgba(31,49,80,.15)'; rr(g, bx, by - 4, bw, 8, 4); g.fill(); g.fillStyle = col; rr(g, bx, by - 3, bw * (wave - 1) / 14, 6, 3); g.fill();
+    [0, 3, 7, 11].forEach((w, i) => { const x = bx + bw * w / 14; g.fillStyle = wave > w ? COL[kinds[i + 1] || 'pierce'] : '#C9D4E5'; g.save(); g.translate(x, by); g.rotate(Math.PI / 4); g.fillRect(-6, -6, 12, 12); g.restore(); });
+    g.fillStyle = COL.boss; g.beginPath(); g.arc(bx + bw, by, 7, 0, TAU); g.fill();
+    txt(g, wave === 15 ? '보스' : `웨이브 ${wave} / 15`, bx, by - 22, 13, COL.ink, 700);
+    // card pop at pick moments
+    [0, 3, 7, 11].forEach((w, i) => { const tt = T - w * 1.6; if (tt > 0 && tt < 1.4) { const a = tt < .2 ? tt / .2 : tt > 1.1 ? (1.4 - tt) / .3 : 1, cw = W * .13, chh = cw * 1.35, sx = W / 2 - cw * 1.6, y = H * .2; const k = ['ice', 'fire', 'pierce']; k.forEach((kk, j) => card(g, sx + j * cw * 1.1, y - (j === [0, 1, 2, 2][i] ? 8 : 0), cw, chh, kk, { ice: '서리 칼날', fire: '불씨', pierce: '꿰뚫는 화살' }[kk], j === [0, 1, 2, 2][i] && tt > .5, a)); } });
+  },
+  // 3-1: chapter push vs auto farm
+  farm(g, W, H, t) {
+    g.fillStyle = COL.night; g.fillRect(0, 0, W, H);
+    const half = H / 2, L = [['챕터 공략', '못 깬 챕터 13', half * .5], ['자동 파밍', '깬 챕터 12, 같은 빌드로 반복', half * 1.5]];
+    g.strokeStyle = 'rgba(31,49,80,.12)'; g.lineWidth = 2; g.setLineDash([8, 8]); g.beginPath(); g.moveTo(W * .06, half); g.lineTo(W * .94, half); g.stroke(); g.setLineDash([]);
+    L.forEach(([a, b, y], li) => { txt(g, a, W * .06, y - H * .16, 15, COL.ink, 700); txt(g, b, W * .06 + g.measureText(a).width + 12, y - H * .16, 12.5, COL.mute, 500); });
+    // lane 1: path with 4 pick nodes and boss
+    { const y = half * .55, x0 = W * .08, x1 = W * .9, T = (t % 9) / 9, p = ease(Math.min(T / .85, 1));
+      g.strokeStyle = 'rgba(31,49,80,.15)'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke();
+      g.strokeStyle = COL.ice; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + (x1 - x0) * p, y); g.stroke();
+      [0, 3, 7, 11].forEach((w, i) => { const x = x0 + (x1 - x0) * w / 15, done = p >= w / 15; g.save(); g.translate(x, y); g.rotate(Math.PI / 4); g.fillStyle = done ? COL.amber : '#C9D4E5'; g.fillRect(-7, -7, 14, 14); g.restore(); if (done && p - w / 15 < .06) { g.strokeStyle = COL.amber; g.globalAlpha = 1 - (p - w / 15) / .06; g.beginPath(); g.arc(x, y, 12 + (p - w / 15) * 300, 0, TAU); g.stroke(); g.globalAlpha = 1; } });
+      g.fillStyle = p >= .99 ? '#7A2230' : COL.boss; g.beginPath(); g.arc(x1, y, 11, 0, TAU); g.fill(); txt(g, '보스', x1, y + 26, 11.5, COL.mute, 600, 'center');
+      hero(g, x0 + (x1 - x0) * p, y - 4, W * .022);
+      if (T > .88) { g.globalAlpha = Math.min(1, (T - .88) / .05); rr(g, x1 - 120, y - 58, 104, 28, 14); g.fillStyle = COL.amber; g.fill(); txt(g, '챕터 14 열림', x1 - 68, y - 44, 12, '#1F3150', 800, 'center'); g.globalAlpha = 1; }
+      txt(g, '증강체 4번 직접 고름', x0, y + 26, 11.5, COL.amber, 600); }
+    // lane 2: loop
+    { const cx = W * .3, cy = half * 1.55, r = Math.min(W, H) * .13;
+      g.strokeStyle = 'rgba(46,168,240,.55)'; g.lineWidth = 4; g.setLineDash([8, 8]); g.lineDashOffset = -t * 30; g.beginPath(); g.ellipse(cx, cy, r * 1.6, r, 0, 0, TAU); g.stroke(); g.setLineDash([]);
+      const a = t * 1.4; hero(g, cx + Math.cos(a) * r * 1.6, cy + Math.sin(a) * r - 4, W * .02, COL.ice);
+      txt(g, '저장한 빌드', cx, cy - 6, 12.5, COL.ink, 700, 'center'); icon(g, 'ice', cx - 20, cy + 14, 14, COL.ice); icon(g, 'fire', cx, cy + 14, 14, COL.fire); icon(g, 'pierce', cx + 20, cy + 14, 14, COL.pierce);
+      const gold = Math.floor(t * 37) % 100000; txt(g, '골드', W * .62, cy - 16, 12, COL.mute, 600); txt(g, (12000 + gold * 13).toLocaleString(), W * .62, cy + 10, 24, COL.amber, 800);
+      for (let i = 0; i < 4; i++) { const tt = (t * .8 + i * .25) % 1; g.globalAlpha = 1 - tt; txt(g, '+13', W * .8, cy + 10 - tt * 40, 13, COL.amber, 800, 'center'); } g.globalAlpha = 1; }
+  },
+  // 3-2: choosing by weakness, reroll
+  pick(g, W, H, t) {
+    floor(g, W, H); const T = t % 7;
+    rr(g, W * .5 - 112, H * .1, 224, 34, 17); g.fillStyle = '#FFFFFF'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#1F3150'; g.stroke();
+    icon(g, 'ice', W * .5 - 88, H * .1 + 17, 16, COL.ice); txt(g, '이번 챕터 보스의 약점: 냉기', W * .5 + 12, H * .1 + 17, 12.5, COL.ink, 700, 'center');
+    const reroll = T > 1.6 && T < 2.2, after = T >= 2.2;
+    const set = after ? [['ice', '서리 칼날'], ['fire', '불씨'], ['pierce', '꿰뚫는 화살']] : [['fire', '불씨'], ['pierce', '꿰뚫는 화살'], ['fire', '화염 폭풍']];
+    const cw = W * .2, chh = cw * 1.38, sx = W / 2 - cw * 1.6, y = H * .26;
+    set.forEach(([k, n], j) => { const sel = after && j === 0 && T > 3.2; const flip = reroll ? Math.abs(Math.cos((T - 1.6) / .6 * Math.PI)) : 1; g.save(); g.translate(sx + j * cw * 1.1 + cw / 2, 0); g.scale(flip, 1); card(g, -cw / 2, y - (sel ? 12 : 0), cw, chh, k, n, sel, sel || !after || T < 3.2 ? 1 : .45); g.restore(); });
+    g.fillStyle = '#1F3150'; rr(g, W / 2 - 46, y + chh + 30, 92, 30, 15); g.fill(); g.fillStyle = T > 1.2 && T < 1.7 ? '#FFE27A' : '#FFC93C'; rr(g, W / 2 - 46, y + chh + 26, 92, 30, 15); g.fill(); g.strokeStyle = '#1F3150'; g.lineWidth = 2.5; g.stroke(); txt(g, '리롤 1', W / 2, y + chh + 41, 12.5, '#1F3150', 800, 'center');
+    txt(g, after ? (T > 3.2 ? '약점에 맞는 카드를 골랐다' : '리롤로 3장이 바뀌었다') : '약점과 맞는 카드가 없다', W / 2, H * .92, 13, after && T > 3.2 ? COL.ice : COL.mute, 600, 'center');
+  },
+  // 3-3: time ratio 10s vs 2min
+  time(g, W, H, t) {
+    g.fillStyle = COL.night; g.fillRect(0, 0, W, H);
+    const x0 = W * .07, x1 = W * .93, y = H * .5, total = 9.3; // 10s pick + 2min watch repeated (scaled)
+    const segs = [[0, .35, 'p'], [.35, 2.6, 'w'], [2.6, 2.95, 'p'], [2.95, 5.2, 'w'], [5.2, 5.55, 'p'], [5.55, 7.8, 'w'], [7.8, 8.15, 'p'], [8.15, 9.3, 'w']];
+    const T = (t * .9) % (total + 1.2), cur = Math.min(T, total);
+    segs.forEach(([a, b, k]) => { const xa = x0 + (x1 - x0) * a / total, xb = x0 + (x1 - x0) * b / total; g.fillStyle = k === 'p' ? COL.amber : 'rgba(46,168,240,.18)'; rr(g, xa, y - 14, xb - xa - 2, 28, 6); g.fill(); const done = Math.min(Math.max((cur - a) / (b - a), 0), 1); if (k === 'w' && done > 0) { g.fillStyle = 'rgba(46,168,240,.75)'; rr(g, xa, y - 14, (xb - xa - 2) * done, 28, 6); g.fill(); } });
+    const xc = x0 + (x1 - x0) * cur / total; g.fillStyle = '#1F3150'; g.fillRect(xc - 1, y - 30, 2, 60); g.beginPath(); g.arc(xc, y - 32, 5, 0, TAU); g.fill();
+    const inPick = segs.some(([a, b, k]) => k === 'p' && cur >= a && cur < b);
+    // labels for first pair
+    const xa = x0, xb = x0 + (x1 - x0) * .35 / total, xw = x0 + (x1 - x0) * 2.6 / total;
+    txt(g, '10초', xa, y - 62, 22, COL.amber, 800); txt(g, '고르기', xa + 52, y - 61, 12.5, COL.mute, 600);
+    g.strokeStyle = 'rgba(255,159,28,.8)'; g.lineWidth = 1; g.beginPath(); g.moveTo(xa + 8, y - 46); g.lineTo(xa + 8, y - 18); g.stroke();
+    txt(g, '약 2분', (xb + xw) / 2, y + 52, 22, COL.ice, 800, 'center'); txt(g, '고른 효과를 지켜보기, 3~4웨이브', (xb + xw) / 2, y + 78, 12.5, COL.mute, 600, 'center');
+    g.strokeStyle = 'rgba(46,168,240,.8)'; g.beginPath(); g.moveTo((xb + xw) / 2, y + 18); g.lineTo((xb + xw) / 2, y + 36); g.stroke();
+    txt(g, inPick ? '증강체 선택 중' : '자동전투 진행 중', W / 2, H * .14, 15, inPick ? COL.amber : COL.ink, 700, 'center');
+    txt(g, '보스', x1, y - 34, 12, COL.mute, 600, 'right');
+  }
+};
+// setup canvases
+const items = [...document.querySelectorAll('canvas[data-anim]')].map(c => ({ c, g: c.getContext('2d'), f: anims[c.dataset.anim], on: false }));
+function size() { items.forEach(o => { const r = o.c.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2); o.c.width = r.width * d; o.c.height = r.height * d; o.W = r.width; o.H = r.height; o.d = d; }); }
+addEventListener('resize', size); size();
+const io = new IntersectionObserver(es => es.forEach(e => { const o = items.find(i => i.c === e.target); o.on = e.isIntersecting; }), { threshold: .05 });
+items.forEach(o => io.observe(o.c));
+const t0 = performance.now();
+function loop(now) { const t = reduce ? 4 : (now - t0) / 1000; items.forEach(o => { if (!o.on && !reduce) return; o.g.setTransform(o.d, 0, 0, o.d, 0, 0); o.f(o.g, o.W, o.H, t); }); if (!reduce) requestAnimationFrame(loop); }
+document.fonts.ready.then(() => requestAnimationFrame(loop));
+})();
+</script>
+</body>
+</html>
