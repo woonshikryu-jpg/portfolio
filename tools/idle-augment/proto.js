@@ -1,5 +1,5 @@
 (function(){
-  var root=document.getElementById('play');if(!root)return;
+  var root=document.getElementById('play');if(!root||!root.querySelector('.pb-hud'))return;
   var A=window.AUG,ic=A.ic,EL=A.EL;
   var cv=root.querySelector('canvas'),x=cv.getContext('2d');
   var hud=root.querySelector('.pb-hud'),ovl=root.querySelector('.pb-ov'),btnStart=root.querySelector('.pb-start'),btnSpeed=root.querySelector('.pb-speed');

@@ -248,7 +248,9 @@ def boss_bars():
 HOOKS = {
  '1-2': slots(slot('소울 스트라이크 전투 화면: 전투 초반', '직접 플레이 캡처: 전투 초반'), slot('같은 전투의 후반', '직접 플레이 캡처: 후반도 모습이 같은 장면')),
  '1-5': slots(slot('TFT 증강 선택 화면', 'TFT 증강 선택 화면 캡처'), slot('궁수의 전설 스킬 선택 화면', '로그라이트의 판 안 선택 화면 캡처')),
- '3-1': PHONE_START,
+ '3-1': '<figure class="afig"><canvas data-anim="farm"></canvas><figcaption><b>두 가지 전투</b>못 깬 챕터는 고르며 깨고, 깬 챕터는 같은 빌드로 알아서 돈다</figcaption></figure>',
+ '3-2': '<figure class="afig"><canvas data-anim="pick"></canvas><figcaption><b>고르는 기준</b>이번 챕터 적의 약점을 보고 통하는 카드를 고르고, 맞지 않는 카드는 그 카드만 리롤한다</figcaption></figure>',
+ '3-3': '<figure class="afig"><canvas data-anim="time"></canvas><figcaption><b>한 전투의 시간</b>짧게 고르고, 고른 효과가 바꾼 전투를 길게 지켜본다</figcaption></figure>',
  '3-4': growth_bars(),
  '4-1': slots(slot('챕터 시작', '같은 캐릭터 4컷 ①: 강화 빛만 감도는 출발', '4/5'), slot('3웨이브 뒤', '② 원거리 공격이 관통하기 시작', '4/5'), slot('7웨이브 뒤', '③ 공격마다 화상이 붙는다', '4/5'), slot('11웨이브 뒤, 보스', '④ 지나간 길마다 불길이 이어진다', '4/5')),
  '4-3': slots(slot('화염과 풀숲', '불길이 번져 적이 탄다', '1/1'), slot('냉기와 물웅덩이', '얼어붙어 적이 미끄러진다', '1/1'), slot('번개와 쇠 기둥', '전기가 타고 멀리 간다', '1/1'), slot('관통과 나무 벽', '부서지며 숨은 적이 드러난다', '1/1')),
@@ -328,7 +330,7 @@ for p in rest:
                 bhtml = '<div class="oneline"><span>핵심 메시지</span><p>' + two_line(msg) + '</p></div>'
             elif kb:
                 top, rest = kb
-                up = 'slot' in hook or key in ('3-1', '4-5', '3-4')
+                up = 'slot' in hook or 'afig' in hook or key in ('3-1', '4-5', '3-4')
                 bhtml = top + (hook if up else '') + detail(fl(blocks(rest)) + ('' if up else hook))
                 hook = ''
             else:
@@ -471,7 +473,8 @@ for w in range(16):
 timeline = ('<div class="tl"><div class="tl-h"><b>한 전투의 흐름</b><span>챕터 시작과 3, 7, 11웨이브를 깬 직후, 모두 4번 증강체를 고른다</span></div>'
             f'<div class="tl-row">{"".join(cells)}</div></div>')
 
-vals = ''.join(f'<div class="val"><span class="val-n">0{n}</span><span class="val-k">{k}</span><h3>{html.escape(t)}</h3><p>{inline(d)}</p></div>' for n, t, k, d in values)
+VIMG = ['3D 이미지 (서리 칼날 카드)', '3D 이미지 (보스 슬라임)', '3D 이미지 (금화)']
+vals = ''.join(f'<div class="val"><div class="val-img"><div class="ph"><span>{VIMG[int(n) - 1] if str(n).isdigit() and int(n) <= 3 else "3D 이미지"}</span></div></div><span class="val-k">{k}</span><h3>{html.escape(t)}</h3><p>{inline(d)}</p></div>' for n, t, k, d in values)
 TITLE_MAIN, TITLE_SUB = title.split(': ', 1)
 keep = open('keep.css', encoding='utf8').read()
 page = open('tpl_clean.html', encoding='utf8').read()
@@ -491,8 +494,10 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', open('play.html', encoding='utf8').read())
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>플레이해 보기</h3></div><div class="sub-b"><p class="play-note">화면을 길게 누르거나 오른쪽 아래 버튼으로 증강체를 골라 보세요. 고를 때마다 같은 파티의 공격과 전장이 바뀝니다.</p><div class="play-frame"><iframe src="cover-test.html" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="cover-test.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
+            .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
+            .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())
             .replace('{{AUGCSS}}', open('aug.css', encoding='utf8').read() + open('play.css', encoding='utf8').read())
             .replace('{{AUGJS}}', open('aug.js', encoding='utf8').read().replace('{{ICONS_JSON}}', json.dumps(ICON, ensure_ascii=False)) + '\n' + open('proto.js', encoding='utf8').read()))
 open('out.html', 'w', encoding='utf8').write(page)

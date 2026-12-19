@@ -741,46 +741,114 @@ body.inpart .toc{display:block}
 @media(max-width:1100px){.tabs-p{gap:22px 14px}}
 @media(max-width:820px){.tabs-p{gap:20px 12px}}
 
+/* ===== 새 디자인 (2026-12-20): 흰 바탕, 챕터별 색 띠, 3D 이미지 빈칸, Poppins 영문 ===== */
+@font-face{font-family:'Pop';src:url('fonts/poppins/poppins-latin-600-normal.woff2') format('woff2');font-weight:600}
+@font-face{font-family:'Pop';src:url('fonts/poppins/poppins-latin-700-normal.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'Pop';src:url('fonts/poppins/poppins-latin-800-normal.woff2') format('woff2');font-weight:800}
+:root{--bg:#fff;--blue:#4F7FF5;--ink:#1E2433;--body:#4A5163;--mute:#8C93A3;--line:#E8EBF1;--soft:#F5F6F9;--a:#4F7FF5;--a2:#E8EFFE;--a3:#3A63D8}
+html{background:#fff!important}
+body{background:#fff;color:var(--body);font-family:'Pre',sans-serif}
+.eyebrow-en{font:700 14px/1 'Pop','Pre',sans-serif;color:var(--ink);letter-spacing:.03em}
 
-/* 표지 다시 정리 2026-12-19: 회색 바탕 위 흰 판, 정보 4칸, 설명은 대상 바로 위 */
-:root{--bg:#E9EBEF}
-html{background:var(--bg)!important}
-.sheet{background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(17,19,24,.05),0 12px 40px rgba(17,19,24,.06)}
-.hero{padding:104px 0 0}
-.hero-sheet{padding:64px 64px 56px}
-.hero-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.hero h1{margin-top:18px}
-.hero .tsub{margin-top:26px;font-size:20px}
-.hero .lead{font-size:17px;line-height:1.85}
-.trio-h{display:flex;flex-direction:column;gap:6px;margin-bottom:30px;padding-left:14px;border-left:4px solid var(--a)}
-.trio-h b{font:800 17px/1.35 var(--f);color:var(--ink);letter-spacing:-.02em}
-.trio-h span{font:500 15.5px/1.5 var(--f);color:var(--body)}
-.trio{margin-bottom:0;padding-top:14px}
-.hero .meta{margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0;border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
-.hero .meta>div{padding:22px 24px 24px 0}
-.hero .meta>div+div{padding-left:24px;border-left:1px solid var(--line)}
-.hero .meta dt{font:800 12.5px/1 var(--f);letter-spacing:.08em;color:var(--a);margin-bottom:12px}
-.hero .meta dd{margin:0;font:700 18px/1.5 var(--f);color:var(--ink);letter-spacing:-.02em}
-.tl{margin-top:48px;padding:0;border:0}
-.tl-h{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:30px}
-.tl-h b{font:900 24px/1.3 var(--f);letter-spacing:-.03em}
-.tl-h span{font:500 16px/1.5 var(--f);color:var(--body)}
-.values .wrap,.route .wrap{position:relative}
-.values{padding-top:24px}
-.values .vgrid{border-top:0;background:#fff;border-radius:20px;padding:40px 48px 44px;box-shadow:0 1px 2px rgba(17,19,24,.05),0 12px 40px rgba(17,19,24,.06)}
-.route{padding-top:24px}
-.route>.wrap{max-width:calc(var(--wrap) - 64px);background:#fff;border-radius:20px;padding:56px 48px 48px;box-shadow:0 1px 2px rgba(17,19,24,.05),0 12px 40px rgba(17,19,24,.06)}
-@media(max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:40px}}
-@media(max-width:1100px){.hero-sheet{padding:48px 36px 44px}.hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .meta>div:nth-child(3){padding-left:0;border-left:0}.hero .meta>div:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:820px){.hero{padding-top:76px}.hero-sheet{padding:32px 20px 30px;border-radius:16px}.hero-grid{gap:34px}.hero .tsub{font-size:17px}.hero .lead{font-size:15.5px}
-  .hero .meta{margin-top:36px}.hero .meta>div{padding:16px 12px 18px 0}.hero .meta>div+div{padding-left:12px}.hero .meta>div:nth-child(3){padding-left:0}.hero .meta dd{font-size:15px}
-  .trio-h b{font-size:15.5px}.trio-h span{font-size:14px}.tl-h b{font-size:20px}.tl-h span{font-size:14.5px}
-  .values .vgrid,.route>.wrap{padding:28px 20px;border-radius:16px}.route>.wrap{margin:0 18px}}
-.part-body.wrap{max-width:calc(var(--wrap) - 64px);background:#fff;border-radius:20px;padding:56px 56px 64px;margin-top:8px;box-shadow:0 1px 2px rgba(17,19,24,.05),0 12px 40px rgba(17,19,24,.06)}
-.bar{background:rgba(233,235,239,.9)}
-@media(max-width:820px){.part-body.wrap{margin:4px 10px 0;padding:28px 18px 36px;border-radius:16px}}
-@media print{.part-body.wrap{box-shadow:none;padding:0;max-width:none}}
-@media print{:root{--bg:#fff}html{background:#fff!important}.sheet,.values .vgrid,.route>.wrap{box-shadow:none;padding:0}}
+/* top bar */
+.bar{background:rgba(255,255,255,.94)!important;border-bottom:1px solid transparent}
+.bar .home b{font:800 16px/1 'Pre';color:var(--ink)}
+.bar .home b::before{content:'';display:inline-block;width:12px;height:12px;margin-right:9px;background:var(--blue);transform:rotate(45deg);border-radius:2px;box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 6px #FFC93C;vertical-align:1px}
+.bar .side button{background:var(--ink);border-color:var(--ink);border-radius:999px}
+.st-a span{font-family:'Pop','Pre',sans-serif}
+
+/* hero */
+.hero.hero-b{padding:120px 0 40px;position:relative;overflow:hidden}
+.hb-grid{display:grid;grid-template-columns:5fr 7fr;gap:30px;align-items:center;min-height:540px}
+.hb-l h1{margin-top:20px;font:800 clamp(38px,4.3vw,58px)/1.16 'Pre';letter-spacing:-.045em;color:var(--blue)}
+.hb-l h1 em{font-style:normal;color:var(--blue)}
+.hb-l .lead{margin-top:24px;font:500 17px/1.75 'Pre';color:#6B7385;max-width:430px}
+.waves{margin-top:34px;display:flex;align-items:center;gap:7px;font:600 12px/1 'Pre';color:var(--mute)}
+.waves i{width:8px;height:8px;border-radius:2px;background:#D5DCE8;transform:rotate(45deg)}
+.waves i.p{width:12px;height:12px;background:var(--blue)}
+.waves b{font:700 12px/1 'Pre';color:#fff;background:#F0566C;padding:5px 8px;border-radius:6px}
+.hb-meta{margin-top:34px;display:flex;gap:32px;flex-wrap:wrap}
+.hb-meta dt{font:600 12.5px/1 'Pre';color:var(--mute);margin-bottom:8px}.hb-meta dd{margin:0;font:700 14.5px/1.4 'Pre';color:var(--ink)}
+.hb-art{position:relative;height:480px}
+.hb-art .stage{position:absolute;right:-30px;top:50%;width:620px;height:450px;transform:translateY(-50%) rotate(-6deg);border-radius:40px;background:linear-gradient(150deg,#6E98FF,#4F7FF5 55%,#3D63E0);box-shadow:inset 0 0 0 14px rgba(255,255,255,.14)}
+.hb-art .stage::after{content:'';position:absolute;inset:34px;border-radius:26px;border:2px dashed rgba(255,255,255,.35)}
+.ph{display:grid;place-items:center;border:2px dashed #B8C6E0;border-radius:18px;background:rgba(255,255,255,.55);color:#7D8BA6;font:600 13px/1.4 'Pre';text-align:center;padding:10px}
+.ph-hero{position:absolute;right:20px;top:50%;width:540px;height:380px;transform:translateY(-50%);border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.16);color:#fff;font-size:15px}
+
+/* values */
+.values{padding:90px 0 110px!important}
+.vh h2{margin-top:12px;font:800 32px/1.25 'Pre';color:var(--ink);letter-spacing:-.04em}
+.vh .eyebrow-en{color:var(--blue)}
+.values .vgrid{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border:0!important;background:none!important;box-shadow:none!important;padding:0!important}
+.val,.val+.val{padding:0!important;margin:0!important;border:0!important;text-align:center}
+.val-img{height:200px;border-radius:22px;background:var(--soft);display:grid;place-items:center;box-shadow:0 1px 0 var(--line)}
+.val-img .ph{width:72%;height:70%;border-radius:14px}
+.val .val-k{display:inline-block;margin:18px 0 0;font:700 12px/1 'Pre';color:var(--blue);background:var(--a2);padding:6px 10px;border-radius:999px}
+.val h3{margin-top:12px!important;font:700 18px/1.35 'Pre'!important;color:var(--ink)!important}
+.val p{margin-top:8px!important;font-size:14.5px!important;color:var(--mute)!important;padding:0 10px}
+
+/* chapter select */
+.route{background:linear-gradient(180deg,#5B8DF6,#4A78EC)!important;padding:90px 0 110px!important;border-radius:0 0 48px 48px}
+.route>.wrap{background:none!important;box-shadow:none!important;padding:0 32px!important;max-width:var(--wrap)!important}
+.route-h h2{color:#fff!important}.route-h .eyebrow-en{color:rgba(255,255,255,.8)}.route-h>p{color:rgba(255,255,255,.85)!important}.route-h>p b{color:#fff!important}
+.tab-p{border-top-color:rgba(255,255,255,.55)!important}.tab-p .tp-n{color:rgba(255,255,255,.55)!important;font-family:'Pop','Pre',sans-serif!important}.tab-p .tp-t{color:#fff!important}
+.tab-p.sel{border-top-color:#FFC93C!important}.tab-p.sel .tp-n,.tab-p.sel .tp-t{color:#FFE27A!important}.tab-p .tp-b{color:rgba(255,255,255,.7)!important}.tab-p.next .tp-b{color:#FFE27A!important}
+.preview{background:#fff!important;border:0!important;border-radius:26px!important;box-shadow:0 30px 60px -30px rgba(20,30,80,.35)!important;overflow:hidden}
+.pr-l{padding:38px 40px!important}.pr-r{padding:34px 40px!important}
+.pr-l .big{-webkit-text-stroke-color:var(--blue)!important;font-family:'Pop','Pre',sans-serif!important}
+.pr-l .k{color:var(--blue)!important}
+
+/* chapter band per part */
+.part-band{position:relative;padding:70px 0 120px!important;border:0!important;border-radius:0 0 48px 48px;background:var(--band,#5B8DF6)!important;color:#fff;overflow:hidden}
+.part-band::after{content:'';position:absolute;left:0;right:0;bottom:56px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 10px,transparent 10px 22px)}
+#pv-p1{--band:#F6B93B;--bandink:#3A2A05}#pv-p2{--band:#33B07A}#pv-p3{--band:#4F7FF5}#pv-p4{--band:#7B5CE0}#pv-p5{--band:#F06A5E}#pv-p6{--band:#1FA3B8}#pv-detail{--band:#E8823A}#pv-proof{--band:#2B3A67}#pv-result{--band:#3A63D8}
+.part-band .part-big{color:transparent!important;-webkit-text-stroke:1.5px rgba(255,255,255,.75)!important;font-family:'Pop','Pre',sans-serif!important}
+.part-band .part-no{color:rgba(255,255,255,.8)!important;font-family:'Pop','Pre',sans-serif!important}
+.part-band .part-name{color:#fff!important}
+.part-band .part-h{color:#fff!important}
+.part-band .part-sub,.part-band .part-meta{color:rgba(255,255,255,.85)!important}
+.part-band .part-meta .seg i{background:rgba(255,255,255,.3)!important}.part-band .part-meta .seg i.d{background:rgba(255,255,255,.7)!important}.part-band .part-meta .seg i.c{background:#FFE27A!important}
+.part-band .ph-grid{position:relative}
+.part-band .ph-grid::after{content:'3D 이미지';position:absolute;right:0;top:-10px;width:190px;height:150px;display:grid;place-items:center;border:2px dashed rgba(255,255,255,.6);border-radius:18px;background:rgba(255,255,255,.12);font:600 13px/1 'Pre';color:#fff}
+
+/* body */
+.part-body.wrap{max-width:var(--wrap)!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:40px 32px 40px!important;margin-top:0!important}
+.sub{padding-top:80px!important;border-top:0!important}
+.sub-h{border-top:0!important;padding-top:0!important}
+.sub-no{display:inline-block;font:700 14px/1 'Pop','Pre',sans-serif!important;color:#fff!important;background:var(--band,var(--blue));padding:8px 12px;border-radius:999px}
+#pv-p1 .sub-no{color:var(--bandink)!important}
+.sub-h h3{font:600 16px/1.4 'Pre'!important;color:var(--mute)!important}
+.kb-msg{font:800 clamp(26px,2.6vw,36px)/1.32 'Pre'!important;letter-spacing:-.04em!important;color:var(--ink)!important}
+.kb-pts li{border-top:1px solid var(--line)!important}
+.kb.noimg .kb-pts li{border-top:3px solid var(--band,var(--blue))!important}
+.kb-pts em{color:#C9CFDB!important;font-family:'Pop','Pre',sans-serif!important}
+.kb-pts .kp-k{color:var(--band,var(--blue))!important}
+#pv-p1 .kb-pts .kp-k{color:#C98A0B!important}
+.dt{background:var(--soft)!important;border:0!important;border-radius:22px!important;padding:28px 32px 30px!important}
+.dt-h b{font:700 13px/1 'Pre'!important}.dt-h span{display:none}
+.dt-h::after{display:none}
+.afig{margin:34px 0 0}
+.afig canvas{display:block;width:100%;max-width:760px;aspect-ratio:4/3;border-radius:24px;background:#F3F7FD}
+.afig figcaption{margin-top:14px;font-size:14px;color:var(--mute)}.afig figcaption b{color:var(--ink);margin-right:8px}
+.play-note{font-size:15.5px;color:var(--body);margin:6px 0 18px}
+.play-frame{position:relative;width:100%;aspect-ratio:16/10;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,30,80,.45)}
+.play-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play-open{display:inline-block;margin-top:14px;font:700 14px/1 'Pre';color:var(--blue)}
+
+/* rail and next */
+.tc-ch.on{border-left-color:var(--band,var(--blue))!important;background:var(--a2)!important}
+.pt-next .nx{border-radius:24px!important;background:var(--ink)!important}
+.foot{background:#24262B!important;color:#9AA0AC!important}
+.foot h2{color:#fff!important}
+@media(max-width:980px){
+ .hb-grid{grid-template-columns:1fr;min-height:auto}.hero.hero-b{padding-top:90px}
+ .hb-art{height:330px}.hb-art .stage{width:94%;height:300px;right:3%}.ph-hero{width:84%;height:250px;right:8%}
+ .values .vgrid{grid-template-columns:1fr}
+ .part-band .ph-grid::after{width:110px;height:84px;top:0}
+}
+@media print{.part-band,.route{border-radius:0}.ph,.part-band .ph-grid::after{display:none}}
+
+
 </style>
 </head>
 <body>
@@ -796,28 +864,20 @@ html{background:var(--bg)!important}
 <aside class="drawer" id="drawer" aria-label="이 PART의 목차"><button type="button" class="dr-x" aria-label="목차 닫기">×</button><div class="dr-in" data-k="p1" hidden><a class="dr-pt" href="#p1"><span>CHAPTER 01</span><b>문제 정의</b></a><div class="dr-l"><a href="#s1-1" data-s="s1-1"><span>1-1</span>자동전투는 결과 확인 화면이 됐다</a><a href="#s1-2" data-s="s1-2"><span>1-2</span>한 전투의 처음과 끝이 같다</a><a href="#s1-3" data-s="s1-3"><span>1-3</span>업계 분석과 유저 반응</a><a href="#s1-4" data-s="s1-4"><span>1-4</span>만약, 자동전투는 그대로 두고 한 전투 안에서 전투가 변해 간다면?</a><a href="#s1-5" data-s="s1-5"><span>1-5</span>유사 사례 분석</a><a href="#s1-6" data-s="s1-6"><span>1-6</span>예상 반론과 대응</a></div><div class="dr-nav"><a href="#top">← 처음</a><a href="#p2">다음 챕터 →</a></div></div><div class="dr-in" data-k="p2" hidden><a class="dr-pt" href="#p2"><span>CHAPTER 02</span><b>해결 방향</b></a><div class="dr-l"><a href="#s2-1" data-s="s2-1"><span>2-1</span>문제별 해결 방안</a><a href="#s2-2" data-s="s2-2"><span>2-2</span>유저 플레이 흐름</a><a href="#s2-3" data-s="s2-3"><span>2-3</span>기존 시스템 유지와 추가 범위</a></div><div class="dr-nav"><a href="#p1">← 이전 챕터</a><a href="#p3">다음 챕터 →</a></div></div><div class="dr-in" data-k="p3" hidden><a class="dr-pt" href="#p3"><span>CHAPTER 03</span><b>전투 시스템 설계</b></a><div class="dr-l"><a href="#s3-1" data-s="s3-1"><span>3-1</span>챕터 공략과 자동 파밍</a><a href="#s3-2" data-s="s3-2"><span>3-2</span>기본 규칙</a><a href="#s3-3" data-s="s3-3"><span>3-3</span>선택 시점과 주기</a><a href="#s3-4" data-s="s3-4"><span>3-4</span>전투 내 성장 곡선</a><a href="#s3-5" data-s="s3-5"><span>3-5</span>증강체 등급과 등장 확률</a><a href="#s3-6" data-s="s3-6"><span>3-6</span>증강체 효과 구성</a><a href="#s3-7" data-s="s3-7"><span>3-7</span>증강체 방식을 고른 이유</a><a href="#s3-8" data-s="s3-8"><span>3-8</span>등급별 활용도 설계</a><a href="#s3-9" data-s="s3-9"><span>3-9</span>방치 플레이 연동</a><a href="#s3-10" data-s="s3-10"><span>3-10</span>한 전투의 진행 흐름</a><a href="#s3-11" data-s="s3-11"><span>3-11</span>예외 상황과 대응</a><a href="#s3-12" data-s="s3-12"><span>3-12</span>개발 범위</a></div><div class="dr-nav"><a href="#p2">← 이전 챕터</a><a href="#p4">다음 챕터 →</a></div></div><div class="dr-in" data-k="p4" hidden><a class="dr-pt" href="#p4"><span>CHAPTER 04</span><b>보는 재미 설계</b></a><div class="dr-l"><a href="#s4-1" data-s="s4-1"><span>4-1</span>전투 진행에 따른 화면 변화</a><a href="#s4-2" data-s="s4-2"><span>4-2</span>증강체 종류별 화면 변화</a><a href="#s4-3" data-s="s4-3"><span>4-3</span>필드 효과 설계</a><a href="#s4-4" data-s="s4-4"><span>4-4</span>보상 시각화</a><a href="#s4-5" data-s="s4-5"><span>4-5</span>증강체 선택 UI</a><a href="#s4-6" data-s="s4-6"><span>4-6</span>이펙트 가독성 관리</a></div><div class="dr-nav"><a href="#p3">← 이전 챕터</a><a href="#p5">다음 챕터 →</a></div></div><div class="dr-in" data-k="p5" hidden><a class="dr-pt" href="#p5"><span>CHAPTER 05</span><b>유저별 설계</b></a><div class="dr-l"><a href="#s5-1" data-s="s5-1"><span>5-1</span>타깃 유저별 준비</a><a href="#s5-2" data-s="s5-2"><span>5-2</span>라이트 유저: 편의성</a><a href="#s5-3" data-s="s5-3"><span>5-3</span>세팅형 유저: 전략 깊이</a><a href="#s5-4" data-s="s5-4"><span>5-4</span>수집형 유저: 도감과 발견</a><a href="#s5-5" data-s="s5-5"><span>5-5</span>경쟁형 유저: 동일 조건 랭킹</a></div><div class="dr-nav"><a href="#p4">← 이전 챕터</a><a href="#p6">다음 챕터 →</a></div></div><div class="dr-in" data-k="p6" hidden><a class="dr-pt" href="#p6"><span>CHAPTER 06</span><b>검증과 확장</b></a><div class="dr-l"><a href="#s6-1" data-s="s6-1"><span>6-1</span>1단계 적용 범위: 기존 방치형 RPG의 신규 챕터</a><a href="#s6-2" data-s="s6-2"><span>6-2</span>핵심 지표와 단계 전환 기준</a><a href="#s6-4" data-s="s6-4"><span>6-4</span>예상 우려와 대응</a><a href="#s6-5" data-s="s6-5"><span>6-5</span>단계별 확장 계획</a></div><div class="dr-nav"><a href="#p5">← 이전 챕터</a><a href="#detail">다음 챕터 →</a></div></div><div class="dr-in" data-k="detail" hidden><a class="dr-pt" href="#detail"><span>CHAPTER 07</span><b>샘플 챕터: 잿불의 숲</b></a><div class="dr-l"><a href="#c1" data-s="c1"><span>C-1</span>챕터 개요</a><a href="#c2" data-s="c2"><span>C-2</span>웨이브 구성</a><a href="#c3" data-s="c3"><span>C-3</span>필드 오브젝트 배치</a><a href="#c4" data-s="c4"><span>C-4</span>보스 패턴: 잿불 군주</a><a href="#c5" data-s="c5"><span>C-5</span>챕터 증강체 구성</a><a href="#c6" data-s="c6"><span>C-6</span>난이도 검증 (예시 계산)</a><a href="#c7" data-s="c7"><span>C-7</span>후속 작업</a></div><div class="dr-nav"><a href="#p6">← 이전 챕터</a><a href="#proof">다음 챕터 →</a></div></div><div class="dr-in" data-k="proof" hidden><a class="dr-pt" href="#proof"><span>PROTOTYPE</span><b>프로토타입</b></a><div class="dr-l"><a href="#play" data-s="play"><span>P-1</span>플레이해 보기</a><a href="#proof-b" data-s="proof-b"><span>P-2</span>증명 계획</a></div><div class="dr-nav"><a href="#detail">← 이전 챕터</a><a href="#result">다음 챕터 →</a></div></div><div class="dr-in" data-k="result" hidden><a class="dr-pt" href="#result"><span>RESULT</span><b>결과: 기대효과와 결론</b></a><div class="dr-l"><a href="#s6-3" data-s="s6-3"><span>6-3</span>사업적 기대 효과</a><a href="#s7-1" data-s="s7-1"><span>7-1</span>문제와 해결 요약</a><a href="#s7-2" data-s="s7-2"><span>7-2</span>핵심 메시지</a></div><div class="dr-nav"><a href="#proof">← 이전 챕터</a><a href="#route">목록 →</a></div></div></aside>
 
 <div class="pv on" id="pv-home" data-k="home">
-<header class="hero" id="top"><div class="wrap"><div class="sheet hero-sheet">
-  <div class="hero-grid">
-    <div class="hero-l">
-      <p class="eyebrow">방치형 RPG 전투 시스템 개선 기획서</p>
-      <h1>보기만 하던 자동전투가,<br>지켜보고 싶은 전투로</h1>
-      <p class="tsub">전투 중에 성장하는 자동전투</p>
-      <p class="lead">자동전투는 성장 결과를 확인하는 화면이 됐다. 한 전투의 처음과 끝이 같으니, 지켜볼 이유가 없다. 그래서 한 전투 안에서 고르고 변해 가는 자동전투를 제안한다.</p>
-    </div>
-    <div class="hero-r">
-      <div class="trio-h"><b>증강체 선택 화면 예시</b><span>같은 등급 3장 가운데 1장을 고르면 바로 적용된다</span></div>
-      <div class="trio"><div class="aug rare"><div class="aug-top"><span class="aug-g">희귀</span><span class="aug-k">속성 효과</span></div><div class="aug-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4.4 0 7-2.9 7-6.6 0-3.5-2.4-5.4-3.6-8.4-.6 2.2-1.6 3.3-2.9 3.9C12.9 7.6 11.4 4.4 8.6 2c.4 3.6-1.3 5.9-2.6 7.7C4.9 11.3 5 13 5 15.4 5 19.1 7.6 22 12 22z"/></svg></div><div class="aug-n">불씨</div><div class="aug-t">모든 공격에 화상, 쌓이면 폭발</div></div><div class="aug rare"><span class="rec">추천</span><div class="aug-top"><span class="aug-g">희귀</span><span class="aug-k">속성 효과</span></div><div class="aug-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg></div><div class="aug-n">서리 칼날</div><div class="aug-t">공격에 냉기가 쌓이면 적이 얼어붙는다</div></div><div class="aug rare"><div class="aug-top"><span class="aug-g">희귀</span><span class="aug-k">공격 모양</span></div><div class="aug-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M13 6l6 6-6 6M3 8l3 4-3 4"/></svg></div><div class="aug-n">꿰뚫는 화살</div><div class="aug-t">투사체가 적을 관통한다</div></div></div>
-    </div>
-  </div>
-  <dl class="meta"><div><dt>분야</dt><dd>방치형 RPG<br>전투 시스템 기획</dd></div><div><dt>핵심</dt><dd>한 전투 안에서 고르고<br>변해 가는 자동전투</dd></div><div><dt>범위</dt><dd>시스템 설계<br>샘플 챕터 1개 레벨 디자인</dd></div><div><dt>작성</dt><dd>유운식</dd></div></dl>
-  <div class="tl"><div class="tl-h"><b>한 전투의 흐름</b><span>챕터 시작과 3, 7, 11웨이브를 깬 직후, 모두 4번 증강체를 고른다</span></div><div class="tl-row"><div class="w pick"><b>증강체 1<em>출발</em></b><i></i><small>시작</small></div><div class="w"><i></i><small>1</small></div><div class="w"><i></i><small>2</small></div><div class="w pick"><b>증강체 2<em>방향</em></b><i></i><small>3</small></div><div class="w"><i></i><small>4</small></div><div class="w"><i></i><small>5</small></div><div class="w"><i></i><small>6</small></div><div class="w pick"><b>증강체 3<em>굳히기</em></b><i></i><small>7</small></div><div class="w"><i></i><small>8</small></div><div class="w"><i></i><small>9</small></div><div class="w"><i></i><small>10</small></div><div class="w pick"><b>증강체 4<em>대비</em></b><i></i><small>11</small></div><div class="w"><i></i><small>12</small></div><div class="w"><i></i><small>13</small></div><div class="w"><i></i><small>14</small></div><div class="w boss"><b>보스</b><i></i><small>15</small></div></div></div>
-</div></div></header>
+<header class="hero hero-b" id="top"><div class="wrap hb-grid">
+  <div class="hb-l"><p class="eyebrow-en">IDLE RPG COMBAT</p><h1>보기만 하던 자동전투가,<br>지켜보고 싶은 전투로</h1>
+    <p class="lead">자동전투는 성장 결과를 확인하는 화면이 됐다. 한 전투의 처음과 끝이 같으니, 지켜볼 이유가 없다. 그래서 한 전투 안에서 고르고 변해 가는 자동전투를 제안한다.</p>
+    <div class="waves"><span>시작</span><i class="p"></i><i></i><i></i><i class="p"></i><i></i><i></i><i></i><i class="p"></i><i></i><i></i><i></i><i class="p"></i><i></i><i></i><i></i><b>보스</b></div>
+    <dl class="hb-meta"><div><dt>분야</dt><dd>방치형 RPG 전투 시스템</dd></div><div><dt>범위</dt><dd>시스템 설계, 샘플 챕터 1개</dd></div><div><dt>작성</dt><dd>유운식</dd></div></dl></div>
+  <div class="hb-art"><div class="stage"></div><div class="ph ph-hero"><span>표지 3D 이미지 (기사, 카드 3장, 슬라임)</span></div></div>
+</div></header>
 
 <section class="values" id="values"><div class="wrap">
-  <div class="vgrid"><div class="val"><span class="val-n">01</span><span class="val-k">유저 가치</span><h3>전투마다 다른 전략</h3><p>같은 캐릭터도 한 전투에 고른 증강체에 따라 전투마다 다른 방식으로 싸운다.</p></div><div class="val"><span class="val-n">02</span><span class="val-k">유저 가치</span><h3>끝까지 보고 싶은 전투</h3><p>1웨이브와 보스 앞의 전투 모습이 달라, 변해 가는 과정 자체가 볼거리가 된다.</p></div><div class="val"><span class="val-n">03</span><span class="val-k">회사 가치</span><h3>방치형 RPG의 새 무기</h3><p>자동전투의 편함은 그대로 두고 재미를 더해, 기존 게임에 붙여 쓸 수 있다. 증강체는 팔지 않아 공정성도 지킨다.</p></div></div>
+  <div class="vh"><p class="eyebrow-en">VALUE</p><h2>이 기획이 만드는 세 가지 가치</h2></div>
+  <div class="vgrid"><div class="val"><div class="val-img"><div class="ph"><span>3D 이미지 (서리 칼날 카드)</span></div></div><span class="val-k">유저 가치</span><h3>전투마다 다른 전략</h3><p>같은 캐릭터도 한 전투에 고른 증강체에 따라 전투마다 다른 방식으로 싸운다.</p></div><div class="val"><div class="val-img"><div class="ph"><span>3D 이미지 (보스 슬라임)</span></div></div><span class="val-k">유저 가치</span><h3>끝까지 보고 싶은 전투</h3><p>1웨이브와 보스 앞의 전투 모습이 달라, 변해 가는 과정 자체가 볼거리가 된다.</p></div><div class="val"><div class="val-img"><div class="ph"><span>3D 이미지 (금화)</span></div></div><span class="val-k">회사 가치</span><h3>방치형 RPG의 새 무기</h3><p>자동전투의 편함은 그대로 두고 재미를 더해, 기존 게임에 붙여 쓸 수 있다. 증강체는 팔지 않아 공정성도 지킨다.</p></div></div>
 </div></section>
 <section class="route" id="route"><div class="wrap">
-  <div class="route-h"><div><p class="eyebrow">Chapter Select</p><h2>챕터 선택</h2></div><p><b>①</b> 챕터를 고르고 <b>②</b> 아래 <b>이 챕터 열기</b>를 누르세요.</p></div>
+  <div class="route-h"><div><p class="eyebrow-en">CHAPTER</p><h2>챕터 선택</h2></div><p><b>①</b> 챕터를 고르고 <b>②</b> 아래 <b>이 챕터 열기</b>를 누르세요.</p></div>
   <div class="tabs-p" role="tablist"><button type="button" class="tab-p" data-k="p1" data-gate=""><span class="tp-n">01</span><span class="tp-t">문제 정의</span><em class="tp-b"></em></button><button type="button" class="tab-p" data-k="p2" data-gate=""><span class="tp-n">02</span><span class="tp-t">해결 방향</span><em class="tp-b"></em></button><button type="button" class="tab-p" data-k="p3" data-gate=""><span class="tp-n">03</span><span class="tp-t">전투 시스템 설계</span><em class="tp-b"></em></button><button type="button" class="tab-p" data-k="p4" data-gate=""><span class="tp-n">04</span><span class="tp-t">보는 재미 설계</span><em class="tp-b"></em></button><button type="button" class="tab-p" data-k="p5" data-gate=""><span class="tp-n">05</span><span class="tp-t">유저별 설계</span><em class="tp-b"></em></button><button type="button" class="tab-p" data-k="p6" data-gate=""><span class="tp-n">06</span><span class="tp-t">검증과 확장</span><em class="tp-b"></em></button><button type="button" class="tab-p" data-k="detail" data-gate=""><span class="tp-n">07</span><span class="tp-t">샘플 챕터</span><em class="tp-b"></em></button><button type="button" class="tab-p" data-k="proof" data-gate=""><span class="tp-n">PLAY</span><span class="tp-t">프로토타입</span><em class="tp-b"></em></button><button type="button" class="tab-p" data-k="result" data-gate=""><span class="tp-n">RESULT</span><span class="tp-t">결과</span><em class="tp-b"></em></button></div>
   <div class="preview"><div class="pr" data-k="p1"><div class="pr-l"><span class="big">01</span><p class="k">CHAPTER 01. 문제 정의</p><h3>전투는 자동인데,<br>재미까지 자동으로 빠졌다</h3><a class="btn" href="#p1">이 챕터 열기 <i>→</i></a></div><div class="pr-r"><p>이 챕터의 항목</p><ol><li><a href="#s1-1"><span>1-1</span>자동전투는 결과 확인 화면이 됐다</a></li><li><a href="#s1-2"><span>1-2</span>한 전투의 처음과 끝이 같다</a></li><li><a href="#s1-3"><span>1-3</span>업계 분석과 유저 반응</a></li><li><a href="#s1-4"><span>1-4</span>만약, 자동전투는 그대로 두고 한 전투 안에서 전투가 변해 간다면?</a></li><li><a href="#s1-5"><span>1-5</span>유사 사례 분석</a></li><li><a href="#s1-6"><span>1-6</span>예상 반론과 대응</a></li></ol></div></div><div class="pr" data-k="p2"><div class="pr-l"><span class="big">02</span><p class="k">CHAPTER 02. 해결 방향</p><h3>고르는 재미는 전투마다,<br>보는 재미는 웨이브마다</h3><a class="btn" href="#p2">이 챕터 열기 <i>→</i></a></div><div class="pr-r"><p>이 챕터의 항목</p><ol><li><a href="#s2-1"><span>2-1</span>문제별 해결 방안</a></li><li><a href="#s2-2"><span>2-2</span>유저 플레이 흐름</a></li><li><a href="#s2-3"><span>2-3</span>기존 시스템 유지와 추가 범위</a></li></ol></div></div><div class="pr" data-k="p3"><div class="pr-l"><span class="big">03</span><p class="k">CHAPTER 03. 전투 시스템 설계</p><h3>전투 밖에서만 크던 캐릭터가,<br>전투 안에서도 큰다</h3><a class="btn" href="#p3">이 챕터 열기 <i>→</i></a></div><div class="pr-r"><p>이 챕터의 항목</p><ol><li><a href="#s3-1"><span>3-1</span>챕터 공략과 자동 파밍</a></li><li><a href="#s3-2"><span>3-2</span>기본 규칙</a></li><li><a href="#s3-3"><span>3-3</span>선택 시점과 주기</a></li><li><a href="#s3-4"><span>3-4</span>전투 내 성장 곡선</a></li><li><a href="#s3-5"><span>3-5</span>증강체 등급과 등장 확률</a></li><li><a href="#s3-6"><span>3-6</span>증강체 효과 구성</a></li><li class="more">그 밖에 6개 항목</li></ol></div></div><div class="pr" data-k="p4"><div class="pr-l"><span class="big">04</span><p class="k">CHAPTER 04. 보는 재미 설계</p><h3>같은 전투 안에서도,<br>처음과 끝의 전투가 다르다</h3><a class="btn" href="#p4">이 챕터 열기 <i>→</i></a></div><div class="pr-r"><p>이 챕터의 항목</p><ol><li><a href="#s4-1"><span>4-1</span>전투 진행에 따른 화면 변화</a></li><li><a href="#s4-2"><span>4-2</span>증강체 종류별 화면 변화</a></li><li><a href="#s4-3"><span>4-3</span>필드 효과 설계</a></li><li><a href="#s4-4"><span>4-4</span>보상 시각화</a></li><li><a href="#s4-5"><span>4-5</span>증강체 선택 UI</a></li><li><a href="#s4-6"><span>4-6</span>이펙트 가독성 관리</a></li></ol></div></div><div class="pr" data-k="p5"><div class="pr-l"><span class="big">05</span><p class="k">CHAPTER 05. 유저별 설계</p><h3>하나의 전투로,<br>네 가지 유저를 맞이한다</h3><a class="btn" href="#p5">이 챕터 열기 <i>→</i></a></div><div class="pr-r"><p>이 챕터의 항목</p><ol><li><a href="#s5-1"><span>5-1</span>타깃 유저별 준비</a></li><li><a href="#s5-2"><span>5-2</span>라이트 유저: 편의성</a></li><li><a href="#s5-3"><span>5-3</span>세팅형 유저: 전략 깊이</a></li><li><a href="#s5-4"><span>5-4</span>수집형 유저: 도감과 발견</a></li><li><a href="#s5-5"><span>5-5</span>경쟁형 유저: 동일 조건 랭킹</a></li></ol></div></div><div class="pr" data-k="p6"><div class="pr-l"><span class="big">06</span><p class="k">CHAPTER 06. 검증과 확장</p><h3>숫자가 증명해야,<br>다음 단계로 간다</h3><a class="btn" href="#p6">이 챕터 열기 <i>→</i></a></div><div class="pr-r"><p>이 챕터의 항목</p><ol><li><a href="#s6-1"><span>6-1</span>1단계 적용 범위: 기존 방치형 RPG의 신규 챕터</a></li><li><a href="#s6-2"><span>6-2</span>핵심 지표와 단계 전환 기준</a></li><li><a href="#s6-4"><span>6-4</span>예상 우려와 대응</a></li><li><a href="#s6-5"><span>6-5</span>단계별 확장 계획</a></li></ol></div></div><div class="pr" data-k="detail"><div class="pr-l"><span class="big">07</span><p class="k">CHAPTER 07. 샘플 챕터: 잿불의 숲</p><h3>잿불의 숲,<br>규칙이 실제로 굴러가는 한 챕터</h3><a class="btn" href="#detail">이 챕터 열기 <i>→</i></a></div><div class="pr-r"><p>이 챕터의 항목</p><ol><li><a href="#c1"><span>C-1</span>챕터 개요</a></li><li><a href="#c2"><span>C-2</span>웨이브 구성</a></li><li><a href="#c3"><span>C-3</span>필드 오브젝트 배치</a></li><li><a href="#c4"><span>C-4</span>보스 패턴: 잿불 군주</a></li><li><a href="#c5"><span>C-5</span>챕터 증강체 구성</a></li><li><a href="#c6"><span>C-6</span>난이도 검증 (예시 계산)</a></li><li class="more">그 밖에 1개 항목</li></ol></div></div><div class="pr" data-k="proof"><div class="pr-l"><span class="big wd">PLAY</span><p class="k">PROTOTYPE. 프로토타입</p><h3>규칙을 읽는 대신,<br>직접 한 전투를 돌려 본다</h3><a class="btn" href="#proof">이 챕터 열기 <i>→</i></a></div><div class="pr-r"><p>이 챕터의 항목</p><ol><li><a href="#play"><span>P-1</span>플레이해 보기</a></li><li><a href="#proof-b"><span>P-2</span>증명 계획</a></li></ol></div></div><div class="pr" data-k="result"><div class="pr-l"><span class="big wd">END</span><p class="k">RESULT. 결과: 기대효과와 결론</p><h3>증강체를 팔지 않아도,<br>회사는 손해 보지 않는다</h3><a class="btn" href="#result">이 챕터 열기 <i>→</i></a></div><div class="pr-r"><p>이 챕터의 항목</p><ol><li><a href="#s6-3"><span>6-3</span>사업적 기대 효과</a></li><li><a href="#s7-1"><span>7-1</span>문제와 해결 요약</a></li><li><a href="#s7-2"><span>7-2</span>핵심 메시지</a></li></ol></div></div></div>
 </div></section>
@@ -834,21 +894,9 @@ html{background:var(--bg)!important}
 <div class="callout"><h4>2단계. 챕터 공략: 증강체를 고르고, 전투가 변한다</h4><p>웨이브를 깰 때마다 증강체를 고르고, 고를 때마다 스킬의 모습이 바뀐다. 보스 앞에 선 캐릭터는 1웨이브와 전혀 다른 모습이다.</p></div>
 <div class="callout"><h4>3단계. 전투 종료: 도감에 기록하고, 다른 조합으로 다시 도전한다</h4><p>전투가 끝나면 증강체는 사라지지만, 처음 본 증강체와 장면은 도감에 남는다. 다음 전투는 다른 조합을 노리고 다시 들어간다.</p></div></div></div></div></article><article class="sub" id="s2-3"><div class="sub-h"><span class="sub-no">2-3</span><h3>기존 시스템 유지와 추가 범위</h3></div><div class="sub-b"><div class="kb noimg"><div class="kb-l"><p class="kb-msg">전투 방식은 플레이어가 고르고, 싸움은 자동전투가 하고, 결과는 눈으로 확인한다</p><ol class="kb-pts n3"><li><em>01</em><span class="kp-k">유지 6개</span><p>자동전투, 전투 밖 성장, 자동 파밍, 속성 분류 등</p></li><li><em>02</em><span class="kp-k">추가 6개</span><p>챕터 공략, 증강체 카드, 용병 카드, 필드 효과 등</p></li><li><em>03</em><span class="kp-k">넣지 않음</span><p>수동 조작, 대가를 치르는 카드, 증강체 판매</p></li></ol></div></div><div class="dt"><div class="dt-h"><b>세부 자료</b><span>근거와 수치</span></div><div class="dt-b"><p>기존 방치형 전투의 편함은 그대로 두고, 고르는 순간만 더한다.</p>
 <div class="tblwrap"><table class="tbl"><thead><tr><th>구분</th><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><span class="badge k-keep">유지</span></td><td>자동 이동과 공격</td><td>캐릭터와 동료는 지금처럼 알아서 싸운다</td></tr><tr><td><span class="badge k-keep">유지</span></td><td>전투 밖 성장</td><td>레벨, 장비, 동료와 스킬 뽑기가 그대로 성장의 중심이다</td></tr><tr><td><span class="badge k-keep">유지</span></td><td>자동 파밍</td><td>이미 깬 챕터를 자동으로 돌며 재화와 경험치를 모은다. 자리를 비워도 쌓이는 보상은 그대로다</td></tr><tr><td><span class="badge k-keep">유지</span></td><td>속성 분류</td><td>증강체의 속성 효과(화상, 빙결 등)는 게임에 이미 있는 속성 구분을 그대로 쓴다</td></tr><tr><td><span class="badge k-keep">유지</span></td><td>2D 전투 화면</td><td>지금 화면 위에 변화만 얹는다</td></tr><tr><td><span class="badge k-keep">유지</span></td><td>스킬, 동료 교체</td><td>지금처럼 언제든 바꿀 수 있다. 다만 바꿀 이유는 챕터를 시작할 때 생기게 한다(<a class="ref" href="#s3-2">3-2</a>)</td></tr><tr><td><span class="badge k-add">추가</span></td><td>챕터 공략</td><td>챕터 하나가 한 전투. 15웨이브와 챕터 보스를 깨며 증강체를 직접 고른다 (<a class="ref" href="#p3">챕터 03</a>)</td></tr><tr><td><span class="badge k-add">추가</span></td><td>증강체 카드</td><td>챕터 시작과 3, 7, 11웨이브 뒤 3장 중 1장, 고르는 즉시 효과 적용 (<a class="ref" href="#p3">챕터 03</a>)</td></tr><tr><td><span class="badge k-add">추가</span></td><td>용병 카드</td><td>증강체 3장 안에 섞여 나오는 이번 전투 한정 동료 (<a class="ref" href="#p3">챕터 03</a>)</td></tr><tr><td><span class="badge k-add">추가</span></td><td>빌드 저장</td><td>챕터를 깬 증강체 조합과 스킬, 동료 세팅을 함께 저장해 자동 파밍에 쓴다 (<a class="ref" href="#p3">챕터 03</a>)</td></tr><tr><td><span class="badge k-add">추가</span></td><td>변해 가는 화면</td><td>증강체마다 공격 모양과 속성 연출이 바뀌어, 고를수록 화면이 달라진다 (<a class="ref" href="#p4">챕터 04</a>)</td></tr><tr><td><span class="badge k-add">추가</span></td><td>필드 효과</td><td>증강체가 무대의 풀숲, 물웅덩이, 쇠 기둥과 부딪혀 장면을 만든다 (<a class="ref" href="#p4">챕터 04</a>)</td></tr><tr><td><span class="badge k-no">넣지 않음</span></td><td>수동 조작, 대가를 치르는 카드, 증강체 판매</td><td>편한 자동전투, 공정성, 성장의 벽을 지킨다</td></tr></tbody></table></div></div></div></div></article></div></section><section class="pt-next"><div class="wrap"><a class="nx" href="#p3"><div><p class="k">NEXT  CHAPTER 03. 전투 시스템 설계</p><h3>전투 밖에서만 크던 캐릭터가, 전투 안에서도 큰다</h3></div><span class="go">→</span></a><div class="nx-sub"><a href="#route">챕터 선택으로</a><a href="#top">처음으로</a></div></div></section></div>
-<div class="pv" id="pv-p3" data-k="p3" data-gate=""><section class="part" id="p3"><div class="part-band"><div class="wrap ph-grid"><div class="part-big">03</div><div><span class="part-no">CHAPTER 03</span><span class="part-name">전투 시스템 설계</span><h2 class="part-h">전투 밖에서만 크던 캐릭터가,<br>전투 안에서도 큰다</h2><div class="part-meta"><span>3 / 9</span><span class="seg"><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>항목 12개</span></div></div></div></div><div class="wrap part-body"><article class="sub" id="s3-1"><div class="sub-h"><span class="sub-no">3-1</span><h3>챕터 공략과 자동 파밍</h3></div><div class="sub-b"><div class="kb noimg"><div class="kb-l"><p class="kb-msg">진행은 챕터 공략으로 직접 고르고, 반복 사냥은 지금처럼 방치로 돈다</p><ol class="kb-pts n3"><li><em>01</em><span class="kp-k">챕터 공략</span><p>15웨이브, 증강체 4번, 보스를 잡으면 다음 챕터</p></li><li><em>02</em><span class="kp-k">자동 파밍</span><p>깬 챕터는 저장한 빌드로 자동 반복</p></li><li><em>03</em><span class="kp-k">8~10분</span><p>한 전투의 목표 길이(예시)</p></li></ol></div></div>
-<div class="mock-wrap">
- <div class="phone">
-  <div class="ph-scene ph-start"><div class="ph-hud"><span>챕터 12</span><span>잿불의 숲</span></div>
-   <div class="ps-weak"><span>보스의 약점</span><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg> 냉기</b></div>
-   <div class="ps-field"><span>필드 오브젝트</span><div><em>풀숲</em><em>물웅덩이 3</em><em>쇠 기둥</em><em>나무 벽</em></div></div>
-  </div>
-  <div class="ps-set"><div class="ps-row"><span>저장한 세팅</span><b>냉기 세팅 A</b></div>
-   <div class="ps-slots"><i class="ice"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg></i><i class="ice"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg></i><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4.4 0 7-2.9 7-6.6 0-3.5-2.4-5.4-3.6-8.4-.6 2.2-1.6 3.3-2.9 3.9C12.9 7.6 11.4 4.4 8.6 2c.4 3.6-1.3 5.9-2.6 7.7C4.9 11.3 5 13 5 15.4 5 19.1 7.6 22 12 22z"/></svg></i><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3H21v6.5L10 20.5 3.5 14z"/><path d="M5 19l-2 2M7.5 16.5l-3-3"/></svg></i></div>
-   <div class="ps-go">세팅 불러오고 출발</div></div>
- </div>
- <div class="mock-note"><span class="mn-k">화면 예시</span><p>챕터에 들어가기 전, 보스의 약점과 필드 오브젝트를 한눈에 보여 준다. 저장해 둔 세팅을 한 번에 불러와, 챕터 단위로 스킬과 동료를 바꾸게 이끈다.</p></div>
-</div><div class="dt"><div class="dt-h"><b>세부 자료</b><span>근거와 수치</span></div><div class="dt-b"><p>메인 진행은 챕터 단위로 나뉜다. 챕터 하나가 한 전투이고, 1~14웨이브는 일반 몬스터, 15웨이브는 챕터 보스다. 챕터를 시작할 때 하나, 3, 7, 11웨이브를 깬 직후 하나씩, 모두 4번 증강체를 고르고, 보스를 잡으면 다음 챕터가 열린다. 전투 밖 성장(레벨, 장비, 동료, 스킬)은 출발점이 되고, 증강체는 챕터 안에서 쌓였다가 챕터가 끝나면 사라진다. 한 전투의 목표 길이는 8~10분이다(예시).</p>
+<div class="pv" id="pv-p3" data-k="p3" data-gate=""><section class="part" id="p3"><div class="part-band"><div class="wrap ph-grid"><div class="part-big">03</div><div><span class="part-no">CHAPTER 03</span><span class="part-name">전투 시스템 설계</span><h2 class="part-h">전투 밖에서만 크던 캐릭터가,<br>전투 안에서도 큰다</h2><div class="part-meta"><span>3 / 9</span><span class="seg"><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>항목 12개</span></div></div></div></div><div class="wrap part-body"><article class="sub" id="s3-1"><div class="sub-h"><span class="sub-no">3-1</span><h3>챕터 공략과 자동 파밍</h3></div><div class="sub-b"><div class="kb noimg"><div class="kb-l"><p class="kb-msg">진행은 챕터 공략으로 직접 고르고, 반복 사냥은 지금처럼 방치로 돈다</p><ol class="kb-pts n3"><li><em>01</em><span class="kp-k">챕터 공략</span><p>15웨이브, 증강체 4번, 보스를 잡으면 다음 챕터</p></li><li><em>02</em><span class="kp-k">자동 파밍</span><p>깬 챕터는 저장한 빌드로 자동 반복</p></li><li><em>03</em><span class="kp-k">8~10분</span><p>한 전투의 목표 길이(예시)</p></li></ol></div></div><figure class="afig"><canvas data-anim="farm"></canvas><figcaption><b>두 가지 전투</b>못 깬 챕터는 고르며 깨고, 깬 챕터는 같은 빌드로 알아서 돈다</figcaption></figure><div class="dt"><div class="dt-h"><b>세부 자료</b><span>근거와 수치</span></div><div class="dt-b"><p>메인 진행은 챕터 단위로 나뉜다. 챕터 하나가 한 전투이고, 1~14웨이브는 일반 몬스터, 15웨이브는 챕터 보스다. 챕터를 시작할 때 하나, 3, 7, 11웨이브를 깬 직후 하나씩, 모두 4번 증강체를 고르고, 보스를 잡으면 다음 챕터가 열린다. 전투 밖 성장(레벨, 장비, 동료, 스킬)은 출발점이 되고, 증강체는 챕터 안에서 쌓였다가 챕터가 끝나면 사라진다. 한 전투의 목표 길이는 8~10분이다(예시).</p>
 <div class="tblwrap"><table class="tbl"><thead><tr><th>전투</th><th>언제</th><th>증강체</th></tr></thead><tbody><tr><td>챕터 공략</td><td>아직 못 깬 챕터를 깰 때</td><td>챕터 시작과 웨이브 사이에 4번 직접 고른다. 보스를 잡으면 다음 챕터가 열린다</td></tr><tr><td>자동 파밍</td><td>이미 깬 챕터를 반복할 때, 자리를 비웠을 때</td><td>그 챕터를 깰 때 쓴 증강체 조합과 스킬, 동료 세팅(빌드)으로 자동 진행한다</td></tr></tbody></table></div>
-<p>진행은 고르는 재미로, 반복 사냥은 지금처럼 편한 방치로 한다.</p></div></div></div></article><article class="sub" id="s3-2"><div class="sub-h"><span class="sub-no">3-2</span><h3>기본 규칙</h3></div><div class="sub-b"><div class="kb noimg"><div class="kb-l"><p class="kb-msg">한 전투에 4번, 같은 등급 카드 3장 중 1장을 고른다</p><ol class="kb-pts n3"><li><em>01</em><span class="kp-k">시점</span><p>챕터 시작, 3, 7, 11웨이브 뒤</p></li><li><em>02</em><span class="kp-k">기준</span><p>센 카드보다 이번 적에게 통하는 카드</p></li><li><em>03</em><span class="kp-k">교체</span><p>언제든 가능하되 챕터 단위로 바꾸게 이끈다</p></li></ol></div></div><div class="dt"><div class="dt-h"><b>세부 자료</b><span>근거와 수치</span></div><div class="dt-b"><div class="tblwrap"><table class="tbl"><thead><tr><th>항목</th><th>규칙</th><th>의도</th></tr></thead><tbody><tr><td>선택 시점</td><td>챕터 시작, 그리고 3, 7, 11웨이브를 깬 직후, 한 전투에 4번</td><td>출발, 초반, 중반, 보스 직전에 한 번씩 방향을 정한다</td></tr><tr><td>선택지</td><td>같은 등급 카드 3장 중 1장</td><td>무엇이 센가보다 이번 챕터의 적과 보스에 무엇이 통하는가를 고민한다</td></tr><tr><td>적의 약점</td><td>챕터마다 적과 보스의 약한 속성이 다르고, 챕터를 시작할 때 화면에 보여 준다</td><td>같은 증강체도 챕터에 따라 좋은 선택이 달라진다</td></tr><tr><td>리롤</td><td>카드마다 무료 1번, 그 카드 한 장만 다른 카드로 바꾼다. 챕터 공략에서는 월정액 이용자에게 1번 더 준다(관리자의 시험 제외)</td><td>운이 나쁜 전투도 살릴 기회를 준다</td></tr><tr><td>교체</td><td>장착 스킬과 출전 동료는 언제든 바꿀 수 있다. 다만 챕터를 시작할 때 적의 약점과 함께 세팅 화면을 보여 주고, 저장해 둔 세팅을 한 번에 불러오게 해 챕터 단위로 바꾸도록 이끈다. 전투 중에 바꾸면 그 칸의 쿨타임은 유지하고, 교체 뒤 짧은 대기 시간(예시: 3초)을 둔다. 용병 자리는 교체 대상에서 뺀다</td><td>챕터마다 적의 약점에 맞춰 세팅을 새로 짜게 한다</td></tr><tr><td>전투 조작</td><td>이동과 공격은 지금처럼 자동</td><td>방치형의 편함은 지킨다</td></tr></tbody></table></div></div></div></div></article><article class="sub" id="s3-3"><div class="sub-h"><span class="sub-no">3-3</span><h3>선택 시점과 주기</h3></div><div class="sub-b"><div class="kb noimg"><div class="kb-l"><p class="kb-msg">고르는 시간은 10초, 지켜보는 시간은 2분</p><ol class="kb-pts n3"><li><em>01</em><span class="kp-k">10초</span><p>한 번의 선택에 쓰는 시간</p></li><li><em>02</em><span class="kp-k">약 2분</span><p>선택과 선택 사이(3~4웨이브)</p></li><li><em>03</em><span class="kp-k">끝까지</span><p>고른 효과는 전투가 끝날 때까지 유지</p></li></ol></div></div><div class="dt"><div class="dt-h"><b>세부 자료</b><span>근거와 수치</span></div><div class="dt-b"><p>고르는 시간은 짧게, 지켜보는 시간은 충분히 둔다. 고른 효과를 다 보기도 전에 다음 선택이 오면 변화가 체감되지 않는다.</p>
+<p>진행은 고르는 재미로, 반복 사냥은 지금처럼 편한 방치로 한다.</p></div></div></div></article><article class="sub" id="s3-2"><div class="sub-h"><span class="sub-no">3-2</span><h3>기본 규칙</h3></div><div class="sub-b"><div class="kb noimg"><div class="kb-l"><p class="kb-msg">한 전투에 4번, 같은 등급 카드 3장 중 1장을 고른다</p><ol class="kb-pts n3"><li><em>01</em><span class="kp-k">시점</span><p>챕터 시작, 3, 7, 11웨이브 뒤</p></li><li><em>02</em><span class="kp-k">기준</span><p>센 카드보다 이번 적에게 통하는 카드</p></li><li><em>03</em><span class="kp-k">교체</span><p>언제든 가능하되 챕터 단위로 바꾸게 이끈다</p></li></ol></div></div><figure class="afig"><canvas data-anim="pick"></canvas><figcaption><b>고르는 기준</b>이번 챕터 적의 약점을 보고 통하는 카드를 고르고, 맞지 않는 카드는 그 카드만 리롤한다</figcaption></figure><div class="dt"><div class="dt-h"><b>세부 자료</b><span>근거와 수치</span></div><div class="dt-b"><div class="tblwrap"><table class="tbl"><thead><tr><th>항목</th><th>규칙</th><th>의도</th></tr></thead><tbody><tr><td>선택 시점</td><td>챕터 시작, 그리고 3, 7, 11웨이브를 깬 직후, 한 전투에 4번</td><td>출발, 초반, 중반, 보스 직전에 한 번씩 방향을 정한다</td></tr><tr><td>선택지</td><td>같은 등급 카드 3장 중 1장</td><td>무엇이 센가보다 이번 챕터의 적과 보스에 무엇이 통하는가를 고민한다</td></tr><tr><td>적의 약점</td><td>챕터마다 적과 보스의 약한 속성이 다르고, 챕터를 시작할 때 화면에 보여 준다</td><td>같은 증강체도 챕터에 따라 좋은 선택이 달라진다</td></tr><tr><td>리롤</td><td>카드마다 무료 1번, 그 카드 한 장만 다른 카드로 바꾼다. 챕터 공략에서는 월정액 이용자에게 1번 더 준다(관리자의 시험 제외)</td><td>운이 나쁜 전투도 살릴 기회를 준다</td></tr><tr><td>교체</td><td>장착 스킬과 출전 동료는 언제든 바꿀 수 있다. 다만 챕터를 시작할 때 적의 약점과 함께 세팅 화면을 보여 주고, 저장해 둔 세팅을 한 번에 불러오게 해 챕터 단위로 바꾸도록 이끈다. 전투 중에 바꾸면 그 칸의 쿨타임은 유지하고, 교체 뒤 짧은 대기 시간(예시: 3초)을 둔다. 용병 자리는 교체 대상에서 뺀다</td><td>챕터마다 적의 약점에 맞춰 세팅을 새로 짜게 한다</td></tr><tr><td>전투 조작</td><td>이동과 공격은 지금처럼 자동</td><td>방치형의 편함은 지킨다</td></tr></tbody></table></div></div></div></div></article><article class="sub" id="s3-3"><div class="sub-h"><span class="sub-no">3-3</span><h3>선택 시점과 주기</h3></div><div class="sub-b"><div class="kb noimg"><div class="kb-l"><p class="kb-msg">고르는 시간은 10초, 지켜보는 시간은 2분</p><ol class="kb-pts n3"><li><em>01</em><span class="kp-k">10초</span><p>한 번의 선택에 쓰는 시간</p></li><li><em>02</em><span class="kp-k">약 2분</span><p>선택과 선택 사이(3~4웨이브)</p></li><li><em>03</em><span class="kp-k">끝까지</span><p>고른 효과는 전투가 끝날 때까지 유지</p></li></ol></div></div><figure class="afig"><canvas data-anim="time"></canvas><figcaption><b>한 전투의 시간</b>짧게 고르고, 고른 효과가 바꾼 전투를 길게 지켜본다</figcaption></figure><div class="dt"><div class="dt-h"><b>세부 자료</b><span>근거와 수치</span></div><div class="dt-b"><p>고르는 시간은 짧게, 지켜보는 시간은 충분히 둔다. 고른 효과를 다 보기도 전에 다음 선택이 오면 변화가 체감되지 않는다.</p>
 <div class="tblwrap"><table class="tbl"><thead><tr><th>정할 시간</th><th>원칙</th><th>예시 수치</th></tr></thead><tbody><tr><td>고르는 시간</td><td>자동전투의 흐름을 끊지 않을 만큼 짧게</td><td>한 번에 10초 안, 카드 3장, 설명은 한 줄</td></tr><tr><td>지켜보는 시간</td><td>다음 선택 전에 고른 효과를 충분히 본다</td><td>선택 사이 약 2분, 3~4웨이브</td></tr><tr><td>유지 시간</td><td>전투 끝까지 쌓여야 변해 가는 과정이 생긴다</td><td>고른 증강체는 전투가 끝날 때까지 유지한다</td></tr></tbody></table></div></div></div></div></article><article class="sub" id="s3-4"><div class="sub-h"><span class="sub-no">3-4</span><h3>전투 내 성장 곡선</h3></div><div class="sub-b"><div class="kb noimg"><div class="kb-l"><p class="kb-msg">증강체가 차지하는 힘은 웨이브가 지날수록 10%에서 40%로 커진다</p><ol class="kb-pts n3"><li><em>01</em><span class="kp-k">1~3웨이브</span><p>증강체 몫 약 10%</p></li><li><em>02</em><span class="kp-k">12~15웨이브</span><p>증강체 몫 약 35~40%</p></li><li><em>03</em><span class="kp-k">보스</span><p>최고 조합도 필요한 스펙을 한 단계만 낮춘다</p></li></ol></div></div><div class="gbars"><div class="gb-legend"><span><i class="out"></i>전투 밖 성장</span><span><i class="ga"></i>증강체(예시)</span></div><div class="gb-row"><span class="gb-l">1~3웨이브</span><div class="gb-bar"><i class="out" style="width:90%"></i><i class="ga" style="width:10%"><em>10%</em></i></div></div><div class="gb-row"><span class="gb-l">4~7웨이브</span><div class="gb-bar"><i class="out" style="width:80%"></i><i class="ga" style="width:20%"><em>20%</em></i></div></div><div class="gb-row"><span class="gb-l">8~11웨이브</span><div class="gb-bar"><i class="out" style="width:70%"></i><i class="ga" style="width:30%"><em>30%</em></i></div></div><div class="gb-row"><span class="gb-l">12~15웨이브</span><div class="gb-bar"><i class="out" style="width:62%"></i><i class="ga" style="width:38%"><em>35~40%</em></i></div></div></div><div class="dt"><div class="dt-h"><b>세부 자료</b><span>근거와 수치</span></div><div class="dt-b"><p>증강체가 너무 강하면 전투 밖 성장이 의미를 잃고, 너무 약하면 고를 이유가 없다. 그래서 구간마다 증강체가 차지하는 몫을 정해 둔다.</p>
 <div class="tblwrap"><table class="tbl"><thead><tr><th>구간</th><th>전투 밖 성장의 몫</th><th>증강체의 몫(예시)</th></tr></thead><tbody><tr><td>1~3웨이브</td><td>약 90%</td><td>약 10%</td></tr><tr><td>4~7웨이브</td><td>약 80%</td><td>약 20%</td></tr><tr><td>8~11웨이브</td><td>약 70%</td><td>약 30%</td></tr><tr><td>12~15웨이브</td><td>약 60~65%</td><td>약 35~40%</td></tr></tbody></table></div>
 <p>난이도는 이 곡선을 기준으로, 다음 기준 세팅에 맞춘다(예시). 증강체는 등급 흐름대로 4개(일반, 일반, 희귀, 희귀), 출전 동료 3명 가운데 1명과 장착 스킬 3개 가운데 1개가 보스의 약점 속성, 필드 효과는 상한(전체 피해의 20%)까지 넣는다. 증강체는 보스를 쉽게 만드는 덤이 아니라, 깨기 위한 전제다.</p>
@@ -906,15 +954,7 @@ html{background:var(--bg)!important}
 <ul class="list"><li><b>기준 세팅 피해</b> 증강체 +60%로 160, 동료와 스킬 1/3이 약점(×1.5)이라 약 187, 필드 효과가 전체의 10%를 채워 약 208</li><li><b>보스 체력</b> 208 × 90초 = 18,720</li></ul>
 <div class="tblwrap"><table class="tbl"><thead><tr><th>세팅</th><th>피해(예시)</th><th>보스 처치</th><th>결과</th></tr></thead><tbody><tr><td>증강체 없이</td><td>100</td><td>187초</td><td><span class="badge r-fail">실패</span> (제한 120초)</td></tr><tr><td>일반만 4개, 약점과 필드 없음</td><td>140</td><td>134초</td><td><span class="badge r-fail">실패</span></td></tr><tr><td>기준 세팅</td><td>208</td><td>90초</td><td><span class="badge r-ok">겨우 성공</span></td></tr><tr><td>첫 선택 전설, 필드 효과 상한(20%)까지</td><td>약 241</td><td>78초</td><td><span class="badge r-good">여유 있게 성공</span> (기준보다 약 15% 셈)</td></tr><tr><td>동료와 스킬을 모두 냉기로 맞춘 세팅</td><td>약 267</td><td>70초</td><td><span class="badge r-good">여유 있게 성공</span></td></tr></tbody></table></div>
 <ul class="list"><li>증강체를 대충 고르면 깨지 못한다. 증강체는 덤이 아니라 전제다(본문 <a class="ref" href="#s3-4">3-4</a>).</li><li>잘 고른 증강체는 필요한 스펙을 약 15% 낮춘다. 본문 3-4의 "한 단계(10~15%)"와 맞는다.</li><li>약점 속성을 모두 갖춘 세팅이 가장 세다. 여러 속성을 모은 전투 밖 성장의 보상이며, 본문 3-8의 "속성마다 갖추고 싶어진다"와 이어진다.</li></ul><div class="bbars"><div class="bb-head">보스 처치 시간 (예시 계산)</div><div class="bb-row fail"><span class="bb-l">증강체 없이</span><div class="bb-track"><i style="width:93.5%"></i><b style="left:93.5%">187초</b></div></div><div class="bb-row fail"><span class="bb-l">일반만 4개</span><div class="bb-track"><i style="width:67.0%"></i><b style="left:67.0%">134초</b></div></div><div class="bb-row ok"><span class="bb-l">기준 세팅</span><div class="bb-track"><i style="width:45.0%"></i><b style="left:45.0%">90초</b></div></div><div class="bb-row good"><span class="bb-l">잘 고른 증강체</span><div class="bb-track"><i style="width:39.0%"></i><b style="left:39.0%">78초</b></div></div><div class="bb-row good"><span class="bb-l">약점 모두 갖춤</span><div class="bb-track"><i style="width:35.0%"></i><b style="left:35.0%">70초</b></div></div><div class="bb-lim" style="left:calc(var(--lw) + (100% - var(--lw)) * 0.600)"><span>제한 120초</span></div></div></div></div></div></article><article class="sub" id="c7"><div class="sub-h"><span class="sub-no">C-7</span><h3>후속 작업</h3></div><div class="sub-b"><div class="kb noimg"><div class="kb-l"><p class="kb-msg">다음 단계는 프로토타입과 시뮬레이션으로 숫자를 확인한다</p><ol class="kb-pts n2"><li><em>01</em><span class="kp-k">프로토타입</span><p>이 챕터를 웹에서 직접 플레이</p></li><li><em>02</em><span class="kp-k">시뮬레이션</span><p>1,000번 돌려 보스 처치 시간과 선택률 확인</p></li></ol></div></div><div class="dt"><div class="dt-h"><b>세부 자료</b><span>근거와 수치</span></div><div class="dt-b"><ol class="steps"><li><span><b>플레이 프로토타입</b> 이 챕터 하나를 웹에서 돌리며 증강체 4번을 직접 고른다.</span></li><li><span><b>시뮬레이션</b> 이 챕터를 1,000번 돌려, 기준 세팅의 보스 처치 시간이 90초 근처에 모이는지, 증강체 선택률이 한쪽으로 쏠리지 않는지 확인한다.</span></li></ol></div></div></div></article></div></section><section class="pt-next"><div class="wrap"><a class="nx" href="#proof"><div><p class="k">NEXT  PROTOTYPE. 프로토타입</p><h3>규칙을 읽는 대신, 직접 한 전투를 돌려 본다</h3></div><span class="go">→</span></a><div class="nx-sub"><a href="#route">챕터 선택으로</a><a href="#top">처음으로</a></div></div></section></div>
-<div class="pv" id="pv-proof" data-k="proof" data-gate=""><section class="part" id="proof"><div class="part-band"><div class="wrap ph-grid"><div class="part-big wd">PLAY</div><div><span class="part-no">PROTOTYPE</span><span class="part-name">프로토타입</span><h2 class="part-h">규칙을 읽는 대신,<br>직접 한 전투를 돌려 본다</h2><div class="part-meta"><span>8 / 9</span><span class="seg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i></span><span>항목 2개</span></div></div></div></div><div class="wrap part-body"><article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>플레이해 보기</h3></div><div class="sub-b">
-<p class="lead">샘플 챕터 「잿불의 숲」을 줄인 그레이박스 프로토타입이다. 자동전투는 그대로 두고, 챕터 시작과 3, 7, 11웨이브 뒤에 증강체를 고른다.</p>
-<div class="pb">
-  <div class="pb-stage"><canvas aria-label="프로토타입 전투 화면"></canvas><div class="pb-hud"></div><div class="pb-ov" hidden></div></div>
-  <div class="pb-ctl"><button type="button" class="pb-start">플레이 시작</button><button type="button" class="pb-speed">속도 1배</button><span class="pb-note">15웨이브, 마지막은 냉기에 약한 보스(제한 시간 60초). 수치는 모두 예시.</span></div>
-</div>
-<ul class="list"><li><b>보는 점</b> 같은 캐릭터라도 고른 증강체에 따라 공격 모양, 색, 피해 숫자가 웨이브마다 바뀌는지</li><li><b>해 볼 점</b> 냉기를 섞은 조합과 섞지 않은 조합의 보스 처치 시간 차이(약점 보너스, 3-8)</li></ul>
-</div></article>
-<article class="sub" id="proof-b"><div class="sub-h"><span class="sub-no">P-2</span><h3>증명 계획</h3></div><div class="sub-b"><p>핵심 놀이는 증강체를 4번 고르며 전투가 변해 가는 한 전투다. 이 놀이를 샘플 챕터 하나로 증명한다. 아래 세 가지는 아직 만들지 않았고, 다음 단계에서 따로 만든다.</p>
+<div class="pv" id="pv-proof" data-k="proof" data-gate=""><section class="part" id="proof"><div class="part-band"><div class="wrap ph-grid"><div class="part-big wd">PLAY</div><div><span class="part-no">PROTOTYPE</span><span class="part-name">프로토타입</span><h2 class="part-h">규칙을 읽는 대신,<br>직접 한 전투를 돌려 본다</h2><div class="part-meta"><span>8 / 9</span><span class="seg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i></span><span>항목 2개</span></div></div></div></div><div class="wrap part-body"><article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>플레이해 보기</h3></div><div class="sub-b"><p class="play-note">화면을 길게 누르거나 오른쪽 아래 버튼으로 증강체를 골라 보세요. 고를 때마다 같은 파티의 공격과 전장이 바뀝니다.</p><div class="play-frame"><iframe src="cover-test.html" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="cover-test.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article><article class="sub" id="proof-b"><div class="sub-h"><span class="sub-no">P-2</span><h3>증명 계획</h3></div><div class="sub-b"><p>핵심 놀이는 증강체를 4번 고르며 전투가 변해 가는 한 전투다. 이 놀이를 샘플 챕터 하나로 증명한다. 아래 세 가지는 아직 만들지 않았고, 다음 단계에서 따로 만든다.</p>
 <a class="chlink" href="#detail"><span>상세 기획서: 샘플 챕터 「잿불의 숲」</span><b>상세 기획서 보기 →</b></a>
 <ol class="steps"><li><span>상세 기획서(샘플 챕터): 15웨이브 적 구성, 약점 속성, 필드 오브젝트 배치, 보스 패턴, 그 챕터에 나오는 증강체 목록과 수치, 등급 흐름 확률표</span></li><li><span><b>플레이 프로토타입</b> 웹에서 샘플 챕터 하나(15웨이브)를 돌리며 증강체 4번을 직접 골라 보는 버전</span></li><li><span><b>시뮬레이션</b> 샘플 챕터를 1,000번 돌려, 기준 세팅(<a class="ref" href="#s3-4">3-4</a>)으로 보스를 겨우 잡는지, 전투끼리의 힘 차이와 증강체 선택률 분포를 확인</span></li></ol></div></article></div></section><section class="pt-next"><div class="wrap"><a class="nx" href="#result"><div><p class="k">NEXT  RESULT. 결과: 기대효과와 결론</p><h3>증강체를 팔지 않아도, 회사는 손해 보지 않는다</h3></div><span class="go">→</span></a><div class="nx-sub"><a href="#route">챕터 선택으로</a><a href="#top">처음으로</a></div></div></section></div>
 <div class="pv" id="pv-result" data-k="result" data-gate=""><section class="part" id="result"><div class="part-band"><div class="wrap ph-grid"><div class="part-big wd">END</div><div><span class="part-no">RESULT</span><span class="part-name">결과: 기대효과와 결론</span><h2 class="part-h">증강체를 팔지 않아도,<br>회사는 손해 보지 않는다</h2><div class="part-meta"><span>9 / 9</span><span class="seg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i></span><span>항목 3개</span></div></div></div></div><div class="wrap part-body"><article class="sub" id="s6-3"><div class="sub-h"><span class="sub-no">6-3</span><h3>사업적 기대 효과</h3></div><div class="sub-b"><div class="kb noimg"><div class="kb-l"><p class="kb-msg">유저가 머무는 이유가 늘고, 뽑기와 월정액을 살 이유도 함께 는다</p><ol class="kb-pts n4"><li><em>01</em><span class="kp-k">성장 가치</span><p>키운 캐릭터를 시험할 무대가 생긴다</p></li><li><em>02</em><span class="kp-k">뽑기 동기</span><p>용병으로 써 보고, 속성마다 신화를 갖추고 싶어진다</p></li><li><em>03</em><span class="kp-k">재접속</span><p>지루함으로 떠나는 유저를 붙잡는다</p></li><li><em>04</em><span class="kp-k">개발 부담</span><p>새 캐릭터 없이 기존 스킬 위에 얹는다</p></li></ol></div></div><div class="dt"><div class="dt-h"><b>세부 자료</b><span>근거와 수치</span></div><div class="dt-b"><p>증강체 자체는 팔지 않는다. 대신 아래 일곱 가지로 기존 매출 구조를 강화한다.</p>
@@ -1122,7 +1162,7 @@ html{background:var(--bg)!important}
 })();
 
 (function(){
-  var root=document.getElementById('play');if(!root)return;
+  var root=document.getElementById('play');if(!root||!root.querySelector('.pb-hud'))return;
   var A=window.AUG,ic=A.ic,EL=A.EL;
   var cv=root.querySelector('canvas'),x=cv.getContext('2d');
   var hud=root.querySelector('.pb-hud'),ovl=root.querySelector('.pb-ov'),btnStart=root.querySelector('.pb-start'),btnSpeed=root.querySelector('.pb-speed');
@@ -1240,6 +1280,108 @@ html{background:var(--bg)!important}
   reset();requestAnimationFrame(loop);
 })();
 
+</script>
+<script>
+(() => {
+const TAU = Math.PI * 2, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL = { night: '#F3F7FD', floor: '#F6E6C4', tile: 'rgba(160,110,50,.16)', ink: '#1F3150', mute: '#6A7895', ice: '#2EA8F0', fire: '#FF7A2E', pierce: '#F2B90F', base: '#1F3150', hero: '#3F74E0', slime: ['#5CC85A', '#38B6D6', '#E07AD8'], amber: '#FF9F1C', boss: '#F0445E' };
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function txt(g, s, x, y, size, color, weight = 600, align = 'left') { g.font = `${weight} ${size}px Pre, sans-serif`; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+function floor(g, W, H) { g.fillStyle = COL.floor; g.fillRect(0, 0, W, H); g.strokeStyle = COL.tile; g.lineWidth = 1; const s = 34; for (let y = -s; y < H + s; y += s * .86) for (let x = -s, k = 0; x < W + s; x += s, k++) { const ox = x + ((y / (s * .86)) % 2 ? s / 2 : 0); g.beginPath(); for (let i = 0; i < 6; i++) { const a = TAU / 6 * i + Math.PI / 6; g.lineTo(ox + Math.cos(a) * s * .55, y + Math.sin(a) * s * .55); } g.closePath(); g.stroke(); } const v = g.createRadialGradient(W / 2, H / 2, H * .2, W / 2, H / 2, H * .8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(120,80,30,.18)'); g.fillStyle = v; g.fillRect(0, 0, W, H); }
+function shadow(g, x, y, r) { g.fillStyle = 'rgba(80,50,20,.22)'; g.beginPath(); g.ellipse(x, y + r * .7, r * 1.05, r * .38, 0, 0, TAU); g.fill(); }
+function slime(g, x, y, r, c, t, frozen) { const s = 1 + Math.sin(t * 6 + x) * .06; shadow(g, x, y, r); g.fillStyle = frozen ? '#BFE9FF' : c; g.beginPath(); g.ellipse(x, y - r * .1, r * s, r * .82 / s, 0, 0, TAU); g.fill(); g.lineWidth = 2; g.strokeStyle = '#1F3150'; g.stroke(); g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.ellipse(x - r * .35, y - r * .45, r * .28, r * .16, -.5, 0, TAU); g.fill(); g.fillStyle = '#141820'; g.beginPath(); g.arc(x - r * .28, y - r * .05, r * .1, 0, TAU); g.arc(x + r * .18, y - r * .05, r * .1, 0, TAU); g.fill(); }
+function hero(g, x, y, r, aura) { shadow(g, x, y, r); if (aura) { g.strokeStyle = aura; g.globalAlpha = .55; g.lineWidth = 2; g.beginPath(); g.arc(x, y + r * .4, r * 2.2, 0, TAU); g.stroke(); g.globalAlpha = 1; } g.fillStyle = COL.hero; rr(g, x - r * .7, y - r * .5, r * 1.4, r * 1.3, r * .45); g.fill(); g.fillStyle = '#F2C9A0'; g.beginPath(); g.arc(x, y - r * .75, r * .52, 0, TAU); g.fill(); g.fillStyle = '#C9CED8'; g.beginPath(); g.arc(x, y - r * .85, r * .55, Math.PI, TAU); g.fill(); g.fillStyle = '#E04A4A'; g.fillRect(x - r * .06, y - r * 1.6, r * .12, r * .35); }
+function icon(g, k, x, y, s, c) { g.save(); g.translate(x, y); g.scale(s / 24, s / 24); g.translate(-12, -12); g.strokeStyle = c; g.lineWidth = 1.8; g.lineCap = g.lineJoin = 'round'; const p = { fire: 'M12 22c4.4 0 7-2.9 7-6.6 0-3.5-2.4-5.4-3.6-8.4-.6 2.2-1.6 3.3-2.9 3.9C12.9 7.6 11.4 4.4 8.6 2c.4 3.6-1.3 5.9-2.6 7.7C4.9 11.3 5 13 5 15.4 5 19.1 7.6 22 12 22z', ice: 'M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5', pierce: 'M3 12h16M13 6l6 6-6 6M3 7l4 5-4 5' }[k]; g.stroke(new Path2D(p)); g.restore(); }
+function card(g, x, y, w, h, k, name, sel, a = 1) { g.save(); g.globalAlpha = a; const c = COL[k]; g.fillStyle = 'rgba(31,49,80,1)'; rr(g, x, y + 5, w, h, 12); g.fill(); g.fillStyle = sel ? '#FFF3C4' : '#FFFFFF'; rr(g, x, y, w, h, 12); g.fill(); g.strokeStyle = sel ? c : '#1F3150'; g.lineWidth = sel ? 3.5 : 2.5; g.stroke(); if (sel) { g.shadowColor = c; g.shadowBlur = 24; g.stroke(); g.shadowBlur = 0; } g.fillStyle = '#4FB6FF'; rr(g, x + 10, y + 10, 30, 15, 7); g.fill(); txt(g, '희귀', x + 25, y + 17.5, 9, '#fff', 800, 'center'); g.fillStyle = 'rgba(31,49,80,.07)'; g.beginPath(); g.arc(x + w / 2, y + h * .42, w * .2, 0, TAU); g.fill(); icon(g, k, x + w / 2, y + h * .42, w * .22, c); txt(g, name, x + w / 2, y + h * .74, Math.max(11, w * .12), '#1F3150', 800, 'center'); g.restore(); }
+
+const anims = {
+  // cover: hero kiting slimes; attack changes as cards picked on the wave bar
+  cover(g, W, H, t) {
+    floor(g, W, H); const T = t % 26, wave = Math.min(15, Math.floor(T / 1.6) + 1);
+    const picks = [0, 3, 7, 11].filter(w => wave > w).length, kinds = ['base', 'ice', 'fire', 'pierce'];
+    const cur = kinds[Math.min(picks, 3)], col = COL[cur];
+    const cx = W * .5 + Math.cos(t * .45) * W * .16, cy = H * .46 + Math.sin(t * .9) * H * .1;
+    for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + t * .25, d = W * (.2 + .05 * Math.sin(t + i)); const x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d * .7; slime(g, x, y, W * .028, COL.slime[i % 3], t, picks >= 1 && i % 3 === 0);
+      if ((Math.floor(t * 3) + i) % 9 === 0) { g.strokeStyle = col; g.lineWidth = picks >= 3 ? 4 : 2.5; g.globalAlpha = .9; g.beginPath(); g.moveTo(cx, cy - 10); g.lineTo(x, y); g.stroke(); g.globalAlpha = 1; if (picks >= 2) { g.fillStyle = 'rgba(255,154,74,.35)'; g.beginPath(); g.arc(x, y, W * .045 * (1 + Math.sin(t * 9) * .2), 0, TAU); g.fill(); } } }
+    hero(g, cx, cy, W * .03, picks ? col : null);
+    // wave bar
+    const bx = W * .08, bw = W * .84, by = H * .88; g.fillStyle = 'rgba(31,49,80,.15)'; rr(g, bx, by - 4, bw, 8, 4); g.fill(); g.fillStyle = col; rr(g, bx, by - 3, bw * (wave - 1) / 14, 6, 3); g.fill();
+    [0, 3, 7, 11].forEach((w, i) => { const x = bx + bw * w / 14; g.fillStyle = wave > w ? COL[kinds[i + 1] || 'pierce'] : '#C9D4E5'; g.save(); g.translate(x, by); g.rotate(Math.PI / 4); g.fillRect(-6, -6, 12, 12); g.restore(); });
+    g.fillStyle = COL.boss; g.beginPath(); g.arc(bx + bw, by, 7, 0, TAU); g.fill();
+    txt(g, wave === 15 ? '보스' : `웨이브 ${wave} / 15`, bx, by - 22, 13, COL.ink, 700);
+    // card pop at pick moments
+    [0, 3, 7, 11].forEach((w, i) => { const tt = T - w * 1.6; if (tt > 0 && tt < 1.4) { const a = tt < .2 ? tt / .2 : tt > 1.1 ? (1.4 - tt) / .3 : 1, cw = W * .13, chh = cw * 1.35, sx = W / 2 - cw * 1.6, y = H * .2; const k = ['ice', 'fire', 'pierce']; k.forEach((kk, j) => card(g, sx + j * cw * 1.1, y - (j === [0, 1, 2, 2][i] ? 8 : 0), cw, chh, kk, { ice: '서리 칼날', fire: '불씨', pierce: '꿰뚫는 화살' }[kk], j === [0, 1, 2, 2][i] && tt > .5, a)); } });
+  },
+  // 3-1: chapter push vs auto farm
+  farm(g, W, H, t) {
+    g.fillStyle = COL.night; g.fillRect(0, 0, W, H);
+    const half = H / 2, L = [['챕터 공략', '못 깬 챕터 13', half * .5], ['자동 파밍', '깬 챕터 12, 같은 빌드로 반복', half * 1.5]];
+    g.strokeStyle = 'rgba(31,49,80,.12)'; g.lineWidth = 2; g.setLineDash([8, 8]); g.beginPath(); g.moveTo(W * .06, half); g.lineTo(W * .94, half); g.stroke(); g.setLineDash([]);
+    L.forEach(([a, b, y], li) => { txt(g, a, W * .06, y - H * .16, 15, COL.ink, 700); txt(g, b, W * .06 + g.measureText(a).width + 12, y - H * .16, 12.5, COL.mute, 500); });
+    // lane 1: path with 4 pick nodes and boss
+    { const y = half * .55, x0 = W * .08, x1 = W * .9, T = (t % 9) / 9, p = ease(Math.min(T / .85, 1));
+      g.strokeStyle = 'rgba(31,49,80,.15)'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke();
+      g.strokeStyle = COL.ice; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + (x1 - x0) * p, y); g.stroke();
+      [0, 3, 7, 11].forEach((w, i) => { const x = x0 + (x1 - x0) * w / 15, done = p >= w / 15; g.save(); g.translate(x, y); g.rotate(Math.PI / 4); g.fillStyle = done ? COL.amber : '#C9D4E5'; g.fillRect(-7, -7, 14, 14); g.restore(); if (done && p - w / 15 < .06) { g.strokeStyle = COL.amber; g.globalAlpha = 1 - (p - w / 15) / .06; g.beginPath(); g.arc(x, y, 12 + (p - w / 15) * 300, 0, TAU); g.stroke(); g.globalAlpha = 1; } });
+      g.fillStyle = p >= .99 ? '#7A2230' : COL.boss; g.beginPath(); g.arc(x1, y, 11, 0, TAU); g.fill(); txt(g, '보스', x1, y + 26, 11.5, COL.mute, 600, 'center');
+      hero(g, x0 + (x1 - x0) * p, y - 4, W * .022);
+      if (T > .88) { g.globalAlpha = Math.min(1, (T - .88) / .05); rr(g, x1 - 120, y - 58, 104, 28, 14); g.fillStyle = COL.amber; g.fill(); txt(g, '챕터 14 열림', x1 - 68, y - 44, 12, '#1F3150', 800, 'center'); g.globalAlpha = 1; }
+      txt(g, '증강체 4번 직접 고름', x0, y + 26, 11.5, COL.amber, 600); }
+    // lane 2: loop
+    { const cx = W * .3, cy = half * 1.55, r = Math.min(W, H) * .13;
+      g.strokeStyle = 'rgba(46,168,240,.55)'; g.lineWidth = 4; g.setLineDash([8, 8]); g.lineDashOffset = -t * 30; g.beginPath(); g.ellipse(cx, cy, r * 1.6, r, 0, 0, TAU); g.stroke(); g.setLineDash([]);
+      const a = t * 1.4; hero(g, cx + Math.cos(a) * r * 1.6, cy + Math.sin(a) * r - 4, W * .02, COL.ice);
+      txt(g, '저장한 빌드', cx, cy - 6, 12.5, COL.ink, 700, 'center'); icon(g, 'ice', cx - 20, cy + 14, 14, COL.ice); icon(g, 'fire', cx, cy + 14, 14, COL.fire); icon(g, 'pierce', cx + 20, cy + 14, 14, COL.pierce);
+      const gold = Math.floor(t * 37) % 100000; txt(g, '골드', W * .62, cy - 16, 12, COL.mute, 600); txt(g, (12000 + gold * 13).toLocaleString(), W * .62, cy + 10, 24, COL.amber, 800);
+      for (let i = 0; i < 4; i++) { const tt = (t * .8 + i * .25) % 1; g.globalAlpha = 1 - tt; txt(g, '+13', W * .8, cy + 10 - tt * 40, 13, COL.amber, 800, 'center'); } g.globalAlpha = 1; }
+  },
+  // 3-2: choosing by weakness, reroll
+  pick(g, W, H, t) {
+    floor(g, W, H); const T = t % 7;
+    rr(g, W * .5 - 112, H * .08, 224, 34, 17); g.fillStyle = '#FFFFFF'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#1F3150'; g.stroke();
+    icon(g, 'ice', W * .5 - 88, H * .08 + 17, 16, COL.ice); txt(g, '이번 챕터 보스의 약점: 냉기', W * .5 + 12, H * .08 + 17, 12.5, COL.ink, 700, 'center');
+    const flipT = T > 1.6 && T < 2.2, after = T >= 2.2, chosen = T > 3.2;
+    const set = [['fire', '불씨'], after ? ['ice', '서리 칼날'] : ['fire', '화염 폭풍'], ['pierce', '꿰뚫는 화살']];
+    const cw = W * .2, chh = cw * 1.3, sx = W / 2 - cw * 1.6, y = H * .22;
+    set.forEach(([k, n], j) => {
+      const cx = sx + j * cw * 1.1, sel = chosen && j === 1, flip = j === 1 && flipT ? Math.abs(Math.cos((T - 1.6) / .6 * Math.PI)) : 1;
+      g.save(); g.translate(cx + cw / 2, 0); g.scale(flip, 1); card(g, -cw / 2, y - (sel ? 12 : 0), cw, chh, k, n, sel, !chosen || sel ? 1 : .45); g.restore();
+      const used = j === 1 && T > 1.6, by = y + chh + 18, hot = j === 1 && T > 1.1 && T < 1.6;
+      g.globalAlpha = used ? .35 : 1; g.fillStyle = '#1F3150'; rr(g, cx + cw / 2 - 30, by + 3, 60, 24, 12); g.fill(); g.fillStyle = hot ? '#FFE27A' : '#FFC93C'; rr(g, cx + cw / 2 - 30, by, 60, 24, 12); g.fill(); g.strokeStyle = '#1F3150'; g.lineWidth = 2; g.stroke();
+      txt(g, used ? '리롤 0' : '리롤 1', cx + cw / 2, by + 12.5, 11, '#1F3150', 800, 'center'); g.globalAlpha = 1;
+    });
+    txt(g, chosen ? '약점에 맞는 카드를 골랐다' : after ? '그 카드 한 장만 바뀌었다' : '가운데 카드만 리롤한다', W / 2, H * .92, 13, chosen ? COL.ice : COL.mute, 700, 'center');
+  },
+  // 3-3: time ratio 10s vs 2min
+  time(g, W, H, t) {
+    g.fillStyle = COL.night; g.fillRect(0, 0, W, H);
+    const x0 = W * .07, x1 = W * .93, y = H * .5, total = 9.3; // 10s pick + 2min watch repeated (scaled)
+    const segs = [[0, .35, 'p'], [.35, 2.6, 'w'], [2.6, 2.95, 'p'], [2.95, 5.2, 'w'], [5.2, 5.55, 'p'], [5.55, 7.8, 'w'], [7.8, 8.15, 'p'], [8.15, 9.3, 'w']];
+    const T = (t * .9) % (total + 1.2), cur = Math.min(T, total);
+    segs.forEach(([a, b, k]) => { const xa = x0 + (x1 - x0) * a / total, xb = x0 + (x1 - x0) * b / total; g.fillStyle = k === 'p' ? COL.amber : 'rgba(46,168,240,.18)'; rr(g, xa, y - 14, xb - xa - 2, 28, 6); g.fill(); const done = Math.min(Math.max((cur - a) / (b - a), 0), 1); if (k === 'w' && done > 0) { g.fillStyle = 'rgba(46,168,240,.75)'; rr(g, xa, y - 14, (xb - xa - 2) * done, 28, 6); g.fill(); } });
+    const xc = x0 + (x1 - x0) * cur / total; g.fillStyle = '#1F3150'; g.fillRect(xc - 1, y - 30, 2, 60); g.beginPath(); g.arc(xc, y - 32, 5, 0, TAU); g.fill();
+    const inPick = segs.some(([a, b, k]) => k === 'p' && cur >= a && cur < b);
+    // labels for first pair
+    const xa = x0, xb = x0 + (x1 - x0) * .35 / total, xw = x0 + (x1 - x0) * 2.6 / total;
+    txt(g, '10초', xa, y - 62, 22, COL.amber, 800); txt(g, '고르기', xa + 52, y - 61, 12.5, COL.mute, 600);
+    g.strokeStyle = 'rgba(255,159,28,.8)'; g.lineWidth = 1; g.beginPath(); g.moveTo(xa + 8, y - 46); g.lineTo(xa + 8, y - 18); g.stroke();
+    txt(g, '약 2분', (xb + xw) / 2, y + 52, 22, COL.ice, 800, 'center'); txt(g, '고른 효과를 지켜보기, 3~4웨이브', (xb + xw) / 2, y + 78, 12.5, COL.mute, 600, 'center');
+    g.strokeStyle = 'rgba(46,168,240,.8)'; g.beginPath(); g.moveTo((xb + xw) / 2, y + 18); g.lineTo((xb + xw) / 2, y + 36); g.stroke();
+    txt(g, inPick ? '증강체 선택 중' : '자동전투 진행 중', W / 2, H * .14, 15, inPick ? COL.amber : COL.ink, 700, 'center');
+    txt(g, '보스', x1, y - 34, 12, COL.mute, 600, 'right');
+  }
+};
+// setup canvases
+const items = [...document.querySelectorAll('canvas[data-anim]')].map(c => ({ c, g: c.getContext('2d'), f: anims[c.dataset.anim], on: false }));
+function size() { items.forEach(o => { const r = o.c.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2); o.c.width = r.width * d; o.c.height = r.height * d; o.W = r.width; o.H = r.height; o.d = d; }); }
+addEventListener('resize', size); size();
+const io = new IntersectionObserver(es => es.forEach(e => { const o = items.find(i => i.c === e.target); o.on = e.isIntersecting; }), { threshold: .05 });
+items.forEach(o => io.observe(o.c));
+const t0 = performance.now();
+function loop(now) { const t = reduce ? 4 : (now - t0) / 1000; items.forEach(o => { if (!o.on && !reduce) return; const w = o.c.getBoundingClientRect().width; if (w && Math.abs(w - (o.W || 0)) > 1) size(); o.g.setTransform(o.d, 0, 0, o.d, 0, 0); o.f(o.g, o.W, o.H, t); }); if (!reduce) requestAnimationFrame(loop); }
+document.fonts.ready.then(() => requestAnimationFrame(loop));
+})();
 </script>
 </body>
 </html>
