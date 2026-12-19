@@ -512,8 +512,8 @@ img{display:block;max-width:100%}
 .vs-rule{margin:0 0 14px;display:grid;border:1px solid #DCEBE6;border-radius:10px;overflow:hidden}
 .vs-rule div{display:grid;grid-template-columns:56px 1fr;font-size:12.5px;line-height:1.5}
 .vs-rule div+div{border-top:1px solid #E6F0EC}
-.vs-rule dt{font-weight:700;color:var(--mint);background:var(--mint-s);padding:6px 10px;display:flex;align-items:center}
-.vs-rule dd{margin:0;color:#3A4252;word-break:keep-all;padding:6px 10px}
+.vs-rule dt{font-weight:700;color:var(--mint);background:var(--mint-s);padding:4px 10px;display:flex;align-items:center}
+.vs-rule dd{margin:0;color:#3A4252;word-break:keep-all;padding:4px 10px}
 .vs-ch{list-style:none;margin:0;padding:0;display:grid;gap:2px;overflow:auto;flex:1;min-height:0}
 .vs-ch button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:8px;align-items:baseline;padding:3px 8px;border-radius:7px;font-size:12.5px;line-height:1.45;color:#2A3140;cursor:pointer}
 .vs-ch button span{font:600 11.5px/1 'JetBrains Mono',ui-monospace,monospace;color:var(--sub);min-width:30px}
@@ -785,4 +785,6 @@ document.addEventListener('keydown',function(e){if(box.hidden)return;if(e.key===
 </script>
 <script>[].forEach.call(document.querySelectorAll('.ab-vwrap'),function(w){var v=w.querySelector('video');if(!v)return;var bs=[].slice.call(w.querySelectorAll('.vs-ch button'));
 bs.forEach(function(b){b.addEventListener('click',function(){v.currentTime=+b.dataset.t;v.play().catch(function(){})})});
-v.addEventListener('timeupdate',function(){var t=v.currentTime,k=-1;bs.forEach(function(b,i){if(t>=+b.dataset.t-0.2)k=i});bs.forEach(function(b,i){b.classList.toggle('on',i===k&&t>0)});var l=k>=0&&bs[k].closest('.vs-ch');if(l&&l.scrollHeight>l.clientHeight){var li=bs[k].parentNode,top=li.offsetTop-l.offsetTop;if(top<l.scrollTop||top+li.offsetHeight>l.scrollTop+l.clientHeight)l.scrollTop=top-l.clientHeight/2}});});</script></body></html>
+/* 12/20 사용자: 목록을 스크롤해도 재생 중인 칸으로 되돌아가던 문제 → 칸이 바뀔 때만 따라가고, 사람이 스크롤하면 4초 동안 따라가지 않음 */
+var lst=w.querySelector('.vs-ch'),last=-1,hold=0;if(lst){['wheel','touchstart','pointerdown','keydown'].forEach(function(e){lst.addEventListener(e,function(){hold=Date.now()+4000},{passive:true})})}
+v.addEventListener('timeupdate',function(){var t=v.currentTime,k=-1;bs.forEach(function(b,i){if(t>=+b.dataset.t-0.2)k=i});bs.forEach(function(b,i){b.classList.toggle('on',i===k&&t>0)});if(k===last)return;last=k;if(Date.now()<hold)return;var l=k>=0&&lst;if(l&&l.scrollHeight>l.clientHeight){var li=bs[k].parentNode,top=li.offsetTop-l.offsetTop;if(top<l.scrollTop||top+li.offsetHeight>l.scrollTop+l.clientHeight)l.scrollTo({top:top-l.clientHeight/2,behavior:'smooth'})}});});</script></body></html>
