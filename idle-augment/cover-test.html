@@ -15,10 +15,10 @@ body{font-family:'Pre',sans-serif;color:#E9EEF5;word-break:keep-all;
 .ui{position:fixed;inset:0;pointer-events:none}
 .top{position:absolute;left:48px;right:48px;top:34px;display:flex;justify-content:space-between;font:500 13.5px/1 'Pre';color:#93A3B8}
 .top b{color:#fff;font-weight:600}
-.title{position:absolute;left:48px;top:14vh;max-width:620px}
+.title{position:absolute;left:48px;top:50%;transform:translateY(-55%);max-width:560px}
 .title small{display:block;font:500 15px/1 'Pre';color:#93A3B8;margin-bottom:26px}
 .title h1{font:700 clamp(40px,4.6vw,66px)/1.12 'Pre';letter-spacing:-.045em;color:#fff}
-.title p{margin-top:26px;font:500 18px/1.6 'Pre';color:#C9D4E2}
+.title p{margin-top:26px;font:500 18px/1.6 'Pre';color:#C9D4E2;max-width:420px}
 .title p b{color:#fff;font-weight:600}
 .hud{position:absolute;left:48px;bottom:40px;display:flex;align-items:center;gap:28px}
 .wv{font:500 13px/1 'Pre';color:#E2E8F0;text-shadow:0 1px 6px rgba(0,0,0,.6)}.wv b{display:block;margin-top:8px;font:700 30px/1 'Pre';color:#fff;letter-spacing:-.02em}.wv b em{font-style:normal;font-size:16px;color:#6F8197;font-weight:500;margin-left:6px}
@@ -66,11 +66,23 @@ body.pick .cd{transform:none}
  #cards{gap:8px;padding:0 10px}.cd{width:auto;flex:1;height:250px;padding:14px 10px}.cd .ic{width:48px;height:48px;padding:11px;margin:22px 0 14px}.cd b{font-size:16px}.cd p{font-size:12px}
  #toast{white-space:normal;width:calc(100% - 40px);text-align:center;border-radius:14px}
 }
+
+#dmg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.dn{position:absolute;left:0;top:0;font:900 17px/1 'Pre';color:#ffe14d;letter-spacing:-.02em;white-space:nowrap;text-align:center;
+ -webkit-text-stroke:3px #5a2a00;paint-order:stroke fill;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.dn.big{font-size:21px}
+.dn small{display:block;font:800 11px/1.2 'Pre';-webkit-text-stroke:2.5px #5a2a00;margin-bottom:1px}
+.dn.ice{color:#bff0ff;-webkit-text-stroke-color:#0d3a5c}.dn.ice small{-webkit-text-stroke-color:#0d3a5c}
+.dn.fire{color:#ff9a3c;font-size:22px}.dn.steam{color:#fff;font-size:24px;-webkit-text-stroke-color:#3a3f55}
+.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,16,26,.55),transparent 16%),linear-gradient(90deg,rgba(10,16,26,.88) 0%,rgba(10,16,26,.7) 30%,rgba(10,16,26,.2) 55%,rgba(10,16,26,.05) 75%),linear-gradient(0deg,rgba(10,16,26,.55),transparent 30%)}
+@media(max-width:900px){.shade{background:linear-gradient(180deg,rgba(10,16,26,.9) 0%,rgba(10,16,26,.6) 30%,transparent 52%),linear-gradient(0deg,rgba(10,16,26,.7),transparent 30%)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
+<div id="dmg"></div>
+<div class="shade"></div>
 <div class="ui">
   <div class="top"><b>증강체 기획서</b><span>방치형 RPG 전투 시스템 개선  유운식</span></div>
   <div class="title">
