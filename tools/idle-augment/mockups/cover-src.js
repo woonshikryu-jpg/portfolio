@@ -84,7 +84,7 @@ function archer() {
 const party = [{ g: knight(), x: 0, z: 0, role: 'k' }, { g: mage(), x: -1.0, z: .6, role: 'm' }, { g: archer(), x: 1.0, z: .7, role: 'a' }];
 party.forEach(p => { p.g.position.set(p.x, 0, p.z); p.g.scale.setScalar(1.25); world.add(p.g); p.cd = rnd(0, .5); });
 const HERO = party[0];
-const HP = HERO.g.position; const goal = new THREE.Vector3(); let wanderT = 0, moving = false;
+const HP = HERO.g.position; const goal = new THREE.Vector3(); let wanderT = 0, moving = false, orbit = 1;
 const CAM = new THREE.Vector3(0, 16, 11);
 const auraMat = new THREE.MeshBasicMaterial({ color: 0xffd58a, transparent: true, opacity: .0, side: THREE.DoubleSide, depthWrite: false });
 const aura = new THREE.Mesh(new THREE.RingGeometry(1.5, 1.62, 48), auraMat); aura.rotation.x = -Math.PI / 2; aura.position.y = .03; world.add(aura);
@@ -208,25 +208,26 @@ function tick() {
   spawnT -= dt; const live = enemies.filter(e => !e.dead);
   if (wave < 15 && spawnT <= 0 && live.length < 16 + wave) { spawn(false); spawnT = Math.max(.18, .45 - wave * .02); }
   if (wave === 15 && !bossOut) { bossOut = true; spawn(true); toast('보스 등장'); }
-  // hero movement (auto hunt)
-  { const near = live.length ? live.slice().sort((a, b) => ((a.m.position.x - HP.x) ** 2 + (a.m.position.z - HP.z) ** 2) - ((b.m.position.x - HP.x) ** 2 + (b.m.position.z - HP.z) ** 2))[0] : null;
-    wanderT -= dt;
-    if (near) {
-      // move toward the densest nearby group, keep a little distance
-      let cx = 0, cz = 0, n = 0; for (const e of live) { const d2 = (e.m.position.x - HP.x) ** 2 + (e.m.position.z - HP.z) ** 2; if (d2 < 36) { cx += e.m.position.x; cz += e.m.position.z; n++; } }
-      if (n) { cx /= n; cz /= n; } else { cx = near.m.position.x; cz = near.m.position.z; }
-      const dx = cx - HP.x, dz = cz - HP.z, d = Math.hypot(dx, dz);
-      if (wanderT <= 0) { wanderT = rnd(1.2, 2.2); const side = Math.random() < .5 ? 1 : -1; goal.set(HP.x + dx * .6 - dz / (d || 1) * 1.6 * side, 0, HP.z + dz * .6 + dx / (d || 1) * 1.6 * side); }
-    } else if (wanderT <= 0) { wanderT = rnd(1.5, 3); goal.set(HP.x + rnd(-4, 4), 0, HP.z + rnd(-4, 4)); }
-    goal.x = Math.max(-17, Math.min(17, goal.x)); goal.z = Math.max(-17, Math.min(17, goal.z));
-    const gx = goal.x - HP.x, gz = goal.z - HP.z, gd = Math.hypot(gx, gz); moving = gd > .15;
-    if (moving) { const sp = 2.1 * dt; HP.x += gx / gd * Math.min(sp, gd); HP.z += gz / gd * Math.min(sp, gd); }
+  // hero movement: kite — run away from nearby monsters, circle around, stay in arena
+  { let vx = 0, vz = 0;
+    for (const e of live) { const ex = HP.x - e.m.position.x, ez = HP.z - e.m.position.z, d2 = ex * ex + ez * ez; if (d2 < 20) { const w = (e.boss ? 3 : 1) / Math.max(d2, .3); vx += ex * w; vz += ez * w; } }
+    const rep = Math.hypot(vx, vz);
+    wanderT -= dt; if (wanderT <= 0) { wanderT = rnd(2, 3.5); orbit = Math.random() < .5 ? 1 : -1; }
+    // circle direction (perpendicular) so the hero runs around instead of only backing off
+    let mx = 0, mz = 0;
+    if (rep > .05) { const nx = vx / rep, nz = vz / rep; mx = nx * .8 - nz * .6 * orbit; mz = nz * .8 + nx * .6 * orbit; }
+    else if (live.length) { const n = live[0]; const ex = n.m.position.x - HP.x, ez = n.m.position.z - HP.z, d = Math.hypot(ex, ez); if (d > 4.5) { mx = ex / d; mz = ez / d; } else { mx = -ez / d * orbit; mz = ex / d * orbit; } }
+    // keep inside arena
+    const cd = Math.hypot(HP.x, HP.z); if (cd > 12) { mx -= HP.x / cd * (cd - 12) * .5; mz -= HP.z / cd * (cd - 12) * .5; }
+    const ml = Math.hypot(mx, mz); moving = ml > .05;
+    if (moving) { const sp = (rep > .4 ? 2.6 : 1.8) * dt; HP.x += mx / ml * sp; HP.z += mz / ml * sp; goal.set(HP.x + mx, 0, HP.z + mz); }
     // followers
     party.forEach((p, i) => { if (!i) return; const tx = HP.x + p.x, tz = HP.z + p.z; p.g.position.x += (tx - p.g.position.x) * Math.min(1, dt * 4); p.g.position.z += (tz - p.g.position.z) * Math.min(1, dt * 4); });
     // walk anim
     party.forEach((p, i) => p.g.userData.legs.forEach((l, j) => l.rotation.z = moving ? Math.sin(t * 12 + i + j * Math.PI) * .6 : 0));
     // camera follow
-    camera.position.x += (HP.x + CAM.x - camera.position.x) * Math.min(1, dt * 2.5); camera.position.z += (HP.z + CAM.z - camera.position.z) * Math.min(1, dt * 2.5); camera.position.y = CAM.y;
+    { const fx = camera.position.x - CAM.x, fz = camera.position.z - CAM.z, ox = HP.x - fx, oz = HP.z - fz, od = Math.hypot(ox, oz), dz = 2.2;
+      if (od > dz) { const k = (od - dz) / od * Math.min(1, dt * 1.5); camera.position.x += ox * k; camera.position.z += oz * k; } camera.position.y = CAM.y; }
     camera.lookAt(camera.position.x - CAM.x, 0, camera.position.z - CAM.z);
     sun.position.set(HP.x - 6, 14, HP.z + 6); sun.target.position.set(HP.x, 0, HP.z); sun.target.updateMatrixWorld();
   }
@@ -234,10 +235,10 @@ function tick() {
   const dh = e => (e.m.position.x - HP.x) ** 2 + (e.m.position.z - HP.z) ** 2; live.sort((a, b) => dh(a) - dh(b));
   party.forEach((p, i) => {
     const g = p.g, tgt = p.role === 'k' ? live[0] : live[Math.min(i, live.length - 1)];
-    if (tgt) { const want = Math.atan2(-(tgt.m.position.z - g.position.z), tgt.m.position.x - g.position.x); g.rotation.y += (want - g.rotation.y) * .2; }
+    { let want; if (moving && (i > 0 || !tgt || dh(tgt) > 4)) want = Math.atan2(-(goal.z - HP.z), goal.x - HP.x); else if (tgt) want = Math.atan2(-(tgt.m.position.z - g.position.z), tgt.m.position.x - g.position.x); if (want !== undefined) { let df = want - g.rotation.y; df = Math.atan2(Math.sin(df), Math.cos(df)); g.rotation.y += df * .2; } }
     g.position.y = Math.abs(Math.sin(t * 4 + i)) * .04; p.cd -= dt;
     if (tgt && p.cd <= 0) {
-      if (p.role === 'k') { if (tgt.m.position.distanceTo(g.position) < 2.4) { p.atk = .25; p.cd = .45 - picks.length * .03; for (const o of live) if (o.m.position.distanceTo(g.position) < 2.2) hit(o, 1.4, 'k'); ring(g.position, 0xfff2c8, 1.2); } else { p.cd = .1; } }
+      if (p.role === 'k') { if (tgt.m.position.distanceTo(g.position) < 2.6) { p.atk = .25; p.cd = .45 - picks.length * .03; for (const o of live) if (o.m.position.distanceTo(g.position) < 2.2) hit(o, 1.4, 'k'); ring(g.position, 0xfff2c8, 1.2); } else { p.cd = .1; } }
       else if (p.role === 'm') { p.cd = .9 - picks.length * .05; shoot(g.position, tgt, 'm'); }
       else { p.cd = .55 - picks.length * .04; shoot(g.position, tgt, 'a'); }
     }
@@ -249,7 +250,7 @@ function tick() {
   for (const e of enemies) {
     if (e.dead) { e.dead += dt; e.m.scale.multiplyScalar(.85); if (e.dead > .4) world.remove(e.m); continue; }
     const slow = e.frozen > 0 ? 0 : 1 - Math.min(e.chill, 2) * .25; if (e.frozen > 0) e.frozen -= dt;
-    const ex = e.m.position.x - HP.x, ez = e.m.position.z - HP.z, d = Math.hypot(ex, ez), stop = e.boss ? 2.4 : 1.35;
+    const ex = e.m.position.x - HP.x, ez = e.m.position.z - HP.z, d = Math.hypot(ex, ez), stop = e.boss ? 2 : 1.0;
     if (d > stop) { e.m.position.x -= ex / d * e.sp * slow * dt; e.m.position.z -= ez / d * e.sp * slow * dt; }
     if (d > 13) { const a2 = rnd(0, 6.28); e.m.position.x = HP.x + Math.cos(a2) * 8; e.m.position.z = HP.z + Math.sin(a2) * 8; }
     e.m.rotation.y = Math.atan2(ez, -ex) * -1 + Math.PI;
