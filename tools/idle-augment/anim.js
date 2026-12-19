@@ -68,7 +68,7 @@ const anims = {
       g.globalAlpha = used ? .35 : 1; g.fillStyle = '#1F3150'; rr(g, cx + cw / 2 - 30, by + 3, 60, 24, 12); g.fill(); g.fillStyle = hot ? '#FFE27A' : '#FFC93C'; rr(g, cx + cw / 2 - 30, by, 60, 24, 12); g.fill(); g.strokeStyle = '#1F3150'; g.lineWidth = 2; g.stroke();
       txt(g, used ? '리롤 0' : '리롤 1', cx + cw / 2, by + 12.5, 11, '#1F3150', 800, 'center'); g.globalAlpha = 1;
     });
-    txt(g, chosen ? '약점에 맞는 카드를 골랐다' : after ? '그 카드 한 장만 바뀌었다' : '가운데 카드만 리롤한다', W / 2, H * .92, 13, chosen ? COL.ice : COL.mute, 700, 'center');
+    txt(g, chosen ? '약점에 맞는 카드를 골랐습니다' : after ? '그 카드 한 장만 바뀌었습니다' : '가운데 카드만 리롤합니다', W / 2, H * .92, 13, chosen ? COL.ice : COL.mute, 700, 'center');
   },
   // 3-3: time ratio 10s vs 2min
   time(g, W, H, t) {

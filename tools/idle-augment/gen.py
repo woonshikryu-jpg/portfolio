@@ -172,9 +172,9 @@ def card(grade, icon, name, kind, text, rec=False):
     return (f'<div class="aug {g}">{r}<div class="aug-top"><span class="aug-g">{grade}</span><span class="aug-k">{kind}</span></div>'
             f'<div class="aug-ic">{ic(icon)}</div><div class="aug-n">{name}</div><div class="aug-t">{text}</div></div>')
 
-HERO_CARDS = (card('희귀', 'fire', '불씨', '속성 효과', '모든 공격에 화상, 쌓이면 폭발') +
-              card('희귀', 'ice', '서리 칼날', '속성 효과', '공격에 냉기가 쌓이면 적이 얼어붙는다', rec=True) +
-              card('희귀', 'arrow', '꿰뚫는 화살', '공격 모양', '투사체가 적을 관통한다'))
+HERO_CARDS = (card('희귀', 'fire', '불씨', '속성 효과', '모든 공격에 화상이 붙고, 쌓이면 폭발합니다') +
+              card('희귀', 'ice', '서리 칼날', '속성 효과', '공격에 냉기가 쌓이면 적이 얼어붙습니다', rec=True) +
+              card('희귀', 'arrow', '꿰뚫는 화살', '공격 모양', '투사체가 적을 관통합니다'))
 
 PHONE_PICK = f'''
 <div class="mock-wrap">
@@ -183,10 +183,10 @@ PHONE_PICK = f'''
    <div class="ph-icons"><i class="on">{ic('sword')}</i><i class="on">{ic('arrow')}</i><i></i><i></i></div>
    <div class="ph-dim"></div><div class="ph-title">증강체 선택 3 / 4</div>
   </div>
-  <div class="ph-cards">{card('희귀', 'ice', '서리 칼날', '속성', '냉기가 쌓이면 얼어붙는다', rec=True)}{card('희귀', 'arrow', '꿰뚫는 화살', '공격 모양', '투사체가 적을 관통한다')}{card('희귀', 'shield', '수호 결계', '동료', '동료가 번갈아 보호막')}</div>
+  <div class="ph-cards">{card('희귀', 'ice', '서리 칼날', '속성', '냉기가 쌓이면 적이 얼어붙습니다', rec=True)}{card('희귀', 'arrow', '꿰뚫는 화살', '공격 모양', '투사체가 적을 관통합니다')}{card('희귀', 'shield', '수호 결계', '동료', '동료가 번갈아 보호막')}</div>
   <div class="ph-reroll">리롤 1</div>
  </div>
- <div class="mock-note"><span class="mn-k">화면 예시</span><p>카드는 엄지가 닿는 화면 아래에서 올라온다. 이번 챕터의 약점(냉기)에 맞는 카드에 추천 표시가 붙고, 위쪽에는 고른 증강체 아이콘 4칸이 쌓인다.</p></div>
+ <div class="mock-note"><span class="mn-k">화면 예시</span><p>증강체 카드는 유저의 엄지가 닿는 화면 아래에서 올라옵니다. 게임은 이번 챕터 보스의 약점(냉기)에 맞는 카드에 추천 표시를 붙이고, 화면 위쪽에는 유저가 고른 증강체 아이콘 4칸이 쌓입니다.</p></div>
 </div>'''
 
 PHONE_START = f'''
@@ -200,7 +200,7 @@ PHONE_START = f'''
    <div class="ps-slots"><i class="ice">{ic('ice')}</i><i class="ice">{ic('ice')}</i><i>{ic('fire')}</i><i>{ic('bolt')}</i><i>{ic('shield')}</i><i>{ic('sword')}</i></div>
    <div class="ps-go">세팅 불러오고 출발</div></div>
  </div>
- <div class="mock-note"><span class="mn-k">화면 예시</span><p>챕터에 들어가기 전, 보스의 약점과 필드 오브젝트를 한눈에 보여 준다. 저장해 둔 세팅을 한 번에 불러와, 챕터 단위로 스킬과 동료를 바꾸게 이끈다.</p></div>
+ <div class="mock-note"><span class="mn-k">화면 예시</span><p>게임은 유저가 챕터에 들어가기 전, 보스의 약점과 필드 오브젝트를 한눈에 보여 줍니다. 유저는 저장해 둔 세팅을 한 번에 불러오므로, 게임은 유저가 챕터 단위로 스킬과 동료를 바꾸도록 이끕니다.</p></div>
 </div>'''
 
 def flow_svg():
@@ -211,9 +211,9 @@ def flow_svg():
         cls = 'n hl' if hl else ('n boss' if boss else 'n')
         return (f'<g class="{cls}"><rect x="{x-W/2}" y="{y-H/2}" width="{W}" height="{H}" rx="12"/>'
                 f'<text x="{x}" y="{y-3}" class="t1">{t1}</text><text x="{x}" y="{y+17}" class="t2">{t2}</text></g>')
-    s = [f'<svg class="flow" viewBox="0 0 792 320" role="img" aria-label="한 전투는 증강체 네 번으로 방향이 바뀐다">',
+    s = [f'<svg class="flow" viewBox="0 0 792 320" role="img" aria-label="한 전투는 증강체 네 번으로 방향이 바뀝니다">',
          '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>',
-         '<text x="30" y="40" class="ft">한 전투는 증강체 네 번으로 방향이 바뀐다</text>',
+         '<text x="30" y="40" class="ft">한 전투는 증강체 네 번으로 방향이 바뀝니다</text>',
          '<text x="30" y="64" class="fs">챕터 하나 15웨이브, 색칠한 칸이 증강체 선택</text><g class="ln">']
     for a, b in zip(xs, xs[1:]):
         s.append(f'<path d="M{a+W/2} {ya}H{b-W/2-2}" marker-end="url(#ar)"/>')
@@ -248,12 +248,12 @@ def boss_bars():
 HOOKS = {
  '1-2': slots(slot('소울 스트라이크 전투 화면: 전투 초반', '직접 플레이 캡처: 전투 초반'), slot('같은 전투의 후반', '직접 플레이 캡처: 후반도 모습이 같은 장면')),
  '1-5': slots(slot('TFT 증강 선택 화면', 'TFT 증강 선택 화면 캡처'), slot('궁수의 전설 스킬 선택 화면', '로그라이트의 판 안 선택 화면 캡처')),
- '3-1': '<figure class="afig"><canvas data-anim="farm"></canvas><figcaption><b>두 가지 전투</b>못 깬 챕터는 고르며 깨고, 깬 챕터는 같은 빌드로 알아서 돈다</figcaption></figure>',
- '3-2': '<figure class="afig"><canvas data-anim="pick"></canvas><figcaption><b>고르는 기준</b>이번 챕터 적의 약점을 보고 통하는 카드를 고르고, 맞지 않는 카드는 그 카드만 리롤한다</figcaption></figure>',
- '3-3': '<figure class="afig"><canvas data-anim="time"></canvas><figcaption><b>한 전투의 시간</b>짧게 고르고, 고른 효과가 바꾼 전투를 길게 지켜본다</figcaption></figure>',
+ '3-1': '<figure class="afig"><canvas data-anim="farm"></canvas><figcaption><b>두 가지 전투</b>유저는 못 깬 챕터를 증강체를 고르며 깨고, 이미 깬 챕터는 캐릭터가 같은 빌드로 알아서 돕니다</figcaption></figure>',
+ '3-2': '<figure class="afig"><canvas data-anim="pick"></canvas><figcaption><b>고르는 기준</b>유저는 이번 챕터 적의 약점을 보고 통하는 카드를 고르고, 맞지 않는 카드는 그 카드만 리롤합니다</figcaption></figure>',
+ '3-3': '<figure class="afig"><canvas data-anim="time"></canvas><figcaption><b>한 전투의 시간</b>유저는 증강체를 짧게 고르고, 고른 효과가 바꾼 전투를 길게 지켜봅니다</figcaption></figure>',
  '3-4': growth_bars(),
- '4-1': slots(slot('챕터 시작', '같은 캐릭터 4컷 ①: 강화 빛만 감도는 출발', '4/5'), slot('3웨이브 뒤', '② 원거리 공격이 관통하기 시작', '4/5'), slot('7웨이브 뒤', '③ 공격마다 화상이 붙는다', '4/5'), slot('11웨이브 뒤, 보스', '④ 지나간 길마다 불길이 이어진다', '4/5')),
- '4-3': slots(slot('화염과 풀숲', '불길이 번져 적이 탄다', '1/1'), slot('냉기와 물웅덩이', '얼어붙어 적이 미끄러진다', '1/1'), slot('번개와 쇠 기둥', '전기가 타고 멀리 간다', '1/1'), slot('관통과 나무 벽', '부서지며 숨은 적이 드러난다', '1/1')),
+ '4-1': slots(slot('챕터 시작', '같은 캐릭터 4컷 ①: 강화 빛만 감도는 출발', '4/5'), slot('3웨이브 뒤', '② 원거리 공격이 관통하기 시작', '4/5'), slot('7웨이브 뒤', '③ 공격마다 화상이 붙습니다', '4/5'), slot('11웨이브 뒤, 보스', '④ 투사체가 지나간 길마다 불길이 이어집니다', '4/5')),
+ '4-3': slots(slot('화염과 풀숲', '풀숲에 불길이 번져 적이 탑니다', '1/1'), slot('냉기와 물웅덩이', '물웅덩이가 얼어붙어 적이 미끄러집니다', '1/1'), slot('번개와 쇠 기둥', '전기가 쇠 기둥을 타고 멀리 갑니다', '1/1'), slot('관통과 나무 벽', '나무 벽이 부서지며 숨은 적이 드러납니다', '1/1')),
  '4-5': PHONE_PICK,
  '5-5': slot('관리자의 시험 화면', '관리자의 시험: 이번 주 보스, 공통 카드 풀, 순위표', '21/9'),
 }
@@ -343,7 +343,7 @@ for p in rest:
     elif head.startswith('상세 기획서와 프로토타입'):
         b_ = body.replace('샘플 챕터 상세 기획서: 상세 기획서: 샘플 챕터', '@@CHLINK@@')
         bh = blocks(b_).replace('<p>@@CHLINK@@</p>', '<a class="chlink" href="#detail"><span>상세 기획서: 샘플 챕터 「잿불의 숲」</span><b>상세 기획서 보기 →</b></a>')
-        PARTS.append(dict(k='proof', label='PROOF', name='상세 기획서와 프로토타입', head='핵심 놀이 하나를, 샘플 챕터로 증명한다',
+        PARTS.append(dict(k='proof', label='PROOF', name='상세 기획서와 프로토타입', head='이 기획은 핵심 놀이 하나를 샘플 챕터로 증명합니다',
                           subs=[('proof-b', '', '증명 계획')], body='<article class="sub" id="proof-b"><div class="sub-b">' + bh + '</div></article>', band=''))
     elif head.startswith('출처'):
         sources = blocks(body)
@@ -369,7 +369,7 @@ for s_ in cparts[1:]:
     ch_list.append(('c' + key, 'C-' + key, stitle))
     ch_sub.append(f'<article class="sub" id="c{key}"><div class="sub-h"><span class="sub-no">C-{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bh}{hook}</div></article>')
 ci = [l for l in ch_intro.split('\n') if l.strip()]
-PARTS.append(dict(k='detail', label='DETAIL', name='상세 기획서: 샘플 챕터', head='잿불의 숲, 규칙이 실제로 굴러가는 한 챕터',
+PARTS.append(dict(k='detail', label='DETAIL', name='상세 기획서: 샘플 챕터', head='잿불의 숲에서 증강체 규칙이 실제로 굴러가는지 보여 줍니다',
                   sub=inline(ci[1]), subs=ch_list, body=''.join(ch_sub), band='ember'))
 
 # ---- chapter restructure (site only) ----
@@ -380,12 +380,12 @@ _p6['arts'] = [(k_, h) for k_, h in _p6['arts'] if k_ != '6-3']
 _p6['body'] = _p6['pre'] + ''.join(h for _, h in _p6['arts'])
 _s63 = [s for s in _p6['subs'] if s[1] == '6-3']
 _p6['subs'] = [s for s in _p6['subs'] if s[1] != '6-3']
-_res = dict(k='result', label='RESULT', name='결과: 기대효과와 결론', head='증강체를 팔지 않아도, 회사는 손해 보지 않는다',
+_res = dict(k='result', label='RESULT', name='결과: 기대효과와 결론', head='회사는 증강체를 팔지 않아도 손해 보지 않습니다',
             subs=_s63 + _p7['subs'], body=_a63 + _p7['body'], band='')
 for n_ in range(1, 7):
     _by[f'p{n_}']['label'] = f'CHAPTER 0{n_}'
 _det = _by['detail']; _det.update(label='CHAPTER 07', name='샘플 챕터: 잿불의 숲')
-_prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='규칙을 읽는 대신, 직접 한 전투를 돌려 본다',
+_prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='규칙을 읽는 대신, 직접 한 전투를 돌려 보세요',
                                  subs=[('play', 'P-1', '플레이해 보기'), ('proof-b', 'P-2', '증명 계획')],
                                  body='{{PLAYBOARD}}' + _prf['body'].replace('<article class="sub" id="proof-b"><div class="sub-b">', '<article class="sub" id="proof-b"><div class="sub-h"><span class="sub-no">P-2</span><h3>증명 계획</h3></div><div class="sub-b">'))
 PARTS = [_by['p1'], _by['p2'], _by['p3'], _by['p4'], _by['p5'], _by['p6'], _det, _prf, _res]
@@ -449,7 +449,7 @@ stops, prevs = [], []
 for j, P in enumerate(PARTS):
     bg = big(P)
     gt = GATE.get(P['k'])
-    gi = f'<span class="tp-g" title="이 챕터 앞에서 핵심 카드를 고른다">카드 {gt}</span>' if gt else ''
+    gi = f'<span class="tp-g" title="이 챕터 앞에서 핵심 카드를 고릅니다">카드 {gt}</span>' if gt else ''
     stops.append(f'<button type="button" class="tab-p{" gate" if gt else ""}" data-k="{P["k"]}" data-gate="{gt or ""}">{gi}<span class="tp-n">{stlab(P)}</span>'
                  f'<span class="tp-t">{html.escape(short(P))}</span><em class="tp-b"></em></button>')
     subs = [x_ for x_ in P['subs'] if x_[1]]
@@ -470,7 +470,7 @@ for w in range(16):
         cells.append('<div class="w boss"><b>보스</b><i></i><small>15</small></div>')
     else:
         cells.append(f'<div class="w"><i></i><small>{w}</small></div>')
-timeline = ('<div class="tl"><div class="tl-h"><b>한 전투의 흐름</b><span>챕터 시작과 3, 7, 11웨이브를 깬 직후, 모두 4번 증강체를 고른다</span></div>'
+timeline = ('<div class="tl"><div class="tl-h"><b>한 전투의 흐름</b><span>유저는 챕터 시작과 3, 7, 11웨이브를 깬 직후, 모두 4번 증강체를 고릅니다</span></div>'
             f'<div class="tl-row">{"".join(cells)}</div></div>')
 
 VIMG = ['3D 이미지 (서리 칼날 카드)', '3D 이미지 (보스 슬라임)', '3D 이미지 (금화)']
