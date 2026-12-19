@@ -1,0 +1,13 @@
+#!/bin/bash
+# 증강체 기획서 사이트 만들기와 올리기
+# 쓰는 법: tools/idle-augment 폴더에서 bash build.sh
+# 1) 원본 Claude Doc을 마크다운으로 내보내 main.md(메인 탭), chapter.md(샘플 챕터 탭)를 바꾼 뒤 실행
+set -e
+cd "$(dirname "$0")"
+[ -e assets ] || ln -s ../../assets assets          # 글꼴(assets/fonts)
+python3 gen.py                                     # out.html 생성, 끝에 "· 0", "것 0"이 나와야 함
+python3 pdf.py || echo "PDF는 Playwright와 /usr/bin/google-chrome이 있어야 만들어짐"
+P=../../idle-augment/index.html
+sed -e 's|assets/fonts/|../assets/fonts/|g' -e 's|<a href="index.html">|<a href="../index.html">|g' out.html > $P
+grep -q noindex $P || sed -i 's|<meta name="viewport"|<meta name="robots" content="noindex"><meta name="viewport"|' $P
+echo "완료: idle-augment/index.html 갱신. 커밋 후 git -c push.negotiate=true push origin main"

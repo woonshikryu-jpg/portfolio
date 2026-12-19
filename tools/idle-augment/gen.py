@@ -1,0 +1,501 @@
+import json
+import re, html
+
+MAIN = open('main.md', encoding='utf8').read()
+CHAP = open('chapter.md', encoding='utf8').read()
+
+def inline(t):
+    t = t.replace('\\~', '~')
+    t = html.escape(t, quote=False)
+    t = re.sub(r'\[([^\]]+)\]\(&lt;(.+?)&gt;\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
+    t = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
+    t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
+    t = re.sub(r'\*(.+?)\*', r'<i>\1</i>', t)
+    return t
+
+BADGE = {
+    '일반': 'g-common', '희귀': 'g-rare', '전설': 'g-legend', '희귀 이상': 'g-rare',
+    '유지': 'k-keep', '추가': 'k-add', '넣지 않음': 'k-no',
+    '실패': 'r-fail', '겨우 성공': 'r-ok', '여유 있게 성공': 'r-good',
+}
+
+def cell(t, head=False):
+    raw = t.strip()
+    c = inline(raw)
+    if not head:
+        if raw in BADGE:
+            c = f'<span class="badge {BADGE[raw]}">{c}</span>'
+        else:
+            for k in ('실패', '여유 있게 성공', '겨우 성공'):
+                if raw.startswith(k):
+                    c = f'<span class="badge {BADGE[k]}">{inline(k)}</span>' + inline(raw[len(k):])
+                    break
+    return c
+
+def table(lines):
+    rows = [[c for c in l.strip().strip('|').split(' | ')] for l in lines]
+    rows = [[c.strip() for c in r] for r in rows]
+    head, body = rows[0], rows[2:]
+    n = len(head)
+    cls = 'tbl' + (' wide' if n >= 5 else '')
+    out = [f'<div class="tblwrap"><table class="{cls}"><thead><tr>']
+    out += [f'<th>{cell(h, True)}</th>' for h in head]
+    out.append('</tr></thead><tbody>')
+    for r in body:
+        nob = head[0] == '속성'
+        out.append('<tr>' + ''.join(f'<td>{inline(c) if nob else cell(c)}</td>' for c in r) + '</tr>')
+    out.append('</tbody></table></div>')
+    return ''.join(out)
+
+def blocks(text):
+    """convert markdown body (no headings) to html blocks"""
+    lines = text.split('\n')
+    out, i = [], 0
+    while i < len(lines):
+        l = lines[i]
+        if not l.strip():
+            i += 1; continue
+        if l.startswith('|'):
+            tl = []
+            while i < len(lines) and lines[i].startswith('|'):
+                tl.append(lines[i]); i += 1
+            out.append(table(tl)); continue
+        if re.match(r'^- ', l):
+            items = []
+            while i < len(lines) and lines[i].startswith('- '):
+                items.append(lines[i][2:]); i += 1
+            out.append('<ul class="list">' + ''.join(f'<li>{li(x)}</li>' for x in items) + '</ul>'); continue
+        if re.match(r'^\d+\. ', l):
+            items = []
+            while i < len(lines) and re.match(r'^\d+\. ', lines[i]):
+                items.append(re.sub(r'^\d+\. ', '', lines[i])); i += 1
+            out.append('<ol class="steps">' + ''.join(f'<li><span>{li(x)}</span></li>' for x in items) + '</ol>'); continue
+        if l.endswith('\\') and i + 1 < len(lines):
+            m = re.match(r'^\*\*(.+?)\*\*\\$', l)
+            body = lines[i + 1]
+            if m:
+                out.append(f'<div class="callout"><h4>{inline(m.group(1))}</h4><p>{inline(body)}</p></div>')
+            else:
+                out.append(f'<p>{inline(l[:-1])}<br>{inline(body)}</p>')
+            i += 2; continue
+        m = re.match(r'^\*\*(.+)\*\*$', l.strip())
+        if m:
+            out.append(f'<p class="lead"><b>{inline(m.group(1))}</b></p>'); i += 1; continue
+        if l.startswith('근거('):
+            rows = []
+            while i < len(lines) and (lines[i].startswith('근거(') or (not lines[i].strip() and i + 1 < len(lines) and lines[i + 1].startswith('근거('))):
+                ln = lines[i]; i += 1
+                if not ln.strip(): continue
+                k, v = ln.split(':', 1)
+                kind = re.sub(r'^근거\((.+)\)$', r'\1', k.strip())
+                fact, _, ins = v.strip().partition(' 시사점: ')
+                ih = f'<div class="ev-i"><b>시사점</b><p>{inline(ins)}</p></div>' if ins else ''
+                sub = ' aux' if '경험' in kind else ''
+                lab = kind + (' (보조)' if sub else '')
+                rows.append(f'<div class="ev-r{sub}"><span class="ev-k">{inline(lab)}</span><div class="ev-b"><p class="ev-q">{inline(fact)}</p>{ih}</div></div>')
+            out.append('<div class="evidence"><div class="ev-top">근거</div>' + ''.join(rows) + '</div>'); continue
+        out.append(f'<p>{inline(l)}</p>'); i += 1
+    return '\n'.join(out)
+
+
+SHOW_IMG = False  # 12/19: 그림이 들어오기 전까지 빈 이미지 자리 숨김
+def keyblock(md, hook=''):
+    """핵심 문구(굵은 줄) + 포인트(- 키워드: 내용) → 위에 크게, 나머지는 세부 자료로"""
+    lines = md.strip('\n').split('\n')
+    i = 0
+    while i < len(lines) and not lines[i].strip(): i += 1
+    m = re.match(r'^\*\*(.+)\*\*$', lines[i].strip()) if i < len(lines) else None
+    if not m:
+        return None
+    j = i + 1
+    while j < len(lines) and not lines[j].strip(): j += 1
+    pts = []
+    while j < len(lines) and lines[j].startswith('- '):
+        pts.append(lines[j][2:]); j += 1
+    if not pts:
+        return None
+    rest = '\n'.join(lines[j:])
+    cards = []
+    for n, x in enumerate(pts, 1):
+        k, _, v = x.partition(': ')
+        if not v: k, v = '', x
+        cards.append(f'<li><em>{n:02d}</em><span class="kp-k">{inline(k)}</span><p>{inline(v)}</p></li>')
+    has_img = hook and ('class="slot' in hook or 'phone' in hook)
+    img = '' if (has_img or not SHOW_IMG) else '<div class="kb-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5.5-5 4 3.5L17 13l3 3"/></svg><b>이미지 자리</b></div>'
+    top = (f'<div class="kb{" noimg" if (has_img or not SHOW_IMG) else ""}"><div class="kb-l"><p class="kb-msg">{inline(m.group(1))}</p>'
+           f'<ol class="kb-pts n{len(cards)}">{"".join(cards)}</ol></div>{img}</div>')
+    return top, rest
+
+def detail(h):
+    if not h.strip(): return ''
+    return f'<div class="dt"><div class="dt-h"><b>세부 자료</b><span>근거와 수치</span></div><div class="dt-b">{h}</div></div>'
+
+def li(x):
+    m = re.match(r'^([^:：]{2,24}): (.+)$', x)
+    if m and '(' not in m.group(1):
+        return f'<b>{inline(m.group(1))}</b> {inline(m.group(2))}'
+    return inline(x)
+
+def two_line(t):
+    if ', ' in t:
+        a, b = t.split(', ', 1)
+        return f'{html.escape(a)},<br>{html.escape(b)}'
+    return html.escape(t)
+
+# ---------- image slot ----------
+def slot(title, note='', ratio='16/9', cls=''):
+    return (f'<figure class="slot {cls}" style="--r:{ratio}"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true">'
+            '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5.5-5 4 3.5L17 13l3 3"/></svg>'
+            f'<b>이미지 자리</b><span>{html.escape(title)}</span></div>'
+            f'<figcaption>{html.escape(note or title)}</figcaption></figure>')
+
+def slots(*items, cols=None):
+    n = cols or len(items)
+    return f'<div class="slots c{n}">' + ''.join(items) + '</div>'
+
+# ---------- custom visuals ----------
+ICON = {
+ 'ice': '<path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/>',
+ 'fire': '<path d="M12 22c4.4 0 7-2.9 7-6.6 0-3.5-2.4-5.4-3.6-8.4-.6 2.2-1.6 3.3-2.9 3.9C12.9 7.6 11.4 4.4 8.6 2c.4 3.6-1.3 5.9-2.6 7.7C4.9 11.3 5 13 5 15.4 5 19.1 7.6 22 12 22z"/>',
+ 'bolt': '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ 'arrow': '<path d="M3 12h15M13 6l6 6-6 6M3 8l3 4-3 4"/>',
+ 'shield': '<path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ 'sword': '<path d="M14.5 3H21v6.5L10 20.5 3.5 14z"/><path d="M5 19l-2 2M7.5 16.5l-3-3"/>',
+ 'spear': '<path d="M21 3l-3 7-4-4zM14 6L3 17l4 4L18 10"/><path d="M12 2v3M19 12h3"/>',
+}
+def ic(name, cls='ic'):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICON[name]}</svg>'
+
+def card(grade, icon, name, kind, text, rec=False):
+    g = {'일반': 'common', '희귀': 'rare', '전설': 'legend'}[grade]
+    r = '<span class="rec">추천</span>' if rec else ''
+    return (f'<div class="aug {g}">{r}<div class="aug-top"><span class="aug-g">{grade}</span><span class="aug-k">{kind}</span></div>'
+            f'<div class="aug-ic">{ic(icon)}</div><div class="aug-n">{name}</div><div class="aug-t">{text}</div></div>')
+
+HERO_CARDS = (card('희귀', 'fire', '불씨', '속성 효과', '모든 공격에 화상, 쌓이면 폭발') +
+              card('희귀', 'ice', '서리 칼날', '속성 효과', '공격에 냉기가 쌓이면 적이 얼어붙는다', rec=True) +
+              card('희귀', 'arrow', '꿰뚫는 화살', '공격 모양', '투사체가 적을 관통한다'))
+
+PHONE_PICK = f'''
+<div class="mock-wrap">
+ <div class="phone">
+  <div class="ph-scene"><div class="ph-hud"><span>잿불의 숲</span><span>웨이브 7 / 15</span></div>
+   <div class="ph-icons"><i class="on">{ic('sword')}</i><i class="on">{ic('arrow')}</i><i></i><i></i></div>
+   <div class="ph-dim"></div><div class="ph-title">증강체 선택 3 / 4</div>
+  </div>
+  <div class="ph-cards">{card('희귀', 'ice', '서리 칼날', '속성', '냉기가 쌓이면 얼어붙는다', rec=True)}{card('희귀', 'arrow', '꿰뚫는 화살', '공격 모양', '투사체가 적을 관통한다')}{card('희귀', 'shield', '수호 결계', '동료', '동료가 번갈아 보호막')}</div>
+  <div class="ph-reroll">리롤 1</div>
+ </div>
+ <div class="mock-note"><span class="mn-k">화면 예시</span><p>카드는 엄지가 닿는 화면 아래에서 올라온다. 이번 챕터의 약점(냉기)에 맞는 카드에 추천 표시가 붙고, 위쪽에는 고른 증강체 아이콘 4칸이 쌓인다.</p></div>
+</div>'''
+
+PHONE_START = f'''
+<div class="mock-wrap">
+ <div class="phone">
+  <div class="ph-scene ph-start"><div class="ph-hud"><span>챕터 12</span><span>잿불의 숲</span></div>
+   <div class="ps-weak"><span>보스의 약점</span><b>{ic('ice')} 냉기</b></div>
+   <div class="ps-field"><span>필드 오브젝트</span><div><em>풀숲</em><em>물웅덩이 3</em><em>쇠 기둥</em><em>나무 벽</em></div></div>
+  </div>
+  <div class="ps-set"><div class="ps-row"><span>저장한 세팅</span><b>냉기 세팅 A</b></div>
+   <div class="ps-slots"><i class="ice">{ic('ice')}</i><i class="ice">{ic('ice')}</i><i>{ic('fire')}</i><i>{ic('bolt')}</i><i>{ic('shield')}</i><i>{ic('sword')}</i></div>
+   <div class="ps-go">세팅 불러오고 출발</div></div>
+ </div>
+ <div class="mock-note"><span class="mn-k">화면 예시</span><p>챕터에 들어가기 전, 보스의 약점과 필드 오브젝트를 한눈에 보여 준다. 저장해 둔 세팅을 한 번에 불러와, 챕터 단위로 스킬과 동료를 바꾸게 이끈다.</p></div>
+</div>'''
+
+def flow_svg():
+    W, H = 132, 62
+    xs = [96, 246, 396, 546, 696]
+    ya, yb = 118, 250
+    def box(x, y, t1, t2, hl=False, boss=False):
+        cls = 'n hl' if hl else ('n boss' if boss else 'n')
+        return (f'<g class="{cls}"><rect x="{x-W/2}" y="{y-H/2}" width="{W}" height="{H}" rx="12"/>'
+                f'<text x="{x}" y="{y-3}" class="t1">{t1}</text><text x="{x}" y="{y+17}" class="t2">{t2}</text></g>')
+    s = [f'<svg class="flow" viewBox="0 0 792 320" role="img" aria-label="한 전투는 증강체 네 번으로 방향이 바뀐다">',
+         '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>',
+         '<text x="30" y="40" class="ft">한 전투는 증강체 네 번으로 방향이 바뀐다</text>',
+         '<text x="30" y="64" class="fs">챕터 하나 15웨이브, 색칠한 칸이 증강체 선택</text><g class="ln">']
+    for a, b in zip(xs, xs[1:]):
+        s.append(f'<path d="M{a+W/2} {ya}H{b-W/2-2}" marker-end="url(#ar)"/>')
+        s.append(f'<path d="M{a+W/2} {yb}H{b-W/2-2}" marker-end="url(#ar)"/>')
+    s.append(f'<path d="M{xs[4]} {ya+H/2}V{(ya+yb)/2}H{xs[0]}V{yb-H/2-2}" marker-end="url(#ar)"/></g>')
+    s += [box(xs[0], ya, '챕터 시작', '약점 보고 세팅, 증강체 1', True),
+          box(xs[1], ya, '웨이브 1~3', '자동 전투'),
+          box(xs[2], ya, '증강체 2', '판의 방향 정하기', True),
+          box(xs[3], ya, '웨이브 4~7', '자동 전투'),
+          box(xs[4], ya, '증강체 3', '방향 굳히기', True),
+          box(xs[0], yb, '웨이브 8~11', '자동 전투'),
+          box(xs[1], yb, '증강체 4', '보스 대비', True),
+          box(xs[2], yb, '웨이브 12~14', '자동 전투'),
+          box(xs[3], yb, '챕터 보스', '15웨이브', boss=True),
+          box(xs[4], yb, '결과', '다음 챕터 열림'),
+          f'<text x="{xs[4]}" y="{yb+H/2+24}" class="fn">증강체는 여기서 사라짐</text></svg>']
+    return ''.join(s)
+
+def growth_bars():
+    data = [('1~3웨이브', 10), ('4~7웨이브', 20), ('8~11웨이브', 30), ('12~15웨이브', 38)]
+    rows = ''.join(f'<div class="gb-row"><span class="gb-l">{l}</span><div class="gb-bar"><i class="out" style="width:{100-v}%"></i><i class="ga" style="width:{v}%"><em>{v if v!=38 else "35~40"}%</em></i></div></div>' for l, v in data)
+    return f'<div class="gbars"><div class="gb-legend"><span><i class="out"></i>전투 밖 성장</span><span><i class="ga"></i>증강체(예시)</span></div>{rows}</div>'
+
+def boss_bars():
+    data = [('증강체 없이', 187, 'fail'), ('일반만 4개', 134, 'fail'), ('기준 세팅', 90, 'ok'), ('잘 고른 증강체', 78, 'good'), ('약점 모두 갖춤', 70, 'good')]
+    mx = 200
+    rows = ''.join(f'<div class="bb-row {c}"><span class="bb-l">{l}</span><div class="bb-track"><i style="width:{v/mx*100:.1f}%"></i><b style="left:{v/mx*100:.1f}%">{v}초</b></div></div>' for l, v, c in data)
+    lim = 120 / mx * 100
+    return (f'<div class="bbars"><div class="bb-head">보스 처치 시간 (예시 계산)</div>{rows}'
+            f'<div class="bb-lim" style="left:calc(var(--lw) + (100% - var(--lw)) * {lim/100:.3f})"><span>제한 120초</span></div></div>')
+
+HOOKS = {
+ '1-2': slots(slot('소울 스트라이크 전투 화면: 전투 초반', '직접 플레이 캡처: 전투 초반'), slot('같은 전투의 후반', '직접 플레이 캡처: 후반도 모습이 같은 장면')),
+ '1-5': slots(slot('TFT 증강 선택 화면', 'TFT 증강 선택 화면 캡처'), slot('궁수의 전설 스킬 선택 화면', '로그라이트의 판 안 선택 화면 캡처')),
+ '3-1': PHONE_START,
+ '3-4': growth_bars(),
+ '4-1': slots(slot('챕터 시작', '같은 캐릭터 4컷 ①: 강화 빛만 감도는 출발', '4/5'), slot('3웨이브 뒤', '② 원거리 공격이 관통하기 시작', '4/5'), slot('7웨이브 뒤', '③ 공격마다 화상이 붙는다', '4/5'), slot('11웨이브 뒤, 보스', '④ 지나간 길마다 불길이 이어진다', '4/5')),
+ '4-3': slots(slot('화염과 풀숲', '불길이 번져 적이 탄다', '1/1'), slot('냉기와 물웅덩이', '얼어붙어 적이 미끄러진다', '1/1'), slot('번개와 쇠 기둥', '전기가 타고 멀리 간다', '1/1'), slot('관통과 나무 벽', '부서지며 숨은 적이 드러난다', '1/1')),
+ '4-5': PHONE_PICK,
+ '5-5': slot('관리자의 시험 화면', '관리자의 시험: 이번 주 보스, 공통 카드 풀, 순위표', '21/9'),
+}
+CHOOKS = {
+ '1': slot('잿불의 숲 무대 그림', '샘플 챕터 무대: 풀숲, 물웅덩이, 쇠 기둥, 나무 벽이 보이는 전경', '21/9'),
+ '4': slots(slot('잿불 군주 1단계', '보스 1단계: 화염 돌진과 불꽃 장판'), slot('2단계: 얼린 물웅덩이가 불길을 막는 장면', '보스 2단계: 냉기 빌드의 답이 보이는 장면')),
+ '6': boss_bars(),
+}
+
+# ---------- parse main ----------
+def parse_main(md):
+    title = re.search(r'^# (.+)$', md, re.M).group(1)
+    parts = re.split(r'^## ', md, flags=re.M)
+    cover = parts[1]  # 보기만 하던...
+    rest = parts[2:]
+    return title, cover, rest
+
+title, cover, rest = parse_main(MAIN)
+
+# cover
+cv = cover.split('\n')
+cover_head = cv[0]
+cover_body = [l for l in cv[1:] if l.strip()]
+cover_lead = cover_body[0]
+values = []
+i = 1
+while i < len(cover_body):
+    m = re.match(r'^\*\*(\d)\. (.+?) \((.+?)\)\*\*\\$', cover_body[i])
+    if m:
+        values.append((m.group(1), m.group(2), m.group(3), cover_body[i + 1])); i += 2
+    else:
+        i += 1
+
+
+PARTS = []
+def refl(h):
+    def rep(m):
+        refs = m.group(2).split(', ')
+        inner = ', '.join(f'<a class="ref" href="#s{r}">{r}</a>' for r in refs)
+        return f'({m.group(1) or ""}{inner})'
+    h = re.sub(r'\((본문 )?((?:[1-7]-\d{1,2})(?:, [1-7]-\d{1,2})*)\)', rep, h)
+    h = re.sub(r'\(PART 0([1-7])\)', lambda m: f'(<a class="ref" href="#p{m.group(1)}">챕터 0{m.group(1)}</a>)', h)
+    h = re.sub(r'>PART 0([1-7])\. ', lambda m: f'><a class="ref" href="#p{m.group(1)}">챕터 0{m.group(1)}</a>. ', h)
+    return h
+
+for p in rest:
+    head, _, body = p.partition('\n')
+    head = head.strip()
+    m = re.match(r'^PART (\d+)\. (.+)$', head)
+    if m:
+        no, name = m.group(1), m.group(2)
+        k = f'p{int(no)}'
+        bl = body.strip('\n').split('\n')
+        headline = ''
+        while bl and not bl[0].strip(): bl.pop(0)
+        if bl and re.match(r'^\*\*.+\*\*$', bl[0]):
+            headline = bl.pop(0).strip('*')
+        body = '\n'.join(bl)
+        subs = re.split(r'^### ', body, flags=re.M)
+        pre = blocks(subs[0])
+        sub_html, sublist = [], []
+        for s_ in subs[1:]:
+            sh, _, sb = s_.partition('\n')
+            mm = re.match(r'^(\d+-\d+)\. (.+)$', sh.strip())
+            key, stitle = (mm.group(1), mm.group(2)) if mm else ('', sh.strip())
+            content = sb
+            if key == '3-10':
+                content = re.sub(r'^\*Diagram:.*\*$', '@@FLOW@@', content, flags=re.M)
+            hook = HOOKS.get(key, '')
+            fl = lambda h: h.replace('<p>@@FLOW@@</p>', '<div class="flowwrap">' + flow_svg() + '</div>')
+            kb = None if key == '7-2' else keyblock(content, hook)
+            if key == '7-2':
+                msg = re.search(r'\*\*(.+)\*\*', content).group(1)
+                bhtml = '<div class="oneline"><span>핵심 메시지</span><p>' + two_line(msg) + '</p></div>'
+            elif kb:
+                top, rest = kb
+                up = 'slot' in hook or key in ('3-1', '4-5', '3-4')
+                bhtml = top + (hook if up else '') + detail(fl(blocks(rest)) + ('' if up else hook))
+                hook = ''
+            else:
+                bhtml = fl(blocks(content))
+                if key in ('3-1', '4-5'):
+                    bhtml = hook + bhtml; hook = ''
+            sublist.append(('s' + key, key, stitle))
+            sub_html.append(f'<article class="sub" id="s{key}"><div class="sub-h"><span class="sub-no">{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bhtml}{hook}</div></article>')
+        PARTS.append(dict(k=k, label=f'PART {no}', name=name, head=headline, subs=sublist, body=pre + ''.join(sub_html), band='', pre=pre, arts=list(zip([x[1] for x in sublist], sub_html))))
+    elif head.startswith('상세 기획서와 프로토타입'):
+        b_ = body.replace('샘플 챕터 상세 기획서: 상세 기획서: 샘플 챕터', '@@CHLINK@@')
+        bh = blocks(b_).replace('<p>@@CHLINK@@</p>', '<a class="chlink" href="#detail"><span>상세 기획서: 샘플 챕터 「잿불의 숲」</span><b>상세 기획서 보기 →</b></a>')
+        PARTS.append(dict(k='proof', label='PROOF', name='상세 기획서와 프로토타입', head='핵심 놀이 하나를, 샘플 챕터로 증명한다',
+                          subs=[('proof-b', '', '증명 계획')], body='<article class="sub" id="proof-b"><div class="sub-b">' + bh + '</div></article>', band=''))
+    elif head.startswith('출처'):
+        sources = blocks(body)
+
+# chapter
+cparts = re.split(r'^## ', CHAP, flags=re.M)
+ch_intro = cparts[0].split('\n', 1)[1]
+ch_sub, ch_list = [], []
+for s_ in cparts[1:]:
+    sh, _, sb = s_.partition('\n')
+    mm = re.match(r'^(\d+)\. (.+)$', sh.strip())
+    key, stitle = mm.group(1), mm.group(2)
+    hook = CHOOKS.get(key, '')
+    kb = keyblock(sb, hook)
+    if kb:
+        top, rest = kb
+        img = 'slot' in hook
+        bh = top + (hook if img else '') + detail(blocks(rest) + ('' if img else hook)); hook = ''
+    else:
+        bh = blocks(sb)
+        if key == '1':
+            bh = hook + bh; hook = ''
+    ch_list.append(('c' + key, 'C-' + key, stitle))
+    ch_sub.append(f'<article class="sub" id="c{key}"><div class="sub-h"><span class="sub-no">C-{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bh}{hook}</div></article>')
+ci = [l for l in ch_intro.split('\n') if l.strip()]
+PARTS.append(dict(k='detail', label='DETAIL', name='상세 기획서: 샘플 챕터', head='잿불의 숲, 규칙이 실제로 굴러가는 한 챕터',
+                  sub=inline(ci[1]), subs=ch_list, body=''.join(ch_sub), band='ember'))
+
+# ---- chapter restructure (site only) ----
+_by = {P['k']: P for P in PARTS}
+_p6, _p7 = _by['p6'], _by['p7']
+_a63 = [h for k_, h in _p6['arts'] if k_ == '6-3'][0]
+_p6['arts'] = [(k_, h) for k_, h in _p6['arts'] if k_ != '6-3']
+_p6['body'] = _p6['pre'] + ''.join(h for _, h in _p6['arts'])
+_s63 = [s for s in _p6['subs'] if s[1] == '6-3']
+_p6['subs'] = [s for s in _p6['subs'] if s[1] != '6-3']
+_res = dict(k='result', label='RESULT', name='결과: 기대효과와 결론', head='증강체를 팔지 않아도, 회사는 손해 보지 않는다',
+            subs=_s63 + _p7['subs'], body=_a63 + _p7['body'], band='')
+for n_ in range(1, 7):
+    _by[f'p{n_}']['label'] = f'CHAPTER 0{n_}'
+_det = _by['detail']; _det.update(label='CHAPTER 07', name='샘플 챕터: 잿불의 숲')
+_prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='규칙을 읽는 대신, 직접 한 전투를 돌려 본다',
+                                 subs=[('play', 'P-1', '플레이해 보기'), ('proof-b', 'P-2', '증명 계획')],
+                                 body='{{PLAYBOARD}}' + _prf['body'].replace('<article class="sub" id="proof-b"><div class="sub-b">', '<article class="sub" id="proof-b"><div class="sub-h"><span class="sub-no">P-2</span><h3>증명 계획</h3></div><div class="sub-b">'))
+PARTS = [_by['p1'], _by['p2'], _by['p3'], _by['p4'], _by['p5'], _by['p6'], _det, _prf, _res]
+GATE = {}  # 12/18 사용자: 증강체(핵심 카드) 강제 선택 연출 삭제
+
+def short(P):
+    return {'detail': '샘플 챕터', 'proof': '프로토타입', 'result': '결과'}.get(P['k'], P['name'])
+def big(P):
+    m = re.match(r'p(\d)$', P['k'])
+    return f'0{m.group(1)}' if m else {'detail': '07', 'proof': 'PLAY', 'result': 'END'}[P['k']]
+def stlab(P):
+    m = re.match(r'p(\d)$', P['k'])
+    return f'0{m.group(1)}' if m else {'detail': '07', 'proof': 'PLAY', 'result': 'RESULT'}[P['k']]
+N = len(PARTS)
+
+views = []
+for i, P in enumerate(PARTS):
+    nxt = PARTS[i + 1] if i + 1 < N else None
+    if nxt:
+        gt = GATE.get(nxt['k'])
+        gnote = f'<span class="nx-gate"><i></i>넘어가기 전에 앞 내용의 핵심 카드 고르기</span>' if gt else ''
+        nexthtml = ('<section class="pt-next"><div class="wrap">'
+                    f'<a class="nx" href="#{nxt["k"]}"><div><p class="k">NEXT  {nxt["label"]}. {html.escape(nxt["name"])}</p><h3>{html.escape(nxt["head"])}</h3>{gnote}</div><span class="go">→</span></a>'
+                    '<div class="nx-sub"><a href="#route">챕터 선택으로</a><a href="#top">처음으로</a></div></div></section>')
+    else:
+        nexthtml = ('<section class="pt-next"><div class="wrap"><p class="done-msg">끝까지 읽어 주셔서 감사합니다.</p>'
+                    '<div class="nx-sub"><a href="#route">챕터 선택으로</a><a href="#top">처음으로</a></div></div></section>')
+    seg = ''.join(f'<i class="{"d" if j < i else ("c" if j == i else "")}"></i>' for j in range(N))
+    sub = f'<p class="part-sub">{P["sub"]}</p>' if P.get('sub') else ''
+    bg = big(P)
+    views.append(f'<div class="pv" id="pv-{P["k"]}" data-k="{P["k"]}" data-gate="{GATE.get(P["k"], "")}"><section class="part" id="{P["k"]}">'
+                 f'<div class="part-band"><div class="wrap ph-grid"><div class="part-big{"" if bg.isdigit() else " wd"}">{bg}</div><div>'
+                 f'<span class="part-no">{P["label"]}</span><span class="part-name">{html.escape(P["name"])}</span>'
+                 f'<h2 class="part-h">{two_line(P["head"])}</h2>{sub}'
+                 f'<div class="part-meta"><span>{i + 1} / {N}</span><span class="seg">{seg}</span><span>항목 {len([x for x in P["subs"] if x[1]]) or 1}개</span></div></div></div></div>'
+                 f'<div class="wrap part-body">{refl(P["body"])}</div></section>{nexthtml}</div>')
+
+tabs = []
+for P in PARTS:
+    items = ''.join(f'<a href="#{sid}"><span>{no}</span>{html.escape(t)}</a>' for sid, no, t in P['subs'] if no)
+    dd = (f'<div class="dd"><a class="dd-h" href="#{P["k"]}"><span>{P["label"]}</span><b>{html.escape(P["name"])}</b><em>챕터 처음부터 보기 →</em></a>'
+          f'<div class="dd-l">{items}</div></div>') if items else ''
+    tabs.append(f'<div class="st"><a class="st-a" href="#{P["k"]}"><i></i><span>{stlab(P)}</span></a>{dd}</div>')
+tabhtml = ''.join(tabs)
+
+drawer = []
+for i, P in enumerate(PARTS):
+    prv = PARTS[i - 1] if i > 0 else None
+    nxt = PARTS[i + 1] if i + 1 < N else None
+    items = ''.join(f'<a href="#{sid}" data-s="{sid}"><span>{no}</span>{html.escape(t)}</a>' for sid, no, t in P['subs'] if no)
+    nav2 = (f'<a href="#{prv["k"]}">← 이전 챕터</a>' if prv else '<a href="#top">← 처음</a>') + (f'<a href="#{nxt["k"]}">다음 챕터 →</a>' if nxt else '<a href="#route">목록 →</a>')
+    drawer.append(f'<div class="dr-in" data-k="{P["k"]}" hidden><a class="dr-pt" href="#{P["k"]}"><span>{P["label"]}</span><b>{html.escape(P["name"])}</b></a><div class="dr-l">{items}</div><div class="dr-nav">{nav2}</div></div>')
+drawerhtml = ''.join(drawer)
+rail = []
+for P in PARTS:
+    items = ''.join(f'<a href="#{sid}" data-s="{sid}"><span>{no}</span>{html.escape(t)}</a>' for sid, no, t in P['subs'] if no)
+    rail.append(f'<div class="tc-ch" data-k="{P["k"]}"><a class="tc-h" href="#{P["k"]}"><span class="tc-n">{big(P)}</span><span class="tc-t">{html.escape(P["name"])}</span></a><i class="tc-cur"></i><div class="tc-s">{items}</div></div>')
+railhtml = '<aside class="toc" aria-label="목차"><div class="toc-in"><p class="toc-k"><span>목차</span></p>' + ''.join(rail) + '<a class="tc-home" href="#route"><span class="tc-n">≡</span><span class="tc-t">챕터 선택으로</span></a></div></aside>'
+
+stops, prevs = [], []
+for j, P in enumerate(PARTS):
+    bg = big(P)
+    gt = GATE.get(P['k'])
+    gi = f'<span class="tp-g" title="이 챕터 앞에서 핵심 카드를 고른다">카드 {gt}</span>' if gt else ''
+    stops.append(f'<button type="button" class="tab-p{" gate" if gt else ""}" data-k="{P["k"]}" data-gate="{gt or ""}">{gi}<span class="tp-n">{stlab(P)}</span>'
+                 f'<span class="tp-t">{html.escape(short(P))}</span><em class="tp-b"></em></button>')
+    subs = [x_ for x_ in P['subs'] if x_[1]]
+    li_ = ''.join(f'<li><a href="#{sid}"><span>{no}</span>{html.escape(t)}</a></li>' for sid, no, t in subs[:6])
+    if len(subs) > 6: li_ += f'<li class="more">그 밖에 {len(subs) - 6}개 항목</li>'
+    if not subs: li_ = '<li class="more">상세 기획서, 프로토타입, 시뮬레이션으로 증명하는 계획</li>'
+    prevs.append(f'<div class="pr" data-k="{P["k"]}"><div class="pr-l"><span class="big{"" if bg.isdigit() else " wd"}">{bg}</span><p class="k">{P["label"]}. {html.escape(P["name"])}</p>'
+                 f'<h3>{two_line(P["head"])}</h3><a class="btn" href="#{P["k"]}">이 챕터 열기 <i>→</i></a></div>'
+                 f'<div class="pr-r"><p>이 챕터의 항목</p><ol>{li_}</ol></div></div>')
+# wave timeline: 0 = chapter start, 1..15 waves
+PICK = {0: ('증강체 1', '출발'), 3: ('증강체 2', '방향'), 7: ('증강체 3', '굳히기'), 11: ('증강체 4', '대비')}
+cells = []
+for w in range(16):
+    if w in PICK:
+        a, b = PICK[w]
+        cells.append(f'<div class="w pick"><b>{a}<em>{b}</em></b><i></i><small>{"시작" if w == 0 else w}</small></div>')
+    elif w == 15:
+        cells.append('<div class="w boss"><b>보스</b><i></i><small>15</small></div>')
+    else:
+        cells.append(f'<div class="w"><i></i><small>{w}</small></div>')
+timeline = ('<div class="tl"><div class="tl-h"><b>한 전투의 흐름</b><span>챕터 시작과 3, 7, 11웨이브를 깬 직후, 모두 4번 증강체를 고른다</span></div>'
+            f'<div class="tl-row">{"".join(cells)}</div></div>')
+
+vals = ''.join(f'<div class="val"><span class="val-n">0{n}</span><span class="val-k">{k}</span><h3>{html.escape(t)}</h3><p>{inline(d)}</p></div>' for n, t, k, d in values)
+TITLE_MAIN, TITLE_SUB = title.split(': ', 1)
+keep = open('keep.css', encoding='utf8').read()
+page = open('tpl_clean.html', encoding='utf8').read()
+page = (page.replace('{{KEEP}}', keep)
+            .replace('{{TITLE}}', html.escape(title))
+            .replace('{{TMAIN}}', html.escape(TITLE_MAIN))
+            .replace('{{TSUB}}', html.escape(TITLE_SUB))
+            .replace('{{HEAD}}', two_line(cover_head))
+            .replace('{{LEAD}}', inline(cover_lead))
+            .replace('{{VALUES}}', vals)
+            .replace('{{HEROCARDS}}', HERO_CARDS)
+            .replace('{{TIMELINE}}', timeline)
+            .replace('{{TABS}}', tabhtml)
+            .replace('{{DRAWER}}', drawerhtml)
+            .replace('{{RAIL}}', railhtml)
+            .replace('{{STOPS}}', ''.join(stops))
+            .replace('{{PREVIEWS}}', ''.join(prevs))
+            .replace('{{VIEWS}}', '\n'.join(views))
+            .replace('{{SOURCES}}', sources)
+            .replace('{{PLAYBOARD}}', open('play.html', encoding='utf8').read())
+            .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
+            .replace('{{AUGCSS}}', open('aug.css', encoding='utf8').read() + open('play.css', encoding='utf8').read())
+            .replace('{{AUGJS}}', open('aug.js', encoding='utf8').read().replace('{{ICONS_JSON}}', json.dumps(ICON, ensure_ascii=False)) + '\n' + open('proto.js', encoding='utf8').read()))
+open('out.html', 'w', encoding='utf8').write(page)
+print('ok', len(page), 'left:', re.findall(r'\{\{[A-Z]+\}\}', page))
+for bad in ('·', '것'):
+    print(bad, page.count(bad))
