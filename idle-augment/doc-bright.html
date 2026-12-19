@@ -154,9 +154,9 @@ td{padding:12px 14px 12px 0;border-bottom:1px solid #E1E5EC;vertical-align:top}t
 </article>
 <article class="sec flip" id="s3-2"><img class="side-art" src="img3d/card_fire.png" style="width:150px;left:-150px;top:150px" alt=""><div class="g">
   <div class="txt"><p class="num en">3-2<em>기본 규칙</em></p><h3>한 전투에 4번, 같은 등급 카드 3장 중 1장을 고른다</h3>
-  <ul class="pts"><li><b>시점</b><span>챕터 시작, 3, 7, 11웨이브 뒤</span></li><li><b>기준</b><span>센 카드보다 이번 적에게 통하는 카드</span></li><li><b>리롤</b><span>선택마다 무료 1번, 3장 전체 교체</span></li></ul></div>
+  <ul class="pts"><li><b>시점</b><span>챕터 시작, 3, 7, 11웨이브 뒤</span></li><li><b>기준</b><span>센 카드보다 이번 적에게 통하는 카드</span></li><li><b>리롤</b><span>카드마다 무료 1번, 그 카드만 다른 카드로</span></li></ul></div>
   <figure class="fig"><canvas data-anim="pick"></canvas><figcaption><b>고르는 기준</b>이번 챕터 적의 약점을 보고, 통하는 카드를 고른다</figcaption></figure></div>
-  <div class="detail"><h4>세부 자료</h4><div class="tblw"><table><thead><tr><th>항목</th><th>규칙</th><th>의도</th></tr></thead><tbody><tr><td>선택 시점</td><td>챕터 시작, 그리고 3, 7, 11웨이브를 깬 직후, 한 전투에 4번</td><td>출발, 초반, 중반, 보스 직전에 한 번씩 방향을 정한다</td></tr><tr><td>선택지</td><td>같은 등급 카드 3장 중 1장</td><td>무엇이 센가보다 이번 챕터의 적과 보스에 무엇이 통하는가를 고민한다</td></tr><tr><td>적의 약점</td><td>챕터마다 적과 보스의 약한 속성이 다르고, 챕터를 시작할 때 화면에 보여 준다</td><td>같은 증강체도 챕터에 따라 좋은 선택이 달라진다</td></tr><tr><td>리롤</td><td>선택마다 무료 1번, 3장 전체 교체</td><td>운이 나쁜 전투도 살릴 기회를 준다</td></tr></tbody></table></div></div>
+  <div class="detail"><h4>세부 자료</h4><div class="tblw"><table><thead><tr><th>항목</th><th>규칙</th><th>의도</th></tr></thead><tbody><tr><td>선택 시점</td><td>챕터 시작, 그리고 3, 7, 11웨이브를 깬 직후, 한 전투에 4번</td><td>출발, 초반, 중반, 보스 직전에 한 번씩 방향을 정한다</td></tr><tr><td>선택지</td><td>같은 등급 카드 3장 중 1장</td><td>무엇이 센가보다 이번 챕터의 적과 보스에 무엇이 통하는가를 고민한다</td></tr><tr><td>적의 약점</td><td>챕터마다 적과 보스의 약한 속성이 다르고, 챕터를 시작할 때 화면에 보여 준다</td><td>같은 증강체도 챕터에 따라 좋은 선택이 달라진다</td></tr><tr><td>리롤</td><td>카드마다 무료 1번, 그 카드 한 장만 다른 카드로 바꾼다</td><td>운이 나쁜 전투도 살릴 기회를 준다</td></tr></tbody></table></div></div>
 </article>
 <article class="sec" id="s3-3"><img class="side-art" src="img3d/crystal.png" style="width:110px;right:-120px;top:60px" alt=""><div class="g">
   <div class="txt"><p class="num en">3-3<em>선택 시점과 주기</em></p><h3>고르는 시간은 10초, 지켜보는 시간은 2분</h3>
@@ -224,14 +224,19 @@ const anims = {
   // 3-2: choosing by weakness, reroll
   pick(g, W, H, t) {
     floor(g, W, H); const T = t % 7;
-    rr(g, W * .5 - 112, H * .1, 224, 34, 17); g.fillStyle = '#FFFFFF'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#1F3150'; g.stroke();
-    icon(g, 'ice', W * .5 - 88, H * .1 + 17, 16, COL.ice); txt(g, '이번 챕터 보스의 약점: 냉기', W * .5 + 12, H * .1 + 17, 12.5, COL.ink, 700, 'center');
-    const reroll = T > 1.6 && T < 2.2, after = T >= 2.2;
-    const set = after ? [['ice', '서리 칼날'], ['fire', '불씨'], ['pierce', '꿰뚫는 화살']] : [['fire', '불씨'], ['pierce', '꿰뚫는 화살'], ['fire', '화염 폭풍']];
-    const cw = W * .2, chh = cw * 1.38, sx = W / 2 - cw * 1.6, y = H * .26;
-    set.forEach(([k, n], j) => { const sel = after && j === 0 && T > 3.2; const flip = reroll ? Math.abs(Math.cos((T - 1.6) / .6 * Math.PI)) : 1; g.save(); g.translate(sx + j * cw * 1.1 + cw / 2, 0); g.scale(flip, 1); card(g, -cw / 2, y - (sel ? 12 : 0), cw, chh, k, n, sel, sel || !after || T < 3.2 ? 1 : .45); g.restore(); });
-    g.fillStyle = '#1F3150'; rr(g, W / 2 - 46, y + chh + 30, 92, 30, 15); g.fill(); g.fillStyle = T > 1.2 && T < 1.7 ? '#FFE27A' : '#FFC93C'; rr(g, W / 2 - 46, y + chh + 26, 92, 30, 15); g.fill(); g.strokeStyle = '#1F3150'; g.lineWidth = 2.5; g.stroke(); txt(g, '리롤 1', W / 2, y + chh + 41, 12.5, '#1F3150', 800, 'center');
-    txt(g, after ? (T > 3.2 ? '약점에 맞는 카드를 골랐다' : '리롤로 3장이 바뀌었다') : '약점과 맞는 카드가 없다', W / 2, H * .92, 13, after && T > 3.2 ? COL.ice : COL.mute, 600, 'center');
+    rr(g, W * .5 - 112, H * .08, 224, 34, 17); g.fillStyle = '#FFFFFF'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#1F3150'; g.stroke();
+    icon(g, 'ice', W * .5 - 88, H * .08 + 17, 16, COL.ice); txt(g, '이번 챕터 보스의 약점: 냉기', W * .5 + 12, H * .08 + 17, 12.5, COL.ink, 700, 'center');
+    const flipT = T > 1.6 && T < 2.2, after = T >= 2.2, chosen = T > 3.2;
+    const set = [['fire', '불씨'], after ? ['ice', '서리 칼날'] : ['fire', '화염 폭풍'], ['pierce', '꿰뚫는 화살']];
+    const cw = W * .2, chh = cw * 1.3, sx = W / 2 - cw * 1.6, y = H * .22;
+    set.forEach(([k, n], j) => {
+      const cx = sx + j * cw * 1.1, sel = chosen && j === 1, flip = j === 1 && flipT ? Math.abs(Math.cos((T - 1.6) / .6 * Math.PI)) : 1;
+      g.save(); g.translate(cx + cw / 2, 0); g.scale(flip, 1); card(g, -cw / 2, y - (sel ? 12 : 0), cw, chh, k, n, sel, !chosen || sel ? 1 : .45); g.restore();
+      const used = j === 1 && T > 1.6, by = y + chh + 18, hot = j === 1 && T > 1.1 && T < 1.6;
+      g.globalAlpha = used ? .35 : 1; g.fillStyle = '#1F3150'; rr(g, cx + cw / 2 - 30, by + 3, 60, 24, 12); g.fill(); g.fillStyle = hot ? '#FFE27A' : '#FFC93C'; rr(g, cx + cw / 2 - 30, by, 60, 24, 12); g.fill(); g.strokeStyle = '#1F3150'; g.lineWidth = 2; g.stroke();
+      txt(g, used ? '리롤 0' : '리롤 1', cx + cw / 2, by + 12.5, 11, '#1F3150', 800, 'center'); g.globalAlpha = 1;
+    });
+    txt(g, chosen ? '약점에 맞는 카드를 골랐다' : after ? '그 카드 한 장만 바뀌었다' : '가운데 카드만 리롤한다', W / 2, H * .92, 13, chosen ? COL.ice : COL.mute, 700, 'center');
   },
   // 3-3: time ratio 10s vs 2min
   time(g, W, H, t) {
