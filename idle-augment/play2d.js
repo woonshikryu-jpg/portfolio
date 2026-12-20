@@ -105,6 +105,11 @@ reset();
 const reach = () => 100 * (1 + .5 * Math.min(2, L('atk')));
 const heroSz = () => 92 + S.aug.length * 6 + L('atk') * 8;
 const ELS = () => Object.keys(S.el);
+/* 기술 피해 비율: 공격력(또는 최대 체력)의 몇 배인지. 카드 설명도 이 표를 그대로 읽는다 */
+const R = {thorn:.015, nova:1.4, shatter:1, burn:.8, boom:1.3, meteor:3.2, sky:2.5, bounce:.7, shield:.3, burst:1.8, spear:2.7, storm:.8, wave:.9, critBoom:.5, merc:{r:1.4, l:2}};
+const BASE_ATK = 22;
+const ATK = () => BASE_ATK * S.mul.atk;   // 파티 공격력(주인공 기준)
+const atkBonus = (k, g, b) => (g === 'n' ? (k === 'atk' ? .35 : .1) : g === 'r' ? .2 : .3) * b;
 
 function startWave() {
   S.wave++;
@@ -131,12 +136,12 @@ function openPick() {
   const idx = S.pickIdx;
   if (idx === 0) { const r = Math.random(); S.flow = FLOW[r < .08 ? 'l' : r < .40 ? 'r' : 'n']; }
   const g = S.flow[idx], shown = [];
-  S.cardsNow = [0,1,2].map(() => { const k = drawCard(g, shown); shown.push(k); return {k, rr:1}; });
+  S.cardsNow = [0,1,2].map(() => { const k = drawCard(g, shown); shown.push(k); return {k, g, rr:1}; });
   const force = (Q.get('force') || '').split(',')[idx];   // 테스트용: ?force=storm,chain,ember,spear
-  if (force && CARDS[force]) S.cardsNow[0].k = force;
+  if (force && CARDS[force] && POOL[g].includes(force) && !S.cardsNow.some(c => c.k === force)) S.cardsNow[0].k = force;
   S.pickTimer = AUTO ? .5 : 10;
   $('pickT').textContent = `증강체 선택 ${idx + 1}/4, ${['챕터 시작', '3웨이브 뒤', '7웨이브 뒤', '11웨이브 뒤'][idx]}`;
-  $('pickS').textContent = `같은 ${GNAME[g]} 등급 3장 가운데 1장을 고릅니다. 늦게 받는 증강체일수록 수치가 커집니다(×${BOOST[idx]}). 카드 아래 버튼으로 카드마다 1번 다시 뽑을 수 있습니다.`;
+  $('pickS').innerHTML = `이번 선택은 <b>${GNAME[g]}</b> 등급입니다. ${GNAME[g]} 증강체 3장 가운데 1장을 고르세요${BOOST[idx] > 1 ? `(후반 보정 ×${BOOST[idx]})` : ''}.<br>지금 공격력 <b>${Math.round(ATK())}</b>, 최대 체력 <b>${Math.round(S.hpMax)}</b>. 카드 아래 버튼으로 카드마다 1번 다시 뽑을 수 있습니다.`;
   renderCards(); $('ovPick').classList.add('on');
 }
 function drawCard(g, exclude) {
@@ -152,51 +157,56 @@ function bestIdx() {   // 테스트용(?best): 냉기 우선
 /* 카드에 적는 정확한 수치(롤 증강체처럼). choose()와 augSkills()에 쓰인 값 그대로. 기술 피해는 공격력 배율을 함께 받는다 */
 const N = (v, c) => `<em class="${c}">${v}</em>`;
 const P = v => Math.round(v * 100) + '%';
-function cardLines(k, b) {
-  const r = x => Math.round(x * b), A = (v, c = 'atk') => N('+' + P(v * b), c);
+function cardLines(k, g, b) {
+  const atkNow = BASE_ATK * (S.mul.atk + atkBonus(k, g, b));             // 이 카드를 고른 뒤 공격력
+  const hpNow = S.hpMax * (k === 'hp' ? 1 + .35 * b : 1);
+  const A = v => N('+' + P(v * b), 'c-atk');
+  const ad = (ratio, c = 'c-atk') => `${N('공격력의 ' + P(ratio), c)}(약 ${Math.round(atkNow * ratio)})`;   // 공격력 비례 피해
+  const hd = (ratio, c = 'c-hp') => `${N('최대 체력의 ' + P(ratio), c)}(약 ${Math.round(hpNow * ratio)})`;   // 체력 비례
+  const own = `공격력 ${A(atkBonus(k, g, 1))}`;
   switch (k) {
-    case 'atk':   return [`공격력 ${A(.35)}`, `주인공 베기가 <b>회전 베기</b>로 바뀌고, 범위 ${N('+' + P(.5 * Math.min(2, b)), 'atk')}`];
-    case 'aspd':  return [`공격 속도 ${A(.5, 'spd')}`, `공격력 ${A(.1)}`, `주인공이 한 번 더 벱니다(두 번째는 피해 ${N('80%', 'atk')})`];
-    case 'crit':  return [`치명타 확률 ${A(.25, 'crit')}`, `공격력 ${A(.1)}`, `치명타 피해 ${N('200% → 300%', 'crit')}, 치명타마다 주변에 피해 ${N('50%', 'crit')} 폭발`];
-    case 'hp':    return [`최대 체력 ${A(.35, 'hp')}`, `공격력 ${A(.1)}`, `${N('4초', 'tm')}마다 가시 파동: 반경 ${N(210, 'tm')}, 피해 ${N(r(22), 'atk')}, 적을 밀어냄`];
-    case 'frost': return [`공격력 ${A(.2)}`, `모든 공격에 냉기: ${N('2번', 'ice')} 맞은 적 ${N('2초', 'ice')} 빙결(보스는 5번에 1초)`, `${N('5초', 'tm')}마다 서리 폭발: 반경 ${N(300, 'tm')}, 피해 ${N(r(30), 'ice')}, 모두 빙결`, `보스에게 냉기 피해 ${N('×1.5', 'ice')}, 언 적은 받는 피해 ${N('+30%', 'ice')}`];
-    case 'ember': return [`공격력 ${A(.2)}`, `모든 공격에 화상 ${N('3초', 'fire')}(초당 피해 약 ${N(r(18), 'fire')})`, `불탄 적이 죽으면 폭발: 반경 ${N(120, 'tm')}, 피해 ${N(r(28), 'fire')}`, `${N('4초', 'tm')}마다 운석 ${N('4개', 'fire')}: 하나에 피해 ${N(r(70), 'fire')}`];
-    case 'chain': return [`공격력 ${A(.2)}`, `공격의 ${N('50%', 'bolt')}가 적 ${N('4마리', 'bolt')}에게 튐(피해 ${N('70%', 'bolt')})`, `${N('3초', 'tm')}마다 하늘 번개 ${N('6번', 'bolt')}: 한 번에 피해 ${N(r(55), 'bolt')}`];
-    case 'pierce':return [`공격력 ${A(.2)}`, `궁수 화살 ${N('1발 → 5발', 'atk')}(한 발 피해 ${N(P(.6 + .3 * b), 'atk')})`, `화살과 마법이 적을 ${N('모두 관통', 'atk')}`];
-    case 'wave':  return [`공격력 ${A(.2)}`, `벨 때마다 검기 ${N('3개', 'atk')}: 하나에 피해 ${N(P(.9 * b), 'atk')}, 관통`];
-    case 'guard': return [`공격력 ${A(.2)}`, `${N('6초', 'tm')}마다 보호막: 최대 체력의 ${N(P(.3 * b), 'hp')}`, `깨질 때 반경 ${N(260, 'tm')} 피해 ${N(r(40), 'atk')}, 적을 날려 버림`];
-    case 'merc':  return [`공격력 ${A(.2)}`, `냉기 기사 합류: 공격력 ${N(30, 'ice')}, ${N('0.7초', 'tm')}마다 범위 ${N(130, 'tm')} 얼음 베기`, `${N('5초', 'tm')}마다 서리 폭발: 피해 ${N(r(30), 'ice')}, 모두 빙결`];
-    case 'spear': return [`공격력 ${A(.3)}`, `${N('3초', 'tm')}마다 얼음 창 ${N('8개', 'ice')}: 하나에 피해 ${N(r(60), 'ice')}, 관통, 냉기`, `창이 지나간 물웅덩이를 얼림`];
-    case 'storm': return [`공격력 ${A(.3)}`, `화염 회오리 ${N('3개', 'fire')}가 주위를 돎: 초당 피해 ${N(r(72), 'fire')}, 화상`, `닿은 풀숲에 불이 번짐`];
+    case 'atk':   return [own, `주인공 베기가 <strong>회전 베기</strong>로 바뀜`, `베기 범위 ${N('+' + P(.5 * Math.min(2, b)), 'c-atk')}`];
+    case 'aspd':  return [`공격 속도 ${N('+' + P(.5 * b), 'c-spd')}`, own, `주인공이 한 번 더 벰: ${ad(.8)} 피해`];
+    case 'crit':  return [`치명타 확률 ${N('+' + P(.25 * b), 'c-crit')}`, own, `치명타 피해 ${N('공격력의 200% → 300%', 'c-crit')}`, `치명타마다 주변 폭발: 그 피해의 ${N(P(R.critBoom), 'c-crit')}`];
+    case 'hp':    return [`최대 체력 ${N('+' + P(.35 * b), 'c-hp')}`, own, `${N('4초', 'c-tm')}마다 가시 파동: ${hd(R.thorn * b)} 피해, 적을 밀어냄`];
+    case 'frost': return [own, `모든 공격에 냉기: ${N('2번', 'c-ice')} 맞은 적 ${N('2초', 'c-ice')} 빙결(보스 5번, 1초)`, `${N('5초', 'c-tm')}마다 서리 폭발(반경 ${N(300, 'c-tm')}): ${ad(R.nova * b, 'c-ice')} 피해, 모두 빙결`, `보스에게 냉기 피해 ${N('×1.5', 'c-ice')}, 언 적이 받는 피해 ${N('+30%', 'c-ice')}`];
+    case 'ember': return [own, `모든 공격에 화상 ${N('3초', 'c-fire')}: 초당 ${ad(R.burn * b, 'c-fire')}`, `불탄 적이 죽으면 폭발: ${ad(R.boom * b, 'c-fire')} 피해`, `${N('4초', 'c-tm')}마다 운석 ${N('4개', 'c-fire')}: 하나에 ${ad(R.meteor * b, 'c-fire')}`];
+    case 'chain': return [own, `공격의 ${N('50%', 'c-bolt')}가 적 ${N('4마리', 'c-bolt')}에게 튐: 그 피해의 ${N(P(R.bounce), 'c-bolt')}`, `${N('3초', 'c-tm')}마다 하늘 번개 ${N('6번', 'c-bolt')}: 한 번에 ${ad(R.sky * b, 'c-bolt')}`];
+    case 'pierce':return [own, `궁수 화살 ${N('1발 → 5발', 'c-atk')}: 한 발이 궁수 공격의 ${N(P(.6 + .3 * b), 'c-atk')}`, `화살과 마법이 적을 ${N('모두 관통', 'c-atk')}`];
+    case 'wave':  return [own, `벨 때마다 검기 ${N('3개', 'c-atk')}: 하나에 ${ad(R.wave * b)} 피해, 관통`];
+    case 'guard': return [own, `${N('6초', 'c-tm')}마다 보호막: ${hd(R.shield * b)}`, `보호막이 깨질 때 주변에 ${ad(R.burst * b)} 피해, 적을 날려 버림`];
+    case 'merc':  return [own, `냉기 기사 합류${g === 'l' ? '(전설: 더 강함)' : ''}: ${N('0.7초', 'c-tm')}마다 얼음 베기 ${ad(R.merc[g], 'c-ice')}`, `${N('5초', 'c-tm')}마다 서리 폭발: ${ad(R.nova * b, 'c-ice')} 피해, 모두 빙결`];
+    case 'spear': return [own, `${N('3초', 'c-tm')}마다 얼음 창 ${N('8개', 'c-ice')}: 하나에 ${ad(R.spear * b, 'c-ice')}, 관통, 냉기`, `창이 지나간 물웅덩이를 얼림`];
+    case 'storm': return [own, `화염 회오리 ${N('3개', 'c-fire')}가 주위를 돎: 초당 ${ad(R.storm * 4 * b, 'c-fire')}, 화상`, `닿은 풀숲에 불이 번짐`];
   }
   return [];
 }
 function renderCards() {
   const boost = BOOST[S.pickIdx];
   $('cards').innerHTML = S.cardsNow.map((c, i) => { const d = CARDS[c.k];
-    return `<div class="cwrap"><div class="card ${d.g}" data-i="${i}"><span class="gr">${GNAME[d.g]}</span>${boost > 1 ? `<span class="bst">후반 보정 ×${boost} 적용</span>` : ''}<img src="img2d/web/${d.icon}.webp" alt=""><b>${d.name}</b>
-      <ul>${cardLines(c.k, boost).map(l => `<li>${l}</li>`).join('')}</ul><div class="note">기술 피해는 공격력에 비례해 커집니다</div></div>
+    return `<div class="cwrap"><div class="card ${c.g}" data-i="${i}"><span class="gr">${GNAME[c.g]}</span>${boost > 1 ? `<span class="bst">후반 보정 ×${boost} 적용</span>` : ''}<img src="img2d/web/${d.icon}.webp" alt=""><b>${d.name}</b>
+      <ul>${cardLines(c.k, c.g, boost).map(l => `<li>${l}</li>`).join('')}</ul><div class="note">괄호 안은 이 카드를 고른 뒤의 값</div></div>
       <button class="rr" data-r="${i}" ${c.rr ? '' : 'disabled'} title="${c.rr ? '이 카드만 다시 뽑기(1번)' : '이미 다시 뽑았습니다'}" aria-label="다시 뽑기"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`; }).join('');
 }
 $('cards').addEventListener('click', ev => {
   const r = ev.target.closest('[data-r]');
-  if (r) { const c = S.cardsNow[+r.dataset.r]; if (!c.rr) return; c.k = drawCard(CARDS[c.k].g, S.cardsNow.map(x => x.k)); c.rr = 0; renderCards(); return; }
+  if (r) { const c = S.cardsNow[+r.dataset.r]; if (!c.rr) return; c.k = drawCard(c.g, S.cardsNow.map(x => x.k)); c.rr = 0; renderCards(); return; }
   const card = ev.target.closest('.card'); if (card) choose(+card.dataset.i);
 });
 function choose(i) {
-  const k = S.cardsNow[i].k, c = CARDS[k], b = BOOST[S.pickIdx];
-  S.aug.push({k, boost:b});
+  const k = S.cardsNow[i].k, g = S.cardsNow[i].g, c = CARDS[k], b = BOOST[S.pickIdx];
+  S.aug.push({k, g, boost:b});
   S.lv[k] = (S.lv[k] || 0) + b;
-  S.mul.atk += (c.g === 'n' ? (k === 'atk' ? .35 : .1) : c.g === 'r' ? .2 : .3) * b;
+  S.mul.atk += atkBonus(k, g, b);
   if (k === 'aspd') S.mul.spd += .5 * b;
   if (k === 'crit') S.mul.crit += .25 * b;
   if (k === 'hp') { const m = S.hpMax * (1 + .35 * b); S.hp += m - S.hpMax; S.hpMax = m; }
   if (c.el) S.el[c.el] = (S.el[c.el] || 0) + b;
-  if (k === 'merc') S.party.push({k:'merc_ice', x:S.hero.x + 70, y:S.hero.y - 30, sz:96, cd:0, rate:.7, dmg:30, kind:'slash', reach:130, el:'frost', bob:.7, ox:74, oy:-34, join:1});
+  if (k === 'merc') S.party.push({k:'merc_ice', x:S.hero.x + 70, y:S.hero.y - 30, sz:g === 'l' ? 110 : 96, cd:0, rate:.7, dmg:BASE_ATK * R.merc[g], kind:'slash', reach:g === 'l' ? 160 : 130, el:'frost', bob:.7, ox:74, oy:-34, join:1});
   S.hp = Math.min(S.hpMax, S.hp + S.hpMax * .25);
   $('ovPick').classList.remove('on');
   S.pickIdx++; renderSlots();
-  S.cine = {k, t:0, life:1.5};   // 고르는 순간 연출
+  S.cine = {k, g, t:0, life:1.5};   // 고르는 순간 연출
   S.shake = 14;
   S.state = 'cine';
 }
@@ -222,7 +232,7 @@ function partyAttack(p) {
       alive().forEach(e => { if (dist(p, e) < r + e.r) hit(e, atk, {els:ELS()}); });
     } else slashAt(p, ang, r, atk, col, p.k === 'hero' ? 1 : 1.3);
     if (p.k === 'hero' && L('aspd')) S.later.push({t:.12, f:() => slashAt(p, ang + Math.PI * .5, r, atk * .8, '#9ff3ff', 1)});
-    if (p.k === 'hero' && L('wave')) [-.4, 0, .4].forEach(da => shoot(p, ang + da, {type:'wave', dmg:atk * .9 * L('wave'), pierce:1, els:ELS(), size:1 + .3 * L('wave')}));
+    if (p.k === 'hero' && L('wave')) [-.4, 0, .4].forEach(da => shoot(p, ang + da, {type:'wave', dmg:atk * R.wave * L('wave'), pierce:1, els:ELS(), size:1 + .3 * L('wave')}));
     p.lunge = .15; return true;
   }
   const t = nearestTo(p, 560);
@@ -250,14 +260,14 @@ function hit(e, dmg, o = {}) {
   if (crit || e.boss || e.elite || o.big || Math.random() < .35)
     S.texts.push({x:e.x + rnd(-14, 14), y:e.y - e.sz * .8, v:Math.round(d), crit, t:0, big:o.big,
       c:crit ? '#ff4d6a' : o.field ? '#ffb347' : els.includes('frost') ? '#a8e4ff' : els.includes('fire') ? '#ffa24a' : els.includes('bolt') ? '#fff36b' : '#ffe15a'});
-  if (crit && L('crit')) { boom(e.x, e.y - 20, '#ff4d6a', 70, true); alive().forEach(o2 => { if (o2 !== e && dist(o2, e) < 80) hit(o2, dmg * .5, {noCrit:1}); }); S.shake = Math.max(S.shake, 3); }
+  if (crit && L('crit')) { boom(e.x, e.y - 20, '#ff4d6a', 70, true); alive().forEach(o2 => { if (o2 !== e && dist(o2, e) < 80) hit(o2, dmg * R.critBoom, {noCrit:1}); }); S.shake = Math.max(S.shake, 3); }
   if (els.includes('fire')) { e.burnT = 3; fieldReact(e, 'fire'); }
   if (els.includes('frost')) {
     fieldReact(e, 'frost');
     e.chill++; if (e.chill >= (e.boss ? 5 : 2) && e.frozen <= 0) { e.chill = 0; e.frozen = e.boss ? 1 : 2; S.stats.freezes++; S.fx.push({type:'ice', x:e.x, y:e.y, t:0, life:.5, r:e.r + 16}); }
   }
   if (els.includes('bolt') && !o.chain && Math.random() < .5) {
-    alive().filter(o2 => o2 !== e && dist(o2, e) < 260).slice(0, 4).forEach(o2 => { zap(e, o2); hit(o2, dmg * .7, {els:['bolt'], chain:1}); });
+    alive().filter(o2 => o2 !== e && dist(o2, e) < 260).slice(0, 4).forEach(o2 => { zap(e, o2); hit(o2, dmg * R.bounce, {els:['bolt'], chain:1}); });
     const pud = S.props.find(p => p.k === 'obj_puddle' && !p.on && dist(p, e) < 260 && p.cd <= 0);
     if (pud) waterArc(pud, dmg * 2);
   }
@@ -270,11 +280,11 @@ function killed(e) {
   S.fx.push({type:'pop', x:e.x, y:e.y - e.sz * .3, t:0, life:.35, r:e.r * 1.4});
   if (e.burnT > 0 && L('ember')) {   // 불탄 적은 터진다(연쇄)
     S.stats.explodes++; boom(e.x, e.y - 10, '#ff8a2a', 120, true); S.shake = Math.max(S.shake, 2);
-    S.later.push({t:.06, f:() => alive().forEach(o2 => { if (dist(o2, e) < 120) hit(o2, 28 * L('ember') * S.mul.atk, {els:['fire'], noCrit:1}); })});
+    S.later.push({t:.06, f:() => alive().forEach(o2 => { if (dist(o2, e) < 120) hit(o2, ATK() * R.boom * L('ember'), {els:['fire'], noCrit:1}); })});
   }
   if (e.frozen > 0 && S.el.frost) {   // 얼어붙은 적은 깨지며 파편
     S.fx.push({type:'shard', x:e.x, y:e.y - 20, t:0, life:.45});
-    S.later.push({t:.05, f:() => alive().forEach(o2 => { if (dist(o2, e) < 95) hit(o2, 22 * S.el.frost * S.mul.atk, {els:['frost'], noCrit:1}); })});
+    S.later.push({t:.05, f:() => alive().forEach(o2 => { if (dist(o2, e) < 95) hit(o2, ATK() * R.shatter * S.el.frost, {els:['frost'], noCrit:1}); })});
   }
   if (e.boss) { boom(e.x, e.y - 80, '#ffd34d', 300, true); S.shake = 20; S.won = true; S.state = 'over'; setTimeout(end, 900); }
 }
@@ -284,10 +294,10 @@ function augSkills(dt) {
   const h = S.hero, tm = S.tm;
   if (L('hp') && (tm.thorn -= dt) <= 0) { tm.thorn = 4;
     S.fx.push({type:'ring', x:h.x, y:h.y, r:210, c:'#7dff9a', t:0, life:.45}); flashSlot('hp');
-    alive().forEach(e => { if (dist(e, h) < 210) hit(e, 22 * L('hp') * S.mul.atk, {kb:{x:h.x, y:h.y, f:160}, noCrit:1}); }); }
+    alive().forEach(e => { if (dist(e, h) < 210) hit(e, S.hpMax * R.thorn * L('hp'), {kb:{x:h.x, y:h.y, f:160}, noCrit:1}); }); }
   if (S.el.frost && (L('frost') || L('merc')) && (tm.nova -= dt) <= 0) { tm.nova = 5;
     const r = 300; S.fx.push({type:'nova', x:h.x, y:h.y, r, t:0, life:.6}); S.shake = Math.max(S.shake, 6); flashSlot('frost'); flashSlot('merc');
-    alive().forEach(e => { if (dist(e, h) < r) { hit(e, 30 * S.el.frost * S.mul.atk, {els:['frost'], noCrit:1}); if (!e.boss) e.frozen = 2; } });
+    alive().forEach(e => { if (dist(e, h) < r) { hit(e, ATK() * R.nova * S.el.frost, {els:['frost'], noCrit:1}); if (!e.boss) e.frozen = 2; } });
     S.props.filter(p => p.k === 'obj_puddle' && !p.on && dist(p, h) < r + 120).forEach(p => fieldReact(p, 'frost')); }
   if (L('ember') && (tm.meteor -= dt) <= 0) { tm.meteor = 4; flashSlot('ember');
     const tg = alive().filter(e => dist(e, h) < 620).sort(() => Math.random() - .5).slice(0, 4);
@@ -295,17 +305,17 @@ function augSkills(dt) {
   if (L('chain') && (tm.sky -= dt) <= 0) { tm.sky = 3; flashSlot('chain');
     alive().filter(e => dist(e, h) < 640).sort(() => Math.random() - .5).slice(0, 6).forEach((e, i) => S.later.push({t:.07 * i, f:() => {
       if (e.hp <= 0) return; S.fx.push({type:'sky', x:e.x, y:e.y, t:0, life:.3}); S.shake = Math.max(S.shake, 4);
-      alive().forEach(o => { if (dist(o, e) < 90) hit(o, 55 * L('chain') * S.mul.atk, {els:['bolt'], chain:1, big:1}); });
+      alive().forEach(o => { if (dist(o, e) < 90) hit(o, ATK() * R.sky * L('chain'), {els:['bolt'], chain:1, big:1}); });
       const pud = S.props.find(p => p.k === 'obj_puddle' && !p.on && dist(p, e) < 260 && p.cd <= 0); if (pud) waterArc(pud, 60 * L('chain')); }})); }
   if (L('guard') && (tm.guard -= dt) <= 0 && S.shield <= 0) { tm.guard = 6;
-    S.shieldMax = S.shield = S.hpMax * .3 * L('guard'); S.fx.push({type:'ring', x:h.x, y:h.y - 30, r:140, c:'#ffd34d', t:0, life:.5}); flashSlot('guard'); }
+    S.shieldMax = S.shield = S.hpMax * R.shield * L('guard'); S.fx.push({type:'ring', x:h.x, y:h.y - 30, r:140, c:'#ffd34d', t:0, life:.5}); flashSlot('guard'); }
   if (L('spear') && (tm.spear -= dt) <= 0) { tm.spear = 3; flashSlot('spear'); S.shake = Math.max(S.shake, 5);
-    for (let i = 0; i < 8; i++) shoot(h, i * Math.PI / 4 + S.t, {type:'spear', dmg:60 * L('spear') * S.mul.atk, pierce:1, els:['frost'], big:1}); }
+    for (let i = 0; i < 8; i++) shoot(h, i * Math.PI / 4 + S.t, {type:'spear', dmg:ATK() * R.spear * L('spear'), pierce:1, els:['frost'], big:1}); }
   if (L('storm')) {
     tm.orb += dt * 2.2;
     if ((tm.stormTick -= dt) <= 0) { tm.stormTick = .25;
       for (let i = 0; i < 3; i++) { const a = tm.orb + i * 2.094, ox = h.x + Math.cos(a) * 190, oy = h.y + Math.sin(a) * 120;
-        alive().forEach(e => { if (Math.hypot(e.x - ox, e.y - oy) < 80) hit(e, 18 * L('storm') * S.mul.atk, {els:['fire'], noCrit:1}); });
+        alive().forEach(e => { if (Math.hypot(e.x - ox, e.y - oy) < 80) hit(e, ATK() * R.storm * L('storm'), {els:['fire'], noCrit:1}); });
         S.props.filter(p => p.k === 'obj_bush' && !p.on && Math.hypot(p.x - ox, p.y - oy) < 110).forEach(igniteBush); } }
   }
 }
@@ -338,7 +348,7 @@ function update(dt) {
   S.shake = Math.max(0, S.shake - dt * 30);
   if (S.state === 'cine') {
     const c = S.cine; c.t += dt; S.t += dt;
-    if (c.t > .55 && !c.burst) { c.burst = 1; S.fx.push({type:'shock', x:S.hero.x, y:S.hero.y, t:0, life:.7, c:GCOL[CARDS[c.k].g]}); S.shake = 16; }
+    if (c.t > .55 && !c.burst) { c.burst = 1; S.fx.push({type:'shock', x:S.hero.x, y:S.hero.y, t:0, life:.7, c:GCOL[c.g]}); S.shake = 16; }
     S.fx.forEach(f => f.t += dt); S.fx = S.fx.filter(f => f.t < f.life);
     if (c.t >= c.life) { S.cine = null; startWave(); }
     hud(); return;
@@ -363,7 +373,7 @@ function update(dt) {
   alive().forEach(e => {
     e.bob += dt * 7; if (e.flash > 0) e.flash -= dt; if (e.lunge > 0) e.lunge -= dt;
     if (e.kb.x || e.kb.y) { e.x += e.kb.x * dt * 6; e.y += e.kb.y * dt * 6; e.kb.x *= .82; e.kb.y *= .82; if (Math.abs(e.kb.x) + Math.abs(e.kb.y) < 2) e.kb.x = e.kb.y = 0; }
-    if (e.burnT > 0) { e.burnT -= dt; if (Math.random() < dt * 3) hit(e, 6 * Math.max(1, S.el.fire || 0) * S.mul.atk, {noCrit:1}); }
+    if (e.burnT > 0) { e.burnT -= dt; if (Math.random() < dt * 3) hit(e, ATK() * R.burn / 3 * Math.max(1, S.el.fire || 0), {noCrit:1}); }
     if (e.hp <= 0) return;
     if (e.frozen > 0) { e.frozen -= dt; return; }
     const onIce = !e.fly && S.props.some(p => p.k === 'obj_puddle' && p.on && dist(p, e) < 90);
@@ -387,7 +397,7 @@ function update(dt) {
     if (p.cd > 0) p.cd -= dt;
     if (!p.on) return; p.t -= dt;
     if (p.k === 'obj_bush') {
-      if ((p.tick -= dt) <= 0) { p.tick = .5; alive().forEach(e => { if (!e.fly && dist(e, p) < 130) hit(e, 14 * S.mul.atk, {field:1, noCrit:1}); }); }
+      if ((p.tick -= dt) <= 0) { p.tick = .5; alive().forEach(e => { if (!e.fly && dist(e, p) < 130) hit(e, ATK() * .64, {field:1, noCrit:1}); }); }
       if (S.phase2 && p.t <= 0) p.t = 1;
     }
     if (p.t <= 0) p.on = false;
@@ -401,7 +411,7 @@ function update(dt) {
 
   S.fx.forEach(f => {
     if (f.type === 'meteor' && f.t >= .4 && !f.done) { f.done = 1; boom(f.x, f.y, '#ff6a1f', 150, true); S.shake = Math.max(S.shake, 6);
-      alive().forEach(e => { if (dist(e, f) < 140) hit(e, 70 * L('ember') * S.mul.atk, {els:['fire'], big:1, kb:{x:f.x, y:f.y, f:90}}); });
+      alive().forEach(e => { if (dist(e, f) < 140) hit(e, ATK() * R.meteor * L('ember'), {els:['fire'], big:1, kb:{x:f.x, y:f.y, f:90}}); });
       S.props.filter(p => p.k === 'obj_bush' && !p.on && dist(p, f) < 220).forEach(igniteBush); }
   });
 
@@ -455,7 +465,7 @@ function heroAI(dt) {   // 몹을 피해 돌며 사냥
 function dmgParty(d) {
   if (S.shield > 0) { const a = Math.min(S.shield, d); S.shield -= a; d -= a;
     if (S.shield <= 0 && L('guard')) { const h = S.hero; S.fx.push({type:'shock', x:h.x, y:h.y, t:0, life:.5, c:'#ffd34d', r:260}); S.shake = Math.max(S.shake, 8);
-      alive().forEach(e => { if (dist(e, h) < 260) hit(e, 40 * L('guard') * S.mul.atk, {kb:{x:h.x, y:h.y, f:240}, noCrit:1}); }); } }
+      alive().forEach(e => { if (dist(e, h) < 260) hit(e, ATK() * R.burst * L('guard'), {kb:{x:h.x, y:h.y, f:240}, noCrit:1}); }); } }
   S.hp -= d;
 }
 function bossAct(b, dt, d) {
@@ -480,7 +490,7 @@ function end() {
   $('resL').textContent = S.won
     ? `기획서의 기준 세팅은 보스를 약 90초에 겨우 잡도록 맞춰져 있습니다. 이번 전투에서는 고른 증강체 4개와 필드 효과로 ${S.bossT.toFixed(0)}초 만에 보스를 잡았습니다.`
     : '증강체는 보스를 잡기 위한 전제입니다. 보스 약점(냉기)과 무대에 맞는 증강체를 고르면, 같은 성장으로 한 단계 더 나아갈 수 있습니다.';
-  $('resA').innerHTML = S.aug.map(a => `<div><img src="img2d/web/${CARDS[a.k].icon}.webp" alt="">${CARDS[a.k].name}<br><small style="color:#7a8296">${GNAME[CARDS[a.k].g]} ×${a.boost}</small></div>`).join('');
+  $('resA').innerHTML = S.aug.map(a => `<div><img src="img2d/web/${CARDS[a.k].icon}.webp" alt="">${CARDS[a.k].name}<br><small style="color:#7a8296">${GNAME[a.g]} ×${a.boost}</small></div>`).join('');
   const st = S.stats;
   $('resList').innerHTML = `<b>필드 효과</b> 풀숲 불길 ${st.fieldFire}번, 얼어붙은 물웅덩이 ${st.fieldIce}번, 물웅덩이 전기 ${st.fieldBolt}번<br><b>속성 효과</b> 빙결 ${st.freezes}번, 화상 폭발 ${st.explodes}번<br><b>처치</b> ${st.kills}마리, <b>전투 시간</b> ${fmt(S.fightT)}`;
   $('ovRes').classList.add('on');
@@ -623,7 +633,7 @@ function tornado(x, y, s) {
   cx.restore();
 }
 function drawCine() {   // 증강체를 고른 순간: 화면이 멈추고, 아이콘이 크게 박히고, 충격파
-  const c = S.cine, d = CARDS[c.k], col = GCOL[d.g];
+  const c = S.cine, d = CARDS[c.k], col = GCOL[c.g];
   const a = c.t < .15 ? c.t / .15 : c.t > c.life - .3 ? (c.life - c.t) / .3 : 1;
   cx.save();
   cx.globalAlpha = .55 * a; cx.fillStyle = '#05070f'; cx.fillRect(0, 0, W, H);
@@ -638,7 +648,7 @@ function drawCine() {   // 증강체를 고른 순간: 화면이 멈추고, 아�
   if (im.complete) cx.drawImage(im, W / 2 - 250 - sz / 2, H / 2 - sz / 2, sz, sz); cx.restore();
   const tx = W / 2 - 130 + (c.t < .25 ? (1 - c.t / .25) * 120 : 0);
   cx.textAlign = 'left'; cx.lineJoin = 'round';
-  cx.font = '800 22px Pre'; cx.fillStyle = col; cx.fillText(`${GNAME[d.g]} 증강체 ${S.aug.length}/4`, tx, H / 2 - 40);
+  cx.font = '800 22px Pre'; cx.fillStyle = col; cx.fillText(`${GNAME[c.g]} 증강체 ${S.aug.length}/4`, tx, H / 2 - 40);
   cx.font = '900 58px Pre'; cx.strokeStyle = 'rgba(0,0,0,.7)'; cx.lineWidth = 8; cx.strokeText(d.name, tx, H / 2 + 22); cx.fillStyle = '#ffffff'; cx.fillText(d.name, tx, H / 2 + 22);
   cx.font = '600 19px Pre'; cx.fillStyle = '#e6ecfa'; wrap(d.desc, tx, H / 2 + 60, 560, 27);
   cx.restore();
