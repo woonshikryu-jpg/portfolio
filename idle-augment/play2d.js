@@ -136,7 +136,7 @@ function openPick() {
   if (force && CARDS[force]) S.cardsNow[0].k = force;
   S.pickTimer = AUTO ? .5 : 10;
   $('pickT').textContent = `증강체 선택 ${idx + 1}/4, ${['챕터 시작', '3웨이브 뒤', '7웨이브 뒤', '11웨이브 뒤'][idx]}`;
-  $('pickS').textContent = `같은 ${GNAME[g]} 등급 3장 가운데 1장을 고릅니다. 늦게 받는 증강체일수록 효과가 커집니다(×${BOOST[idx]}).`;
+  $('pickS').textContent = `같은 ${GNAME[g]} 등급 3장 가운데 1장을 고릅니다. 늦게 받는 증강체일수록 수치가 커집니다(×${BOOST[idx]}). 카드 아래 버튼으로 카드마다 1번 다시 뽑을 수 있습니다.`;
   renderCards(); $('ovPick').classList.add('on');
 }
 function drawCard(g, exclude) {
@@ -149,12 +149,34 @@ function bestIdx() {   // 테스트용(?best): 냉기 우선
   const sc = k => (CARDS[k].el === 'frost' ? 3 : 0) + (CARDS[k].g === 'n' ? {atk:1, aspd:.9, crit:.7, hp:.4}[k] : 1);
   return S.cardsNow.reduce((b, c, i) => sc(c.k) > sc(S.cardsNow[b].k) ? i : b, 0);
 }
+/* 카드에 적는 정확한 수치(롤 증강체처럼). choose()와 augSkills()에 쓰인 값 그대로. 기술 피해는 공격력 배율을 함께 받는다 */
+const N = (v, c) => `<em class="${c}">${v}</em>`;
+const P = v => Math.round(v * 100) + '%';
+function cardLines(k, b) {
+  const r = x => Math.round(x * b), A = (v, c = 'atk') => N('+' + P(v * b), c);
+  switch (k) {
+    case 'atk':   return [`공격력 ${A(.35)}`, `주인공 베기가 <b>회전 베기</b>로 바뀌고, 범위 ${N('+' + P(.5 * Math.min(2, b)), 'atk')}`];
+    case 'aspd':  return [`공격 속도 ${A(.5, 'spd')}`, `공격력 ${A(.1)}`, `주인공이 한 번 더 벱니다(두 번째는 피해 ${N('80%', 'atk')})`];
+    case 'crit':  return [`치명타 확률 ${A(.25, 'crit')}`, `공격력 ${A(.1)}`, `치명타 피해 ${N('200% → 300%', 'crit')}, 치명타마다 주변에 피해 ${N('50%', 'crit')} 폭발`];
+    case 'hp':    return [`최대 체력 ${A(.35, 'hp')}`, `공격력 ${A(.1)}`, `${N('4초', 'tm')}마다 가시 파동: 반경 ${N(210, 'tm')}, 피해 ${N(r(22), 'atk')}, 적을 밀어냄`];
+    case 'frost': return [`공격력 ${A(.2)}`, `모든 공격에 냉기: ${N('2번', 'ice')} 맞은 적 ${N('2초', 'ice')} 빙결(보스는 5번에 1초)`, `${N('5초', 'tm')}마다 서리 폭발: 반경 ${N(300, 'tm')}, 피해 ${N(r(30), 'ice')}, 모두 빙결`, `보스에게 냉기 피해 ${N('×1.5', 'ice')}, 언 적은 받는 피해 ${N('+30%', 'ice')}`];
+    case 'ember': return [`공격력 ${A(.2)}`, `모든 공격에 화상 ${N('3초', 'fire')}(초당 피해 약 ${N(r(18), 'fire')})`, `불탄 적이 죽으면 폭발: 반경 ${N(120, 'tm')}, 피해 ${N(r(28), 'fire')}`, `${N('4초', 'tm')}마다 운석 ${N('4개', 'fire')}: 하나에 피해 ${N(r(70), 'fire')}`];
+    case 'chain': return [`공격력 ${A(.2)}`, `공격의 ${N('50%', 'bolt')}가 적 ${N('4마리', 'bolt')}에게 튐(피해 ${N('70%', 'bolt')})`, `${N('3초', 'tm')}마다 하늘 번개 ${N('6번', 'bolt')}: 한 번에 피해 ${N(r(55), 'bolt')}`];
+    case 'pierce':return [`공격력 ${A(.2)}`, `궁수 화살 ${N('1발 → 5발', 'atk')}(한 발 피해 ${N(P(.6 + .3 * b), 'atk')})`, `화살과 마법이 적을 ${N('모두 관통', 'atk')}`];
+    case 'wave':  return [`공격력 ${A(.2)}`, `벨 때마다 검기 ${N('3개', 'atk')}: 하나에 피해 ${N(P(.9 * b), 'atk')}, 관통`];
+    case 'guard': return [`공격력 ${A(.2)}`, `${N('6초', 'tm')}마다 보호막: 최대 체력의 ${N(P(.3 * b), 'hp')}`, `깨질 때 반경 ${N(260, 'tm')} 피해 ${N(r(40), 'atk')}, 적을 날려 버림`];
+    case 'merc':  return [`공격력 ${A(.2)}`, `냉기 기사 합류: 공격력 ${N(30, 'ice')}, ${N('0.7초', 'tm')}마다 범위 ${N(130, 'tm')} 얼음 베기`, `${N('5초', 'tm')}마다 서리 폭발: 피해 ${N(r(30), 'ice')}, 모두 빙결`];
+    case 'spear': return [`공격력 ${A(.3)}`, `${N('3초', 'tm')}마다 얼음 창 ${N('8개', 'ice')}: 하나에 피해 ${N(r(60), 'ice')}, 관통, 냉기`, `창이 지나간 물웅덩이를 얼림`];
+    case 'storm': return [`공격력 ${A(.3)}`, `화염 회오리 ${N('3개', 'fire')}가 주위를 돎: 초당 피해 ${N(r(72), 'fire')}, 화상`, `닿은 풀숲에 불이 번짐`];
+  }
+  return [];
+}
 function renderCards() {
   const boost = BOOST[S.pickIdx];
   $('cards').innerHTML = S.cardsNow.map((c, i) => { const d = CARDS[c.k];
-    return `<div class="cwrap"><div class="card ${d.g}" data-i="${i}"><span class="gr">${GNAME[d.g]}</span><img src="img2d/web/${d.icon}.webp" alt=""><b>${d.name}</b><p>${d.desc}</p>
-      <div class="boost">${boost > 1 ? `후반 보정 ×${boost}: 효과가 더 큽니다` : '기본 세기'}</div></div>
-      <button class="rr" data-r="${i}" ${c.rr ? '' : 'disabled'}>리롤 ${c.rr}/1</button></div>`; }).join('');
+    return `<div class="cwrap"><div class="card ${d.g}" data-i="${i}"><span class="gr">${GNAME[d.g]}</span>${boost > 1 ? `<span class="bst">후반 보정 ×${boost} 적용</span>` : ''}<img src="img2d/web/${d.icon}.webp" alt=""><b>${d.name}</b>
+      <ul>${cardLines(c.k, boost).map(l => `<li>${l}</li>`).join('')}</ul><div class="note">기술 피해는 공격력에 비례해 커집니다</div></div>
+      <button class="rr" data-r="${i}" ${c.rr ? '' : 'disabled'} title="${c.rr ? '이 카드만 다시 뽑기(1번)' : '이미 다시 뽑았습니다'}" aria-label="다시 뽑기"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`; }).join('');
 }
 $('cards').addEventListener('click', ev => {
   const r = ev.target.closest('[data-r]');
