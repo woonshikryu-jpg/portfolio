@@ -88,7 +88,7 @@ body{background:#fff;color:var(--body);font-family:'Pre',sans-serif}
 .afig canvas{display:block;width:100%;max-width:760px;aspect-ratio:4/3;border-radius:24px;background:#F3F7FD}
 .afig figcaption{margin-top:14px;font-size:14px;color:var(--mute)}.afig figcaption b{color:var(--ink);margin-right:8px}
 .play-note{font-size:15.5px;color:var(--body);margin:6px 0 18px}
-.play-frame{position:relative;width:100%;aspect-ratio:16/10;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,30,80,.45)}
+.play-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,30,80,.45)}
 .play-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .play-open{display:inline-block;margin-top:14px;font:700 14px/1 'Pre';color:var(--blue)}
 
