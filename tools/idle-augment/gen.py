@@ -238,7 +238,7 @@ def growth_bars():
     return f'<div class="gbars"><div class="gb-legend"><span><i class="out"></i>전투 밖 성장</span><span><i class="ga"></i>증강체(예시)</span></div>{rows}</div>'
 
 def boss_bars():
-    data = [('증강체 없이', 187, 'fail'), ('일반만 4개', 134, 'fail'), ('기준 세팅', 90, 'ok'), ('잘 고른 증강체', 78, 'good'), ('약점 모두 갖춤', 70, 'good')]
+    data = [('증강체 없이', 190, 'fail'), ('일반만 4개', 136, 'fail'), ('기준 세팅', 90, 'ok'), ('무대에 맞춘 증강체', 80, 'good'), ('약점 모두 갖춤', 70, 'good')]
     mx = 200
     rows = ''.join(f'<div class="bb-row {c}"><span class="bb-l">{l}</span><div class="bb-track"><i style="width:{v/mx*100:.1f}%"></i><b style="left:{v/mx*100:.1f}%">{v}초</b></div></div>' for l, v, c in data)
     lim = 120 / mx * 100
