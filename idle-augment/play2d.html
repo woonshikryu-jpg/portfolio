@@ -167,9 +167,8 @@ canvas{touch-action:none}
 .w-f{background:#2468c4}.w-r{background:#c24a14}.w-b{background:#806000}
 .ok{position:absolute;right:12px;top:10px;font-style:normal;font-size:12.5px;font-weight:700;color:#8ef0b0}
 .c2{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.c2 .bossbg{position:absolute;left:50%;top:-8px;height:430px;transform:translateX(-50%);opacity:.22;filter:saturate(.7)}
 .c2 .ped{position:absolute;bottom:216px;width:310px;height:64px;border-radius:50%;background:rgba(8,12,20,.42)}
-.c2 .big{position:absolute;bottom:236px;height:300px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.4))}
+.c2 .big{position:absolute;bottom:222px;left:50%;width:520px;height:400px;transform:translateX(-43%);pointer-events:none}
 .nm{text-align:center;margin-bottom:18px;position:relative}.nm b{display:block;font-size:36px;font-weight:800;line-height:1.2}.nm span{font-size:16px;color:#eef3fb}
 .wpns{display:grid;grid-template-columns:repeat(3,112px);gap:12px;position:relative}
 .wpn{font-family:Pre;color:#fff;background:rgba(10,14,24,.5);border:3px solid transparent;border-radius:16px;padding:8px 6px 10px;cursor:pointer;transition:background .15s,border-color .15s}.wpn:hover{background:rgba(10,14,24,.7)}.wpn[aria-pressed=true]{background:rgba(10,14,24,.82);border-color:#ffd34d}
@@ -178,12 +177,19 @@ canvas{touch-action:none}
 .c3{background:#fff;color:#1e2433;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column}
 .c3h{display:flex;justify-content:space-between;align-items:baseline}.c3 h2{font-size:20px;font-weight:800;color:#1e2433;margin:0}.c3h span{font-size:14px;color:#4a5163}
 .c3 #stClass{flex:1}.c3 .go{margin-top:12px;font-size:19px;padding:16px}
-.ci{margin-top:6px}.ci section{padding:12px 0}.ci>section,.ci .skr{border-bottom:1px solid #e3e8f2}.ci>:last-child{border-bottom:0}
-.ci h4{font-size:17px!important;font-weight:800;color:#1e2433!important;margin:0!important}.ci h4 small{font-size:13px;font-weight:700;color:#2f56b8;margin-right:8px}
-.ci p{font-size:14px!important;font-weight:500!important;line-height:1.5!important;color:#3f475b!important;margin:4px 0 0!important;min-height:0!important;word-break:keep-all}
-.ci .mt{display:flex;gap:14px;font-size:14px;color:#3f475b;margin-top:5px}.ci .mt b{font-size:17px;font-weight:800;color:#c94f12}
-.ci .skr{display:flex;gap:14px}.ci .skr>img{width:52px;height:52px;flex:none;margin-top:14px}.ci .skr section{flex:1}
-.pd.info .ci section{padding:9px 0}.pd.info .ci .skr>img{width:42px;height:42px}
+/* 캐릭터 정보: 네 칸 */
+.ci{display:grid;gap:10px}
+.tl{border-radius:14px;padding:11px 13px 12px;display:flex;flex-direction:column}.ta{background:#eaf5f0}.tt{background:#fdf0e4}.ts{background:#e9eefb}
+.tl header{display:flex;align-items:center;gap:10px}.tl header img{width:40px!important;height:40px!important;flex:none}.tl header small{display:block;font-size:12.5px!important;font-weight:700;color:#4a5163!important}.tl header b{display:block;font-size:18px;font-weight:800;line-height:1.25;color:#1e2433}
+.tl p{font-size:14px!important;font-weight:500!important;line-height:1.45!important;color:#2f3648;margin:7px 0 0!important;min-height:0!important;word-break:keep-all;flex:1}
+.tl footer{display:flex;gap:18px;margin-top:7px}.tl footer span{display:flex;align-items:baseline;gap:6px}.tl footer small{font-size:13px!important;color:#4a5163!important}.tl footer b{font-size:20px;font-weight:800;color:#b8430c}
+.c3{padding:18px 18px}.c3 #stClass{margin-top:10px}.c3 .ci{gap:10px;height:100%;grid-auto-rows:1fr}.c3 .tl{padding:10px 14px;display:grid;align-content:center;grid-template-columns:1fr auto;column-gap:10px}.c3 .tl p{font-size:15px!important;grid-column:1/-1;grid-row:2;margin-top:5px!important}.c3 .tl footer{margin:0;gap:12px;align-items:center}.c3 .tl footer span{flex-direction:column;align-items:flex-end;gap:0}.c3 .tl footer b{font-size:18px;line-height:1.15}.c3 .tl footer small{font-size:12.5px!important}
+.pd.info.cls{width:500px;top:90px;padding:12px 14px 14px;max-height:none;overflow:visible}.pd.info.cls .ci{grid-template-columns:1fr 1fr;gap:8px}.pd.info.cls .tl{padding:9px 12px}.pd.info.cls .tl p{margin-top:5px!important}.pd.info.cls .dh{margin-bottom:8px}.pd.info.cls .dh img{width:44px;height:44px}.pd.info.cls .dh b{margin:0;font-size:20px}.pd.info.cls .dh span{font-size:14px;color:#4a5163}
+/* 증강체 설명: 효과마다 한 칸 */
+.pd ul{display:grid;gap:6px}.pd li{background:#f0f3fa;border-radius:10px;padding:8px 12px;margin:0;font-weight:600}.pd li::before{display:none}.pd li small{display:block;font-weight:500}
+.pd h4+ul+h4+ul li,.pd h4+ul+.bn+h4+ul li{background:#fdf3dc}
+.pd.info{width:360px;padding:16px;max-height:372px}.pd.info p{margin-top:10px}.pd.info li small{display:none}
+.skillb.pas{border-color:#4fae86}.skillb.pas.rdy{border-color:#ffd34d}
 </style>
 <script>if(/embed/.test(location.search))document.documentElement.classList.add('embed')</script>
 </head>
@@ -208,13 +214,13 @@ canvas{touch-action:none}
   <div class="ov start on" id="ovStart">
     <header class="sth"><h1>오늘은 어떤 전투를 만들어 볼까요?</h1><p class="seen" id="stSeen"></p></header>
     <nav class="c1" aria-label="챕터"><h2>챕터</h2><button class="chp" data-c="forest"><span class="th"><img src="img2d/web/boss_ember_lord.webp" alt=""></span><span class="tx"><b>잿불의 숲</b><em class="w-f">약점 냉기</em><small>작은 적이 떼로 몰려옵니다</small></span><i class="ok"></i></button><button class="chp" data-c="snow"><span class="th"><img src="img2d/web/boss_ember_lord_ice.webp" alt=""></span><span class="tx"><b>서리 설원</b><em class="w-r">약점 화염</em><small>단단한 골렘이 자주 나옵니다</small></span><i class="ok"></i></button><button class="chp" data-c="swamp"><span class="th"><img src="img2d/web/boss_ember_lord_water.webp" alt=""></span><span class="tx"><b>천둥 늪</b><em class="w-b">약점 번개</em><small>빠른 박쥐와 궁수가 많습니다</small></span><i class="ok"></i></button></nav>
-    <div class="c2"><img class="bossbg" id="stBoss" alt=""><div class="ped"></div><img class="big" id="stHero" alt=""><div class="nm"><b id="stName"></b><span id="stRole"></span></div><div class="wpns" role="group" aria-label="캐릭터"><button class="wpn" data-w="sword"><span class="th"><img src="img2d/web/hero.webp" alt=""></span><b>전사</b></button><button class="wpn" data-w="bow"><span class="th"><img src="img2d/web/ally_archer.webp" alt=""></span><b>궁수</b></button><button class="wpn" data-w="staff"><span class="th"><img src="img2d/web/ally_mage.webp" alt=""></span><b>마법사</b></button></div></div>
+    <div class="c2"><div class="ped"></div><canvas class="big" id="stHero" width="1040" height="800" aria-label="공격 모션 미리 보기"></canvas><div class="nm"><b id="stName"></b><span id="stRole"></span></div><div class="wpns" role="group" aria-label="캐릭터"><button class="wpn" data-w="sword"><span class="th"><img src="img2d/web/hero.webp" alt=""></span><b>전사</b></button><button class="wpn" data-w="bow"><span class="th"><img src="img2d/web/ally_archer.webp" alt=""></span><b>궁수</b></button><button class="wpn" data-w="staff"><span class="th"><img src="img2d/web/ally_mage.webp" alt=""></span><b>마법사</b></button></div></div>
     <aside class="c3"><div class="c3h"><h2>공격과 스킬</h2><span id="stHp"></span></div><div id="stClass"></div><button class="go" id="btnGo">시작하기</button></aside>
   </div>
   <div class="ov pick" id="ovPick"><h2 id="pickT">증강체 선택</h2><p class="sub" id="pickS"></p><div class="prow"><div class="cards" id="cards"></div><aside class="pd" id="pickD" aria-live="polite"></aside></div></div>
   <div class="ov result" id="ovRes"><div class="box"><h1 id="resT"></h1><p class="lead" id="resL"></p><div class="res-aug" id="resA"></div><div class="res-list" id="resList"></div><p class="seen" id="resSeen"></p><div class="two"><button class="go" id="btnAgain">같은 챕터 다시 하기</button><button class="go alt" id="btnOther">다른 챕터나 캐릭터 고르기</button></div></div></div>
 </div>
 </div></div>
-<script src="play2d.js?v=14"></script>
+<script src="play2d.js?v=15"></script>
 </body>
 </html>
