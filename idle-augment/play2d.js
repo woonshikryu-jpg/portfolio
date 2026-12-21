@@ -286,7 +286,7 @@ function openPick() {
   if (force && CARDS[force]) { S.cardsNow[0].k = force; S.cardsNow[0].g = CARDS[force].g; }
   S.pickTimer = .5;
   $('pickT').textContent = `증강체 선택 ${idx + 1}/4, ${['챕터 시작', '3웨이브 뒤', '7웨이브 뒤', '11웨이브 뒤'][idx]}`;
-  $('pickS').innerHTML = `이번 선택은 <b class="g-${g}">${GNAME[g]}</b> 등급입니다. 고를 때까지 전투가 멈춰 있습니다${BOOST[idx] > 1 ? `. 후반 강화로 효과가 ${BOOST[idx]}배 강합니다` : ''}`;
+  $('pickS').innerHTML = `이번 선택은 <b class="g-${g}">${GNAME[g]}</b> 등급입니다. 고를 때까지 전투가 멈춰 있습니다`;
   renderCards(); $('ovPick').classList.add('on');
 }
 /* 카드 3장은 서로 다른 종류에서 나온다. exclude: 지금 화면에 있는 다른 카드, not: 다시 뽑기로 버리는 카드 */
@@ -365,11 +365,13 @@ function cardLines(k, b) {
   }
   return [];
 }
+/* 후반 강화: 늦게 고른 만큼 강해진 카드에만 배수를 적는다. 넓은 울림은 피해가 아니라 범위를 바꾸므로 강해지지 않는다 */
+const boosted = (k, b) => b > 1 && k !== 'sk_wide';
 function renderCards() {
   const boost = BOOST[S.pickIdx];
   $('cards').innerHTML = S.cardsNow.map((c, i) => { const d = CARDS[c.k];
     return `<div class="cwrap"><div class="card ${c.g}${S.sel === i ? ' sel' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="${d.name}"><span class="gr g-${c.g}">${GNAME[c.g]} ${TNAME[d.t]}</span><img src="${ICON[c.k].src}" alt=""><b>${d.name}</b>
-      <p>${descOf(c.k)}</p><ul>${cardLines(c.k, boost).map(l => `<li>${l}</li>`).join('')}</ul></div>
+      <p>${descOf(c.k)}</p>${boost > 1 ? `<span class="bst">${boosted(c.k, boost) ? `${boost}배 강해진 효과` : ''}</span>` : ''}<ul>${cardLines(c.k, boost).map(l => `<li>${l}</li>`).join('')}</ul></div>
       <button class="rr" data-r="${i}" ${c.rr ? '' : 'disabled'} title="${c.rr ? '이 카드만 다시 뽑기(1번)' : '이미 다시 뽑았습니다'}" aria-label="다시 뽑기"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${c.rr ? '다시 뽑기 1번' : '다시 뽑음'}</button></div>`; }).join('');
   paintDetail();
 }
@@ -387,7 +389,7 @@ const COMBO = {'sw_giant+sw_wave':'검기가 두 배로 커집니다', 'bw_blade
 function detailHTML(k, g, b, btn) {
   const d = CARDS[k], sy = synergy(k);
   return `<div class="dh"><img src="${ICON[k].src}" alt=""><div><b>${d.name}</b><span class="gr g-${g}">${GNAME[g]} ${TNAME[d.t]}</span></div></div><p>${descOf(k)}</p>
-    <h4>정확한 효과</h4><ul>${cardLines(k, b).map(l => `<li>${l}</li>`).join('')}</ul>${b > 1 ? `<p class="bn">후반 강화로 ${b}배 강해진 피해입니다</p>` : ''}
+    <h4>정확한 효과</h4><ul>${cardLines(k, b).map(l => `<li>${l}</li>`).join('')}</ul>${boosted(k, b) ? `<p class="bn">늦게 고른 만큼 <b>${b}배</b> 강해진 효과입니다</p>` : ''}
     ${sy.length ? `<h4>지금 조합과 만나면</h4><ul>${sy.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}${btn || ''}`;
 }
 function paintDetail() {
