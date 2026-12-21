@@ -18,7 +18,7 @@ PICS = {
  '1-3': [st(('hero', 38, 10, 66), extra='<u class="up" style="left:12%;top:20%">체력 ↑</u><u class="up" style="right:8%;top:14%">공격력 ↑</u><u class="up" style="right:10%;bottom:16%">미니게임</u>'), bars(('올린 수치', 92, '오름', 'g'), ('실제 공격', 58, '그대로', 'r')), ics('cs_volley', 'cs_star', 'hp_leech', chip='매일 숙제', cls='ck') , bars(('다운로드', 38, '30% ↓', 'r'), ('수익', 88, '57% ↑', 'g'))],
  '1-4': [st(*PARTY, *FOE, chip='자동'), ph('bow3'), ph('v2', d='img2d/value/')],
  '2-1': [ph('pick'), ph('bow4')],
- '2-2': ['<div class="pc pc-w"><img src="img2d/ref/growth.webp?v=1" alt="기존 방치형 RPG의 전투 밖 성장 화면: 캐릭터 특성, 성장, 스킬 소환, 동료 소환"><span class="q4"><b>특성</b><b>성장</b><b>스킬 뽑기</b><b>동료 뽑기</b></span></div>', st(('hero', 6, 14, 58), ('boss_ember_lord', 60, 8, 84), extra=f'<div class="pc-4"><img src="{I}sw_wave.webp"><img src="{I}el_frost.webp"><img src="{I}cs_whirl.webp"><img src="{I}al_merc.webp"></div>'), ics('sw_wave', 'el_frost', 'al_merc', 'bw_fan', 'st_beam', 'el_meteor', 'hp_titan', 'sk_star', dim=('st_beam', 'hp_titan', 'sk_star'), chip='도감', cls='sm')],
+ '2-2': ['<div class="pc pc-w"><img src="img2d/ref/soulstrike_growth.webp?v=1" alt="소울 스트라이크의 전투 밖 성장 화면 네 장: 능력치 훈련, 스킬 편성, 스킬 강화, 소환"><span class="q4"><b>능력치 훈련</b><b>스킬 편성</b><b>스킬 강화</b><b>소환</b></span></div>', st(('hero', 6, 14, 58), ('boss_ember_lord', 60, 8, 84), extra=f'<div class="pc-4"><img src="{I}sw_wave.webp"><img src="{I}el_frost.webp"><img src="{I}cs_whirl.webp"><img src="{I}al_merc.webp"></div>'), ics('sw_wave', 'el_frost', 'al_merc', 'bw_fan', 'st_beam', 'el_meteor', 'hp_titan', 'sk_star', dim=('st_beam', 'hp_titan', 'sk_star'), chip='도감', cls='sm')],
  '3-5': [gr('일반', '희귀', '전설', sub='모두 33%'), ring(80), gr('일반', '일반', '희귀', '희귀', sub='이 조합에 맞춤'), cols(('시작', 42, '1', 'a'), ('3', 56, '1.2', 'a'), ('7', 72, '1.35', 'a'), ('11', 92, '1.5', 'o'))],
  '3-7': [big('10초', '한 번 고르는 시간'), ics('el_fire', 'el_frost', 'el_bolt'), ph('v1', d='img2d/value/')],
  '3-8': [st(('hero', 8, 14, 58), ('boss_ember_lord', 58, 8, 84), extra='<u class="hit" style="left:38%;top:20%">+50%</u>'), bars(('냉기 전설', 92, '105', 'b'), ('화염 신화', 86, '100', 'r')), bars(('냉기 신화', 96, '150', 'b'), ('냉기 전설', 67, '105', 'b2'))],
@@ -50,7 +50,7 @@ BOARD = {'2-3': '<div class="bds">' +
   board('더합니다', 'a', '8개', [tile(W + 'boss_ember_lord', '챕터 공략'), tile(I + 'cs_whirl', '캐릭터 고유 스킬'), tile(I + 'bw_snipe', '작전 설정'), tile(I + 'sw_wave', '증강체 카드'), tile(W + 'merc_ice', '용병 카드'), tile(I + 'st_orbit', '빌드 저장'), tile(S_ + 'bow4', '변해 가는 화면', 'f'), tile(W + 'obj_bush_fire', '필드 효과')]) +
   board('넣지 않습니다', 'x', '3개', [tile(I + 'sw_dash', '필수 조작', 'no'), tile(I + 'hp_thorn', '대가를 치르는 카드', 'no'), tile(W + 'icon_merc', '증강체 판매', 'no')]) + '</div>'}
 DROP = {'2-1', '2-2', '2-3', '3-7', '4-4', '5-2', '5-3', '5-4', '6-4', 'R-2'}
-TXT = {'2-2': ['레벨, 장비, 동료, 스킬은 지금처럼 자동으로 쌓입니다', '웨이브를 깰 때마다 한 장을 고르고, 고를 때마다 공격이 바뀝니다', '증강체는 전투가 끝나면 사라지고, 처음 본 증강체는 도감에 남습니다'],
+TXT = {'2-2': ['능력치, 스킬, 동료는 지금처럼 전투 밖에서 키웁니다(소울 스트라이크 직접 플레이 화면)', '웨이브를 깰 때마다 한 장을 고르고, 고를 때마다 공격이 바뀝니다', '증강체는 전투가 끝나면 사라지고, 처음 본 증강체는 도감에 남습니다'],
  '2-1': ['전투 중에 전략을 바꿀 변수가 적은 문제를 풉니다', '전투 장면만으로는 변화를 알기 어려운 문제를 풉니다'], '3-7': ['카드 3장 중 1장만 고릅니다', '새 캐릭터 없이 있는 속성 위에 얹습니다', '다음 공격부터 바로 달라집니다'],
  '4-4': ['처음 본 증강체도 함께 남습니다', '전투에서 본 장면이 캐릭터 모습으로 이어집니다', '고른 증강체 4개와 도달한 웨이브가 담깁니다'], '5-2': ['고르지 않아도 공격이 바뀌는 장면은 그대로 봅니다', '챕터를 시작할 때 한 번에 불러옵니다'],
  '5-3': ['적의 약점은 시작 화면에 나옵니다', '속성을 모을지, 무기를 키울지 고릅니다', '약점 속성 공격은 피해가 50% 늘어납니다'], '5-4': ['안 써 본 증강체를 골라 볼 이유가 생깁니다', '전투 밖에서도 보이는 보상입니다'],
