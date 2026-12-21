@@ -197,7 +197,7 @@ PHONE_PICK = f'''
    <div class="ph-dim"></div><div class="ph-title">증강체 선택 3 / 4</div>
   </div>
   <div class="ph-cards">{card('희귀', 'arrow', '부채꼴 사격', '무기', '화살 5발이 부채꼴로 퍼집니다')}{card('희귀', 'ice', '서리 폭발', '속성', '5초마다 주위를 얼립니다')}{card('희귀', 'shield', '수호 결계', '동료', '6초마다 보호막을 겁니다')}</div>
-  <div class="ph-reroll">리롤 1</div>
+  <div class="ph-reroll">다시 뽑기 1번</div>
  </div>
  <div class="mock-note"><span class="mn-k">화면 예시</span><p>증강체 카드는 유저의 엄지가 닿는 화면 아래에서 올라옵니다. 한 화면에 무기, 속성, 동료처럼 서로 다른 종류의 카드가 섞여 나오고, 화면 위쪽에는 유저가 고른 증강체 아이콘 4칸이 쌓입니다.</p></div>
 </div>'''
@@ -286,13 +286,13 @@ HOOKS = {
     [('카드 3장 중 1장', '자동으로 진행되는 전투 사이에 유저가 이번 판의 전략을 고릅니다'), ('카드마다 다시 뽑기', '마음에 들지 않는 카드 한 장만 바꿀 수 있습니다')],
     'TFT(라이엇 게임즈) 증강 선택 화면'),
  '3-1': '<figure class="afig"><canvas data-anim="farm"></canvas><figcaption><b>두 가지 전투</b>유저는 못 깬 챕터를 증강체를 고르며 깨고, 이미 깬 챕터는 캐릭터가 같은 빌드로 알아서 돕니다</figcaption></figure>',
- '3-2': '<figure class="afig"><canvas data-anim="pick"></canvas><figcaption><b>고르는 기준</b>유저는 이번 챕터 적의 약점을 보고 통하는 증강체 카드를 고르고, 맞지 않는 카드는 그 카드만 리롤합니다</figcaption></figure>',
+ '3-2': '<figure class="afig"><canvas data-anim="pick"></canvas><figcaption><b>고르는 기준</b>유저는 이번 챕터 적의 약점을 보고 통하는 증강체 카드를 고르고, 맞지 않는 카드는 그 카드만 다시 뽑습니다</figcaption></figure>',
  '3-3': '<figure class="afig"><canvas data-anim="time"></canvas><figcaption><b>한 전투의 시간</b>유저는 증강체를 짧게 고르고, 고른 효과가 바꾼 전투를 길게 지켜봅니다</figcaption></figure>',
  '3-4': growth_bars(),
  '3-6': slots(shot('sword1', '검: 검기(전설)', '거대한 검기 3개가 화면 끝까지 날아갑니다'), shot('bow3', '활: 부채꼴 사격', '화살 한 발이 다섯 발로 퍼집니다'), shot('staff1', '지팡이: 마법 검', '구체 대신 마법 검으로 벱니다')),
  '4-1': slots(shot('bow1', '챕터 시작', '이중 사격: 화살이 두 번 날아갑니다'), shot('bow2', '3웨이브 뒤', '서리 칼날: 맞은 적이 얼어붙습니다'), shot('bow3', '7웨이브 뒤', '부채꼴 사격: 얼음 화살이 퍼집니다'), shot('bow4', '11웨이브 뒤', '서리 폭발: 주위를 통째로 얼립니다'), cols=2),
  '4-3': slots(shot('f_fire', '화염과 풀숲', '불길이 번져 적이 탑니다'), shot('f_ice', '냉기와 물웅덩이', '땅이 얼어 적이 느려집니다'), shot('f_bolt', '번개와 물웅덩이', '전기가 물을 타고 퍼집니다')),
- '4-5': shot('pick', '증강체 선택 화면(프로토타입)', '무기, 속성, 동료 증강체 카드가 한 화면에 섞여 나오고, 카드마다 정확한 피해 수치와 리롤 버튼이 있습니다', '1600/838'),
+ '4-5': shot('pick', '증강체 선택 화면(프로토타입)', '무기, 속성, 동료 증강체 카드가 한 화면에 섞여 나오고, 카드마다 정확한 피해 수치와 다시 뽑기 버튼이 있습니다', '1600/838'),
 }
 CHOOKS = {
  '1': shot('stage', '잿불의 숲', '풀숲과 물웅덩이가 흩어져 있고, 적이 사방에서 몰려옵니다', '21/9'),
@@ -468,13 +468,16 @@ _spec = dict(k='spec', label='CHAPTER 08', name='시스템 명세', head='규칙
 # ---- chapter restructure (site only) ----
 _by = {P['k']: P for P in PARTS}
 _p6, _p7 = _by['p6'], _by['p7']
-_a63 = [h for k_, h in _p6['arts'] if k_ == '6-3'][0]
-_p6['arts'] = [(k_, h) for k_, h in _p6['arts'] if k_ != '6-3']
+_a63 = [h for k_, h in _p6['arts'] if k_ == '6-5'][0]
+_p6['arts'] = [(k_, h) for k_, h in _p6['arts'] if k_ != '6-5']
 _p6['body'] = _p6['pre'] + ''.join(h for _, h in _p6['arts'])
-_s63 = [s for s in _p6['subs'] if s[1] == '6-3']
-_p6['subs'] = [s for s in _p6['subs'] if s[1] != '6-3']
+_s63 = [s for s in _p6['subs'] if s[1] == '6-5']
+_p6['subs'] = [s for s in _p6['subs'] if s[1] != '6-5']
 _res = dict(k='result', label='RESULT', name='결과: 기대효과와 결론', head='유저의 즐거움이, 회사의 기회로 이어집니다',
             subs=_s63 + _p7['subs'], body=_a63 + _p7['body'], band='')
+for o_, n_ in (('6-5', 'R-1'), ('7-1', 'R-2'), ('7-2', 'R-3')):   # 결과 챕터도 C-, S-, P-처럼 자기 번호를 쓴다
+    assert f'<span class="sub-no">{o_}</span>' in _res['body'], o_
+    _res['body'] = _res['body'].replace(f'<span class="sub-no">{o_}</span>', f'<span class="sub-no">{n_}</span>'); _res['subs'] = [tuple(n_ if q_ == o_ else q_ for q_ in s_) for s_ in _res['subs']]
 for n_ in range(1, 7):
     _by[f'p{n_}']['label'] = f'CHAPTER 0{n_}'
 _det = _by['detail']; _det.update(label='CHAPTER 07', name='샘플 챕터: 잿불의 숲')

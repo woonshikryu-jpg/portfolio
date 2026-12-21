@@ -271,3 +271,11 @@ body .sht .dat td:nth-child(1){font-weight:500}
 @media(max-width:860px){.qa section{grid-template-columns:1fr}.qa-q{border-right:0;border-bottom:1px solid #e2e6ef;padding:20px}.qa-a{padding:20px}.qa-q h4{font-size:17px}.qa-a h5{font-size:19px}}
 @media print{.qa section{break-inside:avoid;box-shadow:none}.qa-q,.qa-a{padding:12px 14px}.qa-q h4{font-size:12px}.qa-a h5{font-size:14px}.qa-a p{font-size:11.5px}}
 .qa a.ref{white-space:nowrap}
+
+/* 표지(2026-12-21): 제안 상자를 없애고 큰 제목에 이어지는 문장으로. 핵심 단어만 파란 띠, 나머지 정보는 작게 */
+.hb-say{margin:26px 0 0;font:800 clamp(21px,2.05vw,30px)/1.5 'Pre';letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
+.hb-say .nb{white-space:nowrap}.hb-say mark{background:var(--blue);color:#fff;padding:.12em .42em .16em;border-radius:.34em;margin:0 .06em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hero .hb-meta{margin-top:40px;display:flex;flex-wrap:wrap;gap:0;background:none;border:0;border-top:1.5px solid #D9E1F2;border-radius:0;box-shadow:none;padding-top:18px;overflow:visible;max-width:560px}
+.hero .hb-meta>div{padding:0 26px;border-left:1px solid #D9E1F2}.hero .hb-meta>div:first-child{padding-left:0;border-left:0}
+.hero .hb-meta dt{color:var(--mute);font-size:12.5px}.hero .hb-meta dd{font-size:15px}
+@media (max-width:640px){.hero .hb-meta{gap:14px 0}.hero .hb-meta>div{padding:0 16px}}
