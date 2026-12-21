@@ -531,6 +531,10 @@ img{display:block;max-width:100%}
 .ab-vwrap .ab-vside{height:0;min-height:100%;overflow:hidden}
 .ab-vwrap .vs-ch{overscroll-behavior:contain}
 @media(max-width:900px){.ab-vwrap .ab-vside{height:auto;min-height:0}}
+/* 12/22 첫 화면에 이름, 직무, 기획서 보기 버튼 */
+.mtx .mwho{margin:26px auto 0;font-size:clamp(17px,1.5vw,21px);font-weight:500;color:rgba(255,255,255,.88)}.mwho b{font-weight:800;color:#fff}
+.mgo{display:inline-block;margin-top:26px;padding:15px 34px;border-radius:999px;background:#fff;color:var(--ink);font-size:17px;font-weight:800;text-decoration:none;transition:background .2s,color .2s}.mgo:hover{background:var(--gold)}
+.wk-tx h3{word-break:keep-all;text-wrap:balance}.wk-d{word-break:keep-all}
 </style></head>
 <body class="l1">
 <header class="top" id="top"><div class="in">
@@ -539,7 +543,7 @@ img{display:block;max-width:100%}
     <a class="tb" href="#top-main">메인</a>
     <a class="tb" href="#why">소개</a>
     <div class="dd"><a class="tb" href="#cases">작품<i class="cv" aria-hidden="true"></i></a>
-      <div class="menu"><a href="#case-lol"><img src="assets/img/client/hidden-summoners.jpg" alt=""><span><b>숨어 사는 소환사들</b>LoL 신규 콘텐츠 제안서</span></a></div></div>
+      <div class="menu"><a href="#case-lol"><img src="assets/img/client/hidden-summoners.jpg" alt=""><span><b>숨어 사는 소환사들</b>LoL 신규 콘텐츠 제안서</span></a><a href="#case-idle"><img src="assets/img/client/idle-combat.jpg" alt=""><span><b>방치형 RPG 전투 시스템</b>증강체 시스템 기획서</span></a></div></div>
     <a class="tb" href="#ab-proj">팀 프로젝트</a>
     <a class="tb" href="#ab-letter">자기소개서</a>
     <div class="dd"><a class="tb" href="#ab-cv">이력<i class="cv" aria-hidden="true"></i></a>
@@ -551,7 +555,7 @@ img{display:block;max-width:100%}
 <section class="main" id="top-main">
   <div class="mgrid" aria-hidden="true"><img src="assets/img/client/main-bg.jpg" alt=""></div>
   <div class="mov">
-    <div class="mtx"><h1><em>새로움</em>은 사람을 <strong>부르고</strong>,<br><em>편리함</em>은 사람을 <strong>붙잡습니다</strong>.</h1></div>
+    <div class="mtx"><h1><em>새로움</em>은 사람을 <strong>부르고</strong>,<br><em>편리함</em>은 사람을 <strong>붙잡습니다</strong>.</h1><p class="mwho">게임 기획자 <b>유운식</b></p><a class="mgo" href="#cases">기획서 보기</a></div>
   </div>
 </section>
 
@@ -568,13 +572,20 @@ img{display:block;max-width:100%}
   
   <section class="cases" id="cases"><div class="wrap">
     <h2 class="sec-t">작품</h2><p class="sec-s">그림을 누르면 바로 기획서가 열립니다.</p>
-    <div class="wk one">
+    <div class="wk">
       <article class="wk-c" id="case-lol">
         <div class="wk-im"><img src="assets/img/client/hidden-summoners.jpg" alt="숨어 사는 소환사들 대표 그림"></div>
         <div class="wk-tx"><p class="wk-k">리그 오브 레전드 신규 콘텐츠 제안서</p>
           <h3><a class="wk-a" href="hidden-summoners/">한 판이 끝나면, 쉬어 갈 광장으로.</a></h3>
           <p class="wk-d">패배해도 30분의 노력이 보상으로 남는 학회 리그와, 지친 마음을 회복하는 학회 광장을 제안합니다. 광장의 놀이인 포로 경주의 상세 기획서와 프로토타입도 이 안에서 볼 수 있습니다.</p>
           <div class="wk-f"><span class="wk-btn">제안서 열기 →</span></div></div>
+      </article>
+      <article class="wk-c" id="case-idle">
+        <div class="wk-im"><img src="assets/img/client/idle-combat.jpg" alt="방치형 RPG 전투 시스템 프로토타입의 보스 전투 화면"></div>
+        <div class="wk-tx"><p class="wk-k">방치형 RPG 전투 시스템 기획서</p>
+          <h3><a class="wk-a" href="idle-augment/">자동전투의 편함은 그대로, 전투의 재미는 두 배로!</a></h3>
+          <p class="wk-d">자동전투 중간에 증강체를 골라 공격 방식을 바꾸는 시스템입니다. 증강체 54장의 규칙과 수치를 설계하고, 직접 해 볼 수 있는 프로토타입으로 만들어 자동 전투 867번으로 확인했습니다.</p>
+          <div class="wk-f"><span class="wk-btn">기획서 열기 →</span><a class="wk-sub" href="idle-augment/#play">직접 플레이하기</a></div></div>
       </article>
     </div>
   </div></section>
