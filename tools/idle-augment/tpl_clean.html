@@ -360,14 +360,15 @@ table.tbl{font-size:14.5px}
   <div class="vh"><p class="eyebrow-en">VALUE</p><h2>이 기획이 만드는 세 가지 가치</h2><p class="v-lead">{{LEAD}}</p></div>
   <div class="vgrid">{{VALUES}}</div>
 </div></section>
-<section class="route" id="route"><div class="wrap">
-  <div class="route-h"><div><p class="eyebrow-en">CHAPTER</p><h2>챕터 선택</h2></div><p><b>①</b> 챕터를 고르고 <b>②</b> 아래 <b>이 챕터 열기</b>를 누르세요.</p></div>
-  <div class="tabs-p" role="tablist">{{STOPS}}</div>
-  <div class="preview">{{PREVIEWS}}</div>
-</div></section>
 </div>
 
 {{VIEWS}}
+
+<section class="route" id="route"><div class="wrap">
+  <div class="route-h"><div><p class="eyebrow-en">CHAPTER</p><h2>챕터 선택</h2></div><p id="routeMsg"></p></div>
+  <div class="tabs-p" role="tablist">{{STOPS}}</div>
+  <div class="preview">{{PREVIEWS}}</div>
+</div></section>
 
 <footer class="foot"><div class="wrap">
   <h2>출처</h2>
@@ -409,12 +410,17 @@ table.tbl{font-size:14.5px}
   var tabs=[].slice.call(document.querySelectorAll('.tab-p')),prs=[].slice.call(document.querySelectorAll('.pr')),read={};
   try{read=JSON.parse(localStorage.getItem('ia-read')||'{}')||{};}catch(e){read={};}
   function sel(k){tabs.forEach(function(x){x.classList.toggle('sel',x.dataset.k===k);x.setAttribute('aria-selected',x.dataset.k===k);});prs.forEach(function(p){p.classList.toggle('on',p.dataset.k===k);});}
-  function paintToc(){var nx=null;tabs.forEach(function(r){var isR=!!read[r.dataset.k];r.classList.toggle('read',isR);r.classList.remove('next');r.querySelector('.tp-b').textContent=isR?'읽음':'';if(!isR&&!nx)nx=r;});
-    document.querySelectorAll('.cm').forEach(function(c){if(c.classList.contains('cur')||c.classList.contains('nxt'))return;var r=!!read[c.dataset.k];c.classList.toggle('read',r);c.querySelector('.cm-s').textContent=r?'읽음':'';});
-    if(nx){nx.classList.add('next');nx.querySelector('.tp-b').textContent=Object.keys(read).length?'다음':'시작';}
+  /* 챕터 선택 화면은 첫 화면과 모든 챕터 끝에 똑같이 뜬다. 챕터 안에서는 현재 위치와 다음 챕터를 알려 준다 */
+  function paintToc(){
+    var ci=order.indexOf(cur),nx=null,seen=Object.keys(read).length;
+    if(ci>=0)nx=tabs[ci+1]||null;else tabs.forEach(function(r){if(!read[r.dataset.k]&&!nx)nx=r;});
+    tabs.forEach(function(r,i){var isR=!!read[r.dataset.k],hr=i===ci;r.classList.toggle('read',isR);r.classList.toggle('here',hr);r.classList.toggle('next',r===nx);
+      r.querySelector('.tp-b').textContent=hr?'현재 위치':r===nx?(ci>=0||seen?'다음':'시작'):isR?'읽음':'';});
+    var m=document.getElementById('routeMsg');
+    if(m)m.innerHTML=ci>=0?'지금 읽은 곳은 <b>'+tabs[ci].querySelector('.tp-n').textContent+' '+tabs[ci].querySelector('.tp-t').textContent+'</b>입니다. 챕터 버튼을 <b>두 번</b> 누르거나 아래 <b>이 챕터 열기</b>를 누르면 이동합니다.':'챕터 버튼을 누르면 아래에 내용이 보이고, <b>한 번 더 누르면</b> 그 챕터로 이동합니다.';
     return nx;}
-  function markRead(k){if(k==='home'||read[k])return;read[k]=1;try{localStorage.setItem('ia-read',JSON.stringify(read));}catch(e){}var nx=paintToc();if(nx)sel(nx.dataset.k);}
-  tabs.forEach(function(x){x.addEventListener('click',function(){sel(x.dataset.k);});x.addEventListener('dblclick',function(){history.pushState(null,'','#'+x.dataset.k);route('#'+x.dataset.k,false);});});
+  function markRead(k){if(k!=='home'&&!read[k]){read[k]=1;try{localStorage.setItem('ia-read',JSON.stringify(read));}catch(e){}}var nx=paintToc();sel((nx||tabs[0]).dataset.k);}
+  tabs.forEach(function(x){x.addEventListener('click',function(){if(!x.classList.contains('sel')){sel(x.dataset.k);return;}pushBack();history.pushState(null,'','#'+x.dataset.k);route('#'+x.dataset.k,false);});});
   var nx0=paintToc();sel(nx0?nx0.dataset.k:(tabs[0]&&tabs[0].dataset.k));
   document.addEventListener('click',function(ev){
     var a=ev.target.closest('a[href^="#"]');if(!a)return;
