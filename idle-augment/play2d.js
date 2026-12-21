@@ -286,7 +286,7 @@ function openPick() {
   if (force && CARDS[force]) { S.cardsNow[0].k = force; S.cardsNow[0].g = CARDS[force].g; }
   S.pickTimer = .5;
   $('pickT').textContent = `증강체 선택 ${idx + 1}/4, ${['챕터 시작', '3웨이브 뒤', '7웨이브 뒤', '11웨이브 뒤'][idx]}`;
-  $('pickS').innerHTML = `이번 선택은 <b class="g-${g}">${GNAME[g]}</b> 등급입니다. 고를 때까지 전투가 멈춰 있습니다${BOOST[idx] > 1 ? `. 후반 보정 ×${BOOST[idx]}이 피해에 들어 있습니다` : ''}`;
+  $('pickS').innerHTML = `이번 선택은 <b class="g-${g}">${GNAME[g]}</b> 등급입니다. 고를 때까지 전투가 멈춰 있습니다${BOOST[idx] > 1 ? `. 후반 강화로 효과가 ${BOOST[idx]}배 강합니다` : ''}`;
   renderCards(); $('ovPick').classList.add('on');
 }
 /* 카드 3장은 서로 다른 종류에서 나온다. exclude: 지금 화면에 있는 다른 카드, not: 다시 뽑기로 버리는 카드 */
@@ -387,7 +387,7 @@ const COMBO = {'sw_giant+sw_wave':'검기가 두 배로 커집니다', 'bw_blade
 function detailHTML(k, g, b, btn) {
   const d = CARDS[k], sy = synergy(k);
   return `<div class="dh"><img src="${ICON[k].src}" alt=""><div><b>${d.name}</b><span class="gr g-${g}">${GNAME[g]} ${TNAME[d.t]}</span></div></div><p>${descOf(k)}</p>
-    <h4>정확한 효과</h4><ul>${cardLines(k, b).map(l => `<li>${l}</li>`).join('')}</ul>${b > 1 ? `<p class="bn">후반 보정 ×${b}가 위 피해에 반영돼 있습니다</p>` : ''}
+    <h4>정확한 효과</h4><ul>${cardLines(k, b).map(l => `<li>${l}</li>`).join('')}</ul>${b > 1 ? `<p class="bn">후반 강화로 ${b}배 강해진 피해입니다</p>` : ''}
     ${sy.length ? `<h4>지금 조합과 만나면</h4><ul>${sy.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}${btn || ''}`;
 }
 function paintDetail() {

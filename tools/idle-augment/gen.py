@@ -146,7 +146,7 @@ def two_line(t):
 # ---------- image slot ----------
 def shot(name, title, note, ratio='8/5'):
     """프로토타입에서 찍은 실제 전투 화면(idle-augment/img2d/shot)"""
-    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp?v=53" alt="{html.escape(note)}" loading="lazy">'
+    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp?v=63" alt="{html.escape(note)}" loading="lazy">'
             f'<figcaption><b>{html.escape(title)}</b>{html.escape(note)}</figcaption></figure>')
 
 def slot(title, note='', ratio='16/9', cls=''):
@@ -420,7 +420,7 @@ def spec_flow():
         m = Y[r_] + BH + 30; ln(f'M{X[3]+BW/2} {Y[r_]+BH + (10 if r_ else 0)}V{m}H{X[0]+BW/2}V{Y[r_+1]-3}')
     box(0, 0, '웨이브 종료', '첫 선택은 챕터 시작', 'e'); box(1, 0, '선택 시점인가?', '시작, 3, 7, 11', 'q'); box(2, 0, '전투 멈춤'); box(3, 0, '등급 정하기', '세 등급 각 3분의 1')
     box(0, 1, '증강체 카드 3장 뽑기', '같은 등급'); box(1, 1, '선택 화면', '다시 뽑기는 한 장에 1번'); box(2, 1, '증강체 카드 누름', '설명 고정'); box(3, 1, '고르기 버튼?', '', 'q')
-    box(0, 2, '증강체 적용', '보정을 곱해 파티에 붙임'); box(1, 2, '체력 회복', '주인공 25%, 동료 전부'); box(2, 2, '연출 1.5초'); box(3, 2, '다음 웨이브 시작', kind='e')
+    box(0, 2, '증강체 적용', '늦게 고를수록 더 강함'); box(1, 2, '체력 회복', '주인공 25%, 동료 전부'); box(2, 2, '연출 1.5초'); box(3, 2, '다음 웨이브 시작', kind='e')
     lab(542, Y[0] + 28, '예'); lab(X[3] + BW / 2 + 12, Y[1] + BH + 28, '예', 'start')
     ln(f'M{X[1]+BW/2} {Y[0]-10}V18H{X[0]+BW/2}V{Y[0]-3}', 1); lab(X[1] - 34, 12, '아니요: 다음 웨이브 진행')
     ln(f'M{X[3]+BW/2} {Y[1]-10}V{Y[1]-26}H{X[2]+BW/2}V{Y[1]-3}', 1); lab(X[2] + BW + 34, Y[1] - 33, '아니요: 다른 증강체 카드를 누름')
@@ -434,7 +434,7 @@ def spec_data():
     return ''.join(tb(t) for t in (ST.HER, ST.PICK, ST.CARD, ST.EFF))
 def spec_ui(name, w, h, alt, boxes):
     bx = ''.join(f'<i style="left:{a/w*100:.2f}%;top:{b/h*100:.2f}%;width:{(c-a)/w*100:.2f}%;height:{(d-b)/h*100:.2f}%"><b>{n}</b></i>' for n, (a, b, c, d) in enumerate(boxes, 1))
-    return f'<figure class="slot refshot"><div class="rs"><img src="img2d/shot/{name}.webp?v=59" alt="{alt}" loading="lazy">{bx}</div></figure>'
+    return f'<figure class="slot refshot"><div class="rs"><img src="img2d/shot/{name}.webp?v=63" alt="{alt}" loading="lazy">{bx}</div></figure>'
 SPX = {'@@FLOW@@': spec_flow(), '@@DATA@@': spec_data(),
        '@@UI1@@': spec_ui('pick', 1600, 838, '증강체 선택 화면에 번호를 붙인 그림', [(380, 48, 1220, 138), (36, 164, 371, 500), (394, 512, 730, 684), (394, 697, 729, 749), (1110, 164, 1564, 640), (1130, 657, 1543, 729)]),
        '@@UI2@@': spec_ui('battle', 1600, 900, '전투 화면에 번호를 붙인 그림', [(233, 20, 1260, 90), (1272, 20, 1580, 90), (20, 596, 380, 770), (28, 788, 368, 873), (378, 788, 882, 873), (1026, 788, 1202, 873), (1216, 788, 1572, 873)])}
@@ -447,7 +447,7 @@ for s_ in re.split(r'^## ', open('spec.md', encoding='utf8').read().replace('@@N
     sp_list.append(('sp' + key, 'S-' + key, stitle))
     sp_sub.append(f'<article class="sub" id="sp{key}"><div class="sub-h"><span class="sub-no">S-{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bh}</div></article>')
 # 표마다 이름과 복사 버튼을 붙이고, 같은 표를 엑셀 파일(spec_xlsx.py)로도 만든다
-SPT = iter(['용어', '처리 단계', '등급별 증강체 카드 수', '예외 처리', '캐릭터 기준값', '선택 시점과 보정', '증강체 카드 목록', '증강체 카드 효과', '선택 화면 요소', '전투 화면 요소'])
+SPT = iter(['용어', '처리 단계', '등급별 증강체 카드 수', '예외 처리', '캐릭터 기준값', '선택 시점과 후반 강화', '증강체 카드 목록', '증강체 카드 효과', '선택 화면 요소', '전투 화면 요소'])
 _xl = '<a class="sx-dl" href="augment-spec.xlsx" download="증강체_시스템_명세.xlsx">엑셀 파일 받기</a>'
 def _sht(m): return f'<div class="sht"><div class="sht-h"><b>{next(SPT)}</b><button type="button" class="sht-c">표 복사</button></div>{m.group(0)}</div>'
 sp_sub = [re.sub(r'<div class="tblwrap">.*?</div>', _sht, a, flags=re.S) for a in sp_sub]
@@ -550,7 +550,7 @@ timeline = ('<div class="tl"><div class="tl-h"><b>한 전투의 흐름</b><span>
             f'<div class="tl-row">{"".join(cells)}</div></div>')
 
 VIMG = ['bow3', 'pick', 'bow4']  # 프로토타입 화면
-vals = ''.join(f'<div class="val"><div class="val-img"><img src="img2d/shot/{VIMG[int(n) - 1]}.webp?v=53" alt=""></div><span class="val-k">{k}</span><h3>{html.escape(t)}</h3><p>{inline(d)}</p></div>' for n, t, k, d in values)
+vals = ''.join(f'<div class="val"><div class="val-img"><img src="img2d/shot/{VIMG[int(n) - 1]}.webp?v=63" alt=""></div><span class="val-k">{k}</span><h3>{html.escape(t)}</h3><p>{inline(d)}</p></div>' for n, t, k, d in values)
 TITLE_MAIN, TITLE_SUB = title.split(': ', 1)
 keep = open('keep.css', encoding='utf8').read()
 page = open('tpl_clean.html', encoding='utf8').read()
@@ -570,7 +570,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="play-note">챕터 3개와 캐릭터 3명 가운데 하나씩 골라 시작합니다. 파티는 자동으로 싸우고, 전투 중에 증강체를 네 번 고르면 캐릭터의 공격과 스킬이 바뀝니다. 작전에서 싸우는 성향과 후퇴할 체력을 정할 수 있고, 원하면 직접 움직일 수도 있습니다. 증강체의 세 등급은 같은 확률로 나옵니다(3-5). Esc를 누르면 전투가 멈추고 메뉴가 열립니다.</p><div class="play-frame"><iframe src="play2d.html?v=62" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="play-note">챕터 3개와 캐릭터 3명 가운데 하나씩 골라 시작합니다. 파티는 자동으로 싸우고, 전투 중에 증강체를 네 번 고르면 캐릭터의 공격과 스킬이 바뀝니다. 작전에서 싸우는 성향과 후퇴할 체력을 정할 수 있고, 원하면 직접 움직일 수도 있습니다. 증강체의 세 등급은 같은 확률로 나옵니다(3-5). Esc를 누르면 전투가 멈추고 메뉴가 열립니다.</p><div class="play-frame"><iframe src="play2d.html?v=63" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())

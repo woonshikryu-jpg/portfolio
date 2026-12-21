@@ -1,5 +1,6 @@
 """기획서 본문에 넣는 전투 화면을 프로토타입에서 2배 크기로 찍는다.
 쓰는 법: python3 capture.py cand 장면이름   → /tmp/cap/장면이름.jpg 에 후보 화면을 모아 보여 줌
+        python3 capture.py pick             → 증강체 선택 화면만 다시 저장
         python3 capture.py save             → PICK 표의 화면을 idle-augment/img2d/shot/*.webp 로 저장
 play2d.js 파일은 고치지 않는다. 브라우저에 보낼 때만 시험용 함수를 덧붙인다."""
 import io, os, sys, json, functools, threading, http.server
@@ -72,7 +73,7 @@ def main():
                         sh.paste(grab(o).resize((T, H), Image.LANCZOS), (c * T, r * (H + 4))); d.text((c * T + 5, r * (H + 4) + 4), f'{r+1},{f}', fill='white', stroke_width=2, stroke_fill='black')
                 sh.save(f'/tmp/cap/{n}.jpg', quality=82)
         else:
-            for n, (seed, f) in PICK.items():
+            for n, (seed, f) in ({} if sys.argv[1] == 'pick' else PICK).items():
                 o = SC[n]; pg.evaluate('a=>__stage(...a)', [o, seed]); f0 = 14; pg.evaluate('n=>__step(n)', f0); grab(o)
                 while f0 < f: pg.evaluate('n=>__step(n)', 9); f0 += 9; im = grab(o)
                 im = grab(o) if f == 14 else im
@@ -85,6 +86,6 @@ def pick(pg):
     pg.wait_for_timeout(500); pg.screenshot(path='/tmp/cap/pick.png')
     Image.open('/tmp/cap/pick.png').convert('RGB').crop((100, 130, 2460, 1366)).resize((1600, 838), Image.LANCZOS).save(f'{OUT}/pick.webp', quality=86, method=6)
 HOOK += r'''
-window.__pick = ks => { S.pickIdx = 1; openPick(); S.cardsNow = ks.map(k => ({k, g:CARDS[k].g, rr:1})); S.sel = 0; $('pickS').innerHTML = '이번 선택은 <b class="g-r">희귀</b> 등급입니다. 고를 때까지 전투가 멈춰 있습니다. 후반 보정 ×1.2이 피해에 들어 있습니다'; renderCards(); };
+window.__pick = ks => { S.pickIdx = 1; openPick(); S.cardsNow = ks.map(k => ({k, g:CARDS[k].g, rr:1})); S.sel = 0; $('pickS').innerHTML = '이번 선택은 <b class="g-r">희귀</b> 등급입니다. 고를 때까지 전투가 멈춰 있습니다. 후반 강화로 효과가 1.2배 강합니다'; renderCards(); };
 '''
 main()
