@@ -1119,7 +1119,15 @@ function rig(p, x, y, sz, o = {}) {
   const [px, py] = r.pv; G.save(); G.translate(px, py - q.up); G.rotate(q.rot); G.translate(-px, -py); G.drawImage(A, 0, 0);
   if (st === 'bow' || r.st === 'bow') { const mx = 128 - q.pull * 36, my = 134; G.strokeStyle = '#3a2314'; G.lineWidth = 3; G.lineJoin = 'round'; G.beginPath(); G.moveTo(141, 76); G.lineTo(mx, my); G.lineTo(119, 189); G.stroke(); G.strokeStyle = '#efe3cf'; G.lineWidth = 1.4; G.stroke();
     if (q.pull > .08 && st === 'bow') { const c = p.main ? elCol(ELS(), '#e9fbd8') : '#e9f0ff'; G.strokeStyle = '#4a2c16'; G.lineWidth = 4.4; G.beginPath(); G.moveTo(mx - 3, my); G.lineTo(mx + 66, my - 11); G.stroke(); G.fillStyle = c; G.strokeStyle = '#22304f'; G.lineWidth = 2; G.beginPath(); G.moveTo(mx + 84, my - 14); G.lineTo(mx + 62, my - 18); G.lineTo(mx + 65, my - 3); G.closePath(); G.fill(); G.stroke(); if (q.pull > .75) { lite(mx + 76, my - 12, 26 * q.pull, elCol(p.main ? ELS() : [], '#ffe9a0'), .8); G.globalAlpha = 1; } } }
-  if (r.tip && q.glow > .05) { const c = p.main ? elCol(ELS(), '#d08cff') : '#d08cff', R0 = 58 * q.glow; lite(r.tip[0], r.tip[1], R0, c, .95); flash4(r.tip[0], r.tip[1], R0 * .9, c, Math.min(1, q.glow), S.t * 5); }
+  if (r.tip && p.main && L('st_blade')) {   // 마법 검: 지팡이 끝에서 뻗은 큰 검날(늘 또렷하게 보인다)
+    const c = elCol(ELS(), '#b45cff'), P = pal(c), sw = p.act && p.act.t < .36 ? 1 : 0, l = 235 + sw * 45, w = 25 + sw * 5, al = o.alpha === undefined ? 1 : o.alpha;
+    G.save(); G.translate(r.tip[0], r.tip[1]); G.rotate(.322); lite(0, -l * .5, l * .62, c, .5 + .1 * Math.sin(S.t * 6));
+    const body = (k, m) => { const W0 = w * k; G.beginPath(); G.moveTo(-W0 * .75, -6); G.lineTo(-W0, -l * .72 * m); G.lineTo(0, -l * m); G.lineTo(W0, -l * .72 * m); G.lineTo(W0 * .75, -6); G.closePath(); };
+    G.globalAlpha = al; G.lineJoin = 'round'; body(1, 1); G.fillStyle = P[1]; G.fill(); G.lineWidth = 9; G.strokeStyle = '#1c0f38'; G.stroke(); G.lineWidth = 3.5; G.strokeStyle = P[0]; G.stroke();
+    G.fillStyle = P[0]; G.beginPath(); G.moveTo(0, -8); G.lineTo(-w * .75, -8); G.lineTo(-w, -l * .72); G.lineTo(0, -l); G.closePath(); G.fill(); G.fillStyle = '#ffffff'; G.beginPath(); G.moveTo(-4, -14); G.lineTo(0, -l * .9); G.lineTo(4, -14); G.closePath(); G.fill();
+    G.strokeStyle = '#1c0f38'; G.lineWidth = 3; G.fillStyle = '#ffd458'; G.beginPath(); G.moveTo(-46, -20); G.quadraticCurveTo(0, 8, 46, -20); G.lineTo(38, 0); G.quadraticCurveTo(0, 26, -38, 0); G.closePath(); G.fill(); G.stroke(); G.fillStyle = P[1]; G.beginPath(); G.arc(0, 0, 13, 0, 7); G.fill(); G.stroke(); lite(-3, -4, 9, '#ffffff', 1);
+    for (let i = 0; i < 5; i++) { const u = (S.t * .8 + i / 5) % 1; lite(Math.sin(i * 2.4 + S.t * 2) * w * 1.3, -u * l, 9 * (1 - u) + 3, c, 1 - u); } G.restore(); G.globalAlpha = al; }
+  else if (r.tip && q.glow > .05) { const c = p.main ? elCol(ELS(), '#d08cff') : '#d08cff', R0 = 58 * q.glow; lite(r.tip[0], r.tip[1], R0, c, .95); flash4(r.tip[0], r.tip[1], R0 * .9, c, Math.min(1, q.glow), S.t * 5); }
   G.restore();
   if (r.pv2) { const A2 = IMG[`rig_${p.k}_arm2`], [ax, ay] = r.pv2; G.globalAlpha = o.alpha === undefined ? 1 : o.alpha; G.save(); const t = q.aim; G.translate(ax + t * (26 - q.pull * 34), ay - t * 4); G.rotate(t * (-1.4 + (p.el || 0) * .6)); G.translate(-ax, -ay); G.drawImage(A2, 0, 0); G.restore(); }
   G.restore();
