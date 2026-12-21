@@ -551,7 +551,7 @@ timeline = ('<div class="tl"><div class="tl-h"><b>한 전투의 흐름</b><span>
 
 VIMG = ['bow3', 'pick', 'bow4']  # 프로토타입 화면
 vals = ''.join(f'<div class="val"><div class="val-img"><img src="img2d/shot/{VIMG[int(n) - 1]}.webp?v=73" alt=""></div><span class="val-k">{k}</span><h3>{html.escape(t)}</h3><p>{inline(d)}</p></div>' for n, t, k, d in values)
-TITLE_MAIN, TITLE_SUB = title.split(': ', 1)
+TITLE_MAIN, _, TITLE_SUB = title.partition(': ')
 keep = open('keep.css', encoding='utf8').read()
 page = open('tpl_clean.html', encoding='utf8').read()
 page = (page.replace('{{KEEP}}', keep)
