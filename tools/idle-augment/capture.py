@@ -83,8 +83,8 @@ def pick(pg):
     """증강체 선택 화면: 희귀 3장(활, 용병, 운석)"""
     pg.evaluate("""() => { __stage({w:'bow', aug:['bw_double'], wave:2, n:12}, 2); __step(30); __draw(); __pick(['bw_fan','al_merc','el_meteor']); }""")
     pg.wait_for_timeout(500); pg.screenshot(path='/tmp/cap/pick.png')
-    Image.open('/tmp/cap/pick.png').convert('RGB').crop((100, 185, 2460, 1262)).resize((1600, 730), Image.LANCZOS).save(f'{OUT}/pick.webp', quality=86, method=6)
+    Image.open('/tmp/cap/pick.png').convert('RGB').crop((100, 130, 2460, 1366)).resize((1600, 838), Image.LANCZOS).save(f'{OUT}/pick.webp', quality=86, method=6)
 HOOK += r'''
-window.__pick = ks => { S.pickIdx = 1; openPick(); S.cardsNow = ks.map(k => ({k, g:CARDS[k].g, rr:1})); S.sel = 0; $('pickS').innerHTML = $('pickS').innerHTML.replace(/<b>.*?<\/b> 등급/, '<b>' + GNAME[CARDS[ks[0]].g] + '</b> 등급'); renderCards(); };
+window.__pick = ks => { S.pickIdx = 1; openPick(); S.cardsNow = ks.map(k => ({k, g:CARDS[k].g, rr:1})); S.sel = 0; $('pickS').innerHTML = '이번 선택은 <b class="g-r">희귀</b> 등급입니다. 고를 때까지 전투가 멈춰 있습니다. 후반 보정 ×1.2이 피해에 들어 있습니다'; renderCards(); };
 '''
 main()

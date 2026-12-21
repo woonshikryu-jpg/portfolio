@@ -68,15 +68,15 @@ const TNAME = {w:'무기', e:'속성', s:'스킬', a:'동료'};
 const WNAME = {sword:'검', bow:'활', staff:'지팡이'};
 /* 캐릭터 고유 공격, 특성, 스킬. 스킬 증강체(t:'s')는 이 스킬을 바꾼다 */
 const CLASS = {   // q: 전투 중 잠깐 볼 때 쓰는 한 줄 설명
-  sword:{name:'전사', role:'가까이서 버티며 베는 돌격형', hp:2450, atk:'3단 베기', atkQ:'3번째 베기는 피해 1.8배, 적을 밀어냅니다',
-    trait:'투지', traitQ:'가득 차면 광폭화해 빨라지고, 벨 때마다 체력을 회복합니다', traitN:['광폭화', '6초'],
-    s:[{k:'cs_dash', name:'강철 돌격', cd:8, q:'적이 몰린 곳으로 돌진해 기절시키고, 보호막을 얻습니다'}, {k:'cs_whirl', name:'회오리 베기', cd:11, q:'2.4초 동안 돌며 베고, 받는 피해가 40% 줄어듭니다'}]},
+  sword:{name:'전사', role:'가까이서 버티며 베는 돌격형', hp:2450, atk:'3단 베기', atkQ:'3번째는 피해 1.8배, 벨 때마다 체력 회복',
+    trait:'투지', traitQ:'가득 차면 빨라지고, 벨 때마다 회복합니다', traitN:['광폭화', '6초'],
+    s:[{k:'cs_dash', name:'강철 돌격', cd:8, q:'돌진해 기절시키고, 보호막을 얻습니다'}, {k:'cs_whirl', name:'회오리 베기', cd:11, q:'12번 베는 동안 받는 피해가 40% 줄어듭니다'}]},
   bow:{name:'궁수', role:'맞힐수록 빨라지는 속사형', hp:2250, atk:'조준 사격', atkQ:'3번째 화살은 피해 2배, 적을 꿰뚫습니다',
     trait:'사냥꾼의 표식', traitQ:'3번 맞은 적에게 표식이 터집니다', traitN:['추가 피해', '168'],
-    s:[{k:'cs_roll', name:'후퇴 사격', cd:7, q:'뒤로 물러나며 꿰뚫는 화살 7발을 쏩니다'}, {k:'cs_haste', name:'속사', cd:0, pas:1, q:'화살을 맞힐 때마다 공격이 빨라지고, 10번 쌓이면 화살이 1발 늘어납니다'}]},
+    s:[{k:'cs_roll', name:'후퇴 사격', cd:7, q:'뒤로 물러나며 꿰뚫는 화살 7발을 쏩니다'}, {k:'cs_haste', name:'속사', cd:0, pas:1, q:'10번 맞히면 다 쌓이고, 화살이 1발 늘어납니다'}]},
   staff:{name:'마법사', role:'넓은 곳을 한 번에 휩쓰는 폭발형', hp:2250, atk:'마력 구체', atkQ:'4번째 구체는 크게 부풀어 폭발합니다',
     trait:'마나 충전', traitQ:'스킬을 쓰면 기본 공격이 두 번씩 나갑니다', traitN:['지속', '4초'],
-    s:[{k:'cs_volley', name:'마력 탄막', cd:7, q:'구체 8개가 저마다 다른 적을 쫓아가 터집니다'}, {k:'cs_star', name:'별의 낙하', cd:12, q:'적이 몰린 곳에 큰 별을 떨어뜨리고 1초 동안 기절시킵니다'}]},
+    s:[{k:'cs_volley', name:'마력 탄막', cd:7, q:'구체 8개가 저마다 다른 적을 쫓아가 터집니다'}, {k:'cs_star', name:'별의 낙하', cd:12, q:'큰 별이 떨어져 적을 1초 동안 기절시킵니다'}]},
 };
 const CARDS = {
   /* 검 */
@@ -87,7 +87,7 @@ const CARDS = {
   sw_quake: {t:'w', w:'sword', g:'r', name:'땅 가르기', desc:'3번째 베기마다 땅을 내려찍어 앞쪽 땅이 솟아오릅니다'},
   sw_clone: {t:'w', w:'sword', g:'r', name:'그림자 분신', desc:'분신 둘이 양옆에 나타나 함께 벱니다'},
   sw_wave:  {t:'w', w:'sword', g:'l', name:'검기', icon:'icon_slash_wave', desc:'벨 때마다 거대한 검기 3개가 화면 끝까지 날아갑니다. 검이 원거리 무기가 됩니다'},
-  sw_giant: {t:'w', w:'sword', g:'l', name:'거대한 검', desc:'검이 거대해져, 한 번 내려찍을 때 화면 절반을 벱니다'},
+  sw_giant: {t:'w', w:'sword', g:'l', name:'거대한 검', desc:'검이 거대해져 한 번에 화면 절반을 내려찍고, 받는 피해가 줄어듭니다'},
   /* 활 */
   bw_double:{t:'w', w:'bow', g:'n', name:'이중 사격', desc:'한 번 쏠 때마다 화살이 두 번 날아갑니다'},
   bw_pierce:{t:'w', w:'bow', g:'n', name:'꿰뚫는 화살', icon:'icon_pierce', desc:'화살이 적을 꿰뚫고 끝까지 날아갑니다'},
@@ -233,7 +233,7 @@ function reset() {
   for (const k in al) { al[k].hpMax = al[k].hp; al[k].down = 0; al[k].scd = 5; }
   const [a1, a2] = ['sword','bow','staff'].filter(w => w !== WEAPON);
   S.party = [   // 주인공은 유저가 고른 무기를 들고, 나머지 두 무기는 동료가 든다
-    {k:WPN[WEAPON].img, main:1, x:WW / 2, y:WH / 2, sz:SZ, cd:0, bob:0, ox:0, oy:0},
+    {k:WPN[WEAPON].img, main:1, x:WW / 2, y:WH / 2, sz:86, cd:0, bob:0, ox:0, oy:0},
     {...al[a1], x:WW / 2 - 60, y:WH / 2 + 40, cd:.3, bob:1.3, ox:-62, oy:38},
     {...al[a2], x:WW / 2 + 55, y:WH / 2 + 45, cd:.6, bob:2.1, ox:60, oy:42},
   ];
@@ -243,16 +243,16 @@ function reset() {
     S.props.push({k:pud ? 'obj_puddle' : 'obj_bush', r:pud ? rnd(185, 250) : 0, x:(c + .5) / 5 * (WW - 240) + 120 + rnd(-90, 90), y:(r + .5) / 4 * (WH - 260) + 140 + rnd(-60, 60), on:false, t:0, cd:0}); }
 }
 /* 기술 피해 비율: 공격력(또는 최대 체력)의 몇 배인지. 카드 설명과 전투가 이 표를 같이 읽는다 */
-const R = {double:.8, spin:1.15, dash:2.3, wave:1.25, quake:2.6, clone:.9, throwS:1.9, giant:3.4,
+const R = {double:.8, spin:1.15, dash:2.3, wave:1.25, quake:2.6, clone:.9, throwS:1.9, giant:2.2,
   arrow2:.8, pierceA:1, bounce:.75, fan:.7, bomb:1.1, rain:.6, blade:1.9, snipe:7.5,
   twin:.8, burstO:.8, ret:.9, orbit:.75, split:.7, beam:1.3, mblade:1.7, mbladeX:.9, hole:.35, holeX:3.4,
   burn:.35, boom:.8, meteor:2.2, nova:1.3, shatter:.6, sky:1.7, zap:.45, storm:.6, spear:2.2,
   skill:1.6, echo:.8, zone:.35, sburst:1.2, thorn:.8, shield:.25, guard:1.6, merc:1.2, king:1.7};
 const BASE_ATK = 120;
 const ATK = () => BASE_ATK;
-const WPN = {sword:{img:'hero', rate:.55, mul:1.15}, bow:{img:'ally_archer', rate:.5, mul:1.35}, staff:{img:'ally_mage', rate:.65, mul:1.55}};
+const WPN = {sword:{img:'hero', rate:.45, mul:1}, bow:{img:'ally_archer', rate:.5, mul:1.35}, staff:{img:'ally_mage', rate:.65, mul:1.55}};
 const reach = () => L('sw_giant') ? 270 : L('bw_blade') ? 170 + (L('bw_pierce') ? 50 : 0) : L('st_blade') ? 165 : 115;
-const SZ = 78, heroSz = () => SZ;   // 사용자 2026-12-21: 주인공과 동료를 같은 크기로(주인공은 머리 위 표시와 발밑 고리로 구분)
+const SZ = 78, heroSz = () => 86;   // 사용자 2026-12-21: 주인공은 동료보다 살짝만 크게(머리 위 표시와 발밑 고리로도 구분)
 const ELS = () => Object.keys(S.el);
 
 function startWave() {
@@ -286,7 +286,7 @@ function openPick() {
   if (force && CARDS[force]) { S.cardsNow[0].k = force; S.cardsNow[0].g = CARDS[force].g; }
   S.pickTimer = .5;
   $('pickT').textContent = `증강체 선택 ${idx + 1}/4, ${['챕터 시작', '3웨이브 뒤', '7웨이브 뒤', '11웨이브 뒤'][idx]}`;
-  $('pickS').innerHTML = `이번 선택은 <b>${GNAME[g]}</b> 등급입니다. 무기, 속성, 스킬, 동료 증강체가 섞여 나옵니다${BOOST[idx] > 1 ? ` (후반 보정 ×${BOOST[idx]}, 피해에 이미 반영)` : ''}.<br>전투는 멈춰 있습니다. 천천히 비교하고 고르세요. 카드 아래 버튼으로 카드마다 1번 다시 뽑을 수 있습니다.`;
+  $('pickS').innerHTML = `이번 선택은 <b class="g-${g}">${GNAME[g]}</b> 등급입니다. 고를 때까지 전투가 멈춰 있습니다${BOOST[idx] > 1 ? `. 후반 보정 ×${BOOST[idx]}이 피해에 들어 있습니다` : ''}`;
   renderCards(); $('ovPick').classList.add('on');
 }
 /* 카드 3장은 서로 다른 종류에서 나온다. exclude: 지금 화면에 있는 다른 카드, not: 다시 뽑기로 버리는 카드 */
@@ -326,7 +326,7 @@ function cardLines(k, b) {
     case 'sw_quake':  return [`솟는 땅: ${wd(R.quake)}`, `앞쪽 ${N('5칸', 'c-tm')}까지 이어짐`];
     case 'sw_clone':  return [`분신 ${N('2명', 'c-atk')}: 하나에 ${wd(R.clone)}`];
     case 'sw_throw':  return [`날아갈 때와 돌아올 때 각각 ${wd(R.throwS)}`];
-    case 'sw_giant':  return [`내려찍기: ${wd(R.giant)}`, `범위 ${N('2배 이상', 'c-atk')}, 공격은 느려짐`];
+    case 'sw_giant':  return [`내려찍기: ${wd(R.giant)}`, `범위 ${N('2배 이상', 'c-atk')}`, L('sw_wave') ? '검기와 함께면 원거리라 피해 감소 없음' : `가까이서 싸우는 대신 받는 피해 ${N('30% 감소', 'c-def')}`];
     case 'bw_double': return [`2번째 화살: ${wd(R.arrow2)}`];
     case 'bw_pierce': return [`화살 한 발이 길 위의 적을 ${N('모두 꿰뚫음', 'c-atk')}`, `화살: ${wd(R.pierceA)}`];
     case 'bw_bounce': return [`튕긴 화살: ${wd(R.bounce)}`, `튕기는 횟수 ${N('2번', 'c-atk')}`];
@@ -368,9 +368,9 @@ function cardLines(k, b) {
 function renderCards() {
   const boost = BOOST[S.pickIdx];
   $('cards').innerHTML = S.cardsNow.map((c, i) => { const d = CARDS[c.k];
-    return `<div class="cwrap"><div class="card ${c.g}${S.sel === i ? ' sel' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="${d.name}"><span class="ty t-${d.t}">${TNAME[d.t]}${d.w ? ', ' + WNAME[d.w] : ''}</span><span class="gr">${GNAME[c.g]}</span><img src="${ICON[c.k].src}" alt=""><b>${d.name}</b>
+    return `<div class="cwrap"><div class="card ${c.g}${S.sel === i ? ' sel' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="${d.name}"><span class="gr g-${c.g}">${GNAME[c.g]} ${TNAME[d.t]}</span><img src="${ICON[c.k].src}" alt=""><b>${d.name}</b>
       <p>${descOf(c.k)}</p><ul>${cardLines(c.k, boost).map(l => `<li>${l}</li>`).join('')}</ul></div>
-      <button class="rr" data-r="${i}" ${c.rr ? '' : 'disabled'} title="${c.rr ? '이 카드만 다시 뽑기(1번)' : '이미 다시 뽑았습니다'}" aria-label="다시 뽑기"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`; }).join('');
+      <button class="rr" data-r="${i}" ${c.rr ? '' : 'disabled'} title="${c.rr ? '이 카드만 다시 뽑기(1번)' : '이미 다시 뽑았습니다'}" aria-label="다시 뽑기"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${c.rr ? '다시 뽑기 1번' : '다시 뽑음'}</button></div>`; }).join('');
   paintDetail();
 }
 /* 오른쪽 설명창: 커서를 올리면 미리 보이고, 누르면 고정된다. 고르기 버튼을 눌러야 전투가 이어진다 */
@@ -386,16 +386,16 @@ const COMBO = {'sw_giant+sw_wave':'검기가 두 배로 커집니다', 'bw_blade
   'sw_double+sw_wave':'검기를 두 번 날립니다', 'sw_spin+sw_wave':'검기가 여섯 방향으로 날아갑니다', 'sw_clone+sw_wave':'분신도 검기를 날립니다', 'st_beam+st_twin':'광선이 두 갈래로 나갑니다', 'bw_double+bw_fan':'부채꼴 화살을 두 번 쏩니다', 'st_beam+st_blade':'3번째 베기마다 광선을 쏩니다', 'st_blade+st_split':'베기 끝에서 작은 구체가 퍼집니다', 'sk_rage+sk_wide':'더 넓은 곳의 적이 휘말립니다', 'sk_hunt+sk_wide':'화살비가 더 넓은 곳에 쏟아집니다', 'sk_star+sk_wide':'별 세 개의 폭발이 모두 넓어집니다', 'sk_echo+sk_hunt':'후퇴 사격이 한 번 더 나가 속사가 금방 쌓입니다', 'sk_echo+sk_star':'별이 여섯 개까지 떨어집니다'};
 function detailHTML(k, g, b, btn) {
   const d = CARDS[k], sy = synergy(k);
-  return `<div class="dh"><img src="${ICON[k].src}" alt=""><div><b>${d.name}</b><span class="ty t-${d.t}">${TNAME[d.t]}${d.w ? ', ' + WNAME[d.w] : ''}</span> <span class="gr g-${g}">${GNAME[g]}</span></div></div><p>${descOf(k)}</p>
+  return `<div class="dh"><img src="${ICON[k].src}" alt=""><div><b>${d.name}</b><span class="gr g-${g}">${GNAME[g]} ${TNAME[d.t]}</span></div></div><p>${descOf(k)}</p>
     <h4>정확한 효과</h4><ul>${cardLines(k, b).map(l => `<li>${l}</li>`).join('')}</ul>${b > 1 ? `<p class="bn">후반 보정 ×${b}가 위 피해에 반영돼 있습니다</p>` : ''}
     ${sy.length ? `<h4>지금 조합과 만나면</h4><ul>${sy.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}${btn || ''}`;
 }
 function paintDetail() {
   const i = S.hov >= 0 ? S.hov : S.sel, p = $('pickD');
   document.querySelectorAll('#cards .card').forEach((el, n) => el.classList.toggle('sel', n === S.sel));
-  if (i < 0) { p.innerHTML = '<p class="em">카드에 커서를 올리면 정확한 효과가 여기에 보입니다. 카드를 누르면 설명이 고정되고, 고르기 버튼이 나옵니다.</p>'; return; }
+  if (i < 0) { p.innerHTML = '<p class="hint">카드를 누르면<br>정확한 효과와 고르기 버튼이 나옵니다</p>'; return; }
   const c = S.cardsNow[i];
-  p.innerHTML = detailHTML(c.k, c.g, BOOST[S.pickIdx], i === S.sel ? `<button class="go" id="btnPick">이 증강체 고르고 전투 이어 가기</button>` : '<p class="em2">카드를 누르면 고를 수 있습니다</p>');
+  p.innerHTML = detailHTML(c.k, c.g, BOOST[S.pickIdx], i === S.sel ? `<button class="go" id="btnPick">이 증강체 고르기</button>` : '');
 }
 $('cards').addEventListener('click', ev => {
   const r = ev.target.closest('[data-r]');
@@ -406,13 +406,20 @@ $('cards').addEventListener('mouseover', ev => { const c = ev.target.closest('.c
 $('cards').addEventListener('mouseleave', () => { if (S.hov >= 0) { S.hov = -1; paintDetail(); } });
 $('cards').addEventListener('keydown', ev => { const c = ev.target.closest('.card'); if (c && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); S.sel = +c.dataset.i; S.hov = -1; paintDetail(); $('btnPick').focus(); } });
 $('pickD').addEventListener('click', ev => { if (ev.target.id === 'btnPick' && S.sel >= 0) choose(S.sel); });
-function classHTML(w) {   // 네 칸: 아이콘, 이름, 한 줄 설명, 큰 숫자
-  const c = CLASS[w], a = Math.round(ATK() * WPN[w].mul), n = (l, v) => `<span><small>${l}</small><b>${v}</b></span>`;
-  const tile = (t, ic, k, name, q, ns) => `<section class="tl ${t}"><header><img src="${ICON[ic].src}" alt=""><div><small>${k}</small><b>${name}</b></div></header><p>${q}</p><footer>${ns}</footer></section>`;
-  return `<div class="ci">${tile('ta', 'at_' + w, '기본 공격', c.atk, c.atkQ, n('피해', a) + n('간격', WPN[w].rate + '초'))}${tile('tt', 'tr_' + w, '고유 특성', c.trait, c.traitQ, n(...c.traitN))}${c.s.map((x, i) => tile('ts', x.k, x.pas ? '지속 효과' : '스킬 ' + (i + 1), x.name, x.q, x.pas ? n('맞힐 때마다', '+4%') + n('최대', '+40%') : n(SKU[x.k], Math.round(ATK() * SKD[x.k])) + n('재사용', x.cd + '초'))).join('')}</div>`; }
+/* 설명 줄 하나: 아이콘 | 종류, 이름 | 왼쪽 값(피해) | 오른쪽 값(시간). 시작 화면, 내 캐릭터, 동료 설명창이 모두 이 틀을 쓴다 */
+const row = (src, kind, name, q, a, b) => { const st = v => v ? `<span class="st"><small>${v[0]}</small><b>${typeof v[1] === 'number' ? Math.round(v[1]) : v[1]}</b></span>` : '<span></span>'; return `<section class="cl rw"><img src="${src}" alt=""><div class="nm2"><small>${kind}</small><b>${name}</b></div>${st(a)}${st(b)}<p>${q}</p></section>`; };
+const SKL = {cs_dash:'피해', cs_whirl:'회당 피해', cs_roll:'발당 피해', cs_volley:'개당 피해', cs_star:'피해'};
+function classHTML(w) {
+  const c = CLASS[w];
+  return '<div class="ci">' + row(ICON['at_' + w].src, '기본 공격', c.atk, c.atkQ, ['피해', ATK() * WPN[w].mul], ['간격', WPN[w].rate + '초'])
+    + row(ICON['tr_' + w].src, '고유 특성', c.trait, c.traitQ, w === 'bow' ? ['피해', c.traitN[1]] : null, w === 'bow' ? null : ['지속', c.traitN[1]])
+    + c.s.map((x, i) => x.pas ? row(ICON[x.k].src, '지속 효과', x.name, x.q, ['공격 속도', '+4%'], ['최대', '+40%']) : row(ICON[x.k].src, '스킬 ' + (i + 1), x.name, x.q, [SKL[x.k], ATK() * SKD[x.k]], ['재사용', x.cd + '초'])).join('') + '</div>'; }
+const head = (img, name, role) => `<button class="x" aria-label="닫기">×</button><div class="dh"><img src="img2d/web/${img}.webp" alt=""><div><b>${name}</b><span class="role">${role}</span></div></div>`;
 /* 전투 중: 고른 증강체에 커서를 올리면 말풍선, 누르면 오른쪽 설명창 */
 let infoI = -1;
-function showInfo(i) { infoI = i; const a = S.aug[i], p = $('info'); p.classList.remove('cls'); if (!a) { p.classList.remove('on'); infoI = -1; return; } p.innerHTML = '<button class="x" aria-label="닫기">×</button>' + detailHTML(a.k, a.g, a.boost); p.classList.add('on'); }
+const mark = () => { $('btnClass').classList.toggle('sel', infoI === 9); document.querySelectorAll('#allies .al').forEach((e, i) => e.classList.toggle('sel', infoI === 11 + i)); document.querySelectorAll('#slots .slot').forEach((e, i) => e.classList.toggle('sel', infoI === i)); };
+new MutationObserver(mark).observe($('info'), {attributes:true, childList:true});
+function showInfo(i) { infoI = i; const a = S.aug[i], p = $('info'); p.classList.add('dsc'); if (!a) { p.classList.remove('on'); infoI = -1; return; } p.innerHTML = '<button class="x" aria-label="닫기">×</button>' + detailHTML(a.k, a.g, a.boost); p.classList.add('on'); }
 $('slots').addEventListener('click', ev => { const b = ev.target.closest('.slot'); if (!b) return; const i = +b.dataset.i; showInfo(infoI === i ? -1 : i); $('tip').classList.remove('on'); });
 $('slots').addEventListener('mouseover', ev => { const b = ev.target.closest('.slot'), t = $('tip'), a = b && S.aug[+b.dataset.i]; if (!a || infoI >= 0) { t.classList.remove('on'); return; }
   t.innerHTML = `<b>${CARDS[a.k].name}</b><ul>${cardLines(a.k, a.boost).map(l => `<li>${l}</li>`).join('')}</ul><small>누르면 자세한 설명이 열립니다</small>`; t.classList.add('on'); });
@@ -472,7 +479,7 @@ function heroAttack(h) {
   h.face = Math.cos(ang) < 0 ? -1 : 1; h.lunge = .15; S.nAtk++; strike(h, ang, S.nAtk, last);
   if (w === 'sword') {
     if (L('sw_wave')) {   // 검기: 베기가 거대한 검기가 되어 날아간다
-      const vol = (a0, k) => (L('sw_spin') ? [0, 1, 2, 3, 4, 5].map(i => i * 1.047) : [-.28, 0, .28]).forEach(da => shoot(h, a0 + da, {type:'wave', dmg:A * R.wave * L('sw_wave') * k * (L('sw_giant') ? 1.8 : 1), pierce:1, els, size:L('sw_giant') ? 3.6 : 2, big:L('sw_giant') ? 1 : 0, sp:760, life:1.05}));
+      const vol = (a0, k) => (L('sw_spin') ? [0, 1, 2, 3, 4, 5].map(i => i * 1.047) : [-.28, 0, .28]).forEach(da => shoot(h, a0 + da, {type:'wave', dmg:A * R.wave * L('sw_wave') * k * (L('sw_giant') ? 1.4 : 1), pierce:1, els, size:L('sw_giant') ? 3.6 : 2, big:L('sw_giant') ? 1 : 0, sp:760, life:1.05}));
       S.fx.push({type:'slash', x:h.x, y:h.y - 30, a:ang, r:120, t:0, life:.3, c:col, w:1.6}); vol(ang, 1); rage(5); if (S.zerk > 0) S.hp = Math.min(S.hpMax, S.hp + 7); S.shake = Math.max(S.shake, 4);
       if (L('sw_double')) later(.16, () => vol(ang + .14, R.double * L('sw_double')));
     } else {
@@ -523,6 +530,7 @@ function heroAttack(h) {
     }
   }
   if (L('st_blade') && L('st_hole') && S.nAtk % 4 === 0) hole(h, ang, A, els);
+  if (w === 'sword' || melee) S.hp = Math.min(S.hpMax, S.hp + S.hpMax * .002);   // 흡혈: 전사와 근접 전설은 공격할 때마다 최대 체력의 0.2% 회복
   if (L('al_follow') && S.nAtk % 3 === 0) { flashSlot('al_follow'); S.party.forEach((p, i) => { if (i) later(.05 * i, () => allyAttack(p, L('al_follow'))); }); }
   ['sw_double','sw_spin','sw_wave','sw_clone','sw_giant','bw_double','bw_pierce','bw_bounce','bw_fan','bw_bomb','bw_blade','bw_snipe','st_twin','st_burst','st_return','st_split','st_beam','st_blade','st_hole'].forEach(flashSlot);
   return true;
@@ -532,7 +540,7 @@ function beam(h, a, dmg, els) { const len = 680; S.fx.push({type:'beam', x:h.x, 
   alive().forEach(e => { const ex = e.x - h.x, ey = e.y - h.y, u = ex * Math.cos(a) + ey * Math.sin(a), v = Math.abs(-ex * Math.sin(a) + ey * Math.cos(a)); if (u > 0 && u < len && v < 34 + e.r) hit(e, dmg, {els}); }); }
 const hasteK = () => S.weapon === 'bow' ? 1 + .04 * S.hst : 1;   // 속사: 맞힐 때마다 +4%, 10번까지
 function addHaste() { if (S.weapon !== 'bow') return; S.hstT = 3; if (S.hst < 10 && ++S.hst === 10) { label(S.hero.x, S.hero.y - 112, '속사 완성: 화살 +' + (L('sk_hunt') ? 2 : 1)); S.fx.push({type:'ring', x:S.hero.x, y:S.hero.y, r:120, c:'#ffe9a0', t:0, life:.45}); } }
-const heroRate = () => WPN[S.weapon].rate * (L('sw_giant') ? (L('sw_wave') ? 1.35 : 1.7) : L('bw_snipe') && !L('bw_blade') ? 2.9 : L('st_hole') && !L('st_blade') && !L('st_beam') ? 2.2 : 1);
+const heroRate = () => WPN[S.weapon].rate * (L('bw_snipe') && !L('bw_blade') ? 2.9 : L('st_hole') && !L('st_blade') && !L('st_beam') ? 2.2 : 1);
 function allyAttack(p, k = 1) {
   if (p.down) return false;
   const atk = p.dmg * k; p.na = (p.na || 0) + 1;
@@ -863,31 +871,29 @@ cv.addEventListener('pointermove', e => { if (!DRAG.on) return; DRAG.x = e.clien
 $('btnAuto').onclick = () => { setManual(!MANUAL); $('btnAuto').blur(); };
 document.querySelectorAll('.skillb').forEach(b => { const i = +b.dataset.s; b.onclick = () => { useSkill(i); b.blur(); };
   b.onmouseenter = () => { const x = CLASS[S.weapon].s[i], t = $('tip'); t.innerHTML = `<b>${x.name}</b><ul><li>${x.q}</li>${x.pas ? '<li>한 번에 <em>+4%</em>, 최대 <em>+40%</em>, 3초 동안 못 맞히면 사라집니다</li>' : `<li>${SKU[x.k]} <em>${Math.round(ATK() * SKD[x.k])}</em> 피해, ${x.cd}초마다</li>`}</ul><small>${x.pas ? '저절로 쌓이는 효과입니다' : `누르거나 ${i + 1}번 키로 바로 씁니다`}</small>`; t.classList.add('on'); }; b.onmouseleave = () => $('tip').classList.remove('on'); });
-$('btnClass').onclick = () => { const p = $('info'), c = CLASS[S.weapon]; if (infoI === 9) { showInfo(-1); return; } infoI = 9; p.innerHTML = `<button class="x" aria-label="닫기">×</button><div class="dh"><img src="img2d/web/${WPN[S.weapon].img}.webp" alt=""><div><b>${c.name}</b><span>${WNAME[S.weapon]}, 최대 체력 ${c.hp.toLocaleString()}</span></div></div>${classHTML(S.weapon)}`; p.classList.add('on', 'cls'); };
+$('btnClass').onclick = () => { const p = $('info'), c = CLASS[S.weapon]; if (infoI === 9) { showInfo(-1); return; } infoI = 9; $('tip').classList.remove('on'); p.classList.remove('dsc'); p.innerHTML = head(WPN[S.weapon].img, c.name, `${c.role}, 최대 체력 ${c.hp.toLocaleString()}`) + classHTML(S.weapon); p.classList.add('on'); };
 /* 동료 얼굴을 누르면 동료가 실제로 쓰는 공격과 스킬을 보여 준다(사용자 2026-12-21). 수치는 allyAttack, allySkill과 같은 값 */
 const ALLY = {
   sword:{name:'전사', role:'주인공 곁에서 베는 동료', atk:'베기', q:'가까운 적을 둘러 벱니다', sk:'회오리 베기', skq:'한 바퀴 돌며 주위의 적을 모두 벱니다', skk:'cs_whirl', skn:p => [['피해', p.dmg * 2]]},
-  bow:{name:'궁수', role:'멀리서 쏘는 동료', atk:'조준 사격', q:'가장 가까운 적에게 화살을 쏩니다', sk:'후퇴 사격', skq:'적을 꿰뚫는 화살 5발을 부채꼴로 쏩니다', skk:'cs_roll', skn:p => [['화살 하나에', p.dmg * 1.3]]},
-  staff:{name:'마법사', role:'넓게 터뜨리는 동료', atk:'마력 구체', q:'구체가 맞은 자리에서 터져 옆의 적도 맞힙니다', sk:'마력 탄막', skq:'구체 4개가 저마다 다른 적을 쫓아가 터집니다', skk:'cs_volley', skn:p => [['구체 하나에', p.dmg * .8]]},
+  bow:{name:'궁수', role:'멀리서 쏘는 동료', atk:'조준 사격', q:'가장 가까운 적에게 화살을 쏩니다', sk:'후퇴 사격', skq:'적을 꿰뚫는 화살 5발을 부채꼴로 쏩니다', skk:'cs_roll', skn:p => [['발당 피해', p.dmg * 1.3]]},
+  staff:{name:'마법사', role:'넓게 터뜨리는 동료', atk:'마력 구체', q:'구체가 맞은 자리에서 터져 옆의 적도 맞힙니다', sk:'마력 탄막', skq:'구체 4개가 저마다 다른 적을 쫓아가 터집니다', skk:'cs_volley', skn:p => [['개당 피해', p.dmg * .8]]},
 };
 function allyHTML(p) {
-  const n = a => a.map(([l, v]) => `<span><small>${l}</small><b>${typeof v === 'number' ? Math.round(v) : v}</b></span>`).join('');
-  const tile = (t, src, k, name, q, ns) => `<section class="tl ${t}"><header><img src="${src}" alt=""><div><small>${k}</small><b>${name}</b></div></header><p>${q}</p><footer>${n(ns)}</footer></section>`;
-  const els = ELS().map(e => EN[e]), role = (src, on, off) => tile('tt', src, '증강체 효과', els.length ? els.join(', ') + ' 속성' : '속성 없음', els.length ? on : off, []);
-  if (!p.w) { const king = L('al_king'), el = EN[TH.weak], a = S.aug.find(x => CARDS[x.k].merc), k = a ? a.k : 'al_merc';
-    return ['용병', `${el} 기사, 이 전투에만 합류`, tile('ta', 'img2d/web/' + p.k + '.webp', '기본 공격', el + ' 베기', '가까운 적을 둘러 벱니다', [['피해', p.dmg], ['간격', p.rate + '초']])
-      + tile('tt', ICON[k].src, '고유 특성', '보스 약점 공격', `모든 공격이 ${el} 속성이라 약점 피해를 줍니다`, [['보스 피해', '×1.5']])
-      + (king ? tile('ts', ICON[k].src, '스킬', el + ' 폭발', `주위의 적 모두를 ${el} 폭발로 휩씁니다`, [['피해', ATK() * R.nova * king], ['간격', '5초']]) : '')]; }
-  const c = ALLY[p.w];
-  return [c.name, c.role, tile('ta', ICON['at_' + p.w].src, '기본 공격', c.atk, c.q, [['피해', p.dmg], ['간격', p.rate + '초']])
-    + tile('ts', ICON[c.skk].src, '스킬', c.sk, c.skq, [...c.skn(p), ['재사용', '12초']])
-    + role(ICON[els.length ? 'el_' + Object.keys(S.el)[0] : 'al_follow'].src, '내가 고른 속성이 이 동료의 공격에도 붙습니다', '내가 속성 증강체를 고르면 이 동료의 공격에도 붙습니다')];
+  const els = ELS().map(e => EN[e]);
+  if (!p.w) { const king = L('al_king'), el = EN[TH.weak], k = king ? 'al_king' : 'al_merc', ic = ICON[k].src;
+    return ['용병', `${el} 기사, 이 전투에만 합류`, row(ic, '기본 공격', el + ' 베기', '가까운 적을 둘러 벱니다', ['피해', p.dmg], ['간격', p.rate + '초'])
+      + row(ic, '고유 특성', '보스 약점 공격', `모든 공격이 ${el} 속성입니다`, ['보스 피해', '×1.5'], null)
+      + (king ? row(ic, '스킬', el + ' 폭발', `주위의 적 모두를 ${el} 폭발로 휩씁니다`, ['피해', ATK() * R.nova * king], ['재사용', '5초']) : '')]; }
+  const c = ALLY[p.w], [l, v] = c.skn(p)[0];
+  return [c.name, c.role, row(ICON['at_' + p.w].src, '기본 공격', c.atk, c.q, ['피해', p.dmg], ['간격', p.rate + '초'])
+    + row(ICON[c.skk].src, '스킬', c.sk, c.skq, [l, v], ['재사용', '12초'])
+    + row(ICON[els.length ? 'el_' + Object.keys(S.el)[0] : 'al_follow'].src, '붙은 속성', els.length ? els.join(', ') : '없음', els.length ? '내가 고른 속성이 이 동료에게도 붙습니다' : '내가 고른 속성이 이 동료에게도 붙습니다', null, null)];
 }
 $('allies').addEventListener('click', ev => { const b = ev.target.closest('.al'); if (!b) return; const i = +b.dataset.a, p = S.party[i], el = $('info'); if (!p || infoI === 10 + i) { showInfo(-1); return; }
   infoI = 10 + i; $('tip').classList.remove('on'); const [name, role, body] = allyHTML(p);
-  el.innerHTML = `<button class="x" aria-label="닫기">×</button><div class="dh"><img src="img2d/web/${p.k}.webp" alt=""><div><b>${name}</b><span>${role}, 최대 체력 ${p.hpMax.toLocaleString()}</span></div></div><div class="ci">${body}</div>`; el.classList.add('on', 'cls'); });
+  el.classList.remove('dsc'); el.innerHTML = head(p.k, name, `${role}, 최대 체력 ${p.hpMax.toLocaleString()}`) + `<div class="ci">${body}</div>`; el.classList.add('on'); });
 /* 작전: 유저는 조작 대신 파티가 싸우는 성향과 후퇴할 체력을 정한다(사용자 2026-12-21). 안 맞으면 체력이 찬다 */
-const TAC = {atk:{n:'공격적으로', d:'적이 몰린 곳으로 파고들어 가까이서 싸웁니다', near:.75}, def:{n:'수비적으로', d:'거리를 벌리고 피하면서 싸웁니다', near:1.5}, rng:{n:'원거리 먼저', d:'활을 쏘는 적과 나는 적을 먼저 노립니다', near:1}};
+const TAC = {atk:{n:'공격적으로', d:'적이 몰린 곳으로 파고듭니다', near:.75}, def:{n:'수비적으로', d:'거리를 벌리며 싸웁니다', near:1.5}, rng:{n:'원거리 먼저', d:'궁수와 나는 적부터 노립니다', near:1}};
 let TACK = 'atk', FLEE = .3;
 function pickFoe(p, r) { if (TACK === 'rng') { const t = nearestTo(p, r, e => e.ranged || e.fly); if (t) return t; } if (TACK === 'atk' && p.main && r > 1000) return crowd(1200, 160) || nearestTo(p, r); return nearestTo(p, r); }
 function paintTac() { document.querySelectorAll('#tac [data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === TACK)); document.querySelectorAll('#tac [data-f]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.f === FLEE)); $('tacD').textContent = TAC[TACK].d; }
@@ -932,9 +938,9 @@ function dmgOne(p, d) { if (p.main) { dmgParty(d); return; } p.calm = 0; p.hp -=
 function dmgNear(a, r, d, all) {   // 가장 가까운 파티원이 맞는다(all: 범위 안 모두)
   let b = null, bd = r; S.party.forEach(p => { if (p.down) return; const q = dist(a, p); if (all) { if (q < r) dmgOne(p, d); } else if (q < bd) { bd = q; b = p; } }); if (b) dmgOne(b, d);
 }
-const MELEE = .7;   // 근접으로 바뀌는 전설(활대 베기, 마법 검)은 받는 피해 30% 감소
+const MELEE = .7;   // 근접으로 싸우는 전설(거대한 검, 활대 베기, 마법 검)은 받는 피해 30% 감소
 function dmgParty(d, amb) {
-  d *= HARD.dmg * (S.whirl > 0 ? .6 : 1) * (L('bw_blade') || L('st_blade') ? MELEE : 1); if (S.weapon === 'sword') rage(d * .06);
+  d *= HARD.dmg * (S.whirl > 0 ? .6 : 1) * (L('bw_blade') || L('st_blade') || (L('sw_giant') && !L('sw_wave')) ? MELEE : 1); if (S.weapon === 'sword') rage(d * .06);
   if (S.shield > 0) { const a = Math.min(S.shield, d); S.shield -= a; d -= a;
     if (S.shield <= 0 && L('al_guard')) { const h = S.hero; S.fx.push({type:'shock', x:h.x, y:h.y, t:0, life:.5, c:'#ffd34d', r:260}); S.shake = Math.max(S.shake, 8);
       alive().forEach(e => { if (dist(e, h) < 260) hit(e, ATK() * R.guard * L('al_guard'), {kb:{x:h.x, y:h.y, f:240}, noCrit:1}); }); } }
@@ -967,16 +973,16 @@ function bossAct(b, dt, d) {
 /* 도감: 지금까지 고른 증강체와 깬 조합을 이 브라우저에 남긴다 */
 let SAVE = {seen:{}, win:{}}; try { SAVE = JSON.parse(localStorage.getItem('ia-proto') || '') || SAVE; } catch (e) {}
 function save() { try { localStorage.setItem('ia-proto', JSON.stringify(SAVE)); } catch (e) {} }
-const album = () => `<span>써 본 증강체 <b>${Object.keys(SAVE.seen).filter(k => CARDS[k]).length} / ${Object.keys(CARDS).length}</b></span><span>깬 조합(챕터와 캐릭터) <b>${Object.keys(SAVE.win).length} / 9</b></span>`;
+const album = () => `<span>써 본 증강체<b>${Object.keys(SAVE.seen).filter(k => CARDS[k]).length} / ${Object.keys(CARDS).length}</b></span><span>클리어한 조합<b>${Object.keys(SAVE.win).length} / 9</b></span>`;
 function end() {
   S.state = 'end';
-  $('resT').textContent = S.won ? `승리: 보스를 ${S.bossT.toFixed(0)}초 만에 잡았습니다` : '패배: 조금만 더 키우면 깰 수 있습니다';
+  $('resT').textContent = S.won ? '승리' : '패배';
   $('resL').textContent = S.won
-    ? `증강체 4장으로 완성한 나만의 ${CLASS[S.weapon].name}입니다. 다른 캐릭터를 고르거나 다른 증강체를 쌓으면 같은 챕터에서도 전혀 다르게 싸웁니다.`
+    ? `보스를 ${S.bossT.toFixed(0)}초 만에 잡았습니다. 증강체 4장으로 완성한 나만의 ${CLASS[S.weapon].name}입니다. 다른 캐릭터를 고르거나 다른 증강체를 쌓으면 같은 챕터에서도 전혀 다르게 싸웁니다.`
     : '증강체는 보스를 잡기 위한 전제입니다. ' + `이 챕터의 약점은 ${EN[TH.weak]}입니다. 약점 속성과 무대를 함께 노리거나 캐릭터를 바꿔 다시 도전해 보세요.`;
-  $('resA').innerHTML = S.aug.map(a => `<div><img src="${ICON[a.k].src}" alt="">${CARDS[a.k].name}<br><small style="color:#7a8296">${TNAME[CARDS[a.k].t]}, ${GNAME[a.g]}</small></div>`).join('');
-  const st = S.stats;
-  $('resList').innerHTML = `<b>필드 효과</b> 풀숲 불길 ${st.fieldFire}번, 얼어붙은 물웅덩이 ${st.fieldIce}번, 물웅덩이 전기 ${st.fieldBolt}번<br><b>속성 효과</b> 빙결 ${st.freezes}번, 화상 폭발 ${st.explodes}번<br><b>속성 반응</b> ${Object.entries(S.react).map(([k, v]) => `${k} ${v}번`).join(', ') || '없음 (속성 두 가지를 섞으면 터집니다)'}<br><b>처치</b> ${st.kills}마리, <b>전투 시간</b> ${fmt(S.fightT)}`;
+  $('resA').innerHTML = S.aug.map(augCell).join('');
+  const st = S.stats, ln = (k, v) => `<p class="ln2"><span>${k}</span><b class="num">${v}</b></p>`, rx = Object.values(S.react).reduce((a, v) => a + v, 0);
+  $('resList').innerHTML = `<div>${ln('전투 시간', fmt(S.fightT))}${ln('처치한 적', st.kills + '마리')}${ln('속성 반응', rx + '번')}</div><div>${ln('풀숲 불길', st.fieldFire + '번')}${ln('얼린 물웅덩이', st.fieldIce + '번')}${ln('물웅덩이 전기', st.fieldBolt + '번')}</div>`;
   if (S.won) { SAVE.win[chapKey + '-' + S.weapon] = 1; save(); }
   $('resSeen').innerHTML = album();
   $('ovRes').classList.add('on');
@@ -992,20 +998,20 @@ function updWaves() {
 }
 function renderAllies() {
   const NM = {hero:'전사', ally_archer:'궁수', ally_mage:'마법사'};
-  $('allies').innerHTML = S.party.slice(1).map((p, i) => `<button class="al" data-a="${i + 1}" aria-label="${NM[p.k] || '용병'} 설명 보기"><span class="pf"><img src="img2d/web/${p.k}.webp" alt=""></span><div><b>${NM[p.k] || '용병'}</b><span class="bar"><i></i></span><small></small></div><em>정보</em></button>`).join('');
+  $('allies').innerHTML = S.party.slice(1).map((p, i) => `<button class="cl al" data-a="${i + 1}" aria-label="${NM[p.k] || '용병'} 설명 보기"><span class="pf"><img src="img2d/web/${p.k}.webp" alt=""></span><span class="hb"><span class="hl"><b>${NM[p.k] || '용병'}</b></span><span class="bar"><i></i></span><span class="hl"><small></small></span></span></button>`).join('');
   $('hpName').textContent = CLASS[S.weapon].name; $('hpImg').src = `img2d/web/${WPN[S.weapon].img}.webp`;
   document.querySelectorAll('.skillb').forEach((b, i) => { const x = CLASS[S.weapon].s[i]; b.querySelector('img').src = ICON[x.k].src; b.setAttribute('aria-label', x.name); });
 }
 function renderSlots() {
   renderAllies();
   let h = '';
-  for (let i = 0; i < 4; i++) { const a = S.aug[i]; h += `<button class="slot${a ? ' on' : ''}" data-i="${i}" ${a ? `aria-label="${CARDS[a.k].name} 설명 보기"` : 'disabled'}>${a ? `<img src="${ICON[a.k].src}" alt="">` : `<span>${i + 1}</span>`}</button>`; }
+  for (let i = 0; i < 4; i++) { const a = S.aug[i]; h += `<button class="cl slot${a ? ' on' : ''}" data-i="${i}" ${a ? `aria-label="${CARDS[a.k].name} 설명 보기"` : 'disabled'}>${a ? `<img src="${ICON[a.k].src}" alt="">` : `<span>${i + 1}</span>`}</button>`; }
   $('slots').innerHTML = h;
 }
 function flashSlot(k) { const i = S.aug.findIndex(a => a.k === k); if (i >= 0) S.slotFlash[i] = .3; }
 function hud() {
   $('hpbar').style.width = Math.max(0, S.hp / S.hpMax * 100) + '%';
-  document.querySelectorAll('.skillb').forEach((b, i) => { const x = CLASS[S.weapon].s[i], c = Math.max(0, S.sk[i]), cd = x.cd; b.classList.toggle('pas', !!x.pas); if (x.pas) { b.querySelector('span').textContent = S.hst || ''; b.style.setProperty('--p', (1 - S.hst / 10) * 360 + 'deg'); b.classList.toggle('rdy', S.hst >= 10); return; } b.querySelector('span').textContent = c > 0 ? Math.ceil(c) : ''; b.style.setProperty('--p', Math.min(1, c / cd) * 360 + 'deg'); b.classList.toggle('rdy', c <= 0); });
+  document.querySelectorAll('.skillb').forEach((b, i) => { const x = CLASS[S.weapon].s[i], c = Math.max(0, S.sk[i]), cd = x.cd; b.classList.toggle('pas', !!x.pas); if (x.pas) { b.querySelector('span').textContent = S.hst || ''; b.style.setProperty('--p2', (1 - S.hst / 10) * 360 + 'deg'); b.classList.toggle('rdy', S.hst >= 10); return; } b.querySelector('span').textContent = c > 0 ? Math.ceil(c) : ''; b.style.setProperty('--p2', Math.min(1, c / cd) * 360 + 'deg'); b.classList.toggle('rdy', c <= 0); });
   $('hpn').textContent = (S.flee ? '후퇴 중, ' : '') + `${Math.max(0, Math.round(S.hp)).toLocaleString()} / ${S.hpMax.toLocaleString()}`;
   const tr = S.weapon === 'sword' ? (S.zerk > 0 ? S.zerk / 6 : S.rage / 100) : S.weapon === 'staff' ? Math.max(0, S.charge) / 4 : (S.nAtk % 3) / 3;
   $('trb').style.width = tr * 100 + '%'; $('trt').textContent = S.weapon === 'sword' ? (S.zerk > 0 ? '광폭화' : '투지') : S.weapon === 'staff' ? '마나 충전' : '강한 화살까지';
@@ -1112,7 +1118,7 @@ const FXD = {
 
 /* ---------- 캐릭터 관절 ----------
    그림을 몸과 무기 든 팔로 나눠(tools/idle-augment/rig.py) 팔을 돌리고 몸을 기울인다 */
-const RIG = {hero:{h:240, w:229, pv:[139, 134], st:'sword'}, ally_archer:{h:230, w:160, pv:[115, 133], pv2:[62, 120], st:'bow'}, ally_mage:{h:230, w:179, pv:[128, 119], tip:[150, 53], st:'staff'},
+const RIG = {hero:{big:1.09, h:240, w:229, pv:[139, 134], st:'sword'}, ally_archer:{h:230, w:160, pv:[115, 133], pv2:[62, 120], st:'bow'}, ally_mage:{h:230, w:179, pv:[128, 119], tip:[150, 53], st:'staff'},
   merc_ice:{h:240, w:179, pv:[142, 134], st:'spear'}, merc_fire:{h:240, w:179, pv:[142, 134], st:'spear'}, merc_bolt:{h:240, w:179, pv:[142, 134], st:'spear'}};
 for (const n in RIG) ['body', 'arm'].concat(RIG[n].pv2 ? ['arm2'] : []).forEach(k => { const im = new Image(); im.src = `img2d/web/rig_${n}_${k}.webp`; IMG[`rig_${n}_${k}`] = im; });
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -1133,7 +1139,7 @@ function poseOf(p, st) {
 }
 function rig(p, x, y, sz, o = {}) {
   const r = RIG[p.k], B = IMG[`rig_${p.k}_body`], A = IMG[`rig_${p.k}_arm`]; if (!r || !B.naturalWidth || !A.naturalWidth) { spr(p.k, x, y, sz, o); return; }
-  const st = p.main && (L('bw_blade') || L('st_blade')) ? 'swing' : r.st, q = poseOf(p, st), s = sz / r.h, fl = p.face < 0 ? -1 : 1, mv = p.moving ? Math.sin(p.bob * 1.6) : 0;
+  const st = p.main && (L('bw_blade') || L('st_blade')) ? 'swing' : r.st, q = poseOf(p, st), s = sz / r.h * (r.big || 1), fl = p.face < 0 ? -1 : 1, mv = p.moving ? Math.sin(p.bob * 1.6) : 0;
   let sx = q.sx, sy = q.sy; if (p.moving) { q.hop += Math.abs(mv) * 5; q.lean += .06 + mv * .03; } else { const b = Math.sin(p.bob * .5) * .014; sy *= 1 + b; sx *= 1 - b; }
   if (p.slide > 0) q.lean += .42 * (p.slideD || 1);
   G.save(); if (o.alpha !== undefined) G.globalAlpha = o.alpha; if (o.filter) G.filter = o.filter;
@@ -1196,7 +1202,7 @@ function draw() {
       filter:p.down ? 'grayscale(1)' : p.main && S.cine && S.cine.t < .9 ? `brightness(${1.2 + Math.sin(S.cine.t * 30) * .5})` : p.main && S.zerk > 0 ? 'saturate(1.6) brightness(1.15) sepia(.35) hue-rotate(-28deg)' : undefined});
     { const q = p.main ? S.hp / S.hpMax : p.hp / p.hpMax, bw = p.main ? 74 : 54, yy = p.y + 9; cx.fillStyle = 'rgba(10,14,24,.75)'; cx.fillRect(p.x - bw / 2 - 1, yy - 1, bw + 2, p.main ? 9 : 7); cx.fillStyle = p.main ? '#5be08f' : '#7db4ff'; cx.fillRect(p.x - bw / 2, yy, bw * Math.max(0, q), p.main ? 7 : 5); }
   }}));
-  { const y = h.y - h.sz - 14 + Math.sin(S.t * 4) * 3; Ls.push({y:h.y + .1, d:() => { cx.save(); cx.lineJoin = 'round'; cx.beginPath(); cx.moveTo(h.x - 10, y - 9); cx.lineTo(h.x + 10, y - 9); cx.lineTo(h.x, y + 5); cx.closePath(); cx.strokeStyle = '#2a1c00'; cx.lineWidth = 5; cx.stroke(); cx.fillStyle = '#ffd34d'; cx.fill(); cx.restore(); }}); }   // 내 캐릭터 표시
+  { const y = h.y - h.sz * (RIG[h.k].big || 1) - 14 + Math.sin(S.t * 4) * 3; Ls.push({y:h.y + .1, d:() => { cx.save(); cx.lineJoin = 'round'; cx.beginPath(); cx.moveTo(h.x - 10, y - 9); cx.lineTo(h.x + 10, y - 9); cx.lineTo(h.x, y + 5); cx.closePath(); cx.strokeStyle = '#2a1c00'; cx.lineWidth = 5; cx.stroke(); cx.fillStyle = '#ffd34d'; cx.fill(); cx.restore(); }}); }   // 내 캐릭터 표시
   orbs.forEach(o => Ls.push({y:o.y, d:() => tornado(o.x, o.y, 1)}));
   if (L('st_orbit')) orbitPos().forEach(o => Ls.push({y:o.y, d:() => glow(o.x, o.y - 30, 26, elCol(ELS(), '#c06bff'))}));
   S.enemies.forEach(e => Ls.push({y:e.y, d:() => {
@@ -1335,9 +1341,10 @@ function aura(p) {
 /* ---------- 일시정지(Esc): 이어 하기, 다시 시작, 첫 화면으로, 화면 설정, 조작 방법 ---------- */
 let PAUSE = false, ASK = '', BACK = null;
 const OPT = {shake:1, num:1, ...(SAVE.opt || {})};
+const augCell = a => `<div class="cl"><img src="${ICON[a.k].src}" alt=""><b>${CARDS[a.k].name}</b><span class="gr g-${a.g}">${GNAME[a.g]} ${TNAME[CARDS[a.k].t]}</span></div>`;
 function paintPause() {
   $('psInfo').textContent = `${TH.name}, ${CLASS[S.weapon].name}, 웨이브 ${Math.max(1, S.wave)} / 15, 전투 시간 ${fmt(S.fightT)}`;
-  $('psAug').innerHTML = [0, 1, 2, 3].map(i => { const a = S.aug[i]; return a ? `<div><img src="${ICON[a.k].src}" alt=""><b>${CARDS[a.k].name}</b><small>${TNAME[CARDS[a.k].t]}, ${GNAME[a.g]}</small></div>` : `<div class="no"><i>${i + 1}</i><b>아직 없음</b><small>${['챕터 시작', '3웨이브 뒤', '7웨이브 뒤', '11웨이브 뒤'][i]}</small></div>`; }).join('');
+  $('psAug').innerHTML = [0, 1, 2, 3].map(i => { const a = S.aug[i]; return a ? augCell(a) : `<div class="cl"><i>${i + 1}</i><b>아직 없음</b><small>${['챕터 시작', '3웨이브 뒤', '7웨이브 뒤', '11웨이브 뒤'][i]}</small></div>`; }).join('');
   $('psRe').textContent = ASK === 're' ? '한 번 더 누르면 다시 시작합니다' : '이 챕터 처음부터 다시 하기'; $('psHome').textContent = ASK === 'home' ? '한 번 더 누르면 첫 화면으로 나갑니다' : '첫 화면으로 나가기';
   $('psRe').classList.toggle('ask', ASK === 're'); $('psHome').classList.toggle('ask', ASK === 'home');
   document.querySelectorAll('#ovPause [data-o]').forEach(b => { const on = OPT[b.dataset.o]; b.textContent = on ? '켬' : '끔'; b.setAttribute('aria-pressed', !!on); });
@@ -1369,7 +1376,7 @@ function loop(now) {
 }
 if (!Q.has('sim')) requestAnimationFrame(loop);
 renderSlots(); updWaves(); hud();
-function setChap(k) { chapKey = k; TH = CHAP[k]; $('chName').textContent = TH.name; $('chWeak').textContent = '보스 약점: ' + EN[TH.weak]; $('chWeak').style.background = {frost:'#2f7fe0', fire:'#d9541a', bolt:'#a87b00'}[TH.weak]; $('bossName').textContent = TH.boss; }
+function setChap(k) { chapKey = k; TH = CHAP[k]; $('chName').textContent = TH.name; $('chWeak').textContent = '약점 ' + EN[TH.weak]; $('chWeak').className = 'wk ' + {frost:'w-f', fire:'w-r', bolt:'w-b'}[TH.weak]; $('bossName').textContent = TH.boss; }
 function begin(w) { WEAPON = w; const sp = S.speed; reset(); S.speed = sp; $('ovStart').classList.remove('on'); $('ovRes').classList.remove('on'); $('bossbox').style.display = 'none'; renderSlots(); updWaves(); hud(); openPick(); }
 /* 시작 화면: 고른 캐릭터가 공격 모션을 되풀이해 보여 준다 */
 const DEMO = {p:null, fx:[]};
@@ -1383,10 +1390,10 @@ function drawDemo(dt) {
   rig(p, 222, 380, 300); DEMO.fx.forEach(f => { f.t += dt; const k = f.t / f.life; if (k >= 1) return; g.save(); if (f.type === 'shot') { const x = f.x + k * 260, c = WEAPON === 'bow' ? '#ffe9a0' : '#c06bff', a = Math.min(1, (1 - k) * 3); if (WEAPON === 'bow') { streak(x - 120, f.y, 0, 0, 120, 7, pal(c)[1], a); streak(x - 90, f.y, 0, 0, 90, 3, '#ffffff', a); } else { for (let i = 6; i > 0; i--) lite(x - i * 13, f.y + Math.sin(S.t * 20 + i) * 4, 30 - i * 3, c, a * .6); lite(x, f.y, 40, c, a); lite(x, f.y, 18, '#ffffff', a); } } else FXD[f.type](f, k); g.restore(); }); DEMO.fx = DEMO.fx.filter(f => f.t < f.life); G = cx;
 }
 function paintStart() {
-  document.querySelectorAll('.chp').forEach(b => { b.setAttribute('aria-pressed', b.dataset.c === chapKey); b.querySelector('.ok').textContent = Object.keys(SAVE.win).some(k => k.startsWith(b.dataset.c + '-')) ? '깼습니다' : ''; });
+  document.querySelectorAll('.chp').forEach(b => { b.setAttribute('aria-pressed', b.dataset.c === chapKey); b.querySelector('.ok').innerHTML = `클리어한 캐릭터 <u>${Object.keys(SAVE.win).filter(k => k.startsWith(b.dataset.c + '-')).length} / 3</u>`; });
   document.querySelectorAll('.wpn').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === WEAPON));
   const c = CLASS[WEAPON]; $('ovStart').dataset.c = chapKey;
-  $('stName').textContent = c.name; $('stRole').textContent = c.role; $('stHp').textContent = `${WNAME[WEAPON]}, 체력 ${c.hp.toLocaleString()}`;
+  $('stName').textContent = c.name; $('stRole').textContent = c.role; $('stWpn').textContent = WNAME[WEAPON]; $('stHp').textContent = c.hp.toLocaleString();
   $('btnGo').textContent = `${TH.name}으로 출발하기`; $('stSeen').innerHTML = album(); $('stClass').innerHTML = classHTML(WEAPON);
 }
 document.querySelectorAll('.chp').forEach(b => b.onclick = () => { setChap(b.dataset.c); reset(); paintStart(); });
