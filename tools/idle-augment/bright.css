@@ -246,7 +246,7 @@ body{word-break:keep-all}
 .sht-c{background:#fff;color:#2b3a5c;border:1px solid #b9c3d8}.sht-c:hover{background:#eef2fa}.sht-c.ok{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
 .sx{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#eaf6ef;border:1px solid #b5dcc6;border-radius:12px;padding:16px 20px;margin:0 0 24px}.sx p{margin:0;font-size:15px;color:#26324d}.sx-dl{background:#1f7a4d;color:#fff!important}.sx-dl:hover{background:#17633e}
 body .sht .tblwrap{border:1px solid #bcc5d6;border-radius:6px;background:#fff;max-height:560px;overflow:auto;margin:0;padding:0}
-#sp10 .sht .tblwrap,#sp2 .sht .tblwrap{max-height:none}
+#sp9 .sht .tblwrap,#sp10 .sht .tblwrap,#sp2 .sht .tblwrap{max-height:none}
 body .sht table.tbl{border-collapse:separate;border-spacing:0;margin:0;font-size:14px;width:100%}
 body .sht .tbl th{position:sticky;top:0;z-index:2;background:#e4e9f3;color:#1b2234;font-size:13px;letter-spacing:0;text-align:left;padding:9px 12px;border:0;border-right:1px solid #bcc5d6;border-bottom:1px solid #8f9cb6;white-space:nowrap}
 body .sht .tbl td{padding:8px 12px;border:0;border-right:1px solid #d9dfea;border-bottom:1px solid #d9dfea;color:#1b2234;vertical-align:top}
@@ -396,3 +396,14 @@ div.pc-g:not(.pc){background:none}
 
 /* 표 첫 칸: 굵은 글씨가 줄줄이 이어져 눈에 부담(사용자 2026-12-22 4시). 모든 표를 보통 굵기로, 표 머리줄과 등급 표시만 굵게 */
 .dt-b>.tblwrap .tbl td:first-child,.dt-b>.tblwrap .tbl td:first-child *,body .sht .tbl td:first-child,body .sht .tbl td:first-child *{font-weight:500!important;color:var(--ink)!important}
+
+/* 같은 앞 칸끼리 묶은 표(grouping.py, 사용자 2026-12-22): 묶음마다 연한 바탕색, 묶음 사이는 진한 선 */
+body .tbl.gt tr[class*="g-"]>td{background:var(--gb)!important}
+.tbl.gt .g-f{--gb:#fff1e6;--gc:#c2570f}.tbl.gt .g-c{--gb:#eaf4fd;--gc:#1f6cb5}.tbl.gt .g-s{--gb:#e9f6ee;--gc:#1d7a4d}.tbl.gt .g-y{--gb:#fdf7dc;--gc:#8a6a00}
+.tbl.gt .g-ka{--gb:#eff4fe;--gc:#2f55b8}.tbl.gt .g-kb{--gb:#f8f9fb;--gc:#3b4560}.tbl.gt .g-kc{--gb:#eef7f1;--gc:#1d7a4d}.tbl.gt .g-kd{--gb:#fbf5ea;--gc:#8a5a12}.tbl.gt .g-ke{--gb:#f5f1fb;--gc:#6540a6}.tbl.gt .g-sum{--gb:#e6eaf2;--gc:#1b2234}
+body .tbl.gt tr.gs>td{border-top:2px solid #b4bfd3!important}body .tbl.gt tr.gs:first-child>td,body .tbl.gt thead+tbody tr.gs:first-child>td{border-top:0!important}
+body .dt-b>.tblwrap .tbl.gt tr.gs>td:first-child,body .dt-b>.tblwrap .tbl.gt tr.gs>td:first-child *,body .sht .tbl.gt tr.gs>td:first-child{color:var(--gc)!important;font-weight:700!important}
+.tbl.gt td[rowspan]{vertical-align:top;border-right:1px solid #d5dcea}
+body .sht .tbl.gt td.rep{color:#a3adc0!important}
+body .dt-b>.tblwrap .tbl.gt td:first-child .cl{font-weight:700!important;color:var(--ink)!important}
+body .dt-b>.tblwrap .tbl.gt tr.gs>td:first-child .cl{color:var(--ink)!important}

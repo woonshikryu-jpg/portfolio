@@ -447,7 +447,7 @@ for s_ in cparts[1:]:
     ch_list.append(('c' + key, 'C-' + key, stitle))
     ch_sub.append(f'<article class="sub" id="c{key}"><div class="sub-h"><span class="sub-no">C-{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bh}{hook}</div></article>')
 ci = [l for l in ch_intro.split('\n') if l.strip()]
-PARTS.append(dict(k='detail', label='DETAIL', name='상세 기획서: 샘플 챕터', head='챕터 하나를 끝까지 설계했습니다',
+PARTS.append(dict(k='detail', label='DETAIL', name='상세 기획서: 샘플 챕터', head='증강체를 챕터 하나에 적용해 봤습니다',
                   sub=inline(ci[1]), subs=ch_list, body=''.join(ch_sub), band='ember'))
 
 # ---- 시스템 명세(spec.md, cards.json) ----
@@ -495,14 +495,15 @@ for s_ in re.split(r'^## ', open('spec.md', encoding='utf8').read().replace('@@N
     sp_list.append(('sp' + key, 'S-' + key, stitle))
     sp_sub.append(f'<article class="sub" id="sp{key}"><div class="sub-h"><span class="sub-no">S-{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bh}</div></article>')
 # 표마다 이름과 복사 버튼을 붙이고, 같은 표를 엑셀 파일(spec_xlsx.py)로도 만든다
-SPT = iter(['시스템 개요', '수치 기준', '용어', '처리 단계', '전투 상태', '등급별 증강체 카드 수', '예외 처리', '주는 피해', '받는 피해', '피해 계산 예시', '캐릭터 기준값', '선택 시점과 후반 강화', '증강체 카드 목록', '증강체 카드 효과', '데이터 항목 정의', '속성 반응', '속성 단계', '선택 화면 요소', '전투 화면 요소', '동료 행동', '작전, 성향, 후퇴', '난이도', '보스 패턴', '중단 처리', '저장 항목', 'QA 확인 항목'])
+SPT = iter(['시스템 개요', '수치 기준', '용어', '처리 단계', '상태별 조작', '상태 전환', '등급별 증강체 카드 수', '예외 처리', '주는 피해', '받는 피해', '피해 계산 예시', '캐릭터 기준값', '선택 시점과 후반 강화', '증강체 카드 목록', '증강체 카드 효과', '데이터 항목 정의', '속성 반응', '속성 단계', '선택 화면 요소', '전투 화면 요소', '중단 처리', '저장 항목', 'QA 확인 항목', '시험용 캐릭터', '동료 행동', '작전', '성향', '후퇴', '난이도', '보스 패턴'])
 _xl = '<a class="sx-dl" href="augment-spec.xlsx" download="증강체_시스템_명세.xlsx">엑셀 파일 받기</a>'
 def _sht(m): return f'<div class="sht"><div class="sht-h"><b>{next(SPT)}</b><button type="button" class="sht-c">표 복사</button></div>{m.group(0)}</div>'
 sp_sub = [re.sub(r'<div class="tblwrap">.*?</div>', _sht, a, flags=re.S) for a in sp_sub]
 assert next(SPT, None) is None
 for n in (0, 4): sp_sub[n] = sp_sub[n].replace('<div class="dt">', f'<div class="sx"><p><b>모든 표를 엑셀 파일 하나로 받을 수 있습니다.</b> 표마다 있는 표 복사 버튼을 누르고 엑셀에 붙여 넣어도 칸이 그대로 나뉩니다.</p>{_xl}</div><div class="dt">', 1)
+
 open('spec_tables.html', 'w', encoding='utf8').write(''.join(sp_sub))
-_spec = dict(k='spec', label='CHAPTER 08', name='시스템 명세', head='구현에 필요한 규칙과 수치를 정리했습니다', subs=sp_list, body=''.join(sp_sub), band='')
+_spec = dict(k='spec', label='CHAPTER 08', name='시스템 명세', head='증강체 시스템의 규칙과 수치입니다', subs=sp_list, body=''.join(sp_sub), band='')
 
 # ---- chapter restructure (site only) ----
 _by = {P['k']: P for P in PARTS}
@@ -519,8 +520,8 @@ for o_, n_ in (('6-5', 'R-1'), ('7-1', 'R-2'), ('7-2', 'R-3')):   # 결과 챕�
     _res['body'] = _res['body'].replace(f'<span class="sub-no">{o_}</span>', f'<span class="sub-no">{n_}</span>'); _res['subs'] = [tuple(n_ if q_ == o_ else q_ for q_ in s_) for s_ in _res['subs']]
 for n_ in range(1, 7):
     _by[f'p{n_}']['label'] = f'CHAPTER 0{n_}'
-_det = _by['detail']; _det.update(label='CHAPTER 07', name='샘플 챕터: 잿불의 숲')
-_prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='직접 해 볼 수 있는 프로토타입입니다',
+_det = _by['detail']; _det.update(label='CHAPTER 07', name='적용 예시: 잿불의 숲')
+_prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='증강체 시스템을 직접 시험해 보세요',
                                  subs=[('play', 'P-1', '직접 플레이하기'), ('proof-b', 'P-2', '증명 계획')],
                                  body='{{PLAYBOARD}}' + _prf['body'].replace('<article class="sub" id="proof-b"><div class="sub-b">', '<article class="sub" id="proof-b"><div class="sub-h"><span class="sub-no">P-2</span><h3>증명 계획</h3></div><div class="sub-b"><p class="kb-msg">핵심 놀이 하나를,<br><em>세 가지 방법</em>으로 증명합니다</p>'))
 # 프로토타입을 맨 앞에(사용자 2026-12-22 3시 20분). 증명 계획(P-2)은 R-2 표와 C-5에 같은 내용이 있어 뺌
@@ -624,13 +625,13 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><p class="play-note">챕터와 캐릭터를 하나씩 고르면 시작합니다. 전투는 자동이고, 중간에 증강체를 네 번 고릅니다. 직접 움직이거나 작전을 바꿀 수도 있습니다. Esc를 누르면 전투가 멈추고 메뉴가 열립니다.</p><div class="play-frame"><iframe src="play2d.html?v=102" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><p class="play-note"><b>증강체 시스템을 확인하려고 만든 시험용 게임입니다.</b> 제안하는 부분은 전투 중간에 고르는 증강체이고, 캐릭터, 챕터, 보스는 시험을 위해 만들었습니다. 챕터와 캐릭터를 고르면 시작하고, 전투는 자동으로 진행됩니다. Esc를 누르면 전투가 멈추고 메뉴가 열립니다.</p><div class="play-frame"><iframe src="play2d.html?v=102" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())
             .replace('{{AUGCSS}}', open('aug.css', encoding='utf8').read() + open('play.css', encoding='utf8').read())
             .replace('{{AUGJS}}', open('aug.js', encoding='utf8').read().replace('{{ICONS_JSON}}', json.dumps(ICON, ensure_ascii=False)) + '\n' + open('proto.js', encoding='utf8').read()))
-import visuals; page = visuals.apply(page)   # 카드 위 그림
+import visuals, grouping; page = grouping.apply(visuals.apply(page))   # 카드 위 그림
 open('out.html', 'w', encoding='utf8').write(page)
 print('ok', len(page), 'left:', re.findall(r'\{\{[A-Z]+\}\}', page))
 for bad in ('·', '것'):
