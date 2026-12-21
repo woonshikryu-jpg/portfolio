@@ -630,6 +630,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())
             .replace('{{AUGCSS}}', open('aug.css', encoding='utf8').read() + open('play.css', encoding='utf8').read())
             .replace('{{AUGJS}}', open('aug.js', encoding='utf8').read().replace('{{ICONS_JSON}}', json.dumps(ICON, ensure_ascii=False)) + '\n' + open('proto.js', encoding='utf8').read()))
+import visuals; page = visuals.apply(page)   # 카드 위 그림
 open('out.html', 'w', encoding='utf8').write(page)
 print('ok', len(page), 'left:', re.findall(r'\{\{[A-Z]+\}\}', page))
 for bad in ('·', '것'):
