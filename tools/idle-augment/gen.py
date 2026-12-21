@@ -158,6 +158,7 @@ def readable(h):
             if ok(t[:q.end()]): return t[:q.end()].strip(), t[q.end():].strip()
         return None, t
     def row(t, no=''):
+        if no: return BeautifulSoup(f'<div class="nt one ns"><i>{no}</i><p>{t}</p></div>', 'html.parser')   # 번호 목록은 번호와 문장 두 칸으로 줄을 맞춘다(사용자 2026-12-22)
         l_, r_ = cut_(t); n_ = f'<i>{no}</i>' if no else ''
         return BeautifulSoup(f'<div class="nt"><b>{n_}{l_}</b><p>{r_}</p></div>' if l_ else f'<div class="nt one"><p>{n_}{r_}</p></div>', 'html.parser')
     for c in list(root.children):
