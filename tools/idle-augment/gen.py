@@ -204,7 +204,7 @@ def two_line(t):
 # ---------- image slot ----------
 def shot(name, title, note, ratio='8/5'):
     """프로토타입에서 찍은 실제 전투 화면(idle-augment/img2d/shot)"""
-    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp?v=87" alt="{html.escape(note)}" loading="lazy">'
+    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp?v=88" alt="{html.escape(note)}" loading="lazy">'
             f'<figcaption><b>{html.escape(title)}</b>{html.escape(note)}</figcaption></figure>')
 
 def slot(title, note='', ratio='16/9', cls=''):
@@ -485,10 +485,10 @@ def spec_data():
     return ''.join(tb(t) for t in (ST.HER, ST.PICK, ST.CARD, ST.EFF))
 def spec_ui(name, w, h, alt, boxes):
     bx = ''.join(f'<i style="left:{a/w*100:.2f}%;top:{b/h*100:.2f}%;width:{(c-a)/w*100:.2f}%;height:{(d-b)/h*100:.2f}%"><b>{n}</b></i>' for n, (a, b, c, d) in enumerate(boxes, 1))
-    return f'<figure class="slot refshot"><div class="rs"><img src="img2d/shot/{name}.webp?v=87" alt="{alt}" loading="lazy">{bx}</div></figure>'
+    return f'<figure class="slot refshot"><div class="rs"><img src="img2d/shot/{name}.webp?v=88" alt="{alt}" loading="lazy">{bx}</div></figure>'
 SPX = {'@@FLOW@@': spec_flow(), '@@DATA@@': spec_data(),
        '@@UI1@@': spec_ui('pick', 1600, 838, '증강체 선택 화면에 번호를 붙인 그림', json.load(open('pick-boxes.json'))),
-       '@@UI2@@': spec_ui('battle', 1600, 900, '전투 화면에 번호를 붙인 그림', [(233, 20, 1260, 90), (1272, 20, 1580, 90), (20, 488, 440, 770), (28, 788, 368, 873), (378, 788, 882, 873), (1026, 788, 1202, 873), (1216, 788, 1572, 873)])}
+       '@@UI2@@': spec_ui('battle', 1600, 900, '전투 화면에 번호를 붙인 그림', [(233, 20, 1260, 90), (1272, 20, 1580, 90), (20, 724, 420, 772), (28, 788, 368, 873), (378, 788, 882, 873), (1026, 788, 1202, 873), (1216, 788, 1572, 873)])}
 sp_sub, sp_list = [], []
 for s_ in re.split(r'^## ', open('spec.md', encoding='utf8').read().replace('@@N@@', str(len(ST.EFF[1]))), flags=re.M)[1:]:
     sh, _, sb = s_.partition('\n'); mm = re.match(r'^(\d+)\. (.+)$', sh.strip()); key, stitle = mm.group(1), mm.group(2)
@@ -628,7 +628,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 부분</small><b>전투 중에 고르는 증강체</b><p>전투가 네 번 멈추고, 카드 3장 중 1장을 고릅니다. 고른 카드가 공격 방식을 바꿉니다</p></section><section class="pg-b"><small>시험을 위해 만든 부분</small><b>캐릭터, 챕터, 보스</b><p>증강체를 실제 전투에서 확인하려고 만든 게임입니다. 제안에는 들어가지 않습니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>챕터와 캐릭터를 고릅니다</li><li><i>2</i>전투는 자동으로 진행됩니다</li><li><i>3</i>전투가 멈추면 증강체를 고릅니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=103" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 부분</small><b>전투 중에 고르는 증강체</b><p>전투가 네 번 멈추고, 카드 3장 중 1장을 고릅니다. 고른 카드가 공격 방식을 바꿉니다</p></section><section class="pg-b"><small>시험을 위해 만든 부분</small><b>캐릭터, 챕터, 보스</b><p>증강체를 실제 전투에서 확인하려고 만든 게임입니다. 제안에는 들어가지 않습니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>챕터와 캐릭터를 고릅니다</li><li><i>2</i>전투는 자동으로 진행됩니다</li><li><i>3</i>전투가 멈추면 증강체를 고릅니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=104" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())

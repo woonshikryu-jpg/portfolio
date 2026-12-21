@@ -1028,7 +1028,11 @@ const STN = {atk:{d:'적에게 붙어서 싸웁니다', near:.75, dodge:.35}, de
 let TACK = 'near', STANCE = 'atk', FLEE = .3;
 const WANT = {boss:e => e.boss || e.elite, rng:e => e.ranged || e.fly, near:e => !e.ranged && !e.fly};
 function pickFoe(p, r) { if (TACK === 'boss') { const b = nearestTo(p, r, e => e.boss); if (b) return b; } if (TACK === 'near' && STANCE === 'atk' && p.main && r > 1000) return crowd(1200, 160) || nearestTo(p, r); return nearestTo(p, r, WANT[TACK]) || nearestTo(p, r); }
-function paintTac() { document.querySelectorAll('#tac [data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === TACK)); document.querySelectorAll('#tac [data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === STANCE)); $('tacD').textContent = TAC[TACK].d; $('stnD').textContent = STN[STANCE].d; $('fleeD').textContent = FLEE ? `체력이 ${Math.round(FLEE * 100)}% 남으면 물러납니다` : '끝까지 물러나지 않습니다'; document.querySelectorAll('#tac [data-h]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.h === FLEE)); }
+function paintTac() { document.querySelectorAll('#tac [data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === TACK)); document.querySelectorAll('#tac [data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === STANCE)); $('tacD').textContent = TAC[TACK].d; $('stnD').textContent = STN[STANCE].d; $('fleeD').textContent = FLEE ? `체력이 ${Math.round(FLEE * 100)}% 남으면 물러납니다` : '끝까지 물러나지 않습니다'; document.querySelectorAll('#tac [data-h]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.h === FLEE)); $('tacS').textContent = `${{boss:'보스 먼저', near:'근거리 먼저', rng:'원거리 먼저'}[TACK]}, ${{atk:'공격적으로', def:'수비적으로'}[STANCE]}, ${FLEE ? `체력 ${Math.round(FLEE * 100)}%에 후퇴` : '후퇴 안 함'}`; }
+/* 작전 칸은 접혀 있다가 버튼을 누르면 열린다. 전투 화면을 누르거나 다시 누르면 닫힌다(사용자 2026-12-22) */
+function openTac(v) { $('tac').hidden = !v; $('tacB').setAttribute('aria-expanded', v); }
+$('tacB').onclick = () => { openTac($('tac').hidden); $('tacB').blur(); };
+document.addEventListener('pointerdown', e => { if (!$('tac').hidden && !e.target.closest('#tac, #tacB')) openTac(false); });
 document.querySelectorAll('#tac [data-t]').forEach(b => b.onclick = () => { TACK = b.dataset.t; S.party.forEach(p => { p.foe = null; }); if (S.hero) S.hero.retT = 0; paintTac(); b.blur(); });
 document.querySelectorAll('#tac [data-h]').forEach(b => b.onclick = () => { FLEE = +b.dataset.h; paintTac(); b.blur(); });
 document.querySelectorAll('#tac [data-f]').forEach(b => b.onclick = () => { STANCE = b.dataset.f; if (S.hero) S.hero.retT = 0; paintTac(); b.blur(); });
@@ -1580,7 +1584,7 @@ function loop(now) {
 if (!Q.has('sim')) requestAnimationFrame(loop);
 renderSlots(); updWaves(); hud();
 function setChap(k) { chapKey = k; TH = CHAP[k]; $('chName').textContent = TH.name; $('chWeak').textContent = '약점 ' + EN[TH.weak]; $('chWeak').className = 'wk ' + {frost:'w-f', fire:'w-r', bolt:'w-b'}[TH.weak]; $('bossName').textContent = TH.boss; }
-function begin(w) { WEAPON = w; reset(); $('bossName').textContent = TH.boss; $('ovStart').classList.remove('on'); $('ovRes').classList.remove('on'); $('bossbox').style.display = 'none'; renderSlots(); updWaves(); hud(); openPick(); }
+function begin(w) { WEAPON = w; reset(); openTac(false); $('bossName').textContent = TH.boss; $('ovStart').classList.remove('on'); $('ovRes').classList.remove('on'); $('bossbox').style.display = 'none'; renderSlots(); updWaves(); hud(); openPick(); }
 /* 시작 화면: 고른 캐릭터가 공격 모션을 되풀이해 보여 준다 */
 const DEMO = {p:null, fx:[]};
 function drawDemo(dt) {
