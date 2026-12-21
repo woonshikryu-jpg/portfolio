@@ -134,3 +134,25 @@ body{word-break:keep-all}
 @media (min-width:1001px){.hb-art .stage{width:100%;max-width:620px;right:-20px;height:420px}.ph-hero{width:88%;max-width:540px;height:350px;right:5%}}
 
 .vh .v-lead{margin-top:16px;max-width:760px;font:500 16.5px/1.8 'Pre';color:#5A6275;word-break:keep-all}
+
+/* 챕터 끝: 챕터 선택과 현재 위치 (2026-12-21) */
+.cmap{border:1px solid #DDE3EE;border-radius:24px;background:#F6F8FC;padding:30px 32px 32px}
+.cm-h{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.cm-h h2{font-size:26px;font-weight:700;margin:0;color:#1B2233}
+.cm-h p{margin:0;font-size:15.5px;color:#4A5468}.cm-h p b{color:#1B2233}
+.cm-g{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.cm{position:relative;display:flex;flex-direction:column;gap:6px;min-height:104px;padding:34px 12px 14px;border-radius:14px;background:#fff;border:1px solid #DDE3EE;color:#1B2233;text-decoration:none;transition:border-color .15s,transform .15s}
+.cm:hover{border-color:#4F7FF5;transform:translateY(-2px)}
+.cm:focus-visible{outline:3px solid #4F7FF5;outline-offset:2px}
+.cm b{font:700 19px/1.1 Poppins,Pre,sans-serif}
+.cm span{font-size:13.5px;line-height:1.35;color:#4A5468;word-break:keep-all}
+.cm-s{position:absolute;left:12px;top:11px;line-height:1.2;font-style:normal;font-size:12px;font-weight:600;color:#5F6A80}
+.cm.read{background:#EEF2FA}
+.cm.cur{background:#4169E1;border-color:#4169E1}.cm.cur b,.cm.cur span,.cm.cur .cm-s{color:#fff}
+.cm.cur::after{content:'';position:absolute;left:50%;top:-13px;margin-left:-8px;border:8px solid transparent;border-top-color:#4169E1;border-bottom:0}
+.cm.nxt .cm-s{color:#2F5AD8}
+.cmap .nx{margin:0}
+.foot .wrap ul a,.foot a{color:#C6D0E6!important}
+@media(max-width:1000px){.cm-g{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:620px){.cmap{padding:22px 16px}.cm-g{grid-template-columns:repeat(3,minmax(0,1fr))}.cm{min-height:96px;padding:32px 10px 12px}}
+@media print{.pt-next{display:none}}

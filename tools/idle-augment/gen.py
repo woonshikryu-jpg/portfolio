@@ -132,7 +132,7 @@ def detail(h):
 
 def li(x):
     m = re.match(r'^([^:：]{2,24}): (.+)$', x)
-    if m and '(' not in m.group(1):
+    if m and '(' not in m.group(1) and not x.startswith('['):
         return f'<b>{inline(m.group(1))}</b> {inline(m.group(2))}'
     return inline(x)
 
@@ -404,15 +404,19 @@ N = len(PARTS)
 views = []
 for i, P in enumerate(PARTS):
     nxt = PARTS[i + 1] if i + 1 < N else None
+    # 챕터 끝: 전체 챕터 선택 + 현재 위치 + 다음 챕터(12/21 사용자)
+    cells_ = ''.join(
+        f'<a class="cm{" cur" if j == i else (" nxt" if j == i + 1 else "")}" href="#{Q["k"]}" data-k="{Q["k"]}"{" aria-current=page" if j == i else ""}>'
+        f'<em class="cm-s">{"현재 위치" if j == i else ("다음" if j == i + 1 else "")}</em><b>{stlab(Q)}</b><span>{html.escape(short(Q))}</span></a>'
+        for j, Q in enumerate(PARTS))
     if nxt:
-        gt = GATE.get(nxt['k'])
-        gnote = f'<span class="nx-gate"><i></i>넘어가기 전에 앞 내용의 핵심 카드 고르기</span>' if gt else ''
-        nexthtml = ('<section class="pt-next"><div class="wrap">'
-                    f'<a class="nx" href="#{nxt["k"]}"><div><p class="k">NEXT  {nxt["label"]}. {html.escape(nxt["name"])}</p><h3>{html.escape(nxt["head"])}</h3>{gnote}</div><span class="go">→</span></a>'
-                    '<div class="nx-sub"><a href="#route">챕터 선택으로</a><a href="#top">처음으로</a></div></div></section>')
+        go_ = (f'<a class="nx" href="#{nxt["k"]}"><div><p class="k">다음  {nxt["label"]}. {html.escape(nxt["name"])}</p>'
+               f'<h3>{html.escape(nxt["head"])}</h3></div><span class="go">→</span></a>')
     else:
-        nexthtml = ('<section class="pt-next"><div class="wrap"><p class="done-msg">끝까지 읽어 주셔서 감사합니다.</p>'
-                    '<div class="nx-sub"><a href="#route">챕터 선택으로</a><a href="#top">처음으로</a></div></div></section>')
+        go_ = '<p class="done-msg">끝까지 읽어 주셔서 감사합니다.</p>'
+    nexthtml = ('<section class="pt-next"><div class="wrap"><div class="cmap">'
+                f'<div class="cm-h"><h2>챕터 선택</h2><p>지금 읽은 곳은 <b>{P["label"]}. {html.escape(P["name"])}</b>입니다. 전체 {N}개 가운데 {i + 1}번째입니다.</p></div>'
+                f'<nav class="cm-g" aria-label="챕터 선택">{cells_}</nav>{go_}</div></div></section>')
     seg = ''.join(f'<i class="{"d" if j < i else ("c" if j == i else "")}"></i>' for j in range(N))
     sub = f'<p class="part-sub">{P["sub"]}</p>' if P.get('sub') else ''
     bg = big(P)

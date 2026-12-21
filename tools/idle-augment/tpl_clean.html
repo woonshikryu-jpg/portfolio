@@ -410,6 +410,7 @@ table.tbl{font-size:14.5px}
   try{read=JSON.parse(localStorage.getItem('ia-read')||'{}')||{};}catch(e){read={};}
   function sel(k){tabs.forEach(function(x){x.classList.toggle('sel',x.dataset.k===k);x.setAttribute('aria-selected',x.dataset.k===k);});prs.forEach(function(p){p.classList.toggle('on',p.dataset.k===k);});}
   function paintToc(){var nx=null;tabs.forEach(function(r){var isR=!!read[r.dataset.k];r.classList.toggle('read',isR);r.classList.remove('next');r.querySelector('.tp-b').textContent=isR?'읽음':'';if(!isR&&!nx)nx=r;});
+    document.querySelectorAll('.cm').forEach(function(c){if(c.classList.contains('cur')||c.classList.contains('nxt'))return;var r=!!read[c.dataset.k];c.classList.toggle('read',r);c.querySelector('.cm-s').textContent=r?'읽음':'';});
     if(nx){nx.classList.add('next');nx.querySelector('.tp-b').textContent=Object.keys(read).length?'다음':'시작';}
     return nx;}
   function markRead(k){if(k==='home'||read[k])return;read[k]=1;try{localStorage.setItem('ia-read',JSON.stringify(read));}catch(e){}var nx=paintToc();if(nx)sel(nx.dataset.k);}
