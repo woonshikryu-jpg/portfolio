@@ -66,27 +66,24 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
 .wpns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wpn{height:112px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}.wpn .th{display:block;height:64px;overflow:hidden}.wpn img{height:100px;display:block}.wpn b{font-size:15px}
 .c3 #stClass{flex:1;min-height:0}.c3 .ci{height:100%;grid-auto-rows:1fr}.c3 .rw{align-content:center}
 
-/* 시작 화면 색 구분(사용자 2026-12-22): 밝은 판 위에 묶음마다 다른 색. 고른 항목만 진하게 채운다.
-   난이도 = 초록과 빨강, 챕터 = 보스 색, 캐릭터 = 캐릭터 색, 기본 공격과 특성 = 주황, 스킬 = 파랑 */
-.start{--k:#1b2338;--k2:#4d5872}
-.start[data-c=forest]{background:#2f6b45}.start[data-c=snow]{background:#2f6796}.start[data-c=swamp]{background:#2a6f68}
-.start .seen span{color:#fff}.start .seen b{color:#ffdf7a}
-.start .pn{background:#f7f8fc;color:var(--k)}.start .pn small,.start #mdD,.start .nm>div>span{color:var(--k2)}
-.start .cl{color:var(--k)}.start .st b{color:var(--k)}
-.start .md{--a:#1f8a53;background:#e0f3e8;color:#14613a}.start .md[data-m=h]{--a:#c93a35;background:#fde6e4;color:#97231f}
-.start .chp{--a:#c2480f;background:#ffeadd}.start .chp[data-c=snow]{--a:#1f66c0;background:#e1eefd}.start .chp[data-c=swamp]{--a:#147a55;background:#dcf4e8}
-.start .wpn{--a:#2c50b4;background:#e3e9fb}.start .wpn[data-w=bow]{--a:#3f7d22;background:#e6f3da}.start .wpn[data-w=staff]{--a:#7a3cb5;background:#f0e4fb}
+/* 시작 화면 색 구분(사용자 2026-12-22): 묶음마다 다른 색. 흰 판은 눈이 아프다고 해서 차분한 중간 톤으로 낮춤.
+   난이도 = 초록과 빨강, 챕터 = 보스 색, 캐릭터 = 캐릭터 색, 기본 공격과 특성 = 갈색, 스킬 = 남색. 고른 항목은 한 단계 밝은 색과 노란 테두리 */
+.start{--k:#eef1f7;--k2:#c3cbdb}
+.start[data-c=forest]{background:#33493c}.start[data-c=snow]{background:#34485c}.start[data-c=swamp]{background:#314a49}
+.start h1{color:#eef1f7}.start .seen span{color:#d5dce8}.start .seen b{color:#f0cd72}
+.start .pn{background:#262e3f;color:var(--k)}.start .pn small,.start #mdD,.start .nm>div>span{color:var(--k2)}
+.start .cl{color:var(--k)}.start .st b{color:#f0cd72}
+.start .md{--a:#3f7a5c;background:#2f4a40}.start .md[data-m=h]{--a:#96504c;background:#533638}
+.start .chp{--a:#85523a;background:#50392f}.start .chp[data-c=snow]{--a:#416a94;background:#2f4560}.start .chp[data-c=swamp]{--a:#3b7562;background:#2c4b44}
+.start .wpn{--a:#4a619c;background:#343f63}.start .wpn[data-w=bow]{--a:#5a7d46;background:#3b4e36}.start .wpn[data-w=staff]{--a:#76589a;background:#493b60}
 .start button.cl:hover:not(:disabled){border-color:var(--a)}
-.start button.cl[aria-pressed=true]{background:var(--a);color:#fff;border-color:var(--a)!important;box-shadow:0 0 0 3px #f7f8fc,0 0 0 6px var(--a)}
-.start button.cl[aria-pressed=true] small{color:#fff}
-.start .chp[aria-pressed=true]>img{background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,.35) 65%,transparent)}
-.start .chp .wk{box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}
-.start .chp .ok i{background:#fff;border-color:rgba(27,35,56,.25)}.start .chp .ok i.y{border-color:#f0b400;background:#fff6d8}.start .chp .ok s img{filter:grayscale(1) opacity(.45)}.start .chp .ok i.y s img{filter:none}
-.start .c2 .hero{border-radius:12px;background:linear-gradient(#6f8fe0,#3f5fb8)}.start .c2:has([data-w=bow][aria-pressed=true]) .hero{background:linear-gradient(#86bb62,#4c8a35)}.start .c2:has([data-w=staff][aria-pressed=true]) .hero{background:linear-gradient(#a883dc,#6d43a8)}
-.start .c2 .ped{background:rgba(255,255,255,.28)}
-.start .c3 .rw{border:0;border-left:6px solid #e07a1f;background:#fff0df}.start .c3 .rw:nth-child(n+3){border-left-color:#3568e0;background:#e4ecfe}
-.start .c3 .rw .st b{color:#a94c00}.start .c3 .rw:nth-child(n+3) .st b{color:#1f4fc4}
-.start button:focus-visible{outline-color:#1b2338}
+.start button.cl[aria-pressed=true]{background:var(--a);border-color:#f0cd72!important}
+.start button.cl[aria-pressed=true] small{color:#e6eaf2}
+.start .chp .ok i{background:#1d2433;border-color:#5a657d}.start .chp .ok i.y{border-color:#f0cd72}
+.start .c2 .hero{border-radius:12px;background:linear-gradient(#4a5a85,#35426a)}.start .c2:has([data-w=bow][aria-pressed=true]) .hero{background:linear-gradient(#566f4b,#3d5238)}.start .c2:has([data-w=staff][aria-pressed=true]) .hero{background:linear-gradient(#655480,#493b62)}
+.start .c2 .ped{background:rgba(255,255,255,.13)}
+.start .c3 .rw{border:0;border-left:5px solid #c98a50;background:#483c33}.start .c3 .rw:nth-child(n+3){border-left-color:#6f93cf;background:#323f5c}
+.start .go{background:#4470c4}.start .go:hover{background:#5480d2}
 
 /* 전투: 위 한 줄, 아래 한 줄 */
 .top{position:absolute;left:16px;right:16px;top:16px;height:56px;display:flex;gap:8px}
