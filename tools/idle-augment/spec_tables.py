@@ -61,7 +61,7 @@ d('sk_star', '추가 별', '피해', '별의 낙하를 쓸 때', 2.6, cnt=2, not
 for k, w, cy, cnt in [('al_follow', '주인공 공격 3번마다', '', 1), ('al_all', T, 5, 6)]:
     for h in HERO: d(k, h[0] + ' 동료 공격', '피해', w, 1, cy, cnt=cnt, base='동료 공격력', bv=h[7])
 d('al_thorn', '가시 파동', '피해', T, .8, 4, note='맞은 적을 밀어냄')
-for h in HERO: d('al_guard', f'보호막({h[0]})', '보호막', T, .25, 6, base='최대 체력', bv=h[2], note='보호막이 없을 때만 새로 생김')
+for h in HERO: d('al_guard', f'보호막({h[0]})', '보호막', T, .2, 10, base='최대 체력', bv=h[2], note='깨진 뒤 10초가 지나야 다시 생김')
 d('al_guard', '보호막 폭발', '피해', '보호막이 깨질 때', 1.6, note='맞은 적을 밀어냄')
 for h in HERO:
     d('hp_thorn', f'가시({h[0]})', '피해', '맞을 때', .08, .5, base='최대 체력', bv=h[2], note='0.5초에 한 번까지. 주위의 적 모두')
