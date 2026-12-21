@@ -33,8 +33,6 @@ Dec 20, 2026 @ryu
 
 근거(국내 기사): 비즈니스워치는 방치형 게임을 두고 직접 조종하지 않고 구경만 하는 게임이 무슨 재미냐는 회의적인 시각이 있다고 전했습니다. 같은 기사에서 이승훈 안양대 게임콘텐츠학과 교수는 방치형 시장이 포화돼 단순한 방치형 게임으로는 살아남기 어렵다고 짚었습니다([비즈니스워치, 2026년 3월](https://news.bizwatch.co.kr/article/mobile/2026/03/05/0024)). 시사점: 구경하는 재미만으로는 부족합니다. 전투마다 다른 판단과 변수가 있어야 다른 방치형 게임과 달라집니다.
 
-근거(해외 리뷰): Pocket Gamer는 방치형 RPG 「Blitz: Rise of Heroes」 리뷰에서 이 게임의 승패가 주로 캐릭터 레벨과 전투력 차이로 갈린다고 지적했습니다([Pocket Gamer, 2021년 11월](https://www.pocketgamer.com/blitz-rise-of-heroes/review-looks-great-but-sadly-offers-nothing-new)). 시사점: 전투력 숫자가 결과를 정하므로, 전략으로 전투의 결과를 바꿀 여지가 적습니다.
-
 근거(직접 플레이한 경험): 저는 소울 스트라이크를 하면서 플레이 방식과 전투 패턴이 똑같아지자 지루함을 느꼈고, 결국 게임을 그만두었습니다.
 
 ### 1-2. 전투 장면만으로는 변화를 알기 어렵습니다
@@ -50,8 +48,6 @@ Dec 20, 2026 @ryu
 근거(국내 커뮤니티): 뉴스토마토에 따르면, 「세븐나이츠 키우기」의 인기 이유를 묻는 게시판 글에 한 유저가 스트리머 방송을 보며 쉬면 되지 않느냐고 물었고, 다른 유저는 방치형 게임은 내가 켜면 언제든 볼 수 있다는 댓글을 달았습니다. 이 기사는 방치형 게임이 같은 구경이 반복되면 유저가 흥미를 잃기 쉬운 구조라고 지적했습니다([뉴스토마토, 2023년 10월](https://www.newstomato.com/ReadNews.aspx?no=1203785)). 시사점: 국내 유저는 방치형 전투를 보는 콘텐츠로 즐기지만, 같은 장면이 반복되면 유저가 전투를 볼 이유가 사라집니다.
 
 근거(논문): 박성은(2020)의 「모바일 MMORPG 자동전투 시스템의 플레이 동기 및 재미 요소에 대한 연구」는 자동전투 때문에 게임이 하는 게임에서 보는 게임으로 바뀌고 있고, 이용자는 자동전투에서 감상하는 재미를 느낀다고 분석했습니다([비즈한국 인용, 2023년 6월](https://bizhankook.com/articles/25760.html)). 시사점: 유저가 자동전투를 보는 재미로 즐긴다면, 볼거리가 변하지 않는 전투는 그 재미부터 잃습니다.
-
-근거(해외 리뷰): Pocket Gamer는 방치형 RPG 「Crystal Knights」의 전투가 지루하고 반복적이며, 유저가 어떤 방식으로 플레이해도 금방 질린다고 평가했습니다([Pocket Gamer, 2024년 7월](https://www.pocketgamer.com/crystal-knights/review/)). 같은 매체는 「Blitz: Rise of Heroes」도 캐릭터 그래픽은 좋지만, 플레이에서는 새로운 점을 찾기 어렵다고 평가했습니다. 시사점: 연출이 화려해도 같은 장면이 반복되면, 그 연출은 유저에게 볼거리가 되지 못합니다. 따라서 게임은 연출의 크기가 아니라 장면 자체를 바꿔야 합니다.
 
 근거(직접 플레이한 경험): 저는 소울 스트라이크의 전투 패턴이 같아지자 전투를 보는 재미도 크게 줄었습니다.
 
@@ -767,8 +763,6 @@ TFT와 로그라이트는 유저가 지켜보기만 할 수 없는 장르입니�
 
 - [소울 스트라이크 App Store 설명](https://apps.apple.com/kr/app/id6458981827)
 - [비즈니스워치, AI가 대신 사냥해준다고? 방치형 품은 MMORPG (2026년 10월)](https://news.bizwatch.co.kr/article/mobile/2026/10/15/0014)
-- [Pocket Gamer, Blitz: Rise of Heroes 리뷰 (2021년 11월)](https://www.pocketgamer.com/blitz-rise-of-heroes/review-looks-great-but-sadly-offers-nothing-new)
-- [Pocket Gamer, Crystal Knights 리뷰 (2024년 7월)](https://www.pocketgamer.com/crystal-knights/review/)
 - [비즈니스워치, '구경만 하는' 방치형 게임 뜨는 이유 (2026년 3월)](https://news.bizwatch.co.kr/article/mobile/2026/03/05/0024)
 - [뉴스토마토, 넷마블 '순한 맛 자동사냥' 통했다 (2023년 10월)](https://www.newstomato.com/ReadNews.aspx?no=1203785)
 - [비즈한국, 숏폼 시대 '쉬운 게임' 뜬다 (2023년 6월)](https://bizhankook.com/articles/25760.html)
