@@ -415,8 +415,8 @@ function renderCards() {
 }
 /* 오른쪽 설명창: 커서를 올리면 미리 보이고, 누르면 고정된다. 고르기 버튼을 눌러야 전투가 이어진다 */
 function synergy(k) {   // 지금 조합과 만났을 때
-  const c = CARDS[k], els = ELS(), out = [], RX = {'fire,frost':'증기 폭발', 'bolt,frost':'연쇄 감전', 'bolt,fire':'플라스마'};
-  if (c.el) els.filter(e => e !== c.el).forEach(e => out.push(`${EN[e]}과 만나면 <strong>${RX[[c.el, e].sort().join(',')]}</strong>이 터집니다`.replace('화염과', '화염과').replace('냉기과', '냉기와').replace('번개과', '번개와').replace('플라스마</strong>이', '플라스마</strong>가')));
+  const c = CARDS[k], els = ELS(), out = [];
+  if (c.el) els.filter(e => e !== c.el).forEach(e => out.push(reactLine(reactOf(c.el, e), Math.max(S.el[e] || 1, S.state === 'pick' ? PL().boost[S.pickIdx] : S.el[c.el] || 1))));
   if (!c.el && els.length && c.t !== 'a' && k !== 'hp_leech') out.push(`이 공격에도 <strong>${els.map(e => EN[e]).join(', ')}</strong> 속성이 붙습니다`);
   if (c.el === TH.weak || c.merc) out.push(`보스의 약점 <strong>${EN[TH.weak]}</strong> 공격입니다(피해 ×1.5)`);
   S.aug.forEach(a => { const n = COMBO[[a.k, k].sort().join('+')]; if (n) out.push(`${CARDS[a.k].name}: ${n}`); });
@@ -428,7 +428,7 @@ function detailHTML(k, g, b, btn) {
   const d = CARDS[k], sy = synergy(k);
   return `<div class="dh"><img src="${ICON[k].src}" alt=""><div><b>${d.name}</b><span class="gr g-${g}">${GNAME[g]} ${TNAME[d.t]}</span></div></div><p>${descOf(k)}</p>
     <h4>정확한 효과</h4><ul>${cardLines(k, b).map(l => `<li>${l}</li>`).join('')}</ul>${boosted(k, b) ? `<p class="bn">후반 강화로 인해 <b>${b}배</b> 강해진 효과입니다</p>` : ''}
-    ${sy.length ? `<h4>지금 조합과 만나면</h4><ul>${sy.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}${btn || ''}`;
+    ${d.el && !ELS().some(e => e !== d.el) ? `<h4>다른 속성도 고르면</h4><ul>${['fire', 'frost', 'bolt'].filter(e => e !== d.el).map(e => `<li>${reactLine(reactOf(d.el, e))}</li>`).join('')}</ul>` : ''}${sy.length ? `<h4>지금 조합과 만나면</h4><ul>${sy.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}${btn || ''}`;
 }
 function paintDetail() {
   const i = S.hov >= 0 ? S.hov : S.sel, p = $('pickD');
@@ -689,9 +689,9 @@ function hit(e, dmg, o = {}) {
       c:crit ? '#ff4d6a' : o.field ? '#ffb347' : els.includes('frost') ? '#a8e4ff' : els.includes('fire') ? '#ffa24a' : els.includes('bolt') ? '#fff36b' : '#ffe15a'});
   if (!o.react && !(e.rx > 0) && els.length) {   // 속성 반응: 두 속성이 한 적에게서 만나면 터진다
     const k = Math.max(...els.map(x => S.el[x] || 1));
-    if (e.frozen > 0 && els.includes('fire')) { react(e, '증기 폭발', '#ffffff', 125, 1.1 * k, ['fire']); if (!e.boss) e.frozen = 0; }
-    else if (e.frozen > 0 && els.includes('bolt')) { react(e, '연쇄 감전', '#fff36b', 0, .8 * k, ['bolt']); }
-    else if (e.burnT > 0 && els.includes('bolt')) { react(e, '플라스마', '#ff7af0', 115, .9 * k, ['bolt']); }
+    if (e.frozen > 0 && els.includes('fire')) { react(e, 'fire,frost', k, ['fire']); if (!e.boss) e.frozen = 0; }
+    else if (e.frozen > 0 && els.includes('bolt')) { react(e, 'bolt,frost', k, ['bolt']); }
+    else if (e.burnT > 0 && els.includes('bolt')) { react(e, 'bolt,fire', k, ['bolt']); }
   }
   if (els.includes('fire')) { e.burnT = 3; fieldReact(e, 'fire'); }
   if (els.includes('frost')) {
@@ -706,11 +706,21 @@ function hit(e, dmg, o = {}) {
   if (o.kb && !e.boss) { const a = Math.atan2(e.y - o.kb.y, e.x - o.kb.x); e.kb.x += Math.cos(a) * o.kb.f; e.kb.y += Math.sin(a) * o.kb.f; }
   if (e.hp <= 0) killed(e);
 }
-function react(e, name, c, r, k, els) {
-  e.rx = 1.6; S.react[name] = (S.react[name] || 0) + 1;
-  S.texts.push({x:e.x, y:e.y - e.sz - 12, v:name, t:0, c, lab:1});
-  if (r) { boom(e.x, e.y - 15, c, r, true); later(.04, () => area(e.x, e.y, r, ATK() * k, {els, react:1, noCrit:1, chain:1, big:1})); }
-  else alive().filter(o => o !== e && dist(o, e) < 340).slice(0, 6).forEach(o => { zap(e, o); later(.04, () => hit(o, ATK() * k, {els, react:1, noCrit:1, chain:1, big:1})); });
+/* 속성 반응: 이름, 조건, 효과를 한 곳에 둔다. 카드 설명, 일시정지 화면, 전투 표시가 모두 이 표를 쓴다(사용자 2026-12-21: 효과 설명이 없고 연쇄 감전이 안 보임) */
+const REACT = {
+  'fire,frost':{n:'증기 폭발', c:'#ffffff', r:125, k:1.1, when:'얼어붙은 적에게 화염이 닿으면', what:'주위의 적에게'},
+  'bolt,frost':{n:'연쇄 감전', c:'#fff36b', r:0, k:.8, when:'얼어붙은 적에게 번개가 닿으면', what:'옆의 적 6마리에게'},
+  'bolt,fire':{n:'플라스마', c:'#ff7af0', r:115, k:.9, when:'불타는 적에게 번개가 닿으면', what:'주위의 적에게'}};
+const reactOf = (a, b) => REACT[[a, b].sort().join(',')];
+const reactLine = (x, b = 1) => `<strong style="color:${x.c}">${x.n}</strong>: ${x.when} ${x.what} <em class="c-atk big">${Math.round(ATK() * x.k * b)}</em> 피해`;
+function react(e, key, k, els) {
+  const x = REACT[key], n = S.react[x.n] = (S.react[x.n] || 0) + 1; e.rx = 1.6;
+  if (n === 1) toast(x.n, `${x.when} ${x.what} ${Math.round(ATK() * x.k * k)} 피해`);   // 한 전투에서 처음 터질 때 설명
+  if (!S.texts.some(q => q.rx && q.v === x.n && q.t < .7 && Math.hypot(q.x - e.x, q.y - e.y) < 190)) S.texts.push({x:e.x, y:e.y - e.sz - 12, v:x.n, t:0, c:x.c, lab:1, rx:1});   // 한곳에서 여럿이 터지면 이름은 하나만
+  const d = ATK() * x.k * k;
+  if (x.r) { boom(e.x, e.y - 15, x.c, x.r, true); later(.04, () => area(e.x, e.y, x.r, d, {els, react:1, noCrit:1, chain:1, big:1})); }
+  else { boom(e.x, e.y - 15, x.c, 80, true); S.fx.push({type:'ring', x:e.x, y:e.y - 10, r:130, c:x.c, t:0, life:.45}); S.shake = Math.max(S.shake, 4);
+    alive().filter(o => o !== e && dist(o, e) < 340).slice(0, 6).forEach(o => { zap(e, o); Object.assign(S.bolts[S.bolts.length - 1], {big:1, t:.34}); later(.04, () => { boom(o.x, o.y - 12, x.c, 44, true); hit(o, d, {els, react:1, noCrit:1, chain:1, big:1}); }); }); }
 }
 function killed(e) {
   S.stats.kills++;
@@ -755,7 +765,7 @@ function augSkills(dt) {
   if (L('el_judge') && (tm.judge = (tm.judge === undefined ? 1.5 : tm.judge) - dt) <= 0) { tm.judge = 4; flashSlot('el_judge'); S.shake = Math.max(S.shake, 10);
     alive().filter(e => Math.abs(e.x - h.x) < W / 2 + 40 && Math.abs(e.y - h.y) < H / 2 + 60).slice(0, 40).forEach((e, i) => later(.012 * i, () => { if (e.hp <= 0) return; if (i < 16) S.fx.push({type:'sky', x:e.x, y:e.y, t:0, life:.3}); hit(e, ATK() * R.judge * L('el_judge'), {els:['bolt'], chain:1, big:1, noCrit:1}); })); }
   if (L('al_guard') && (tm.guard -= dt) <= 0 && S.shield <= 0) { tm.guard = 6;
-    S.shieldMax = S.shield = S.hpMax * R.shield * L('al_guard'); S.fx.push({type:'ring', x:h.x, y:h.y - 30, r:140, c:'#ffd34d', t:0, life:.5}); flashSlot('al_guard'); }
+    S.shieldMax = S.shield = S.hpMax * R.shield * L('al_guard'); S.fx.push({type:'ring', x:h.x, y:h.y - 30, r:80, c:'#ffd34d', t:0, life:.35}); flashSlot('al_guard'); }
   if (L('al_all') && (tm.all -= dt) <= 0) { tm.all = 5; flashSlot('al_all'); S.party.forEach((p, i) => { if (!i) return; boom(p.x, p.y - 40, '#ffd34d', 60); for (let n = 0; n < 6; n++) later(.13 * n + .03 * i, () => allyAttack(p, L('al_all'))); }); }
   if (L('el_spear') && (tm.spear -= dt) <= 0) { tm.spear = 3; flashSlot('el_spear'); S.shake = Math.max(S.shake, 5);
     for (let i = 0; i < 8; i++) shoot(h, i * Math.PI / 4 + S.t, {type:'spear', dmg:ATK() * R.spear * L('el_spear'), pierce:1, els:['frost'], big:1}); }
@@ -913,7 +923,7 @@ function update(dt) {
   });
   S.shots = S.shots.filter(s => s.life > 0);
   S.fx.forEach(f => f.t += dt); S.fx = S.fx.filter(f => f.t < f.life);
-  S.texts.forEach(t => t.t += dt); S.texts = S.texts.filter(t => t.t < (t.lab ? 1.6 : .7)).slice(-140);
+  S.texts.forEach(t => t.t += dt); S.texts = S.texts.filter(t => t.t < (t.lab ? 1.6 : .7)); { const lb = S.texts.filter(t => t.lab).slice(-24), nm = S.texts.filter(t => !t.lab).slice(-110); S.texts = nm.concat(lb); }   // 이름표는 숫자 위에, 숫자가 많아도 안 지워진다
   S.bolts.forEach(b => b.t -= dt); S.bolts = S.bolts.filter(b => b.t > 0);
   S.enemies = S.enemies.filter(e => e.hp > 0);
   S.slotFlash = S.slotFlash.map(v => Math.max(0, v - dt));
@@ -1326,7 +1336,7 @@ function draw() {
     if (p.main) aura(p);
     rig(p, X, Y, p.sz, {alpha:p.down ? .35 : p.join ? 1 - p.join : 1,
       filter:p.down ? 'grayscale(1)' : p.main && S.cine && S.cine.t < .9 ? `brightness(${1.2 + Math.sin(S.cine.t * 30) * .5})` : p.main && S.zerk > 0 ? 'saturate(1.6) brightness(1.15) sepia(.35) hue-rotate(-28deg)' : undefined});
-    { const q = p.main ? S.hp / S.hpMax : p.hp / p.hpMax, bw = p.main ? 74 : 54, yy = p.y + 9; cx.fillStyle = 'rgba(10,14,24,.75)'; cx.fillRect(p.x - bw / 2 - 1, yy - 1, bw + 2, p.main ? 9 : 7); cx.fillStyle = p.main ? '#5be08f' : '#7db4ff'; cx.fillRect(p.x - bw / 2, yy, bw * Math.max(0, q), p.main ? 7 : 5); }
+    { const q = p.main ? S.hp / S.hpMax : p.hp / p.hpMax, bw = p.main ? 74 : 54, yy = p.y + 9; cx.fillStyle = 'rgba(10,14,24,.75)'; cx.fillRect(p.x - bw / 2 - 1, yy - 1, bw + 2, p.main ? 9 : 7); cx.fillStyle = p.main ? '#5be08f' : '#7db4ff'; cx.fillRect(p.x - bw / 2, yy, bw * Math.max(0, q), p.main ? 7 : 5); if (p.main && S.shield > 0) { cx.fillStyle = '#ffd34d'; cx.fillRect(p.x - bw / 2, yy - 5, bw * Math.min(1, S.shield / S.shieldMax), 4); } }
   }}));
   { const y = h.y - h.sz * (RIG[h.k].big || 1) - 14 + Math.sin(S.t * 4) * 3; Ls.push({y:h.y + .1, d:() => { cx.save(); cx.lineJoin = 'round'; cx.beginPath(); cx.moveTo(h.x - 10, y - 9); cx.lineTo(h.x + 10, y - 9); cx.lineTo(h.x, y + 5); cx.closePath(); cx.strokeStyle = '#2a1c00'; cx.lineWidth = 5; cx.stroke(); cx.fillStyle = '#ffd34d'; cx.fill(); cx.restore(); }}); }   // 내 캐릭터 표시
   orbs.forEach(o => Ls.push({y:o.y, d:() => tornado(o.x, o.y, 1)}));
@@ -1384,14 +1394,13 @@ function draw() {
     cx.restore();
   });
   cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = FXA; cx.drawImage(fgC, 0, 0); cx.restore();   // 이펙트 겹을 반투명하게: 몬스터가 항상 비쳐 보인다
-  if (S.shield > 0) { cx.save(); const a = Math.min(1, S.shield / S.shieldMax); cx.globalAlpha = .06 + a * .05; cx.fillStyle = '#ffe680'; cx.beginPath(); cx.arc(h.x, h.y - 40, 130, 0, 7); cx.fill();
-    cx.globalAlpha = .5 + a * .3; cx.strokeStyle = '#ffd34d'; cx.lineWidth = 4; cx.stroke(); cx.restore(); }
+  if (S.shield > 0) { cx.save(); const a = Math.min(1, S.shield / S.shieldMax), q = h.sz / 86; cx.globalAlpha = .55 + a * .35; cx.strokeStyle = '#ffd34d'; cx.lineWidth = 2.5; cx.beginPath(); cx.ellipse(h.x, h.y - 38 * q, 46 * q, 56 * q, 0, 0, 7); cx.stroke(); cx.globalAlpha = .1; cx.fillStyle = '#ffe680'; cx.fill(); cx.restore(); }   // 몸에 붙는 얇은 막(사용자: 너무 커서 다른 효과를 가림)
   S.texts.forEach(t => {
     if (!t.lab && !OPT.num) return;
     cx.save(); const life = t.lab ? 1.6 : .7; cx.globalAlpha = 1 - Math.max(0, t.t / life - .6) * 2.5;
     const y = t.y - t.t * (t.lab ? 26 : 50), sc = t.lab ? 1 : t.t < .08 ? 1.6 - t.t * 7 : 1;
     cx.translate(t.x, y); cx.scale(sc, sc); cx.textAlign = 'center'; cx.lineJoin = 'round';
-    cx.font = t.lab ? '800 20px Pre' : `900 ${t.crit ? 34 : t.big ? 28 : 21}px Pre`;
+    cx.font = t.rx ? '900 27px Pre' : t.lab ? '800 20px Pre' : `900 ${t.crit ? 34 : t.big ? 28 : 21}px Pre`;
     cx.strokeStyle = 'rgba(40,20,0,.9)'; cx.lineWidth = 5; cx.strokeText(t.v, 0, 0); cx.fillStyle = t.c; cx.fillText(t.v, 0, 0);
     cx.restore();
   });
@@ -1474,6 +1483,7 @@ setSpeed(OPT.speed);
 const augCell = a => `<div class="cl"><img src="${ICON[a.k].src}" alt=""><b>${CARDS[a.k].name}</b><span class="gr g-${a.g}">${GNAME[a.g]} ${TNAME[CARDS[a.k].t]}</span></div>`;
 function paintPause() {
   $('psInfo').textContent = `${TH.name}, ${CLASS[S.weapon].name}, 웨이브 ${Math.max(1, S.wave)} / 15, 전투 시간 ${fmt(S.fightT)}`;
+  $('psRx').innerHTML = Object.values(REACT).map(x => `<li>${reactLine(x)}</li>`).join('');
   $('psAug').classList.toggle('six', PL().at.length > 4); $('psAug').innerHTML = PL().at.map((_, i) => { const a = S.aug[i]; return a ? augCell(a) : `<div class="cl"><i>${i + 1}</i><b>아직 없음</b><small>${atName(i)}</small></div>`; }).join('');
   $('psRe').textContent = ASK === 're' ? '한 번 더 누르면 다시 시작합니다' : '이 챕터 처음부터 다시 하기'; $('psHome').textContent = ASK === 'home' ? '한 번 더 누르면 첫 화면으로 나갑니다' : '첫 화면으로 나가기';
   $('psRe').classList.toggle('ask', ASK === 're'); $('psHome').classList.toggle('ask', ASK === 'home');

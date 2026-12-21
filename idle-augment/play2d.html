@@ -109,6 +109,7 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
 
 /* 일시정지와 결과: 왼쪽 버튼, 오른쪽 내용 */
 .mod{display:grid;grid-template-columns:304px 1fr;gap:16px;width:992px}.mod .pl{display:flex;flex-direction:column;gap:8px}.mod .pl p{color:var(--t2);margin-bottom:12px}.mod .pl .go{margin-top:auto}
+.rx{list-style:none;display:grid;gap:6px}.rx li{background:var(--c);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.4}.rx strong{font-weight:800}.rx em{font-style:normal;color:var(--y);font-weight:800}
 .pr{display:grid;gap:16px}.pr h3{margin-bottom:12px}
 .pa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pa div{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 4px}.pa img,.pa i{width:56px;height:56px;object-fit:contain;margin-bottom:8px}.pa i{display:grid;place-items:center;border:2px dashed var(--ln);border-radius:50%;color:var(--t2);font-size:18px;font-weight:700}.pa b{font-size:15px;line-height:22px}
 .pg{display:grid;grid-template-columns:1fr 1fr;gap:24px}.ln2{display:flex;justify-content:space-between;align-items:center;height:40px}.ln2+.ln2{border-top:1px solid #2b3552}.ln2 span:last-child{color:var(--t2);text-align:right}.ln2 .tg{height:32px;min-width:48px;margin-left:4px}.ln2 b.num{font-size:18px}
@@ -144,7 +145,8 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
     <div class="pn pl"><h1 id="psT">일시정지</h1><p id="psInfo"></p><button class="go" id="psGo">이어 하기</button><button class="sub" id="psRe"></button><button class="sub" id="psHome"></button></div>
     <div class="pn pr"><section><h3>고른 증강체</h3><div class="pa" id="psAug"></div></section>
       <div class="pg"><section><h3>설정</h3><p class="ln2"><span>화면 흔들림</span><button class="tg" data-o="shake"></button></p><p class="ln2"><span>피해 숫자</span><button class="tg" data-o="num"></button></p><p class="ln2"><span>전투 속도</span><span><button class="tg" data-v="1">×1</button><button class="tg" data-v="2">×2</button></span></p></section>
-      <section><h3>조작 방법</h3><p class="ln2"><span>이동</span><span>방향키, WASD, 화면 끌기</span></p><p class="ln2"><span>스킬</span><span>1, 2 또는 스킬 버튼</span></p><p class="ln2"><span>설명 보기</span><span>얼굴이나 증강체 누르기</span></p></section></div></div>
+      <section><h3>조작 방법</h3><p class="ln2"><span>이동</span><span>방향키, WASD, 화면 끌기</span></p><p class="ln2"><span>스킬</span><span>1, 2 또는 스킬 버튼</span></p><p class="ln2"><span>설명 보기</span><span>얼굴이나 증강체 누르기</span></p></section></div>
+      <section><h3>속성 반응: 두 속성이 한 적에게서 만나면 터집니다</h3><ul class="rx" id="psRx"></ul></section></div>
   </div></div>
   <div class="ov" id="ovRes"><div class="mod">
     <div class="pn pl"><h1 id="resT"></h1><p id="resL"></p><button class="go" id="btnAgain">같은 챕터 다시 하기</button><button class="sub" id="btnOther">첫 화면으로 나가기</button></div>
@@ -152,6 +154,6 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
   </div></div>
 </div>
 </div></div>
-<script src="play2d.js?v=36"></script>
+<script src="play2d.js?v=37"></script>
 </body>
 </html>
