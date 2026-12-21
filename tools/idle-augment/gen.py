@@ -312,8 +312,8 @@ def refshot():
         return f'<i style="left:{x0/23.4:.2f}%;top:{y0/10.8:.2f}%;width:{(x1-x0)/23.4:.2f}%;height:{(y1-y0)/10.8:.2f}%"><b>{n}</b></i>'
     return ('<figure class="slot refshot"><div class="rs"><img src="img2d/ref/soulstrike.webp" alt="소울 스트라이크 자동전투 화면. 동료 5명과 스킬 6개가 오른쪽에 보이고, 가운데에서 파티가 싸웁니다">'
             + bx(1, 1050, 335, 1500, 645) + bx(2, 1818, 482, 2290, 598) + bx(3, 1818, 742, 2290, 1050) + '</div>'
-            '<figcaption><ol><li><b>자동전투 장면</b>파티가 알아서 싸웁니다. 전투 중에 새로 고를 일이 거의 없습니다</li><li><b>유저가 고른 동료 5명</b>전투 전에 정한 조합이 전투 내내 이어집니다</li>'
-            '<li><b>유저가 고른 스킬 6개</b>같은 스킬이 반복돼 전투마다 흐름이 비슷합니다</li></ol><small>소울 스트라이크 직접 플레이 화면(2026년 12월). 닉네임은 가렸습니다.</small></figcaption></figure>')
+            '<figcaption><ol><li><b>자동전투 장면</b>전투 중에 유저가 할 일이 거의 없습니다</li><li><b>유저가 고른 동료 5명</b>전투 전에 정한 조합을 끝까지 씁니다</li>'
+            '<li><b>유저가 고른 스킬 6개</b>같은 스킬이 순서대로 반복됩니다</li></ol><small>소울 스트라이크 직접 플레이 화면(2026년 12월). 닉네임은 가렸습니다.</small></figcaption></figure>')
 
 def refcard(name, size, alt, boxes, items, src):
     """참고 게임 화면 한 장: 왼쪽 그림에 번호 표시, 오른쪽에 설명"""
@@ -327,7 +327,7 @@ HOOKS = {
  '1-1': refshot(),
  '1-3': refcard('tft', (1080, 636), 'TFT 증강 선택 화면. 증강 카드 3장이 나란히 있고, 카드마다 아래에 다시 뽑기 버튼이 있습니다',
     [(1, 28, 70, 1050, 556), (2, 130, 566, 942, 618)],
-    [('카드 3장 중 1장', '자동으로 진행되는 전투 사이에 유저가 이번 판의 전략을 고릅니다'), ('카드마다 다시 뽑기', '마음에 들지 않는 카드 한 장만 바꿀 수 있습니다')],
+    [('카드 3장 중 1장', '자동전투 사이에 이번 판의 전략을 정합니다'), ('카드마다 다시 뽑기', '마음에 들지 않는 카드 한 장만 바꿀 수 있습니다')],
     'TFT(라이엇 게임즈) 증강 선택 화면'),
  '3-4': growth_bars(),
  '4-1': slots(shot('bow1', '챕터 시작', '이중 사격: 화살이 두 번 날아갑니다'), shot('bow2', '3웨이브 뒤', '서리 칼날: 맞은 적이 얼어붙습니다'), shot('bow3', '7웨이브 뒤', '부채꼴 사격: 얼음 화살이 퍼집니다'), shot('bow4', '11웨이브 뒤', '서리 폭발: 주위를 통째로 얼립니다'), cols=2),
@@ -447,7 +447,7 @@ for s_ in cparts[1:]:
     ch_list.append(('c' + key, 'C-' + key, stitle))
     ch_sub.append(f'<article class="sub" id="c{key}"><div class="sub-h"><span class="sub-no">C-{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bh}{hook}</div></article>')
 ci = [l for l in ch_intro.split('\n') if l.strip()]
-PARTS.append(dict(k='detail', label='DETAIL', name='상세 기획서: 샘플 챕터', head='잿불의 숲에서, 증강체가 움직이는 모습을 보여 줍니다',
+PARTS.append(dict(k='detail', label='DETAIL', name='상세 기획서: 샘플 챕터', head='챕터 하나를 끝까지 설계했습니다',
                   sub=inline(ci[1]), subs=ch_list, body=''.join(ch_sub), band='ember'))
 
 # ---- 시스템 명세(spec.md, cards.json) ----
@@ -502,7 +502,7 @@ sp_sub = [re.sub(r'<div class="tblwrap">.*?</div>', _sht, a, flags=re.S) for a i
 assert next(SPT, None) is None
 for n in (0, 3): sp_sub[n] = sp_sub[n].replace('<div class="dt">', f'<div class="sx"><p><b>모든 표를 엑셀 파일 하나로 받을 수 있습니다.</b> 표마다 있는 표 복사 버튼을 누르고 엑셀에 붙여 넣어도 칸이 그대로 나뉩니다.</p>{_xl}</div><div class="dt">', 1)
 open('spec_tables.html', 'w', encoding='utf8').write(''.join(sp_sub))
-_spec = dict(k='spec', label='CHAPTER 08', name='시스템 명세', head='규칙과 수치를, 바로 개발할 수 있게 정리합니다', subs=sp_list, body=''.join(sp_sub), band='')
+_spec = dict(k='spec', label='CHAPTER 08', name='시스템 명세', head='구현에 필요한 규칙과 수치를 정리했습니다', subs=sp_list, body=''.join(sp_sub), band='')
 
 # ---- chapter restructure (site only) ----
 _by = {P['k']: P for P in PARTS}
@@ -512,7 +512,7 @@ _p6['arts'] = [(k_, h) for k_, h in _p6['arts'] if k_ != '6-5']
 _p6['body'] = _p6['pre'] + ''.join(h for _, h in _p6['arts'])
 _s63 = [s for s in _p6['subs'] if s[1] == '6-5']
 _p6['subs'] = [s for s in _p6['subs'] if s[1] != '6-5']
-_res = dict(k='result', label='RESULT', name='결과: 기대효과와 결론', head='유저의 즐거움이, 회사의 기회로 이어집니다',
+_res = dict(k='result', label='RESULT', name='결과: 기대효과와 결론', head='유저는 덜 질리고, 회사는 유저를 지킵니다',
             subs=_s63 + _p7['subs'], body=_a63 + _p7['body'], band='')
 for o_, n_ in (('6-5', 'R-1'), ('7-1', 'R-2'), ('7-2', 'R-3')):   # 결과 챕터도 C-, S-, P-처럼 자기 번호를 쓴다
     assert f'<span class="sub-no">{o_}</span>' in _res['body'], o_
@@ -520,7 +520,7 @@ for o_, n_ in (('6-5', 'R-1'), ('7-1', 'R-2'), ('7-2', 'R-3')):   # 결과 챕�
 for n_ in range(1, 7):
     _by[f'p{n_}']['label'] = f'CHAPTER 0{n_}'
 _det = _by['detail']; _det.update(label='CHAPTER 07', name='샘플 챕터: 잿불의 숲')
-_prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='내가 고른 선택이, 전투를 어떻게 바꾸는지 만나 보세요',
+_prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='직접 해 볼 수 있는 프로토타입입니다',
                                  subs=[('play', 'P-1', '직접 플레이하기'), ('proof-b', 'P-2', '증명 계획')],
                                  body='{{PLAYBOARD}}' + _prf['body'].replace('<article class="sub" id="proof-b"><div class="sub-b">', '<article class="sub" id="proof-b"><div class="sub-h"><span class="sub-no">P-2</span><h3>증명 계획</h3></div><div class="sub-b"><p class="kb-msg">핵심 놀이 하나를,<br><em>세 가지 방법</em>으로 증명합니다</p>'))
 # 프로토타입을 맨 앞에(사용자 2026-12-22 3시 20분). 증명 계획(P-2)은 R-2 표와 C-5에 같은 내용이 있어 뺌
@@ -624,7 +624,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">읽기 전에 먼저,<br><em>직접 골라</em> 보세요</p><p class="play-note">챕터 3개와 캐릭터 3명 가운데 하나씩 골라 시작합니다. 파티는 자동으로 싸우고, 전투 중에 증강체를 네 번 고르면 캐릭터의 공격과 스킬이 바뀝니다. 작전에서 싸우는 성향과 후퇴할 체력을 정할 수 있고, 원하면 직접 움직일 수도 있습니다. Esc를 누르면 전투가 멈추고 메뉴가 열립니다.</p><div class="play-frame"><iframe src="play2d.html?v=97" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><p class="play-note">챕터와 캐릭터를 하나씩 고르면 시작합니다. 전투는 자동이고, 중간에 증강체를 네 번 고릅니다. 직접 움직이거나 작전을 바꿀 수도 있습니다. Esc를 누르면 전투가 멈추고 메뉴가 열립니다.</p><div class="play-frame"><iframe src="play2d.html?v=97" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())

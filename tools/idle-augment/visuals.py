@@ -24,12 +24,12 @@ TRACK = (node('1', '출발', '챕터 시작') + seg('1~3웨이브', 'ember_spiri
   + node('4', '대비', '11웨이브 뒤') + seg('12~14웨이브', 'fire_golem', 'ember_spirit') + node('', '보스', '15웨이브', 'bs', im(W + 'boss_ember_lord')))
 WIDE = {
  '1-2': '<div class="dn"><div><small>방치형 RPG 다운로드</small><b class="r">30%<i>감소</i></b></div><div><small>인앱구매 수익</small><b class="g">57%<i>증가</i></b></div><p>최근 12개월, 전년 대비<br>출처: 센서타워(인벤, 2026년 11월)</p></div>',
- '3-1': f'<div class="wd"><h5>한 전투, 15웨이브<small>노란 칸이 유저가 증강체를 고르는 순간입니다</small></h5><div class="tk big">{TRACK}</div></div>',
+ '3-1': f'<div class="wd"><h5>한 전투, 15웨이브<small>노란 칸에서 증강체를 고릅니다</small></h5><div class="tk big">{TRACK}</div></div>',
  '3-3': '<div class="wd"><h5>등급 운에 따라 보스 앞에서 늘어나는 파티 피해<small>예시, 후반 강화 포함(C-4)</small></h5><div class="lk">' + ''.join(f'<div class="{c}"><small>{l}</small><i style="width:{x / 1.5:.0f}%"></i><b>+{x}%</b></div>' for l, x, c in (('일반만 4번(약 1%)', 40.4, ''), ('난이도 기준: 일반 2, 희귀 2', 63.2, 'o'), ('평균', 87.5, ''), ('전설만 4번(약 1%)', 141.4, 'e'))) + '</div></div>',
 }
 import re
 DROP, DROP_W, BOARD = {'2-2'}, set(), {}
-TXT = {'2-2': ['능력치, 스킬, 동료는 지금처럼 전투 밖에서 키웁니다(소울 스트라이크 직접 플레이 화면)', '웨이브를 깰 때마다 한 장을 고르고, 고를 때마다 공격이 바뀝니다', '증강체는 전투가 끝나면 사라지고, 처음 본 증강체는 도감에 남습니다']}
+TXT = {'2-2': ['능력치, 스킬, 동료 성장은 그대로입니다(소울 스트라이크 직접 플레이 화면)', '고를 때마다 공격 방식이 바뀝니다', '증강체는 전투가 끝나면 사라지고, 도감에는 기록이 남습니다']}
 def apply(page):
     miss = []
     for no in dict.fromkeys(list(PICS) + list(BOARD)):
