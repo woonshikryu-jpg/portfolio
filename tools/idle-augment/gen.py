@@ -127,9 +127,10 @@ def keyblock(md, hook=''):
            f'<ol class="kb-pts n{len(cards)}">{"".join(cards)}</ol></div>{img}</div>')
     return top, rest
 
-def detail(h):
+def detail(h, name=''):   # 이름은 내용에 맞춘다(사용자 2026-12-21: '세부 자료'가 어울리지 않음)
     if not h.strip(): return ''
-    return f'<div class="dt"><div class="dt-h"><b>세부 자료</b><span>근거와 수치</span></div><div class="dt-b">{h}</div></div>'
+    name = name or ('반론별 답변' if '<th>예상 반론</th>' in h else '근거 자료' if 'class="evidence"' in h or 'href="http' in h else '자세한 설명')
+    return f'<div class="dt"><div class="dt-h"><b>{name}</b></div><div class="dt-b">{h}</div></div>'
 
 def li(x):
     m = re.match(r'^([^:：]{2,24}): (.+)$', x)
@@ -443,7 +444,7 @@ for s_ in re.split(r'^## ', open('spec.md', encoding='utf8').read().replace('@@N
     sh, _, sb = s_.partition('\n'); mm = re.match(r'^(\d+)\. (.+)$', sh.strip()); key, stitle = mm.group(1), mm.group(2)
     fig = next((x for x in ('@@FLOW@@', '@@UI1@@', '@@UI2@@') if x in sb), '')
     top, rest = keyblock(sb.replace(fig, '') if fig else sb)
-    bh = top + SPX.get(fig, '') + detail(blocks(rest).replace('<p>@@DATA@@</p>', SPX['@@DATA@@']))
+    bh = top + SPX.get(fig, '') + detail(blocks(rest).replace('<p>@@DATA@@</p>', SPX['@@DATA@@']), '규칙과 수치')
     sp_list.append(('sp' + key, 'S-' + key, stitle))
     sp_sub.append(f'<article class="sub" id="sp{key}"><div class="sub-h"><span class="sub-no">S-{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bh}</div></article>')
 # 표마다 이름과 복사 버튼을 붙이고, 같은 표를 엑셀 파일(spec_xlsx.py)로도 만든다
