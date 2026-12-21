@@ -201,7 +201,7 @@ def two_line(t):
 # ---------- image slot ----------
 def shot(name, title, note, ratio='8/5'):
     """프로토타입에서 찍은 실제 전투 화면(idle-augment/img2d/shot)"""
-    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp?v=84" alt="{html.escape(note)}" loading="lazy">'
+    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp?v=85" alt="{html.escape(note)}" loading="lazy">'
             f'<figcaption><b>{html.escape(title)}</b>{html.escape(note)}</figcaption></figure>')
 
 def slot(title, note='', ratio='16/9', cls=''):
@@ -482,7 +482,7 @@ def spec_data():
     return ''.join(tb(t) for t in (ST.HER, ST.PICK, ST.CARD, ST.EFF))
 def spec_ui(name, w, h, alt, boxes):
     bx = ''.join(f'<i style="left:{a/w*100:.2f}%;top:{b/h*100:.2f}%;width:{(c-a)/w*100:.2f}%;height:{(d-b)/h*100:.2f}%"><b>{n}</b></i>' for n, (a, b, c, d) in enumerate(boxes, 1))
-    return f'<figure class="slot refshot"><div class="rs"><img src="img2d/shot/{name}.webp?v=84" alt="{alt}" loading="lazy">{bx}</div></figure>'
+    return f'<figure class="slot refshot"><div class="rs"><img src="img2d/shot/{name}.webp?v=85" alt="{alt}" loading="lazy">{bx}</div></figure>'
 SPX = {'@@FLOW@@': spec_flow(), '@@DATA@@': spec_data(),
        '@@UI1@@': spec_ui('pick', 1600, 838, '증강체 선택 화면에 번호를 붙인 그림', json.load(open('pick-boxes.json'))),
        '@@UI2@@': spec_ui('battle', 1600, 900, '전투 화면에 번호를 붙인 그림', [(233, 20, 1260, 90), (1272, 20, 1580, 90), (20, 488, 440, 770), (28, 788, 368, 873), (378, 788, 882, 873), (1026, 788, 1202, 873), (1216, 788, 1572, 873)])}
@@ -624,7 +624,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><p class="play-note">챕터와 캐릭터를 하나씩 고르면 시작합니다. 전투는 자동이고, 중간에 증강체를 네 번 고릅니다. 직접 움직이거나 작전을 바꿀 수도 있습니다. Esc를 누르면 전투가 멈추고 메뉴가 열립니다.</p><div class="play-frame"><iframe src="play2d.html?v=99" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><p class="play-note">챕터와 캐릭터를 하나씩 고르면 시작합니다. 전투는 자동이고, 중간에 증강체를 네 번 고릅니다. 직접 움직이거나 작전을 바꿀 수도 있습니다. Esc를 누르면 전투가 멈추고 메뉴가 열립니다.</p><div class="play-frame"><iframe src="play2d.html?v=100" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())
