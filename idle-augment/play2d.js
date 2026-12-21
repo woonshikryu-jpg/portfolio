@@ -117,7 +117,7 @@ const CARDS = {
   el_nova:  {t:'e', g:'r', el:'frost', name:'서리 폭발', desc:'모든 공격이 얼리고, 5초마다 주위를 통째로 얼립니다'},
   el_sky:   {t:'e', g:'r', el:'bolt', name:'낙뢰', desc:'모든 공격에 번개가 붙고, 3초마다 하늘에서 번개가 떨어집니다'},
   el_storm: {t:'e', g:'l', el:'fire', name:'화염 폭풍', icon:'icon_fire_storm', desc:'화염 회오리 3개가 파티 주위를 돌며 불을 붙입니다'},
-  el_spear: {t:'e', g:'l', el:'frost', name:'혹한의 창', icon:'icon_frost_spear', desc:'3초마다 얼음 창 8개가 사방으로 날아가 얼립니다'},
+  el_spear: {t:'e', g:'l', el:'frost', name:'혹한의 창', icon:'icon_frost_spear', desc:'3초마다 얼음 창 8개가 나란히 날아가, 길 위의 적을 모두 쓸고 얼립니다'},
   el_judge: {t:'e', g:'l', el:'bolt', name:'천벌', desc:'4초마다 화면의 모든 적에게 벼락이 떨어집니다'},
   /* 스킬: 캐릭터의 고유 스킬 2개를 바꾼다. 전설은 캐릭터 전용 */
   sk_echo:  {t:'s', g:'n', name:'메아리', desc:'고유 스킬을 쓰면 잠시 뒤 같은 스킬이 한 번 더 나갑니다'},
@@ -272,7 +272,7 @@ function reset() {
 const R = {double:.8, spin:1.15, dash:2.3, wave:.8, quake:2.6, clone:.9, throwS:1.9, giant:2.2,
   arrow2:.8, pierceA:1, bounce:.75, fan:.7, bomb:1.1, rain:.6, blade:1.9, snipe:7.5,
   twin:.8, burstO:.8, ret:.9, orbit:.75, split:.7, beam:1.3, mblade:1.7, mbladeX:.9, hole:.5, holeX:3.4,
-  burn:.35, boom:.8, meteor:2.2, nova:1.3, shatter:.6, sky:1.7, zap:.45, storm:.6, spear:2.2,
+  burn:.35, boom:.8, meteor:2.2, nova:1.3, shatter:.6, sky:1.7, zap:.45, storm:.6, spear:1.6,
   skill:1.6, echo:.8, zone:.35, sburst:1.2, thorn:.8, shield:.25, guard:1.6, merc:1.2, king:1.7,
   counter:1.1, homing:.6, chain:.65, judge:2.6,   // 새 증강체
   hThorn:.08, hLeech:.01, hQuake:.18, hRev:.8, hTitan:.08, hTitanUp:1.6};   // 생존: 최대 체력의 몇 배인지
@@ -396,7 +396,7 @@ function cardLines(k, b) {
     case 'el_nova':   return [el[0], `서리 폭발: ${ad(R.nova, 'c-ice')}, 모두 빙결`];
     case 'el_sky':    return [el[0], `번개 ${N('6번', 'c-bolt')}: 한 번에 ${ad(R.sky, 'c-bolt')}`];
     case 'el_storm':  return [`회오리: 초당 ${ad(R.storm * 4, 'c-fire')}`, el[0], `닿은 풀숲에 불이 번짐`];
-    case 'el_spear':  return [`얼음 창: 하나에 ${ad(R.spear, 'c-ice')}, 꿰뚫음`, el[0], `창이 지나간 물웅덩이를 얼림`];
+    case 'el_spear':  return [`얼음 창 ${N('8개', 'c-ice')}: 하나에 ${ad(R.spear, 'c-ice')}, 꿰뚫음`, el[0], `창이 지나간 물웅덩이를 얼림`];
     case 'sk_echo':   return [`${SKN()} 한 번 더: 원래 피해의 ${N(P(.6 * b), 'c-atk')}`, ...skNow(.6 * b)];
     case 'sk_wide':   return [`${SKN()}의 범위 ${N('+55%', 'c-atk')}`];
     case 'sk_zone':   return [`장판 위의 적: 0.5초마다 ${ad(R.zone)}`, `파티의 속성이 장판에도 붙음`];
@@ -781,8 +781,11 @@ function augSkills(dt) {
   if (L('al_guard') && (tm.guard -= dt) <= 0 && S.shield <= 0) { tm.guard = 6;
     S.shieldMax = S.shield = S.hpMax * R.shield * L('al_guard'); S.fx.push({type:'ring', x:h.x, y:h.y - 30, r:80, c:'#ffd34d', t:0, life:.35}); flashSlot('al_guard'); }
   if (L('al_all') && (tm.all -= dt) <= 0) { tm.all = 5; flashSlot('al_all'); S.party.forEach((p, i) => { if (!i) return; boom(p.x, p.y - 40, '#ffd34d', 60); for (let n = 0; n < 6; n++) later(.13 * n + .03 * i, () => allyAttack(p, L('al_all'))); }); }
-  if (L('el_spear') && (tm.spear -= dt) <= 0) { tm.spear = 3; flashSlot('el_spear'); S.shake = Math.max(S.shake, 5);
-    for (let i = 0; i < 8; i++) shoot(h, i * Math.PI / 4 + S.t, {type:'spear', dmg:ATK() * R.spear * L('el_spear'), pierce:1, els:['frost'], big:1}); }
+  if (L('el_spear') && (tm.spear -= dt) <= 0) {   // 혹한의 창: 창 8개가 나란히 벽처럼 밀고 나간다(사용자 2026-12-21: 사방으로 흩어지면 의미가 없다)
+    const g = (TACK === 'boss' && nearestTo(h, 900, e => e.boss)) || crowd(620, 190) || nearestTo(h, 900);
+    if (g) { tm.spear = 3; flashSlot('el_spear'); S.shake = Math.max(S.shake, 8); const a = Math.atan2(g.y - (g.boss ? 70 : 0) - h.y, g.x - h.x), nx = -Math.sin(a), ny = Math.cos(a);
+      S.fx.push({type:'nova', x:h.x, y:h.y, t:0, life:.35, r:130});
+      for (let i = 0; i < 8; i++) { const o = (i - 3.5) * 46, back = Math.abs(i - 3.5) * 9; later(.012 * Math.abs(i - 3.5), () => shoot({x:h.x + nx * o - Math.cos(a) * back, y:h.y + ny * o - Math.sin(a) * back}, a, {type:'spear', dmg:ATK() * R.spear * L('el_spear'), pierce:1, els:['frost'], big:1, sp:680})); } } }
   if (L('bw_rain') && (tm.rain -= dt) <= 0) { const t = alive().filter(e => dist(e, h) < 600).sort((a, b) => b.r - a.r || Math.random() - .5)[0];
     if (t) { tm.rain = 3; flashSlot('bw_rain'); const x = t.x, y = t.y; for (let i = 0; i < 14; i++) later(.05 * i, () => { const ax = x + rnd(-120, 120), ay = y + rnd(-75, 75); S.fx.push({type:'rain', x:ax, y:ay, t:0, life:.3, c:elCol(ELS(), '#ffe680')}); later(.18, () => area(ax, ay, 48, ATK() * WPN.bow.mul * R.rain * L('bw_rain'), {els:ELS(), noCrit:1})); }); } }
   tm.orb += dt * 2.6;
