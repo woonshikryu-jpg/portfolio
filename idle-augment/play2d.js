@@ -303,6 +303,15 @@ function spawnFoe(k) {
 }
 
 /* ---------- 증강체 고르기 ---------- */
+function paintAuto() { const b = $('btnAutoP'); b.setAttribute('aria-pressed', !!OPT.auto); b.textContent = OPT.auto ? '자동 선택 켜짐' : '자동 선택 꺼짐'; }
+function setAuto(v) { OPT.auto = v ? 1 : 0; SAVE.opt = OPT; save(); if (S.state === 'pick') { S.autoT = 2; S.autoHold = 0; if (!v) pickLine(); } paintAuto(); }
+function autoPick(dt) {   // 켜 두면 2초 동안 고를 카드를 보여 주고 고른다. 그사이 유저가 카드를 누르면 이번에는 직접 고른다
+  if (!OPT.auto || S.autoHold || Q.has('sim')) return;
+  const i = bestIdx(), c = S.cardsNow[i]; if (S.sel !== i) { S.sel = i; S.hov = -1; paintDetail(); }
+  S.autoT -= dt; $('pickS').innerHTML = `자동 선택: ${Math.max(1, Math.ceil(S.autoT))}초 뒤 <b class="g-${c.g}">${CARDS[c.k].name}</b> 증강체를 고릅니다. 다른 카드를 누르면 직접 고를 수 있습니다`;
+  if (S.autoT <= 0) choose(i);
+}
+const pickLine = () => { const g = S.cardsNow[0].g; $('pickS').innerHTML = `이번 선택은 <b class="g-${g}">${GNAME[g]}</b> 등급입니다. 고를 때까지 전투가 멈춰 있습니다`; };
 function openPick() {
   S.state = 'pick';
   const idx = S.pickIdx;
@@ -312,9 +321,9 @@ function openPick() {
   for (let i = 0; i < 3; i++) S.cardsNow.push({k:drawCard(g, S.cardsNow.map(c => c.k)), g, rr:1});
   const force = (Q.get('force') || '').split(',')[idx];   // 테스트용: ?force=sw_wave,el_frost,...
   if (force && CARDS[force]) { S.cardsNow[0].k = force; S.cardsNow[0].g = CARDS[force].g; }
-  S.pickTimer = .5;
+  S.pickTimer = .5; S.autoT = 2; S.autoHold = 0;
   $('pickT').textContent = `증강체 선택 ${idx + 1}/${PL().at.length}, ${atName(idx)}`;
-  $('pickS').innerHTML = `이번 선택은 <b class="g-${g}">${GNAME[g]}</b> 등급입니다. 고를 때까지 전투가 멈춰 있습니다`;
+  pickLine(); paintAuto();
   renderCards(); $('ovPick').classList.add('on');
 }
 /* 카드 3장은 서로 다른 종류에서 나온다. exclude: 지금 화면에 있는 다른 카드, not: 다시 뽑기로 버리는 카드 */
@@ -325,7 +334,8 @@ function drawCard(g, exclude, not) {
   const ts = [...new Set(pool.map(k => CARDS[k].t))], t = ts[Math.floor(Math.random() * ts.length)], c = pool.filter(k => CARDS[k].t === t);   // 종류를 먼저 고르고, 그 안에서 한 장
   return c[Math.floor(Math.random() * c.length)];
 }
-function bestIdx() {   // 테스트용(?best): 냉기 우선
+/* 자동 선택: 이번 챕터의 약점에 맞는 카드를 먼저, 그다음 무기 카드를 고른다. 다시 뽑기는 쓰지 않는다(본문 3-9) */
+function bestIdx() {
   const sc = k => (CARDS[k].el === TH.weak || CARDS[k].merc ? 3 : CARDS[k].t === 'w' ? 2 : 1);
   return S.cardsNow.reduce((b, c, i) => sc(c.k) > sc(S.cardsNow[b].k) ? i : b, 0);
 }
@@ -437,7 +447,9 @@ function paintDetail() {
   const c = S.cardsNow[i];
   p.innerHTML = detailHTML(c.k, c.g, PL().boost[S.pickIdx], i === S.sel ? `<button class="go" id="btnPick">이 증강체 고르기</button>` : '');
 }
+$('btnAutoP').onclick = () => { setAuto(!OPT.auto); $('btnAutoP').blur(); };
 $('cards').addEventListener('click', ev => {
+  if (OPT.auto && !S.autoHold && ev.target.closest('.card, [data-r]')) { S.autoHold = 1; pickLine(); }
   const r = ev.target.closest('[data-r]');
   if (r) { const i = +r.dataset.r, c = S.cardsNow[i]; if (!c.rr) return; const k = drawCard(c.g, S.cardsNow.filter((_, j) => j !== i).map(x => x.k), c.k); if (k) c.k = k; c.rr = 0; if (S.sel === i) S.sel = -1; S.hov = -1; renderCards(); return; }
   const card = ev.target.closest('.card'); if (card) { S.sel = +card.dataset.i; S.hov = -1; paintDetail(); }
@@ -807,7 +819,7 @@ function toast(a, b) { const el = $('toast'); el.innerHTML = a + (b ? `<small>${
 /* ---------- 업데이트 ---------- */
 function update(dt) {
   if (toastT > 0 && (toastT -= dt) <= 0) $('toast').classList.remove('on');
-  if (S.state === 'pick') { if (AUTO && (S.pickTimer -= dt) <= 0) choose(Q.has('force') ? 0 : Q.has('best') ? bestIdx() : Math.floor(Math.random() * 3)); return; }   // 시간제한 없음: 고를 때까지 전투가 멈춘다
+  if (S.state === 'pick') { if (AUTO && (S.pickTimer -= dt) <= 0) choose(Q.has('force') ? 0 : Q.has('best') ? bestIdx() : Math.floor(Math.random() * 3)); else if (!AUTO) autoPick(dt / OPT.speed); return; }   // 시간제한 없음: 고를 때까지 전투가 멈춘다
   S.shake = Math.max(0, S.shake - dt * 30);
   if (S.state === 'cine') {
     const c = S.cine; c.t += dt; S.t += dt;
@@ -1486,7 +1498,7 @@ function aura(p) {
 
 /* ---------- 일시정지(Esc): 이어 하기, 다시 시작, 첫 화면으로, 화면 설정, 조작 방법 ---------- */
 let PAUSE = false, ASK = '', BACK = null;
-const OPT = {shake:1, num:1, speed:1, ...(SAVE.opt || {})}; if (FAST) OPT.speed = FAST;
+const OPT = {shake:1, num:1, speed:1, auto:0, ...(SAVE.opt || {})}; if (FAST) OPT.speed = FAST;
 /* 전투 속도는 OPT.speed 한 곳에만 둔다. 바꾸는 곳은 setSpeed뿐이라 버튼 표시와 실제 속도가 늘 같다. 전투를 다시 시작하거나 새로 고쳐도 이어진다 */
 function setSpeed(v) { OPT.speed = v; [1, 2].forEach(n => { $('sp' + n).classList.toggle('on', n === v); $('sp' + n).setAttribute('aria-pressed', n === v); }); if (!FAST) { SAVE.opt = OPT; save(); } }
 setSpeed(OPT.speed);
@@ -1513,7 +1525,7 @@ $('psRe').onclick = () => { if (ASK !== 're') { ASK = 're'; paintPause(); return
 $('psHome').onclick = () => { if (ASK !== 'home') { ASK = 'home'; paintPause(); return; } goHome(); };
 /* 첫 화면으로 가는 길은 이것 하나다. 전투 상태(회오리, 광폭화, 몸집, 붙은 속성)를 모두 지워 미리 보기에 남지 않게 한다 */
 function goHome() { leave(); WEAPON = S.weapon; reset(); DEMO.p = null; DEMO.fx = []; $('bossbox').style.display = 'none'; $('ovRes').classList.remove('on'); paintStart(); $('ovStart').classList.add('on'); $('btnGo').focus(); }
-$('ovPause').addEventListener('click', e => { const o = e.target.closest('[data-o]'), v = e.target.closest('[data-v]'); if (o) { OPT[o.dataset.o] = OPT[o.dataset.o] ? 0 : 1; SAVE.opt = OPT; save(); paintPause(); } if (v) { setSpeed(+v.dataset.v); paintPause(); } });
+$('ovPause').addEventListener('click', e => { const o = e.target.closest('[data-o]'), v = e.target.closest('[data-v]'); if (o && o.dataset.o === 'auto') { setAuto(!OPT.auto); paintPause(); } else if (o) { OPT[o.dataset.o] = OPT[o.dataset.o] ? 0 : 1; SAVE.opt = OPT; save(); paintPause(); } if (v) { setSpeed(+v.dataset.v); paintPause(); } });
 $('ovPause').addEventListener('keydown', e => { if (e.key !== 'Tab') return; const f = [...$('ovPause').querySelectorAll('button')], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); });
 
 /* ---------- 반복 ---------- */

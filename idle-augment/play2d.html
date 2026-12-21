@@ -104,6 +104,7 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
 
 /* 증강체 선택 */
 .pick .lead{color:var(--t2);margin:4px 0 20px}.pick .lead b{font-weight:800}
+.prow{position:relative}#btnAutoP{position:absolute;right:0;top:-56px;height:40px;padding:0 16px;font-size:15px;font-weight:700;background:#3b4a72;color:#fff;border:2px solid #6377ab}#btnAutoP:hover{background:#4a5c8c;border-color:#8fa4da}#btnAutoP[aria-pressed=true]{background:var(--y);color:#1d1600;border-color:var(--y);font-weight:800}
 .prow{display:grid;grid-template-columns:auto 336px;gap:16px;align-items:stretch}.cards{display:grid;grid-template-columns:repeat(3,248px);gap:16px}.cwrap{display:flex;flex-direction:column;gap:8px}
 .card{flex:1;background:var(--p);border:2px solid transparent;border-radius:16px;padding:16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:380px}.card:hover{border-color:var(--ln)}.card.sel{border-color:var(--y)}
 .card .gr{line-height:18px}.card img{width:88px;height:88px;object-fit:contain;margin:12px 0}.card>b{font-size:18px;font-weight:800;line-height:24px}.card p{min-height:68px;margin:6px 0 12px}
@@ -145,11 +146,11 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
     <section class="pn c2"><h2>캐릭터</h2><div class="hero"><div class="ped"></div><canvas class="big" id="stHero" width="1040" height="800" aria-label="공격 모션 미리 보기"></canvas></div><div class="nm"><div><b class="h" id="stName"></b><span id="stRole"></span></div><div class="st"><small>무기</small><b id="stWpn"></b></div><div class="st"><small>체력</small><b id="stHp"></b></div></div><div class="wpns" role="group" aria-label="캐릭터"><button class="wpn cl" data-w="sword"><span class="th"><img src="img2d/web/hero.webp" alt=""></span><b>전사</b></button><button class="wpn cl" data-w="bow"><span class="th"><img src="img2d/web/ally_archer.webp" alt=""></span><b>궁수</b></button><button class="wpn cl" data-w="staff"><span class="th"><img src="img2d/web/ally_mage.webp" alt=""></span><b>마법사</b></button></div></section>
     <aside class="pn c3"><h2>공격과 스킬</h2><div id="stClass"></div><button class="go" id="btnGo">시작하기</button></aside>
   </div>
-  <div class="ov pick" id="ovPick"><h1 id="pickT">증강체 선택</h1><p class="lead" id="pickS"></p><div class="prow"><div class="cards" id="cards"></div><aside class="pn dsc" id="pickD" aria-live="polite"></aside></div></div>
+  <div class="ov pick" id="ovPick"><h1 id="pickT">증강체 선택</h1><p class="lead" id="pickS"></p><div class="prow"><button class="tg" id="btnAutoP" aria-pressed="false">자동 선택 꺼짐</button><div class="cards" id="cards"></div><aside class="pn dsc" id="pickD" aria-live="polite"></aside></div></div>
   <div class="ov" id="ovPause" role="dialog" aria-modal="true" aria-labelledby="psT"><div class="mod">
     <div class="pn pl"><h1 id="psT">일시정지</h1><p id="psInfo"></p><button class="go" id="psGo">이어 하기</button><button class="sub" id="psRe"></button><button class="sub" id="psHome"></button></div>
     <div class="pn pr"><section><h3>고른 증강체</h3><div class="pa" id="psAug"></div></section>
-      <div class="pg"><section><h3>설정</h3><p class="ln2"><span>화면 흔들림</span><button class="tg" data-o="shake"></button></p><p class="ln2"><span>피해 숫자</span><button class="tg" data-o="num"></button></p><p class="ln2"><span>전투 속도</span><span><button class="tg" data-v="1">×1</button><button class="tg" data-v="2">×2</button></span></p></section>
+      <div class="pg"><section><h3>설정</h3><p class="ln2"><span>화면 흔들림</span><button class="tg" data-o="shake"></button></p><p class="ln2"><span>피해 숫자</span><button class="tg" data-o="num"></button></p><p class="ln2"><span>증강체 자동 선택</span><button class="tg" data-o="auto"></button></p><p class="ln2"><span>전투 속도</span><span><button class="tg" data-v="1">×1</button><button class="tg" data-v="2">×2</button></span></p></section>
       <section><h3>조작 방법</h3><p class="ln2"><span>이동</span><span>방향키, WASD, 화면 끌기</span></p><p class="ln2"><span>스킬</span><span>1, 2 또는 스킬 버튼</span></p><p class="ln2"><span>설명 보기</span><span>얼굴이나 증강체 누르기</span></p></section></div>
       <section><h3>속성 반응: 두 속성이 한 적에게서 만나면 터집니다</h3><ul class="rx" id="psRx"></ul></section></div>
   </div></div>
@@ -159,6 +160,6 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
   </div></div>
 </div>
 </div></div>
-<script src="play2d.js?v=41"></script>
+<script src="play2d.js?v=42"></script>
 </body>
 </html>
