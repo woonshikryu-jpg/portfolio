@@ -54,7 +54,9 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
 .seen{display:flex;gap:24px;align-items:baseline}.seen span{color:#e3eaf7;font-size:15px}.seen b{font-size:18px;font-weight:800;color:var(--y);margin-left:8px}
 .start .pn{display:flex;flex-direction:column;gap:12px;min-height:0}
 .c1 .chp{flex:1;display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center;text-align:left;padding:8px 12px}
-.chp img{width:88px;height:112px;object-fit:contain;display:block}.chp b{display:block;font-size:18px;font-weight:800;line-height:24px}.chp .wk{margin:6px 0}.chp small{display:block;line-height:1.45}.chp .ok{display:block;font-size:13px;font-weight:700;color:var(--t2);margin-top:4px}.chp .ok u{text-decoration:none;color:var(--y)}
+.chp img{width:88px;height:112px;object-fit:contain;display:block}.chp b{display:block;font-size:18px;font-weight:800;line-height:24px}.chp .wk{margin:6px 0}.chp small{display:block;line-height:1.45}.chp .ok{display:flex;gap:8px;margin-top:8px}.chp .ok i{position:relative;width:40px;height:40px;border-radius:8px;background:#0d1322;border:2px solid #3a4564}.chp .ok s{position:absolute;inset:0;overflow:hidden;border-radius:6px}.chp .ok s img{position:absolute;left:50%;top:0;width:auto;height:66px;max-width:none;transform:translateX(-50%);filter:grayscale(1) brightness(.6)}.chp .ok s img[src*="hero"]{left:62%}.chp .ok i.y{border-color:var(--y)}.chp .ok i.y s img{filter:none}
+.chp .ok i.y::after,.wpn.win::after{content:'';position:absolute;right:-6px;bottom:-6px;width:16px;height:16px;border-radius:50%;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.7 2.7L12 5.6' fill='none' stroke='%23201600' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px}
+.wpn{position:relative}.wpn.win::after{right:8px;top:8px;bottom:auto;width:20px;height:20px;background-size:20px}
 .c2{position:relative}.c2 .hero{flex:1;position:relative;overflow:hidden}
 .c2 .ped{position:absolute;bottom:8px;left:50%;margin-left:-130px;width:260px;height:44px;border-radius:50%;background:var(--c)}
 .c2 .big{inset:auto;position:absolute;bottom:0;left:50%;width:468px;height:360px;transform:translateX(-43%);pointer-events:none}
@@ -148,6 +150,6 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
   </div></div>
 </div>
 </div></div>
-<script src="play2d.js?v=29"></script>
+<script src="play2d.js?v=32"></script>
 </body>
 </html>

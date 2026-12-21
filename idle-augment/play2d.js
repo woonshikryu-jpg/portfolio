@@ -105,7 +105,7 @@ const CARDS = {
   st_split: {t:'w', w:'staff', g:'r', name:'갈라지는 구체', desc:'구체가 적에 맞으면 작은 구체 6개로 갈라집니다'},
   st_beam:  {t:'w', w:'staff', g:'r', name:'마법 광선', desc:'구체 대신 길 위의 적을 모두 태우는 광선을 쏩니다'},
   st_blade: {t:'w', w:'staff', g:'l', name:'마법 검', desc:'지팡이 끝에 마법 검이 생겨 가까이서 크게 베고, 받는 피해가 줄어듭니다'},
-  st_hole:  {t:'w', w:'staff', g:'l', name:'빨아들이는 구체', desc:'느린 큰 구체가 적을 한곳에 끌어모은 뒤 터집니다'},
+  st_hole:  {t:'w', w:'staff', g:'l', name:'거대한 구체', desc:'느린 큰 구체가 지나가는 적을 계속 때리고, 끝에서 크게 터집니다'},
   /* 속성: 파티의 모든 공격에 속성이 붙는다 */
   el_fire:  {t:'e', g:'n', el:'fire', name:'불씨', icon:'icon_ember', desc:'파티의 모든 공격에 불이 붙습니다'},
   el_frost: {t:'e', g:'n', el:'frost', name:'서리 칼날', icon:'icon_frost_blade', desc:'파티의 모든 공격이 적을 얼립니다'},
@@ -127,8 +127,8 @@ const CARDS = {
   al_follow:{t:'a', g:'n', name:'합동 공격', desc:'주인공이 3번 공격할 때마다 동료가 모두 함께 공격합니다'},
   al_thorn: {t:'a', g:'n', name:'가시 방패', icon:'icon_hp', desc:'동료가 4초마다 가시 파동을 일으켜 적을 밀어냅니다'},
   al_guard: {t:'a', g:'r', name:'수호 결계', icon:'icon_barrier', desc:'동료가 6초마다 보호막을 걸고, 깨질 때 적을 날려 버립니다'},
-  al_merc:  {t:'a', g:'r', name:'용병 카드', icon:'icon_merc', desc:'{E} 기사가 이 전투에만 합류해 보스의 약점을 찌릅니다', merc:1},
-  al_king:  {t:'a', g:'l', name:'용병 대장', icon:'icon_merc', desc:'{E} 기사가 합류하고, 5초마다 {E} 폭발로 주위를 휩씁니다', merc:1},
+  al_merc:  {t:'a', g:'r', name:'용병 카드', icon:'icon_merc', desc:'{E} 기사가 이 전투에만 합류해, 멀리서 창을 던져 적을 꿰뚫습니다', merc:1},
+  al_king:  {t:'a', g:'l', name:'용병 대장', icon:'icon_merc', desc:'{E} 기사가 합류해 창을 던지고, 5초마다 {E} 폭발로 주위를 휩씁니다', merc:1},
   al_all:   {t:'a', g:'l', name:'총공격', desc:'5초마다 동료가 모두 6번 연달아 공격합니다'},
 };
 const descOf = k => CARDS[k].desc.replace(/\{E\}/g, EN[TH.weak]);
@@ -171,7 +171,7 @@ const ICON = {};
     st_split:g => { D.orb(g, 40, 64, 18); [-.7, 0, .7].forEach(a => { D.orb(g, 40 + Math.cos(a) * 58, 64 + Math.sin(a) * 58, 9); }); },
     st_beam:g => { D.orb(g, 26, 64, 14); g.fillRect(30, 52, 86, 24); g.globalAlpha = .4; g.fillRect(30, 42, 86, 44); },
     st_blade:g => { g.lineWidth = 9; g.beginPath(); g.moveTo(20, 108); g.lineTo(50, 78); g.stroke(); D.sword(g, 54, 74, -.785, 66, 18); },
-    st_hole:g => { D.orb(g, 64, 64, 20); g.lineWidth = 6; [0, 1.57, 3.14, 4.71].forEach(a => { g.beginPath(); g.arc(64 + Math.cos(a) * 22, 64 + Math.sin(a) * 22, 26, a - .4, a + 1.4); g.stroke(); }); },
+    st_hole:g => { D.orb(g, 64, 64, 34); D.ring(g, 64, 64, 50, 6); },
     el_meteor:g => { D.orb(g, 46, 82, 22); g.lineWidth = 9; [[66, 60, 100, 24], [54, 52, 76, 22], [76, 74, 108, 48]].forEach(p => { g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[2], p[3]); g.stroke(); }); },
     el_nova:g => { g.lineWidth = 8; for (let i = 0; i < 6; i++) { const a = i * 1.047; g.beginPath(); g.moveTo(64, 64); g.lineTo(64 + Math.cos(a) * 44, 64 + Math.sin(a) * 44); g.stroke(); D.orb(g, 64 + Math.cos(a) * 44, 64 + Math.sin(a) * 44, 5); } },
     el_sky:g => { g.beginPath(); [[74, 12], [34, 72], [60, 72], [48, 116], [96, 50], [68, 50]].forEach(p => g.lineTo(p[0], p[1])); g.closePath(); g.fill(); },
@@ -245,7 +245,7 @@ function reset() {
 /* 기술 피해 비율: 공격력(또는 최대 체력)의 몇 배인지. 카드 설명과 전투가 이 표를 같이 읽는다 */
 const R = {double:.8, spin:1.15, dash:2.3, wave:1.25, quake:2.6, clone:.9, throwS:1.9, giant:2.2,
   arrow2:.8, pierceA:1, bounce:.75, fan:.7, bomb:1.1, rain:.6, blade:1.9, snipe:7.5,
-  twin:.8, burstO:.8, ret:.9, orbit:.75, split:.7, beam:1.3, mblade:1.7, mbladeX:.9, hole:.35, holeX:3.4,
+  twin:.8, burstO:.8, ret:.9, orbit:.75, split:.7, beam:1.3, mblade:1.7, mbladeX:.9, hole:.5, holeX:3.4,
   burn:.35, boom:.8, meteor:2.2, nova:1.3, shatter:.6, sky:1.7, zap:.45, storm:.6, spear:2.2,
   skill:1.6, echo:.8, zone:.35, sburst:1.2, thorn:.8, shield:.25, guard:1.6, merc:1.2, king:1.7};
 const BASE_ATK = 120;
@@ -342,7 +342,7 @@ function cardLines(k, b) {
     case 'st_split':  return [`작은 구체 ${N('6개', 'c-atk')}: 하나에 ${wd(R.split)}`];
     case 'st_beam':   return [`공격 모양: ${N('구체 → 광선', 'c-atk')}`, `광선: 길 위의 적 모두에게 ${wd(R.beam)}`];
     case 'st_blade':  return [`싸움 방식: ${N('원거리 → 근접', 'c-atk')}`, `마법 검: ${wd(R.mblade)}`, `벨 때마다 추가 폭발: ${wd(R.mbladeX)}`, `가까이서 싸우는 대신 받는 피해 ${N('30% 감소', 'c-def')}`];
-    case 'st_hole':   return [`${N('1.6초', 'c-tm')} 동안 주위의 적을 끌어당김`, `마지막 폭발: ${wd(R.holeX)}`];
+    case 'st_hole':   return [`지나가는 동안 ${N('0.2초', 'c-tm')}마다 ${wd(R.hole)}`, `마지막 폭발: ${wd(R.holeX)}`];
     case 'el_fire': case 'el_frost': case 'el_bolt': return el;
     case 'el_meteor': return [el[0], `운석 ${N('4개', 'c-fire')}: 하나에 ${ad(R.meteor, 'c-fire')}`];
     case 'el_nova':   return [el[0], `서리 폭발: ${ad(R.nova, 'c-ice')}, 모두 빙결`];
@@ -359,8 +359,8 @@ function cardLines(k, b) {
     case 'al_follow': return [`한 번에 ${allies('')}`];
     case 'al_thorn':  return [`가시 파동: ${ad(R.thorn, 'c-hp')}`];
     case 'al_guard':  return [`보호막: <em class="c-hp big">${Math.round(S.hpMax * R.shield * b)}</em> 흡수 <small>(최대 체력 ${S.hpMax}의 ${P(R.shield * b)})</small>`, `깨질 때 폭발: ${ad(R.guard)}`];
-    case 'al_merc':   return [`${EN[TH.weak]} 베기: ${N('0.7초', 'c-tm')}마다 ${ad(R.merc)}`, `한 전투에 용병은 1명만`];
-    case 'al_king':   return [`${EN[TH.weak]} 베기: ${N('0.7초', 'c-tm')}마다 ${ad(R.king)}`, `${EN[TH.weak]} 폭발: ${ad(R.nova)}`, `한 전투에 용병은 1명만`];
+    case 'al_merc':   return [`${EN[TH.weak]} 창: ${N('0.7초', 'c-tm')}마다 ${ad(R.merc)}, 꿰뚫음`, `한 전투에 용병은 1명만`];
+    case 'al_king':   return [`${EN[TH.weak]} 창: ${N('0.7초', 'c-tm')}마다 ${ad(R.king)}, 꿰뚫음`, `${EN[TH.weak]} 폭발: ${ad(R.nova)}`, `한 전투에 용병은 1명만`];
     case 'al_all':    return [`한 번에 ${allies(`, ${N('6번', 'c-atk')} 연속`)}`];
   }
   return [];
@@ -384,7 +384,7 @@ function synergy(k) {   // 지금 조합과 만났을 때
   S.aug.forEach(a => { const n = COMBO[[a.k, k].sort().join('+')]; if (n) out.push(`${CARDS[a.k].name}: ${n}`); });
   return out;
 }
-const COMBO = {'sw_giant+sw_wave':'검기가 두 배로 커집니다', 'bw_blade+bw_snipe':'3번째 베기마다 거대한 화살을 쏩니다', 'st_blade+st_hole':'4번째 베기마다 빨아들이는 구체를 던집니다', 'bw_blade+bw_fan':'벨 때마다 화살이 부채꼴로 함께 나갑니다', 'bw_fan+bw_snipe':'거대한 화살 다섯 발이 퍼집니다',
+const COMBO = {'sw_giant+sw_wave':'검기가 두 배로 커집니다', 'bw_blade+bw_snipe':'3번째 베기마다 거대한 화살을 쏩니다', 'st_blade+st_hole':'4번째 베기마다 거대한 구체를 던집니다', 'bw_blade+bw_fan':'벨 때마다 화살이 부채꼴로 함께 나갑니다', 'bw_fan+bw_snipe':'거대한 화살 다섯 발이 퍼집니다',
   'sw_double+sw_wave':'검기를 두 번 날립니다', 'sw_spin+sw_wave':'검기가 여섯 방향으로 날아갑니다', 'sw_clone+sw_wave':'분신도 검기를 날립니다', 'st_beam+st_twin':'광선이 두 갈래로 나갑니다', 'bw_double+bw_fan':'부채꼴 화살을 두 번 쏩니다', 'st_beam+st_blade':'3번째 베기마다 광선을 쏩니다', 'st_blade+st_split':'베기 끝에서 작은 구체가 퍼집니다', 'sk_rage+sk_wide':'더 넓은 곳의 적이 휘말립니다', 'sk_hunt+sk_wide':'화살비가 더 넓은 곳에 쏟아집니다', 'sk_star+sk_wide':'별 세 개의 폭발이 모두 넓어집니다', 'sk_echo+sk_hunt':'후퇴 사격이 한 번 더 나가 속사가 금방 쌓입니다', 'sk_echo+sk_star':'별이 여섯 개까지 떨어집니다'};
 function detailHTML(k, g, b, btn) {
   const d = CARDS[k], sy = synergy(k);
@@ -432,7 +432,7 @@ function choose(i) {
   S.aug.push({k, g, boost:b}); SAVE.seen[k] = 1; save();
   S.lv[k] = b;
   if (c.el) S.el[c.el] = Math.max(S.el[c.el] || 0, b);
-  if (c.merc) S.party.push({k:MERC[TH.weak], x:S.hero.x + 70, y:S.hero.y - 30, sz:g === 'l' ? 88 : SZ, cd:0, rate:.7, dmg:ATK() * (g === 'l' ? R.king : R.merc) * b, kind:'slash', reach:g === 'l' ? 165 : 130, el:TH.weak, bob:.7, ox:74, oy:-34, join:1, hp:1700, hpMax:1700, down:0, scd:99});
+  if (c.merc) S.party.push({k:MERC[TH.weak], x:S.hero.x + 70, y:S.hero.y - 30, sz:g === 'l' ? 88 : SZ, cd:0, rate:.7, dmg:ATK() * (g === 'l' ? R.king : R.merc) * b, kind:'lance', el:TH.weak, bob:.7, ox:74, oy:-34, join:1, hp:1700, hpMax:1700, down:0, scd:99});
   S.hp = Math.min(S.hpMax, S.hp + S.hpMax * .25); S.party.forEach(p => { if (!p.main) { p.hp = p.hpMax; p.down = 0; } });
   $('ovPick').classList.remove('on'); showInfo(-1);
   S.pickIdx++; renderSlots();
@@ -543,6 +543,32 @@ function beam(h, a, dmg, els) { const len = 680; S.fx.push({type:'beam', x:h.x, 
 const hasteK = () => S.weapon === 'bow' ? 1 + .04 * S.hst : 1;   // 속사: 맞힐 때마다 +4%, 10번까지
 function addHaste() { if (S.weapon !== 'bow') return; S.hstT = 3; if (S.hst < 10 && ++S.hst === 10) { label(S.hero.x, S.hero.y - 112, '속사 완성: 화살 +' + (L('sk_hunt') ? 2 : 1)); S.fx.push({type:'ring', x:S.hero.x, y:S.hero.y, r:120, c:'#ffe9a0', t:0, life:.45}); } }
 const heroRate = () => WPN[S.weapon].rate * (L('bw_snipe') && !L('bw_blade') ? 2.9 : L('st_hole') && !L('st_blade') && !L('st_beam') ? 2.2 : 1);
+/* 동료는 주인공 옆에 붙어 있지 않고 스스로 적을 찾아 싸운다(사용자 2026-12-21).
+   근접: 적에게 달려가 벤다. 원거리: 적과 거리를 두고 서로 다른 쪽에 선다. 주인공에게서 너무 멀어지거나 후퇴할 때는 돌아온다 */
+const LEASH = {slash:430, far:330};
+function allyMove(p, i, dt) {
+  const h = S.hero, melee = p.kind === 'slash', lim = melee ? LEASH.slash * (TACK === 'def' ? .7 : 1) : LEASH.far, hd = dist(p, h);
+  let tx = h.x + p.ox * 1.5, ty = h.y + p.oy * 1.5, sp = 250, fast = false;
+  if (S.flee || hd > lim + 160) fast = true;   // 주인공 곁으로 돌아온다
+  else {
+    if (!p.foe || p.foe.hp <= 0 || (p.foeT = (p.foeT || 0) - dt) <= 0) {
+      const ok = e => dist(e, h) < lim + (melee ? 60 : 330) + e.r;
+      p.foe = (TACK === 'rng' && nearestTo(p, 900, e => (e.ranged || e.fly) && ok(e))) || nearestTo(p, 900, ok); p.foeT = .7; p.turn = (i % 2 ? 1 : -1) * rnd(.5, 1);
+    }
+    const e = p.foe;
+    if (e) {
+      const a = Math.atan2(p.y - e.y, p.x - e.x), d = dist(p, e);
+      if (melee) { const w = e.r + p.reach * .55; if (d > w) { tx = e.x + Math.cos(a) * w; ty = e.y + Math.sin(a) * w; sp = 300; } else { tx = p.x; ty = p.y; } }
+      else { const w = Math.max(240, e.r + 200) * (TACK === 'def' ? 1.25 : 1), b = Math.atan2(h.y - e.y, h.x - e.x) + p.turn * .6; tx = e.x + Math.cos(b) * w; ty = e.y + Math.sin(b) * w;   // 주인공 쪽 반원에서 좌우로 갈라 선다
+        const hx = tx - h.x, hy = ty - h.y, hh = Math.hypot(hx, hy); if (hh > lim) { tx = h.x + hx / hh * lim; ty = h.y + hy / hh * lim; } }
+    }
+  }
+  S.party.forEach(o => { if (o === p || o.down) return; const x = p.x - o.x, y = p.y - o.y, d = Math.hypot(x, y) || 1; if (d < 74) { p.x += x / d * (74 - d) * Math.min(1, dt * 5); p.y += y / d * (74 - d) * Math.min(1, dt * 5); } });   // 겹치지 않게
+  const mx = tx - p.x, my = ty - p.y, m = Math.hypot(mx, my), v = Math.min(m, (fast ? 380 : sp) * dt);
+  p.moving = m > 10; if (p.moving) { p.x += mx / m * v; p.y += my / m * v; }
+  if (!(p.act && p.act.t < .5)) { const f = p.foe && p.foe.hp > 0 && m < 60 ? p.foe.x - p.x : mx; if (Math.abs(f) > 8) p.face = f < 0 ? -1 : 1; }
+  p.x = Math.max(80, Math.min(WW - 80, p.x)); p.y = Math.max(110, Math.min(WH - 60, p.y));
+}
 function allyAttack(p, k = 1) {
   if (p.down) return false;
   const atk = p.dmg * k; p.na = (p.na || 0) + 1;
@@ -550,6 +576,7 @@ function allyAttack(p, k = 1) {
     slashAt(p, Math.atan2(t.y - p.y, t.x - p.x), p.reach, atk, elCol(p.el ? [p.el] : ELS(), '#ffffff'), 1.2); strike(p, Math.atan2(t.y - p.y, t.x - p.x), p.na, p.na % 3 === 2); return true; }
   const t = pickFoe(p, 560); if (!t) return false;
   const ang = Math.atan2(t.y - (p.y - 40), t.x - p.x); strike(p, ang, p.na, 0);
+  if (p.kind === 'lance') { shoot(p, ang, {type:'spear', lance:1, dmg:atk, els:[p.el], pierce:1, c:elCol([p.el], '#ffffff'), life:.85}); return true; }   // 용병: 창을 던져 꿰뚫는다
   shoot(p, ang, p.kind === 'arrow' ? {type:'arrow', dmg:atk, els:ELS(), size:1} : {type:'orb', dmg:atk, els:ELS(), size:1, xb:atk * .5});
   return true;
 }
@@ -746,7 +773,7 @@ function update(dt) {
   S.party.forEach((p, i) => {
     if (p.down > 0 && (p.down -= dt) <= 0) { p.down = 0; p.hp = p.hpMax * .5; label(p.x, p.y - 60, '동료가 다시 일어났습니다'); }
     p.bob += dt * 6; if (p.lunge > 0) p.lunge -= dt; if (p.act) p.act.t += dt; if (p.slide > 0) p.slide -= dt; if (p.join > 0) p.join = Math.max(0, p.join - dt);
-    if (i > 0) { const mx = h.x + p.ox - p.x, my = h.y + p.oy - p.y; p.moving = Math.hypot(mx, my) > 14; if (p.moving && Math.abs(mx) > 8 && !(p.act && p.act.t < .5)) p.face = mx < 0 ? -1 : 1; p.x += mx * Math.min(1, dt * 4.5); p.y += my * Math.min(1, dt * 4.5); }
+    if (i > 0 && !p.down) allyMove(p, i, dt);
   });
 
   const enr = S.enraged ? 2 : 1;
@@ -813,9 +840,8 @@ function update(dt) {
       if (!s.tg || s.tg.hp <= 0) s.tg = nearestTo(s, 700); if (s.tg && s.age > .22) { const a = Math.atan2(s.tg.y - (s.tg.boss ? 90 : 20) - s.y, s.tg.x - s.x), v = Math.min(980, 420 + s.age * 900), q = Math.min(1, dt * (5 + s.age * 14)); s.vx += (Math.cos(a) * v - s.vx) * q; s.vy += (Math.sin(a) * v - s.vy) * q; } else { s.vx *= 1 - dt * 3; s.vy *= 1 - dt * 3; }
       (s.tr = s.tr || []).push([s.x, s.y]); if (s.tr.length > 14) s.tr.shift(); }
     s.x += s.vx * dt; s.y += s.vy * dt;
-    if (s.type === 'hole') {   // 적을 끌어모은 뒤 터진다
+    if (s.type === 'hole') {   // 지나가며 때리고 끝에서 터진다. 당기는 효과는 너무 강해 뺐다(사용자 2026-12-21)
       const fin = s.life <= 0; s.tick -= dt;
-      alive().forEach(e => { const dx = s.x - e.x, dy = s.y + 20 - e.y, d = Math.hypot(dx, dy) || 1; if (d < s.rr + e.r && !e.boss && !fin) { e.x += dx / d * Math.min(d, 330 * dt); e.y += dy / d * Math.min(d, 330 * dt); } });
       if (s.tick <= 0) { s.tick = .2; area(s.x, s.y + 20, 90, s.dmg, {els:s.els, noCrit:1}); }
       if (fin) { boom(s.x, s.y + 10, '#b46bff', s.rr, true); S.shake = Math.max(S.shake, 9); area(s.x, s.y + 20, s.rr, s.xd, {els:s.els, big:1, noCrit:1}); }
       return;
@@ -836,7 +862,7 @@ function update(dt) {
         if (!s.pierce) { s.life = 0; break; }
       }
     }
-    if (s.type === 'spear') { const p = S.props.find(q => q.k === 'obj_puddle' && !q.on && dist(q, s) < q.r); if (p) fieldReact(s, 'frost'); }
+    if (s.type === 'spear' && !s.lance) { const p = S.props.find(q => q.k === 'obj_puddle' && !q.on && dist(q, s) < q.r); if (p) fieldReact(s, 'frost'); }
   });
   S.shots = S.shots.filter(s => s.life > 0);
   S.fx.forEach(f => f.t += dt); S.fx = S.fx.filter(f => f.t < f.life);
@@ -876,14 +902,14 @@ document.querySelectorAll('.skillb').forEach(b => { const i = +b.dataset.s; b.on
 $('btnClass').onclick = () => { const p = $('info'), c = CLASS[S.weapon]; if (infoI === 9) { showInfo(-1); return; } infoI = 9; $('tip').classList.remove('on'); p.classList.remove('dsc'); p.innerHTML = head(WPN[S.weapon].img, c.name, `${c.role}, 최대 체력 ${c.hp.toLocaleString()}`) + classHTML(S.weapon); p.classList.add('on'); };
 /* 동료 얼굴을 누르면 동료가 실제로 쓰는 공격과 스킬을 보여 준다(사용자 2026-12-21). 수치는 allyAttack, allySkill과 같은 값 */
 const ALLY = {
-  sword:{name:'전사', role:'주인공 곁에서 베는 동료', atk:'베기', q:'가까운 적을 둘러 벱니다', sk:'회오리 베기', skq:'한 바퀴 돌며 주위의 적을 모두 벱니다', skk:'cs_whirl', skn:p => [['피해', p.dmg * 2]]},
+  sword:{name:'전사', role:'적에게 달려가 베는 동료', atk:'베기', q:'적에게 달려가 둘러 벱니다. 받는 피해 30% 감소', sk:'회오리 베기', skq:'한 바퀴 돌며 주위의 적을 모두 벱니다', skk:'cs_whirl', skn:p => [['피해', p.dmg * 2]]},
   bow:{name:'궁수', role:'멀리서 쏘는 동료', atk:'조준 사격', q:'가장 가까운 적에게 화살을 쏩니다', sk:'후퇴 사격', skq:'적을 꿰뚫는 화살 5발을 부채꼴로 쏩니다', skk:'cs_roll', skn:p => [['발당 피해', p.dmg * 1.3]]},
   staff:{name:'마법사', role:'넓게 터뜨리는 동료', atk:'마력 구체', q:'구체가 맞은 자리에서 터져 옆의 적도 맞힙니다', sk:'마력 탄막', skq:'구체 4개가 저마다 다른 적을 쫓아가 터집니다', skk:'cs_volley', skn:p => [['개당 피해', p.dmg * .8]]},
 };
 function allyHTML(p) {
   const els = ELS().map(e => EN[e]);
   if (!p.w) { const king = L('al_king'), el = EN[TH.weak], k = king ? 'al_king' : 'al_merc', ic = ICON[k].src;
-    return ['용병', `${el} 기사, 이 전투에만 합류`, row(ic, '기본 공격', el + ' 베기', '가까운 적을 둘러 벱니다', ['피해', p.dmg], ['간격', p.rate + '초'])
+    return ['용병', `${el} 기사, 이 전투에만 합류`, row(ic, '기본 공격', el + ' 창', '멀리서 창을 던져 길 위의 적을 모두 꿰뚫습니다', ['피해', p.dmg], ['간격', p.rate + '초'])
       + row(ic, '고유 특성', '보스 약점 공격', `모든 공격이 ${el} 속성입니다`, ['보스 피해', '×1.5'], null)
       + (king ? row(ic, '스킬', el + ' 폭발', `주위의 적 모두를 ${el} 폭발로 휩씁니다`, ['피해', ATK() * R.nova * king], ['재사용', '5초']) : '')]; }
   const c = ALLY[p.w], [l, v] = c.skn(p)[0];
@@ -936,11 +962,11 @@ function heroAI(dt) {
   if (Math.abs(dx) > 4 && !(h.act && h.act.t < .4)) h.face = dx < 0 ? -1 : 1;
 }
 const HARD = {foe:1.7, dmg:2.3};   // 난이도(사용자: 더 어렵게)
-function dmgOne(p, d) { if (p.main) { dmgParty(d); return; } p.calm = 0; p.hp -= d * HARD.dmg; if (p.hp <= 0) { p.hp = 0; p.down = 12; label(p.x, p.y - 60, '동료가 쓰러졌습니다'); } }
+function dmgOne(p, d) { if (p.main) { dmgParty(d); return; } p.calm = 0; p.hp -= d * HARD.dmg * (p.kind === 'slash' ? MELEE : 1); if (p.hp <= 0) { p.hp = 0; p.down = 12; label(p.x, p.y - 60, '동료가 쓰러졌습니다'); } }
 function dmgNear(a, r, d, all) {   // 가장 가까운 파티원이 맞는다(all: 범위 안 모두)
   let b = null, bd = r; S.party.forEach(p => { if (p.down) return; const q = dist(a, p); if (all) { if (q < r) dmgOne(p, d); } else if (q < bd) { bd = q; b = p; } }); if (b) dmgOne(b, d);
 }
-const MELEE = .7;   // 근접으로 싸우는 전설(거대한 검, 활대 베기, 마법 검)은 받는 피해 30% 감소
+const MELEE = .7;   // 근접으로 싸우는 전설(거대한 검, 활대 베기, 마법 검)과 전사 동료는 받는 피해 30% 감소
 function dmgParty(d, amb) {
   d *= HARD.dmg * (S.whirl > 0 ? .6 : 1) * (L('bw_blade') || L('st_blade') || (L('sw_giant') && !L('sw_wave')) ? MELEE : 1); if (S.weapon === 'sword') rage(d * .06);
   if (S.shield > 0) { const a = Math.min(S.shield, d); S.shield -= a; d -= a;
@@ -1227,11 +1253,11 @@ function draw() {
     const els = s.els || [], col = els.includes('frost') ? '#a8e4ff' : els.includes('fire') ? '#ff8a2a' : els.includes('bolt') ? '#fff36b' : '#ffffff';
     if (s.type === 'arrow') { const k = s.size || 1, c = els.length ? elCol(els, '#ffffff') : k > 1.1 ? '#ffe9a0' : '#ffffff', p = pal(c), l = Math.min(150, 40 + s.age * 500) * Math.sqrt(k); G.save(); streak(-l, 0, 0, 0, l, 7 * Math.sqrt(k), p[2], .35); streak(-l, 0, 0, 0, l, 4.6 * Math.sqrt(k), p[1], .85); streak(-l * .7, 0, 0, 0, l * .7, 2 * Math.sqrt(k), '#ffffff', .95); if (k > 1.8) lite(6, 0, 20 * k, c, .8); G.globalAlpha = 1; G.scale(k, k); G.fillStyle = '#5a3a20'; G.fillRect(-20, -1.6, 26, 3.2); G.fillStyle = p[2]; G.beginPath(); G.moveTo(18, 0); G.lineTo(2, -7); G.lineTo(6, 0); G.lineTo(2, 7); G.fill(); G.fillStyle = p[0]; G.beginPath(); G.moveTo(15, 0); G.lineTo(4, -4.4); G.lineTo(7, 0); G.lineTo(4, 4.4); G.fill(); G.restore(); }
     else if (s.type === 'blade') { cx.rotate(S.t * 26); const k = s.size * 1.5; cx.scale(k, k); cx.shadowColor = els.length ? col : '#bfefff'; cx.shadowBlur = 16; cx.fillStyle = '#eef6ff'; cx.strokeStyle = '#2b3f78'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(-14, -5); cx.lineTo(26, -5); cx.lineTo(36, 0); cx.lineTo(26, 5); cx.lineTo(-14, 5); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = '#e0a93a'; cx.fillRect(-18, -11, 5, 22); cx.fillRect(-32, -3, 15, 6); cx.globalAlpha = .25; cx.fillStyle = '#cfe8ff'; cx.beginPath(); cx.arc(0, 0, 36, 0, 7); cx.fill(); }
-    else if (s.type === 'hole') { cx.rotate(-Math.atan2(s.vy, s.vx)); const r = 46 + Math.sin(S.t * 14) * 4; cx.globalAlpha = .22; cx.fillStyle = '#7a2fd0'; cx.beginPath(); cx.ellipse(0, 25, s.rr, s.rr * .55, 0, 0, 7); cx.fill(); cx.globalAlpha = 1; const g = cx.createRadialGradient(0, 0, 6, 0, 0, r); g.addColorStop(0, '#12051f'); g.addColorStop(.55, '#4a1590'); g.addColorStop(.8, els.length ? col : '#d08cff'); g.addColorStop(1, 'rgba(180,100,255,0)'); cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, r, 0, 7); cx.fill(); cx.strokeStyle = '#f0dcff'; cx.lineWidth = 4; for (let i = 0; i < 4; i++) { const a = S.t * 9 + i * 1.57; cx.beginPath(); cx.arc(Math.cos(a) * 20, Math.sin(a) * 20, 34, a, a + 1.1); cx.stroke(); } }
+    else if (s.type === 'hole') { cx.rotate(-Math.atan2(s.vy, s.vx)); const r = 46 + Math.sin(S.t * 14) * 4; cx.globalAlpha = .22; cx.fillStyle = '#7a2fd0'; cx.beginPath(); cx.ellipse(0, 25, s.rr, s.rr * .55, 0, 0, 7); cx.fill(); cx.globalAlpha = 1; const g = cx.createRadialGradient(0, 0, 6, 0, 0, r); g.addColorStop(0, '#ffffff'); g.addColorStop(.55, els.length ? col : '#b46bff'); g.addColorStop(.8, els.length ? col : '#d08cff'); g.addColorStop(1, 'rgba(180,100,255,0)'); cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, r, 0, 7); cx.fill(); cx.strokeStyle = 'rgba(255,255,255,.75)'; cx.lineWidth = 4; cx.beginPath(); cx.arc(0, 0, r * .72, 0, 7); cx.stroke(); }
     else if (s.type === 'orb') { const c = els.length ? elCol(els, '#c58cff') : '#c06bff', k = s.size || 1, p = pal(c), R0 = 13 * k; if (s.tr) { G.save(); G.rotate(-Math.atan2(s.vy, s.vx)); s.tr.forEach((v, i) => im2(lightT(c), v[0] - s.x, v[1] - s.y, R0 * (.3 + i / 14), R0 * (.3 + i / 14), .75 * i / 14)); G.restore(); } else for (let i = 5; i > 0; i--) im2(lightT(c), -i * 11 * k, Math.sin(S.t * 22 + i) * 3 * k, R0 * (1.3 - i * .17), R0 * (1.3 - i * .17), .7 - i * .1);
       lite(0, 0, R0 * 2.1, c, .95); G.globalAlpha = 1; G.fillStyle = p[2]; G.beginPath(); G.arc(0, 0, R0 * .92, 0, 7); G.fill(); G.fillStyle = p[1]; G.beginPath(); G.arc(0, 0, R0 * .78, 0, 7); G.fill(); G.fillStyle = p[0]; G.beginPath(); G.arc(-R0 * .15, -R0 * .2, R0 * .42, 0, 7); G.fill(); [0, 2.09, 4.19].forEach(o => blade(0, 0, R0 * 1.35, S.t * 14 + o, S.t * 14 + o + 1.5, R0 * .3, c, .9, .9)); }
     else if (s.type === 'wave') { const k = s.size || 1, c = els.length ? elCol(els, '#ffffff') : '#bfefff', al = .68 * Math.min(1, s.life * 5); blade(-26 * k, 0, 62 * k, -1.35, 0.02, 24 * k, c, al, 1); G.save(); G.scale(1, -1); blade(-26 * k, 0, 62 * k, -1.35, 0.02, 24 * k, c, al, 1); G.restore(); for (let i = 0; i < 5; i++) streak(-46 * k - (S.t * 300 + i * 37) % (60 * k), (i - 2) * 17 * k, 0, 0, 40 * k, 2, pal(c)[0], .6 * al); }
-    else if (s.type === 'spear') { cx.scale(1.8, 1.8); cx.shadowColor = '#8fd8ff'; cx.shadowBlur = 14; cx.fillStyle = '#e4f8ff'; cx.strokeStyle = '#3b8fd1'; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(32, 0); cx.lineTo(-6, -9); cx.lineTo(-36, 0); cx.lineTo(-6, 9); cx.closePath(); cx.fill(); cx.stroke();
+    else if (s.type === 'spear') { { const z = s.lance ? 1.35 : 1.8; cx.scale(z, z); } cx.shadowColor = s.lance ? s.c : '#8fd8ff'; cx.shadowBlur = 14; cx.fillStyle = s.lance ? '#ffffff' : '#e4f8ff'; cx.strokeStyle = s.lance && s.els[0] !== 'frost' ? (s.els[0] === 'fire' ? '#d9541c' : '#b98a00') : '#3b8fd1'; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(32, 0); cx.lineTo(-6, -9); cx.lineTo(-36, 0); cx.lineTo(-6, 9); cx.closePath(); cx.fill(); cx.stroke();
       cx.globalAlpha = .35; cx.fillStyle = '#a8e4ff'; cx.fillRect(-90, -4, 56, 8); }
     cx.restore();
   });
@@ -1395,8 +1421,8 @@ function drawDemo(dt) {
   rig(p, 222, 380, 300); DEMO.fx.forEach(f => { f.t += dt; const k = f.t / f.life; if (k >= 1) return; g.save(); if (f.type === 'shot') { const x = f.x + k * 260, c = WEAPON === 'bow' ? '#ffe9a0' : '#c06bff', a = Math.min(1, (1 - k) * 3); if (WEAPON === 'bow') { streak(x - 120, f.y, 0, 0, 120, 7, pal(c)[1], a); streak(x - 90, f.y, 0, 0, 90, 3, '#ffffff', a); } else { for (let i = 6; i > 0; i--) lite(x - i * 13, f.y + Math.sin(S.t * 20 + i) * 4, 30 - i * 3, c, a * .6); lite(x, f.y, 40, c, a); lite(x, f.y, 18, '#ffffff', a); } } else FXD[f.type](f, k); g.restore(); }); DEMO.fx = DEMO.fx.filter(f => f.t < f.life); G = cx;
 }
 function paintStart() {
-  document.querySelectorAll('.chp').forEach(b => { b.setAttribute('aria-pressed', b.dataset.c === chapKey); b.querySelector('.ok').innerHTML = `클리어한 캐릭터 <u>${Object.keys(SAVE.win).filter(k => k.startsWith(b.dataset.c + '-')).length} / 3</u>`; });
-  document.querySelectorAll('.wpn').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === WEAPON));
+  document.querySelectorAll('.chp').forEach(b => { b.setAttribute('aria-pressed', b.dataset.c === chapKey); b.querySelector('.ok').innerHTML = ['sword', 'bow', 'staff'].map(w => { const y = SAVE.win[b.dataset.c + '-' + w]; return `<i class="${y ? 'y' : ''}" role="img" aria-label="${CLASS[w].name} ${y ? '클리어' : '아직 못 깸'}" title="${CLASS[w].name}: ${y ? '클리어' : '아직 못 깸'}"><s><img src="img2d/web/${WPN[w].img}.webp" alt=""></s></i>`; }).join(''); });   // 깬 캐릭터는 밝게 체크, 못 깬 캐릭터는 흐리게(사용자 2026-12-21)
+  document.querySelectorAll('.wpn').forEach(b => { b.setAttribute('aria-pressed', b.dataset.w === WEAPON); b.classList.toggle('win', !!SAVE.win[chapKey + '-' + b.dataset.w]); });
   const c = CLASS[WEAPON]; $('ovStart').dataset.c = chapKey;
   $('stName').textContent = c.name; $('stRole').textContent = c.role; $('stWpn').textContent = WNAME[WEAPON]; $('stHp').textContent = c.hp.toLocaleString();
   $('btnGo').textContent = `${TH.name}으로 출발하기`; $('stSeen').innerHTML = album(); $('stClass').innerHTML = classHTML(WEAPON);
