@@ -80,6 +80,16 @@ canvas{position:absolute;inset:0;width:1280px;height:720px}
 .card em.c-ice{color:#1f7fd1}.card em.c-fire{color:#e0451a}.card em.c-bolt{color:#b88a00}
 .card .note{font-size:11.5px;color:#8a93a8;margin-top:6px}
 .card .rec{position:absolute;right:-10px;top:-12px;background:#ffd34d;color:#1e2433;font-weight:800;font-size:13px;padding:5px 10px;border-radius:99px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.card .gr{float:right}
+.card .ty{font-size:12.5px;font-weight:800;padding:3px 9px;border-radius:99px;display:inline-block;color:#fff}
+.t-w{background:#3d63d8}.t-e{background:#d9541a}.t-s{background:#8a4fd8}.t-a{background:#1f8a64}
+.card img{clear:both;width:92px!important;height:92px!important;margin:8px auto 6px!important}
+.card p{color:#1e2433!important;font-weight:600;font-size:14.5px!important;min-height:66px!important}
+.wpns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.wpn{font-family:Pre;cursor:pointer;background:#fff;border:0;border-radius:16px;padding:14px 10px 14px;box-shadow:0 5px 0 #b9c6e4,0 0 0 3px #d5def1;color:#1e2433;transition:transform .12s,box-shadow .12s}
+.wpn:hover,.wpn:focus-visible{transform:translateY(-4px);box-shadow:0 9px 0 #2f56b8,0 0 0 3px #4f7ff5;outline:0}
+.wpn:active{transform:translateY(3px);box-shadow:0 1px 0 #2f56b8,0 0 0 3px #4f7ff5}
+.wpn img{height:118px;display:block;margin:0 auto 8px}.wpn b{display:block;font-size:20px;font-weight:800}.wpn span{font-size:13.5px;color:#4a5163}
 .rr{display:flex;align-items:center;justify-content:center;margin:12px auto 0;width:46px;height:46px;color:#fff;background:#2b3250;border:2px solid #6b7aa8;border-radius:12px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.3)}
 .rr:hover:not(:disabled){background:#3a4570;transform:rotate(-30deg)}
 .rr{transition:transform .15s}
@@ -118,15 +128,15 @@ canvas{position:absolute;inset:0;width:1280px;height:720px}
     <div class="speed"><button id="sp1" class="on">×1</button><button id="sp2">×2</button></div>
   </div>
   <div class="ov start on" id="ovStart"><div class="box">
-    <h1>잿불의 숲: 증강체 4번으로 보스까지</h1>
-    <p class="lead">파티는 자동으로 싸웁니다. 유저는 챕터 시작과 3, 7, 11웨이브 뒤에 증강체 카드 3장 가운데 1장을 고릅니다. 고른 증강체는 공격 모양과 속성을 바꾸고, 풀숲, 물웅덩이와 만나 필드 효과를 터뜨립니다.</p>
+    <h1>무기를 고르고 전투를 시작하세요</h1>
+    <p class="lead">파티는 자동으로 싸웁니다. 챕터 시작과 3, 7, 11웨이브 뒤에 증강체를 고르면 공격이 나가는 방식이 바뀝니다.</p>
+    <div class="wpns"><button class="wpn" data-w="sword"><img src="img2d/web/hero.webp" alt=""><b>검</b><span>앞의 적을 벱니다</span></button><button class="wpn" data-w="bow"><img src="img2d/web/ally_archer.webp" alt=""><b>활</b><span>화살을 한 발 쏩니다</span></button><button class="wpn" data-w="staff"><img src="img2d/web/ally_mage.webp" alt=""><b>지팡이</b><span>구체를 날립니다</span></button></div>
     <div class="info"><div><span>적의 속성</span><b>화염</b></div><div><span>보스의 약점</span><b>냉기 (피해 ×1.5)</b></div><div><span>보스 제한 시간</span><b>120초, 넘으면 분노</b></div></div>
-    <button class="go" id="btnStart">전투 시작: 첫 증강체 고르기</button>
   </div></div>
   <div class="ov pick" id="ovPick"><h2 id="pickT">증강체 선택</h2><p class="sub" id="pickS"></p><p class="timer" id="pickTimer"></p><div class="cards" id="cards"></div></div>
-  <div class="ov result" id="ovRes"><div class="box"><h1 id="resT"></h1><p class="lead" id="resL"></p><div class="res-aug" id="resA"></div><div class="res-list" id="resList"></div><button class="go" id="btnAgain">다른 조합으로 다시 도전</button></div></div>
+  <div class="ov result" id="ovRes"><div class="box"><h1 id="resT"></h1><p class="lead" id="resL"></p><div class="res-aug" id="resA"></div><div class="res-list" id="resList"></div><button class="go" id="btnAgain">무기를 골라 다시 도전</button></div></div>
 </div>
 </div></div>
-<script src="play2d.js?v=5"></script>
+<script src="play2d.js?v=6"></script>
 </body>
 </html>
