@@ -363,3 +363,21 @@ div.pc-g:not(.pc){background:none}
 .wd .sg{background:none!important;border:0!important;border-radius:0!important;padding-top:0!important;padding-left:0!important;padding-right:0!important;box-shadow:none!important}
 .wd .tm i{display:flex!important;align-items:center;justify-content:center}.wd .tm b{position:static!important;margin:0!important;width:auto!important;text-align:center}
 .ii.m{display:flex;margin:0 0 6px}
+
+/* ===== 2026-12-22 실무 수준으로(사용자: 롤 기획서처럼). 작은 이름표 + 큰 주장 제목, 그림은 정보가 있는 자리에만 ===== */
+:is(#_x,#_y,body) .sub:has(.kb-msg) .sub-h{margin:0 0 10px!important;gap:10px!important;align-items:center!important}
+:is(#_x,#_y,body) .sub:has(.kb-msg) .sub-h .sub-no{font:700 17px/1.3 'Pop','Pre',sans-serif!important}
+:is(#_x,#_y,body) .sub:has(.kb-msg) .sub-h h3{font:700 17px/1.4 'Pre'!important;color:#5a6478!important;letter-spacing:-.01em!important}
+:is(#_x,#_y,body) .kb-msg{font:800 clamp(28px,2.75vw,40px)/1.32 'Pre'!important;letter-spacing:-.035em!important;color:#151b2b!important;margin:0 0 34px!important;max-width:none!important;word-break:keep-all}
+.kb-msg em{font-style:normal;color:var(--num,var(--band,var(--blue)))}
+.kb{margin:0!important}
+.sub-b>.kb-msg+*{margin-top:0!important}
+:is(#_x,#_y,body) .kb-pts li:not(.hp){border:1px solid #d8dfec!important;border-radius:14px;padding:22px 24px!important}
+:is(#_x,#_y,body) .kb-pts li:not(.hp) p{font-size:20px!important}
+:is(#_x,#_y,body) .kb-pts li:not(.hp) .kp-k{color:#5a6478!important;font-size:14.5px!important}
+.dt{margin-top:22px!important}.dt-h{display:none!important}.dt-h:has(+ .dt-b .evidence){display:block!important}
+.dn{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:16px;margin:0 0 6px}.dn>div{background:#fff;border:1px solid #d8dfec;border-radius:14px;padding:24px 26px}.dn small{display:block;font:700 15px/1.4 'Pre';color:#5a6478}.dn b{display:block;margin-top:8px;font:800 52px/1 'Pop','Pre';letter-spacing:-.03em}.dn b i{font:800 20px/1 'Pre';font-style:normal;margin-left:10px}.dn .r{color:#d8483f}.dn .g{color:#1f7a4d}.dn p{align-self:end;margin:0 0 6px;font:500 14.5px/1.6 'Pre';color:#6b7385}
+.wds{margin:0 0 22px!important}.wd{background:#fff!important;border:1px solid #d8dfec!important;border-radius:16px!important}
+.dt-b>*+*{margin-top:16px!important}
+.pc{border-bottom:1px solid #d8dfec}
+@media (max-width:760px){.dn{grid-template-columns:1fr}}

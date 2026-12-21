@@ -99,6 +99,7 @@ def blocks(text):
 
 
 SHOW_IMG = False  # 12/19: 그림이 들어오기 전까지 빈 이미지 자리 숨김
+def msg_(t): return re.sub(r'==(.+?)==', r'<em>\1</em>', inline(t).replace('//', '<br>'))
 def keyblock(md, hook=''):
     """핵심 문구(굵은 줄) + 포인트(- 키워드: 내용) → 위에 크게, 나머지는 세부 자료로"""
     lines = md.strip('\n').split('\n')
@@ -112,8 +113,8 @@ def keyblock(md, hook=''):
     pts = []
     while j < len(lines) and lines[j].startswith('- '):
         pts.append(lines[j][2:]); j += 1
-    if not pts:
-        return None
+    if not pts:   # 카드 없이 주장만 크게(사용자 2026-12-22: 롤 기획서처럼)
+        return f'<p class="kb-msg">{msg_(m.group(1))}</p>', '\n'.join(lines[i + 1:])
     rest = '\n'.join(lines[j:])
     cards = []
     for n, x in enumerate(pts, 1):
@@ -123,7 +124,7 @@ def keyblock(md, hook=''):
         cards.append(f'<li><em>{n:02d}</em><span class="kp-k">{inline(k)}</span><p>{inline(v)}</p>{sub}</li>')
     has_img = hook and ('class="slot' in hook or 'phone' in hook)
     img = '' if (has_img or not SHOW_IMG) else '<div class="kb-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5.5-5 4 3.5L17 13l3 3"/></svg><b>이미지 자리</b></div>'
-    top = (f'<div class="kb{" noimg" if (has_img or not SHOW_IMG) else ""}"><div class="kb-l"><p class="kb-msg">{inline(m.group(1))}</p>'
+    top = (f'<div class="kb{" noimg" if (has_img or not SHOW_IMG) else ""}"><div class="kb-l"><p class="kb-msg">{msg_(m.group(1))}</p>'
            f'<ol class="kb-pts n{len(cards)}">{"".join(cards)}</ol></div>{img}</div>')
     return top, rest
 
@@ -131,7 +132,7 @@ def qa(md):
     msg = re.search(r'^\*\*(.+)\*\*$', md, flags=re.M).group(1)
     rows = [[c.strip() for c in l.strip().strip('|').split(' | ')] for l in md.split('\n') if l.startswith('| ')][2:]
     assert all(len(x) == 3 for x in rows)
-    return f'<p class="kb-msg qa-m">{inline(msg)}</p><div class="qa">' + ''.join(f'<section><div class="qa-q"><span>Q{n}</span><h4>{inline(q)}</h4></div><div class="qa-a"><h5>{inline(a)}</h5><p>{inline(d)}</p></div></section>' for n, (q, a, d) in enumerate(rows, 1)) + '</div>'
+    return f'<p class="kb-msg qa-m">{msg_(msg)}</p><div class="qa">' + ''.join(f'<section><div class="qa-q"><span>Q{n}</span><h4>{inline(q)}</h4></div><div class="qa-a"><h5>{inline(a)}</h5><p>{inline(d)}</p></div></section>' for n, (q, a, d) in enumerate(rows, 1)) + '</div>'
 
 _KN = {c_['name']: c_['k'] for c_ in json.load(open('cards.json', encoding='utf8'))}
 _KN.update({'3단 베기': 'at_sword', '조준 사격': 'at_bow', '마력 구체': 'at_staff', '투지': 'tr_sword', '사냥꾼의 표식': 'tr_bow', '마나 충전': 'tr_staff', '강철 돌격': 'cs_dash', '회오리 베기': 'cs_whirl', '후퇴 사격': 'cs_roll', '속사(지속 효과)': 'cs_haste', '마력 탄막': 'cs_volley', '별의 낙하': 'cs_star'})
@@ -324,24 +325,18 @@ def refcard(name, size, alt, boxes, items, src):
 
 HOOKS = {
  '1-1': refshot(),
- '1-2': refcard('soulstrike_mid', (820, 461), '소울 스트라이크 전투 화면. 위쪽에 3218단계라는 표시가 있고, 가운데에서 파티가 자동으로 싸웁니다',
-    [(1, 278, 14, 618, 62), (2, 340, 175, 700, 435)],
-    [('단계 표시', '전투가 어디까지 왔는지는 글자와 숫자로 확인합니다'), ('전투 장면', '파티가 싸우는 모습만으로는 초반인지 후반인지 구분하기 어렵습니다')],
-    '소울 스트라이크 직접 플레이 화면(2026년 12월)'),
- '1-5': refcard('tft', (1080, 636), 'TFT 증강 선택 화면. 증강 카드 3장이 나란히 있고, 카드마다 아래에 다시 뽑기 버튼이 있습니다',
+ '1-3': refcard('tft', (1080, 636), 'TFT 증강 선택 화면. 증강 카드 3장이 나란히 있고, 카드마다 아래에 다시 뽑기 버튼이 있습니다',
     [(1, 28, 70, 1050, 556), (2, 130, 566, 942, 618)],
     [('카드 3장 중 1장', '자동으로 진행되는 전투 사이에 유저가 이번 판의 전략을 고릅니다'), ('카드마다 다시 뽑기', '마음에 들지 않는 카드 한 장만 바꿀 수 있습니다')],
     'TFT(라이엇 게임즈) 증강 선택 화면'),
  '3-4': growth_bars(),
- '3-6': slots(shot('sword1', '검: 검기(전설)', '거대한 검기 3개가 화면 끝까지 날아갑니다'), shot('bow3', '활: 부채꼴 사격', '화살 한 발이 다섯 발로 퍼집니다'), shot('staff1', '지팡이: 마법 검', '구체 대신 마법 검으로 벱니다')),
  '4-1': slots(shot('bow1', '챕터 시작', '이중 사격: 화살이 두 번 날아갑니다'), shot('bow2', '3웨이브 뒤', '서리 칼날: 맞은 적이 얼어붙습니다'), shot('bow3', '7웨이브 뒤', '부채꼴 사격: 얼음 화살이 퍼집니다'), shot('bow4', '11웨이브 뒤', '서리 폭발: 주위를 통째로 얼립니다'), cols=2),
- '4-3': slots(shot('f_fire', '화염과 풀숲', '불길이 번져 적이 탑니다'), shot('f_ice', '냉기와 물웅덩이', '땅이 얼어 적이 느려집니다'), shot('f_bolt', '번개와 물웅덩이', '전기가 물을 타고 퍼집니다')),
- '4-5': shot('pick', '증강체 선택 화면(프로토타입)', '무기, 속성, 동료 증강체 카드가 한 화면에 섞여 나오고, 카드마다 정확한 피해 수치와 다시 뽑기 버튼이 있습니다', '1600/838'),
+ '4-2': slots(shot('f_fire', '화염과 풀숲', '불길이 번져 적이 탑니다'), shot('f_ice', '냉기와 물웅덩이', '땅이 얼어 적이 느려집니다'), shot('f_bolt', '번개와 물웅덩이', '전기가 물을 타고 퍼집니다')),
 }
 CHOOKS = {
  '1': shot('stage', '잿불의 숲', '풀숲과 물웅덩이가 흩어져 있고, 적이 사방에서 몰려옵니다', '21/9'),
- '4': slots(shot('boss1', '1단계', '잿불 군주가 불씨 정령을 이끌고 나타납니다'), shot('boss2', '2단계', '풀숲이 모두 불타올라 파티가 계속 피해를 입습니다')),
- '6': boss_bars(),
+ '3': slots(shot('boss1', '1단계', '잿불 군주가 불씨 정령을 이끌고 나타납니다'), shot('boss2', '2단계', '풀숲이 모두 불타올라 파티가 계속 피해를 입습니다')),
+ '5': boss_bars(),
 }
 
 # ---------- parse main ----------
@@ -443,7 +438,7 @@ for s_ in cparts[1:]:
     kb = keyblock(sb, hook)
     if kb:
         top, rest = kb
-        img = 'slot' in hook
+        img = 'slot' in hook or 'bbars' in hook   # 결론 그래프는 위로
         bh = top + (hook if img else '') + detail(blocks(rest) + ('' if img else hook)); hook = ''
     else:
         bh = blocks(sb)
@@ -527,7 +522,7 @@ for n_ in range(1, 7):
 _det = _by['detail']; _det.update(label='CHAPTER 07', name='샘플 챕터: 잿불의 숲')
 _prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='내가 고른 선택이, 전투를 어떻게 바꾸는지 만나 보세요',
                                  subs=[('play', 'P-1', '직접 플레이하기'), ('proof-b', 'P-2', '증명 계획')],
-                                 body='{{PLAYBOARD}}' + _prf['body'].replace('<article class="sub" id="proof-b"><div class="sub-b">', '<article class="sub" id="proof-b"><div class="sub-h"><span class="sub-no">P-2</span><h3>증명 계획</h3></div><div class="sub-b">'))
+                                 body='{{PLAYBOARD}}' + _prf['body'].replace('<article class="sub" id="proof-b"><div class="sub-b">', '<article class="sub" id="proof-b"><div class="sub-h"><span class="sub-no">P-2</span><h3>증명 계획</h3></div><div class="sub-b"><p class="kb-msg">핵심 놀이 하나를,<br><em>세 가지 방법</em>으로 증명합니다</p>'))
 PARTS = [_by['p1'], _by['p2'], _by['p3'], _by['p4'], _by['p5'], _by['p6'], _det, _spec, _prf, _res]
 GATE = {}  # 12/18 사용자: 증강체(핵심 카드) 강제 선택 연출 삭제
 
@@ -627,7 +622,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="play-note">챕터 3개와 캐릭터 3명 가운데 하나씩 골라 시작합니다. 파티는 자동으로 싸우고, 전투 중에 증강체를 네 번 고르면 캐릭터의 공격과 스킬이 바뀝니다. 작전에서 싸우는 성향과 후퇴할 체력을 정할 수 있고, 원하면 직접 움직일 수도 있습니다. 증강체의 세 등급은 같은 확률로 나옵니다(3-5). Esc를 누르면 전투가 멈추고 메뉴가 열립니다.</p><div class="play-frame"><iframe src="play2d.html?v=97" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">글로 읽은 전투를,<br><em>직접 골라</em> 보세요</p><p class="play-note">챕터 3개와 캐릭터 3명 가운데 하나씩 골라 시작합니다. 파티는 자동으로 싸우고, 전투 중에 증강체를 네 번 고르면 캐릭터의 공격과 스킬이 바뀝니다. 작전에서 싸우는 성향과 후퇴할 체력을 정할 수 있고, 원하면 직접 움직일 수도 있습니다. Esc를 누르면 전투가 멈추고 메뉴가 열립니다.</p><div class="play-frame"><iframe src="play2d.html?v=97" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())
