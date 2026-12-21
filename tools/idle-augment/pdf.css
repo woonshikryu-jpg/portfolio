@@ -1,0 +1,57 @@
+@page{size:1320px 933px;margin:0}
+*{animation:none!important;transition:none!important}
+html,body{background:#fff!important;margin:0!important;padding:0!important;overflow:visible!important;height:auto!important}
+#pdf{width:1320px}
+#pdf#pdf .zp{position:relative;width:1320px;height:933px;overflow:hidden;background:#fff;break-after:page;break-inside:avoid;box-sizing:border-box}
+#pdf#pdf .zp:last-child{break-after:auto}
+#pdf#pdf .zh{position:absolute;left:64px;right:64px;top:26px;height:26px;display:flex;justify-content:space-between;align-items:center;font:600 13px/1 'Pre';color:#7a849b;border-bottom:1px solid #e1e7f2;padding-bottom:10px}
+#pdf#pdf .zh b{color:var(--band,#2f55b8);font-weight:800;margin-right:8px}
+#pdf#pdf .zf{position:absolute;left:64px;right:64px;bottom:22px;display:flex;justify-content:space-between;font:600 13px/1 'Pre';color:#7a849b}
+#pdf#pdf .zb{position:absolute;left:64px;right:64px;top:84px;bottom:56px}
+#pdf#pdf .zb>.zi{display:flow-root}
+#pdf#pdf .zp.zo .zh{display:none}#pdf#pdf .zp.zo .zb{top:150px}
+#pdf#pdf .zc{position:absolute;left:0;right:0;top:0;height:118px;background:var(--band,#5B8DF6);color:#fff;display:flex;align-items:center;gap:28px;padding:0 64px;box-sizing:border-box}
+#pdf#pdf .zc .zz9{font:800 58px/1 'Pop','Pre'}#pdf#pdf .zc small{display:block;font:700 14px/1.3 'Pre';opacity:.9}#pdf#pdf .zc h2{margin:5px 0 0!important;font:800 28px/1.3 'Pre'!important;color:#fff!important;letter-spacing:-.02em}
+/* 칸 */
+#pdf#pdf .zb .sub{margin:0!important;padding:0!important;border:0!important;max-width:none!important;width:100%!important;display:block!important;opacity:1!important;transform:none!important}
+#pdf#pdf .zb .sub+.sub{margin-top:44px!important}
+#pdf#pdf .zb .sub-h{margin:0!important;padding:0!important}#pdf#pdf .zb .sub-b{margin:0!important;padding:0!important;max-width:none!important}
+#pdf#pdf .zb .kb-msg{font-size:27px!important;line-height:1.35!important;margin:6px 0 0!important}
+#pdf#pdf .zb .sub-b>*+*{margin-top:18px!important}
+#pdf#pdf .zb .dt{margin-top:18px!important;padding:0!important;border:0!important}#pdf#pdf .zb .dt-b{padding:0!important;margin:0!important}#pdf#pdf .zb .dt-b>*+*{margin-top:12px!important}
+#pdf#pdf .zb .dt-b>.bh,#pdf#pdf .zb .dt-b>.sht{margin-top:24px!important}#pdf#pdf .zb .dt-b>:first-child{margin-top:0!important}#pdf#pdf .zb .bh+*{margin-top:9px!important}
+#pdf#pdf .zb .tblwrap,#pdf#pdf .zb .sht .tblwrap{max-height:none!important;overflow:hidden!important}
+#pdf#pdf .zb table.tbl{width:100%!important;min-width:0!important;table-layout:auto}#pdf#pdf .zb .tbl :is(th,td){position:static!important;padding:8px 14px!important;font-size:14.5px!important;line-height:1.5!important;white-space:normal!important}#pdf#pdf .zb .tbl th{font-size:13.5px!important}
+#pdf#pdf .zb .nt{padding:10px 18px!important}#pdf#pdf .zb .nt b,#pdf#pdf .zb .nt p{font-size:15px!important}
+#pdf#pdf .zb table.many :is(th,td){font-size:10.6px!important;padding:4px 6px!important;line-height:1.4!important}#pdf#pdf .zb table.many th{word-break:keep-all}
+#pdf#pdf .zb .qa section{break-inside:avoid;box-shadow:none!important}#pdf#pdf .zb .qa{gap:10px!important}#pdf#pdf .zb .qa-q,#pdf#pdf .zb .qa-a{padding:15px 20px!important}#pdf#pdf .zb .qa-q h4{font-size:16px!important}#pdf#pdf .zb .qa-a h5{font-size:17px!important}#pdf#pdf .zb .qa-a p{font-size:14.5px!important;margin-top:5px!important}
+#pdf#pdf .zb .kb{margin-top:18px!important}
+#pdf#pdf .zb figure.refshot .rs{max-width:940px;margin-left:auto;margin-right:auto}#pdf#pdf .zb figure.refshot.side .rs{max-width:none}
+
+#pdf#pdf .zb figure.shot img{max-height:380px;object-fit:cover}
+#pdf#pdf .zb .slots .slot img,#pdf#pdf .zb .slots .slot .im{box-shadow:none!important}
+#pdf#pdf .zb .slots.c2{max-width:980px;margin-left:auto!important;margin-right:auto!important;gap:14px!important}
+#pdf#pdf .zk{display:flex;align-items:center;gap:10px;margin:0 0 14px!important;font:700 16px/1.4 'Pre';color:#59627a}#pdf#pdf .zk i{font-style:normal;color:var(--band,#2f55b8);font-weight:800}
+.go1,.go2,.play-open,.bk-btn,.dr-btn,.rail,nav.bar,.drawer,.toc{display:none!important}
+.box-shadow-none,#pdf#pdf .zb *{text-shadow:none}
+/* 표지, 차례, 플레이 */
+#pdf#pdf .zp.zcv{background:#fff}#pdf#pdf .zp.zcv .hero{position:absolute;inset:0;padding:0 64px!important;margin:0!important;min-height:0!important;height:933px!important;display:flex;align-items:center;background:#fff!important}#pdf#pdf .zp.zcv .hero .wrap{width:100%!important;max-width:none!important;padding:0!important;margin:0!important;display:grid!important;grid-template-columns:1.05fr 1fr!important;align-items:center;gap:40px}
+#pdf#pdf .zck{font:700 20px/1.4 'Pre';color:#3b4560;margin:0 0 18px}
+#pdf#pdf .zv .values{padding:0!important;margin:0!important;background:none!important}#pdf#pdf .zv .values .wrap{padding:0!important;max-width:none!important;width:100%!important}#pdf#pdf .zv .vh h2{font-size:30px!important}#pdf#pdf .zv .v-lead{font-size:15.5px!important;max-width:none!important}#pdf#pdf .zv .vgrid{margin-top:22px!important;gap:18px!important}#pdf#pdf .zv .val h3{font-size:18px!important}#pdf#pdf .zv .val p{font-size:14.5px!important}#pdf#pdf .zv .val-img{height:190px!important;aspect-ratio:auto!important}#pdf#pdf .zv .val-img img{width:100%;height:100%;object-fit:cover}
+#pdf#pdf .zt{margin-top:26px}#pdf#pdf .zt h2{font:800 24px/1.3 'Pre';color:#1b2234;margin:0 0 12px}#pdf#pdf .zt ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:0 44px}#pdf#pdf .zt a{display:flex;align-items:baseline;gap:14px;padding:10px 2px;border-bottom:1px solid #e1e7f2;text-decoration:none;color:#1b2234;font:600 16px/1.4 'Pre'}#pdf#pdf .zt a b{flex:none;width:58px;color:#2f55b8;font-weight:800}#pdf#pdf .zt a span{margin-left:auto;color:#59627a;font-weight:700}
+#pdf#pdf .zl2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}#pdf#pdf .zl2 figure{margin:0}#pdf#pdf .zl2 img{width:100%;height:320px;object-fit:cover;object-position:top;border-radius:12px;display:block}#pdf#pdf .zl2 figcaption{margin-top:9px;font:600 15px/1.5 'Pre';color:#3b4560}
+#pdf#pdf .zlk{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:18px;padding:17px 24px;border-radius:14px;background:#262e3f;color:#fff;text-decoration:none;font:700 17px/1.4 'Pre'}#pdf#pdf .zlk span{font:600 15px/1.4 'Pre';color:#f0cd72}
+#pdf#pdf .zp .pg{margin-top:18px}#pdf#pdf .zp .pg-bar{border-radius:14px;margin-top:14px}#pdf#pdf .zp .pg-box{box-shadow:none!important;border-radius:0}
+
+/* 그림은 설명과 같은 쪽에 들어가게 */
+#pdf#pdf .zb figure.refshot .rs{max-width:760px!important}#pdf#pdf .zb .rs{max-width:600px!important}#pdf#pdf .zb figure.refshot.side .rs{max-width:620px!important}
+#pdf#pdf .zb .slots.c2{max-width:800px!important}#pdf#pdf .zb .slots.c2 .slot img{height:auto}
+#pdf#pdf .zb figure.shot img{max-height:270px!important}
+#pdf#pdf .zb .spflow{max-width:860px;margin-left:auto!important;margin-right:auto!important;padding:10px!important}
+#pdf#pdf .zb .kb{gap:12px!important}#pdf#pdf .zb .kb>*{padding:15px 18px!important}
+#pdf#pdf .zb .sub-h{min-height:0!important}
+#pdf#pdf .zb .wds,#pdf#pdf .zb .gbars,#pdf#pdf .zb .bbars{margin-top:16px!important}
+#pdf#pdf#pdf #s1-1 figure.refshot .rs{max-width:600px!important}
+#pdf#pdf .zl2 img{height:290px}
+#pdf#pdf#pdf .zl2 img{height:auto!important;object-fit:contain!important}#pdf#pdf .zl2{align-items:start}
+#pdf#pdf#pdf .zb .kb-msg+.kb,#pdf#pdf#pdf .zb .kb-msg+*{margin-top:22px!important}
