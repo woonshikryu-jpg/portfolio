@@ -85,9 +85,9 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
 .skillb img,.slot img{width:52px;height:52px;object-fit:contain;display:block}.slot:disabled{cursor:default;color:var(--t2)}.slot{border-color:transparent}
 .skillb::after{content:'';position:absolute;inset:0;background:conic-gradient(rgba(12,16,28,.78) var(--p2,0deg),transparent 0)}.skillb span{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:800;z-index:1;text-shadow:0 1px 3px #000}
 .skillb.rdy,.slot.glow{border-color:var(--y)}
-.tac{position:absolute;left:16px;bottom:104px;width:336px;display:grid;gap:8px}.tac .tr1{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}.tac .tg{height:32px;font-size:13px;padding:0 2px}.tac p{font-size:13px;line-height:18px;font-weight:600;color:#e6edff;background:#35528f;border-radius:8px;padding:6px 10px;display:flex;align-items:center;gap:10px}.tac p b{color:#fff;font-size:15px;font-weight:800;padding-right:10px;border-right:2px solid rgba(255,255,255,.35)}.tac .tr1+p{margin-top:4px}
+.tac{position:absolute;left:16px;bottom:104px;width:336px;display:grid;gap:8px}.tac .tr1{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}.tac .tg{height:32px;font-size:13px;padding:0 2px}.tac p{font-size:13px;line-height:18px;font-weight:600;color:#e6edff;background:#35528f;border-radius:8px;padding:4px 10px;display:flex;align-items:center;gap:10px}.tac p b{color:#fff;font-size:15px;font-weight:800;padding-right:10px;border-right:2px solid rgba(255,255,255,.35)}.tac{gap:6px}
 /* 고르는 버튼: 안 고른 것도 또렷하게, 고른 것은 노랑으로 채운다(사용자 2026-12-21: 버튼이 너무 안 보인다) */
-.tac .tg{height:38px;font-size:15px;font-weight:700}
+.tac .tg{height:34px;font-size:15px;font-weight:700}
 .tac .tg,.hudp .tg,.pr .tg{background:#3b4a72;color:#fff;border:2px solid #6377ab}.tac .tg:hover,.hudp .tg:hover,.pr .tg:hover{background:#4a5c8c;border-color:#8fa4da}
 .tac .tg[aria-pressed=true],.hudp .tg.on,.hudp .tg[aria-pressed=true],.pr .tg[aria-pressed=true]{background:var(--y);color:#1d1600;border-color:var(--y);font-weight:800}
 .hudp .tg.man{background:#ff8a5c;border-color:#ff8a5c;color:#1d0d00}
@@ -132,7 +132,7 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
   </div>
   <div class="hudp boss" id="bossbox"><div class="hl"><b id="bossName">잿불 군주</b><span id="bosst">제한 120초</span></div><div class="bar"><i id="bossbar"></i></div></div>
   <div class="hudp toast" id="toast"></div>
-  <div class="hudp tac" id="tac"><p><b>작전</b><span id="tacD"></span></p><div class="tr1"><button class="tg" data-t="boss">보스 먼저</button><button class="tg" data-t="near">근거리 먼저</button><button class="tg" data-t="rng">원거리 먼저</button></div><p><b>후퇴</b><span id="fleeD"></span></p><div class="tr1"><button class="tg" data-f="atk">공격적으로</button><button class="tg" data-f="def">수비적으로</button></div></div>
+  <div class="hudp tac" id="tac"><p><b>작전</b><span id="tacD"></span></p><div class="tr1"><button class="tg" data-t="boss">보스 먼저</button><button class="tg" data-t="near">근거리 먼저</button><button class="tg" data-t="rng">원거리 먼저</button></div><p><b>성향</b><span id="stnD"></span></p><div class="tr1"><button class="tg" data-f="atk">공격적으로</button><button class="tg" data-f="def">수비적으로</button></div><p><b>후퇴</b><span id="fleeD"></span></p><div class="tr1"><button class="tg" data-h="0">안 함</button><button class="tg" data-h="0.2">20%</button><button class="tg" data-h="0.3">30%</button><button class="tg" data-h="0.5">50%</button></div></div>
   <p class="hudp manh" id="manHelp">이동: 방향키, WASD, 화면 끌기 / 스킬: 1, 2 / 일시정지: Esc</p>
   <div class="bot">
     <div class="hudp"><button class="cl me" id="btnClass" aria-label="내 캐릭터 설명 보기"><span class="pf"><img id="hpImg" alt=""></span><span class="hb"><span class="hl"><b id="hpName">전사</b><span id="hpn"></span></span><span class="bar"><i id="hpbar"></i></span><span class="hl"><span id="trt"></span></span><span class="bar tr"><i id="trb"></i></span></span></button><div id="allies" style="display:flex;gap:8px"></div></div>
@@ -159,6 +159,6 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
   </div></div>
 </div>
 </div></div>
-<script src="play2d.js?v=39"></script>
+<script src="play2d.js?v=41"></script>
 </body>
 </html>
