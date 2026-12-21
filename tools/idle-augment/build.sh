@@ -6,7 +6,7 @@ set -e
 cd "$(dirname "$0")"
 [ -e assets ] || ln -s ../../assets assets          # 글꼴(assets/fonts)
 python3 gen.py                                     # out.html 생성, 끝에 "· 0", "것 0"이 나와야 함
-python3 spec_xlsx.py                               # 시스템 명세 표 → idle-augment/augment-spec.xlsx
+python3 spec_xlsx.py                               # 시스템 명세 표 → 이 폴더의 augment-spec.xlsx(내부용, 사이트와 저장소에 올리지 않음)
 python3 pdf.py || echo "PDF는 Playwright와 /usr/bin/google-chrome이 있어야 만들어짐"
 P=../../idle-augment/index.html
 sed -e 's|assets/fonts/|../assets/fonts/|g' -e 's|<a href="index.html">|<a href="../index.html">|g' out.html > $P

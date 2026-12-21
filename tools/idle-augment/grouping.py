@@ -1,5 +1,5 @@
 """표에서 앞 칸이 같은 줄을 한 묶음으로 보이게 한다(사용자 2026-12-22: 공통되는 사항을 묶어야 한 번에 이해된다).
-일반 표는 같은 앞 칸을 하나로 합치고, 명세 표(.sht)는 엑셀 복사를 위해 칸은 두고 색만 나눈다."""
+같은 앞 칸은 하나로 합친다."""
 import re
 from bs4 import BeautifulSoup
 HUE = {'잿불의 숲': 'f', '잿불 군주': 'f', '화염': 'f', '서리 설원': 'c', '서리 군주': 'c', '냉기': 'c', '천둥 늪': 's', '늪의 군주': 's', '번개': 'y',
@@ -22,9 +22,8 @@ def one(html_, sht):
         if j - i > 1 and not card:
             for q in [0] + ([1] if len(hd) > 1 and hd[1] in JOIN and len({tx(n, 1) for n in range(i, j)}) == 1 else []):
                 for n in range(i + 1, j):
-                    if sht: C[n][q]['class'] = C[n][q].get('class', []) + ['rep']
-                    else: C[n][q].decompose()
-                if not sht: C[i][q]['rowspan'] = str(j - i)
+                    C[n][q].decompose()
+                C[i][q]['rowspan'] = str(j - i)
         i = j
     return str(so)
 def apply(page):

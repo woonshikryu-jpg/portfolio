@@ -47,4 +47,4 @@ ws = wb.create_sheet('읽는 법', 0)
 for i, (a, b) in enumerate([('내용', '방치형 RPG 증강체 시스템의 증강체 카드, 수치, 규칙, 화면 요소입니다. 모든 수치는 웹 프로토타입에 들어 있는 값입니다'), ('계산식', '값 = 기준값 × 무기 배율 × 계수 × 후반 강화(반올림)'), ('파란 글자', '직접 고치는 값입니다. 공격력, 체력, 무기 배율, 계수, 후반 강화가 여기에 들어갑니다'), ('초록 글자', '다른 시트에서 가져온 값입니다'), ('검은 글자의 값', '수식입니다. 파란 값을 고치면 다시 계산됩니다'), ('후반 강화', '늦게 고를수록 효과가 강해지는 규칙입니다. 1배, 1.2배, 1.35배, 1.5배입니다'), ('빈칸', '그 효과에 해당하는 값이 없습니다'), ('증강체 카드 ID', '증강체 카드 목록과 증강체 카드 효과를 잇는 번호입니다'), ('맞힌 공격의 피해', '전사의 기본 공격 피해로 계산한 예시입니다'), ('용병', '한 전투에 용병 카드와 용병 대장을 합쳐 1명만 나옵니다')], 1):
     ws.cell(i, 1, a).font = Font(name=FN, size=10, bold=True); c = ws.cell(i, 2, b); c.font = Font(name=FN, size=10); c.alignment = Alignment(wrap_text=True, vertical='top')
 ws.column_dimensions['A'].width = 20; ws.column_dimensions['B'].width = 80
-wb.save('../../idle-augment/augment-spec.xlsx')
+wb.save('augment-spec.xlsx')
