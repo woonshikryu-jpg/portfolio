@@ -133,6 +133,11 @@ def qa(md):
     assert all(len(x) == 3 for x in rows)
     return f'<p class="kb-msg qa-m">{inline(msg)}</p><div class="qa">' + ''.join(f'<section><div class="qa-q"><span>Q{n}</span><h4>{inline(q)}</h4></div><div class="qa-a"><h5>{inline(a)}</h5><p>{inline(d)}</p></div></section>' for n, (q, a, d) in enumerate(rows, 1)) + '</div>'
 
+_KN = {c_['name']: c_['k'] for c_ in json.load(open('cards.json', encoding='utf8'))}
+_KN.update({'3단 베기': 'at_sword', '조준 사격': 'at_bow', '마력 구체': 'at_staff', '투지': 'tr_sword', '사냥꾼의 표식': 'tr_bow', '마나 충전': 'tr_staff', '강철 돌격': 'cs_dash', '회오리 베기': 'cs_whirl', '후퇴 사격': 'cs_roll', '속사(지속 효과)': 'cs_haste', '마력 탄막': 'cs_volley', '별의 낙하': 'cs_star'})
+def _icons(names):
+    ks = [_KN[x] for x in names.split(', ') if x in _KN]
+    return f'<span class="ii{" m" if len(ks) > 1 else ""}">' + ''.join(f'<img src="img2d/icon/{k}.webp" alt="">' for k in ks) + '</span>' if ks else ''
 def readable(h):
     """설명 글을 표처럼 읽히게 한다(사용자 2026-12-22: 설명글이 안 읽히고, 따로 떠 있는 글이 별로).
     떠 있는 문단, 회색 칸, 목록을 모두 같은 틀(왼쪽 굵은 핵심, 오른쪽 설명)로 바꾸고, 표 칸의 '이름: 설명'은 이름을 굵게 위로"""
@@ -171,6 +176,7 @@ def readable(h):
         t = td.decode_contents().strip(); L_ = r'([^:<(.]{2,18}(?:\([^)<:]*\))?): (?=.{6})'
         if re.match('^' + L_, t):
             t = re.sub('^' + L_, r'<b class="cl">\1</b>', t); t = re.sub(r'(?<=다\.) ' + L_, r'<b class="cl more">\1</b>', t)
+            t = re.sub(r'<b class="cl( more)?">([^<]*)</b>', lambda m_: f'<b class="cl{m_.group(1) or ""}">{_icons(m_.group(2))}{m_.group(2)}</b>', t)
             td.clear(); td.append(BeautifulSoup(t, 'html.parser'))
     return root.decode_contents()
 
@@ -326,9 +332,6 @@ HOOKS = {
     [(1, 28, 70, 1050, 556), (2, 130, 566, 942, 618)],
     [('카드 3장 중 1장', '자동으로 진행되는 전투 사이에 유저가 이번 판의 전략을 고릅니다'), ('카드마다 다시 뽑기', '마음에 들지 않는 카드 한 장만 바꿀 수 있습니다')],
     'TFT(라이엇 게임즈) 증강 선택 화면'),
- '3-1': '<figure class="afig"><canvas data-anim="farm"></canvas><figcaption><b>두 가지 전투</b>유저는 못 깬 챕터를 증강체를 고르며 깨고, 이미 깬 챕터는 캐릭터가 같은 빌드로 알아서 돕니다</figcaption></figure>',
- '3-2': '<figure class="afig"><canvas data-anim="pick"></canvas><figcaption><b>고르는 기준</b>유저는 이번 챕터 적의 약점을 보고 통하는 증강체 카드를 고르고, 맞지 않는 카드는 그 카드만 다시 뽑습니다</figcaption></figure>',
- '3-3': '<figure class="afig"><canvas data-anim="time"></canvas><figcaption><b>한 전투의 시간</b>유저는 증강체를 짧게 고르고, 고른 효과가 바꾼 전투를 길게 지켜봅니다</figcaption></figure>',
  '3-4': growth_bars(),
  '3-6': slots(shot('sword1', '검: 검기(전설)', '거대한 검기 3개가 화면 끝까지 날아갑니다'), shot('bow3', '활: 부채꼴 사격', '화살 한 발이 다섯 발로 퍼집니다'), shot('staff1', '지팡이: 마법 검', '구체 대신 마법 검으로 벱니다')),
  '4-1': slots(shot('bow1', '챕터 시작', '이중 사격: 화살이 두 번 날아갑니다'), shot('bow2', '3웨이브 뒤', '서리 칼날: 맞은 적이 얼어붙습니다'), shot('bow3', '7웨이브 뒤', '부채꼴 사격: 얼음 화살이 퍼집니다'), shot('bow4', '11웨이브 뒤', '서리 폭발: 주위를 통째로 얼립니다'), cols=2),
@@ -624,7 +627,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="play-note">챕터 3개와 캐릭터 3명 가운데 하나씩 골라 시작합니다. 파티는 자동으로 싸우고, 전투 중에 증강체를 네 번 고르면 캐릭터의 공격과 스킬이 바뀝니다. 작전에서 싸우는 성향과 후퇴할 체력을 정할 수 있고, 원하면 직접 움직일 수도 있습니다. 증강체의 세 등급은 같은 확률로 나옵니다(3-5). Esc를 누르면 전투가 멈추고 메뉴가 열립니다.</p><div class="play-frame"><iframe src="play2d.html?v=94" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="play-note">챕터 3개와 캐릭터 3명 가운데 하나씩 골라 시작합니다. 파티는 자동으로 싸우고, 전투 중에 증강체를 네 번 고르면 캐릭터의 공격과 스킬이 바뀝니다. 작전에서 싸우는 성향과 후퇴할 체력을 정할 수 있고, 원하면 직접 움직일 수도 있습니다. 증강체의 세 등급은 같은 확률로 나옵니다(3-5). Esc를 누르면 전투가 멈추고 메뉴가 열립니다.</p><div class="play-frame"><iframe src="play2d.html?v=97" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())

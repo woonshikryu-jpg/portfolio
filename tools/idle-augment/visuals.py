@@ -23,7 +23,7 @@ PICS = {
  '3-7': [big('10초', '한 번 고르는 시간'), ics('el_fire', 'el_frost', 'el_bolt'), ph('v1', d='img2d/value/')],
  '3-8': [st(('hero', 8, 14, 58), ('boss_ember_lord', 58, 8, 84), extra='<u class="hit" style="left:38%;top:20%">+50%</u>'), bars(('냉기 전설', 92, '105', 'b'), ('화염 신화', 86, '100', 'r')), bars(('냉기 신화', 96, '150', 'b'), ('냉기 전설', 67, '105', 'b2'))],
  '3-9': [ph('pick', pos='left'), st(*PARTY, *FOE, chip='자동 선택 켜짐'), st(('hero', 38, 12, 62), extra='<svg class="loop" viewBox="0 0 200 110"><path d="M40 78a66 40 0 1 1 26 14"/><path d="M52 104L64 92 52 80"/></svg>', chip='자동 파밍')],
- '3-11': [ring(50, c='o'), ics('el_spear', 'sw_wave', 'bw_fan', chip='챕터마다 따로 저장', cls='lk'), st(('hero', 14, 10, 66), ('ally_archer', 58, 12, 60), extra='<svg class="loop" viewBox="0 0 200 110"><path d="M84 40h34M106 28l14 12-14 12M118 72H84M96 60L82 72l14 12"/></svg>'), big('↻', '다시 뽑기, 이어 하기')],
+ '3-11': [ring(50, c='o'), ics('el_spear', 'sw_wave', 'bw_fan', chip='챕터마다 따로 저장', cls=''), st(('hero', 14, 10, 66), ('ally_archer', 58, 12, 60), extra='<svg class="loop" viewBox="0 0 200 110"><path d="M84 40h34M106 28l14 12-14 12M118 72H84M96 60L82 72l14 12"/></svg>'), big('↻', '다시 뽑기, 이어 하기')],
  '3-12': [ics('sw_wave', 'bw_fan', 'st_beam', 'el_frost', 'hp_titan', 'al_merc', cls='sm'), st(('merc_fire', 10, 10, 66), ('merc_bolt', 56, 10, 66), extra=BAN, bg='n2')],
  '4-2': [ph('bow3'), ph('f_ice'), ics('cs_whirl', 'cs_star', 'cs_volley'), st(('hero', 6, 10, 46), ('hero', 38, 6, 88), extra='<svg class="loop" viewBox="0 0 200 110"><path d="M54 60h18M64 50l10 10-10 10"/></svg>'), st(('hero', 10, 12, 60), ('merc_ice', 54, 12, 66))],
  '4-4': [ics('sw_wave', 'el_frost', 'al_merc', 'bw_fan', 'st_beam', 'el_meteor', 'hp_titan', 'sk_star', dim=('st_beam', 'hp_titan', 'sk_star'), cls='sm'), st(('merc_ice', 6, 10, 62), ('merc_fire', 36, 8, 72), ('merc_bolt', 68, 10, 62), bg='n2'), f'<div class="pc pc-l"><div class="rec-c"><b>잿불의 숲 클리어</b><div><img src="{I}bw_double.webp"><img src="{I}el_frost.webp"><img src="{I}bw_fan.webp"><img src="{I}el_nova.webp"></div><small>15 / 15 웨이브</small></div></div>'],
@@ -43,6 +43,22 @@ PICS = {
  'R-1': [st(('hero', 6, 10, 42), ('hero', 27, 10, 56), ('hero', 56, 10, 74), bg='n2'), st(('hero', 10, 12, 60), ('merc_ice', 54, 12, 66), chip='용병 체험'), st(('ally_archer', 40, 12, 64), extra='<svg class="loop" viewBox="0 0 200 110"><path d="M150 30a62 42 0 1 0 8 50"/><path d="M152 10v22h-22"/></svg>'), ics('cs_dash', 'cs_whirl', 'cs_star', chip='기존 스킬 그대로')],
  'R-2': [ph('pick'), ph('bow4')],
 }
+def im(f, c=''): return f'<img src="{f}.webp" alt="" class="{c}">'
+def node(n, t, s='', c='pk', x=''): return f'<div class="nd {c}"><span>{x or n}</span><b>{t}</b><small>{s}</small></div>'
+def seg(t, *f): return f'<div class="sg"><div>{"".join(im(W + x) for x in f)}</div><i></i><small>{t}</small></div>'
+TRACK = (node('1', '챕터 시작') + seg('1~3웨이브', 'ember_spirit', 'ember_spirit') + node('2', '3웨이브 뒤') + seg('4~7웨이브', 'fire_golem') + node('3', '7웨이브 뒤') + seg('8~11웨이브', 'fire_archer', 'ash_bat')
+  + node('4', '11웨이브 뒤') + seg('12~14웨이브', 'fire_golem', 'ember_spirit') + node('', '보스', '', 'bs', im(W + 'boss_ember_lord')))
+WIDE = {
+ '3-1': f"""<div class="wd"><h5>챕터 공략<small>아직 못 깬 챕터, 증강체 4번을 직접 고릅니다</small></h5><div class="tk">{TRACK}</div></div>
+  <div class="wd g2"><h5>자동 파밍<small>이미 깬 챕터, 저장한 빌드로 알아서 돕니다</small></h5><div class="fm"><div><div class="ic4">{im(I + 'bw_fan')}{im(I + 'el_frost')}{im(I + 'el_nova')}{im(I + 'al_merc')}</div><b>저장한 빌드</b></div><s></s><div>{im(S_ + 'bow3', 'pt')}<b>자동으로 반복</b></div><s></s><div><div class="ic4 rw"><em>골드</em><em>경험치</em><em>재화</em></div><b>쌓이는 보상</b></div></div></div>""",
+ '3-3': """<div class="wd"><h5>한 전투의 시간<small>고르기는 짧게, 지켜보기는 길게(예시)</small></h5><div class="tm">""" + ''.join(f'<i class="p"><b>10초</b></i><i class="w" style="flex:{f}"><b>{t}</b></i>' for f, t in ((9, '약 2분'), (10, '약 2분'), (10, '약 2분'), (8, '보스까지'))) + """</div><div class="lg"><span class="p"></span>증강체를 고르는 시간, 전투가 멈춥니다<span class="w"></span>달라진 공격을 지켜보는 시간</div></div>""",
+ '3-5': '<div class="g3">' + ''.join(f'<section class="{c}">{im(S_ + f)}<div><em>{g}</em><b>{t}</b><small>{d}</small></div></section>' for c, g, f, t, d in (('c', '일반', 'bow1', '동작 하나를 더합니다', '화살이 두 번 날아갑니다'), ('r', '희귀', 'bow3', '범위와 모양을 바꿉니다', '화살 다섯 발이 퍼집니다'), ('e', '전설', 'staff1', '싸움 방식을 바꿉니다', '지팡이가 마법 검이 됩니다'))) + '</div>' +
+  '<div class="wd"><h5>등급 운에 따라 보스 앞에서 늘어나는 파티 피해<small>예시, 후반 강화 포함(C-5)</small></h5><div class="lk">' + ''.join(f'<div class="{c}"><small>{l}</small><i style="width:{x / 1.5:.0f}%"></i><b>+{x}%</b></div>' for l, x, c in (('일반만 4번(약 1%)', 40.4, ''), ('난이도 기준: 일반 2, 희귀 2', 63.2, 'o'), ('평균', 87.5, ''), ('전설만 4번(약 1%)', 141.4, 'e'))) + '</div></div>',
+ '3-10': f'<div class="wd"><h5>한 전투는 증강체 네 번으로 방향이 바뀝니다<small>15웨이브, 노란 칸이 유저가 고르는 순간입니다</small></h5><div class="tk big">' + node('1', '출발', '약점을 보고 첫 장') + seg('1~3', 'ember_spirit', 'ember_spirit') + node('2', '방향', '쌓을지 섞을지') + seg('4~7', 'fire_golem') + node('3', '굳히기', '고른 방향을 키움') + seg('8~11', 'fire_archer', 'ash_bat') + node('4', '대비', '보스 약점에 맞춤') + seg('12~14', 'fire_golem', 'ember_spirit') + node('', '보스', '이기면 다음 챕터', 'bs', im(W + 'boss_ember_lord')) + '</div></div>',
+}
+PICS['3-2'] = [path(5, 4, '보스'), ics('sw_wave', 'el_fire', 'cs_star', 'hp_titan', 'al_merc'), st(('hero', 6, 14, 58), ('boss_ember_lord', 58, 8, 84), extra='<u class="up" style="left:34%;top:12%">약점: 냉기</u>'), st(('hero', 14, 10, 66), ('ally_archer', 58, 12, 60), extra='<svg class="loop" viewBox="0 0 200 110"><path d="M84 40h34M106 28l14 12-14 12M118 72H84M96 60L82 72l14 12"/></svg>')]
+PICS['3-10'] = [st(('boss_ember_lord', 32, 6, 88), chip='약점: 냉기'), ics('el_frost', 'bw_fan'), ph('bow3'), ics('el_nova', 'al_merc', 'icon_x') if 0 else st(('hero', 8, 14, 58), ('boss_ember_lord', 58, 8, 84), extra=f'<img src="{I}el_nova.webp" style="left:40%;top:14%;height:34%">')]
+DROP_W = {'3-10'}
 def tile(im, t, x=''): return f'<li class="{x}"><span><img src="{im}.webp" alt=""></span><b>{t}</b></li>'
 def board(h, c, s, items): return f'<section class="bd {c}"><h4>{h}<small>{s}</small></h4><ul>{"".join(items)}</ul></section>'
 BOARD = {}   # 2-3은 표로 되돌림(사용자 2026-12-22 2시 24분). 아래는 쓰지 않는 그림판
@@ -75,4 +91,11 @@ def apply(page):
             d = seg.find('<div class="dt">'); assert d > 0, no
             seg = seg[:d] + '</div>' * (seg[d:].count('</div>') - seg[d:].count('<div'))
         page = page[:i] + seg + page[e:]
+    for no, h in WIDE.items():   # 넓은 도표: 핵심 카드 바로 아래
+        i = page.find(f'<span class="sub-no">{no}</span>'); a = page.index('<ol class="kb-pts', i); z = page.index('</ol>', a) + 5
+        page = page[:z] + '<!--W-->' + page[z:]; e = page.index('</article>', i); k = page.find('<div class="dt">', z)
+        page = page.replace('<!--W-->', f'<div class="wds">{h}</div>', 1)
+        if no in DROP_W:
+            e = page.index('</article>', i); d = page.find('<div class="dt">', i, e)
+            if d > 0: seg_ = page[d:e]; page = page[:d] + '</div>' * (seg_.count('</div>') - seg_.count('<div')) + page[e:]
     return page
