@@ -495,12 +495,12 @@ for s_ in re.split(r'^## ', open('spec.md', encoding='utf8').read().replace('@@N
     sp_list.append(('sp' + key, 'S-' + key, stitle))
     sp_sub.append(f'<article class="sub" id="sp{key}"><div class="sub-h"><span class="sub-no">S-{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bh}</div></article>')
 # 표마다 이름과 복사 버튼을 붙이고, 같은 표를 엑셀 파일(spec_xlsx.py)로도 만든다
-SPT = iter(['용어', '처리 단계', '등급별 증강체 카드 수', '예외 처리', '캐릭터 기준값', '선택 시점과 후반 강화', '증강체 카드 목록', '증강체 카드 효과', '속성 반응', '속성 단계', '선택 화면 요소', '전투 화면 요소', '동료 행동', '작전, 성향, 후퇴', '난이도', '보스 패턴'])
+SPT = iter(['시스템 개요', '수치 기준', '용어', '처리 단계', '전투 상태', '등급별 증강체 카드 수', '예외 처리', '주는 피해', '받는 피해', '피해 계산 예시', '캐릭터 기준값', '선택 시점과 후반 강화', '증강체 카드 목록', '증강체 카드 효과', '데이터 항목 정의', '속성 반응', '속성 단계', '선택 화면 요소', '전투 화면 요소', '동료 행동', '작전, 성향, 후퇴', '난이도', '보스 패턴', '중단 처리', '저장 항목', 'QA 확인 항목'])
 _xl = '<a class="sx-dl" href="augment-spec.xlsx" download="증강체_시스템_명세.xlsx">엑셀 파일 받기</a>'
 def _sht(m): return f'<div class="sht"><div class="sht-h"><b>{next(SPT)}</b><button type="button" class="sht-c">표 복사</button></div>{m.group(0)}</div>'
 sp_sub = [re.sub(r'<div class="tblwrap">.*?</div>', _sht, a, flags=re.S) for a in sp_sub]
 assert next(SPT, None) is None
-for n in (0, 3): sp_sub[n] = sp_sub[n].replace('<div class="dt">', f'<div class="sx"><p><b>모든 표를 엑셀 파일 하나로 받을 수 있습니다.</b> 표마다 있는 표 복사 버튼을 누르고 엑셀에 붙여 넣어도 칸이 그대로 나뉩니다.</p>{_xl}</div><div class="dt">', 1)
+for n in (0, 4): sp_sub[n] = sp_sub[n].replace('<div class="dt">', f'<div class="sx"><p><b>모든 표를 엑셀 파일 하나로 받을 수 있습니다.</b> 표마다 있는 표 복사 버튼을 누르고 엑셀에 붙여 넣어도 칸이 그대로 나뉩니다.</p>{_xl}</div><div class="dt">', 1)
 open('spec_tables.html', 'w', encoding='utf8').write(''.join(sp_sub))
 _spec = dict(k='spec', label='CHAPTER 08', name='시스템 명세', head='구현에 필요한 규칙과 수치를 정리했습니다', subs=sp_list, body=''.join(sp_sub), band='')
 

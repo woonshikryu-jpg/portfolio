@@ -246,6 +246,7 @@ body{word-break:keep-all}
 .sht-c{background:#fff;color:#2b3a5c;border:1px solid #b9c3d8}.sht-c:hover{background:#eef2fa}.sht-c.ok{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
 .sx{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#eaf6ef;border:1px solid #b5dcc6;border-radius:12px;padding:16px 20px;margin:0 0 24px}.sx p{margin:0;font-size:15px;color:#26324d}.sx-dl{background:#1f7a4d;color:#fff!important}.sx-dl:hover{background:#17633e}
 body .sht .tblwrap{border:1px solid #bcc5d6;border-radius:6px;background:#fff;max-height:560px;overflow:auto;margin:0;padding:0}
+#sp10 .sht .tblwrap,#sp2 .sht .tblwrap{max-height:none}
 body .sht table.tbl{border-collapse:separate;border-spacing:0;margin:0;font-size:14px;width:100%}
 body .sht .tbl th{position:sticky;top:0;z-index:2;background:#e4e9f3;color:#1b2234;font-size:13px;letter-spacing:0;text-align:left;padding:9px 12px;border:0;border-right:1px solid #bcc5d6;border-bottom:1px solid #8f9cb6;white-space:nowrap}
 body .sht .tbl td{padding:8px 12px;border:0;border-right:1px solid #d9dfea;border-bottom:1px solid #d9dfea;color:#1b2234;vertical-align:top}
