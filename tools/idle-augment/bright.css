@@ -407,3 +407,8 @@ body .dt-b>.tblwrap .tbl.gt tr.gs>td:first-child,body .dt-b>.tblwrap .tbl.gt tr.
 body .sht .tbl.gt td.rep{color:#a3adc0!important}
 body .dt-b>.tblwrap .tbl.gt td:first-child .cl{font-weight:700!important;color:var(--ink)!important}
 body .dt-b>.tblwrap .tbl.gt tr.gs>td:first-child .cl{color:var(--ink)!important}
+
+/* 묶음 제목과 한 줄 설명(사용자 2026-12-22 4시 반) */
+.dt-b .bh{margin-top:40px!important;display:grid;gap:4px}.dt-b>.bh:first-child{margin-top:0!important}.dt-b .bh b{font:700 19px/1.45 'Pre';color:var(--ink)}.dt-b .bh span{font:500 15.5px/1.6 'Pre';color:#59627a;word-break:keep-all}
+@media print{.dt-b .bh{margin-top:18px!important;break-after:avoid}.dt-b .bh b{font-size:13px}.dt-b .bh span{font-size:11px}}
+.dt-b .bh+*{margin-top:12px!important}

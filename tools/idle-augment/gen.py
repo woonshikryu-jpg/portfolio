@@ -81,6 +81,9 @@ def blocks(text):
         m = re.match(r'^\*\*(.+)\*\*$', l.strip())
         if m:
             out.append(f'<p class="lead"><b>{inline(m.group(1))}</b></p>'); i += 1; continue
+        m = re.match(r'^#### (.+?)(?: \| (.+))?$', l)   # 묶음 제목과 한 줄 설명(사용자 2026-12-22: 표가 이어지는데 구분 제목과 설명이 없다)
+        if m:
+            out.append(f'<div class="bh"><b>{inline(m.group(1))}</b>' + (f'<span>{inline(m.group(2))}</span>' if m.group(2) else '') + '</div>'); i += 1; continue
         if l.startswith('근거('):
             rows = []
             while i < len(lines) and (lines[i].startswith('근거(') or (not lines[i].strip() and i + 1 < len(lines) and lines[i + 1].startswith('근거('))):
@@ -176,7 +179,7 @@ def readable(h):
         if td.find_parent(class_='sht'): continue
         t = td.decode_contents().strip(); L_ = r'([^:<(.]{2,18}(?:\([^)<:]*\))?): (?=.{6})'
         if re.match('^' + L_, t):
-            t = re.sub('^' + L_, r'<b class="cl">\1</b>', t); t = re.sub(r'(?<=다\.) ' + L_, r'<b class="cl more">\1</b>', t)
+            t = re.sub('^' + L_, r'<b class="cl">\1</b>', t); t = re.sub(r'(?<=[가-힣])\. ' + L_, r'<b class="cl more">\1</b>', t)
             t = re.sub(r'<b class="cl( more)?">([^<]*)</b>', lambda m_: f'<b class="cl{m_.group(1) or ""}">{_icons(m_.group(2))}{m_.group(2)}</b>', t)
             td.clear(); td.append(BeautifulSoup(t, 'html.parser'))
     return root.decode_contents()
