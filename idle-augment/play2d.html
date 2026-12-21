@@ -76,7 +76,7 @@ canvas{position:absolute;inset:0;width:1280px;height:720px}
 .card li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:#9aa6c2}
 .card li strong{color:#1e2433;font-weight:800}
 .card em{font-style:normal;font-weight:800}
-.card em.c-atk{color:#e2611b}.card em.c-spd{color:#1a9c8c}.card em.c-crit{color:#d6304f}.card em.c-hp{color:#1f9d55}.card em.c-tm{color:#5a6480}
+.card em.c-atk{color:#e2611b}.card em.c-spd{color:#1a9c8c}.card em.c-crit{color:#d6304f}.card em.c-hp{color:#1f9d55}.card em.c-tm{color:#5a6480}em.c-def{color:#1f7d4d;font-style:normal;font-weight:800}
 .card em.c-ice{color:#1f7fd1}.card em.c-fire{color:#e0451a}.card em.c-bolt{color:#b88a00}
 .card em.big{font-size:17px}.card li small{white-space:nowrap;font-size:12px;color:#5a6480}
 .card .note{font-size:11.5px;color:#8a93a8;margin-top:6px}
@@ -127,7 +127,7 @@ canvas{position:absolute;inset:0;width:1280px;height:720px}
 .hb{flex:1}.hl{display:flex;justify-content:space-between;align-items:baseline}.hl b{font-size:16px}.hp .hl span{font-size:14px;font-weight:700;color:#fff}.hp .bar{margin-top:4px}.trr{display:flex;align-items:center;gap:8px;margin-top:5px}.trr small{font-size:12px;color:#d3dbf0;white-space:nowrap}.hp .bar.tr{flex:1;height:7px;margin:0}.hp .bar.tr i{background:#ffb347}
 .tac{position:absolute;left:20px;bottom:104px;width:330px;background:rgba(20,24,40,.8);border-radius:12px;padding:10px 12px}.tac .tr1{display:flex;gap:6px;align-items:center}.tac b{font-size:13px;width:32px;flex:none}.tac p{font-size:12.5px;color:#d3dbf0;margin:6px 0 8px 38px;line-height:1.4;word-break:keep-all}
 .tac button{flex:1;font:700 12.5px Pre;color:#e6ecfa;background:#2b3250;border:2px solid #56628f;border-radius:9px;padding:7px 2px;cursor:pointer;white-space:nowrap}.tac button:hover{border-color:#ffd34d}.tac button[aria-pressed=true]{background:#ffd34d;border-color:#ffd34d;color:#1b2233}
-.allies{display:flex;gap:8px}.al{display:flex;gap:7px;align-items:center;background:rgba(20,24,40,.78);border-radius:12px;padding:6px 9px;width:122px}.al .pf{width:38px;height:38px;border-radius:9px}.al b{font-size:13px;display:block}.al .bar{width:60px;height:7px;border-radius:4px;background:#3a4262;overflow:hidden;margin:3px 0}.al .bar i{display:block;height:100%;background:#7db4ff}.al small{font-size:11.5px;color:#d3dbf0}.al.down{opacity:.6}
+.allies{display:flex;gap:8px}.al{display:flex;gap:7px;align-items:center;background:rgba(20,24,40,.78);border-radius:12px;padding:6px 9px;width:122px}.al .pf{width:38px;height:38px;border-radius:9px}.al b{font-size:13px;display:block}.al .bar{width:60px;height:7px;border-radius:4px;background:#3a4262;overflow:hidden;margin:3px 0}.al .bar i{display:block;height:100%;background:#7db4ff}.al small{font-size:11.5px;color:#d3dbf0}.al.down{opacity:.6}button.al{position:relative;border:2px solid #56628c;color:#fff;font-family:Pre;text-align:left;cursor:pointer;width:134px;padding:5px 8px}button.al:hover,button.al:focus-visible{border-color:#ffd34d;outline:none}.al .bar{display:block}.al em{position:absolute;right:7px;bottom:5px;font:700 11px Pre;color:#ffd34d;font-style:normal}
 .boss{position:absolute!important;left:50%;top:-560px;transform:translateX(-50%);width:640px}
 
 
@@ -190,6 +190,17 @@ canvas{touch-action:none}
 .pd h4+ul+h4+ul li,.pd h4+ul+.bn+h4+ul li{background:#fdf3dc}
 .pd.info{width:360px;padding:16px;max-height:372px}.pd.info p{margin-top:10px}.pd.info li small{display:none}
 .skillb.pas{border-color:#4fae86}.skillb.pas.rdy{border-color:#ffd34d}
+/* 일시정지 */
+.pause{z-index:9;background:rgba(10,12,22,.72)}.pbox{display:grid;grid-template-columns:300px 1fr;width:960px;background:#fff;color:#1e2433;border-radius:22px;overflow:hidden}
+.pl{background:#eef2fa;padding:32px 28px;display:flex;flex-direction:column}.pl h2{font-size:30px;font-weight:800;margin:0}.pl p{font-size:15px;line-height:1.55;color:#3a4358;margin:8px 0 6px;word-break:keep-all}
+.pb{font:700 16px Pre;color:#1e2433;background:#fff;border:2px solid #c9d2e6;border-radius:12px;padding:13px 10px;margin-top:12px;cursor:pointer;word-break:keep-all}.pb:hover{border-color:#4f7ff5}.pb.ask{background:#b8322a;border-color:#b8322a;color:#fff}
+.pr{padding:30px 32px}.pr h3{font-size:16px;font-weight:800;margin:0 0 12px;color:#1e2433}
+.pa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}.pa div{text-align:center}.pa img,.pa i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;object-fit:contain}.pa i{border:2px dashed #aab4cc;color:#5c667e;font:700 18px Pre;box-sizing:border-box}.pa b{display:block;font-size:15px}.pa small{font-size:13px;color:#4a5163}.pa .no b{font-weight:600;color:#4a5163}
+.pg{display:grid;grid-template-columns:1fr 1.25fr;gap:32px}.pg p{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;margin:0 0 9px}.pg p span{display:flex;gap:6px}
+.pg button{font:700 14px Pre;min-width:46px;padding:7px 10px;border-radius:9px;border:2px solid #c9d2e6;background:#fff;color:#3a4358;cursor:pointer}.pg button[aria-pressed=true]{background:#2f5fd8;border-color:#2f5fd8;color:#fff}
+.pg dl{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;margin:0;font-size:15px}.pg dt{font-weight:700}.pg dd{margin:0;color:#3a4358}
+.pause button:focus-visible{outline:3px solid #ffb800;outline-offset:2px}#btnPause{display:inline-grid;place-items:center}
+.pd.info.cls .ci .tl:last-child:nth-child(odd){grid-column:1/-1}
 </style>
 <script>if(/embed/.test(location.search))document.documentElement.classList.add('embed')</script>
 </head>
@@ -204,12 +215,12 @@ canvas{touch-action:none}
   <div class="slots" id="slots"></div>
   <div class="tac" id="tac"><div class="tr1"><b>작전</b><button data-t="atk">공격적으로</button><button data-t="def">수비적으로</button><button data-t="rng">원거리 먼저</button></div><p id="tacD"></p><div class="tr1"><b>후퇴</b><button data-f="0">안 함</button><button data-f="0.2">체력 20%</button><button data-f="0.3">30%</button><button data-f="0.5">50%</button></div></div>
   <div class="tip" id="tip"></div><aside class="pd info" id="info"></aside>
-  <button class="skillb s1" data-s="0"><img alt=""><span></span></button><button class="skillb s2" data-s="1"><img alt=""><span></span></button><p class="manh" id="manHelp">이동: 방향키, WASD, 화면 끌기 / 스킬: 1, 2</p>
+  <button class="skillb s1" data-s="0"><img alt=""><span></span></button><button class="skillb s2" data-s="1"><img alt=""><span></span></button><p class="manh" id="manHelp">이동: 방향키, WASD, 화면 끌기 / 스킬: 1, 2 / 일시정지: Esc</p>
   <div class="toast" id="toast"></div>
   <div class="bars">
     <div class="hp"><button class="pf" id="btnClass" aria-label="캐릭터 설명 보기"><img id="hpImg" alt=""><em>정보</em></button><div class="hb"><div class="hl"><b id="hpName">전사</b><span id="hpn"></span></div><div class="bar"><i id="hpbar"></i></div><div class="trr"><small id="trt"></small><div class="bar tr"><i id="trb"></i></div></div></div></div><div class="allies" id="allies"></div>
     <div class="boss" id="bossbox"><div class="top"><b id="bossName">잿불 군주</b><span id="bosst">제한 120초</span></div><div class="bar"><i id="bossbar"></i></div></div>
-    <div class="speed"><button id="btnAuto" aria-pressed="true">자동 전투</button><button id="sp1" class="on">×1</button><button id="sp2">×2</button></div>
+    <div class="speed"><button id="btnPause" aria-label="일시정지(Esc)" title="일시정지(Esc)"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z" fill="currentColor"/></svg></button><button id="btnAuto" aria-pressed="true">자동 전투</button><button id="sp1" class="on">×1</button><button id="sp2">×2</button></div>
   </div>
   <div class="ov start on" id="ovStart">
     <header class="sth"><h1>오늘은 어떤 전투를 만들어 볼까요?</h1><p class="seen" id="stSeen"></p></header>
@@ -218,9 +229,15 @@ canvas{touch-action:none}
     <aside class="c3"><div class="c3h"><h2>공격과 스킬</h2><span id="stHp"></span></div><div id="stClass"></div><button class="go" id="btnGo">시작하기</button></aside>
   </div>
   <div class="ov pick" id="ovPick"><h2 id="pickT">증강체 선택</h2><p class="sub" id="pickS"></p><div class="prow"><div class="cards" id="cards"></div><aside class="pd" id="pickD" aria-live="polite"></aside></div></div>
+  <div class="ov pause" id="ovPause" role="dialog" aria-modal="true" aria-labelledby="psT"><div class="pbox">
+    <div class="pl"><h2 id="psT">일시정지</h2><p id="psInfo"></p><button class="go" id="psGo">이어 하기</button><button class="pb" id="psRe"></button><button class="pb" id="psHome"></button></div>
+    <div class="pr"><h3>지금까지 고른 증강체</h3><div class="pa" id="psAug"></div>
+      <div class="pg"><section><h3>화면 설정</h3><p>화면 흔들림<button data-o="shake"></button></p><p>피해 숫자<button data-o="num"></button></p><p>전투 속도<span><button data-v="1">×1</button><button data-v="2">×2</button></span></p></section>
+      <section><h3>조작 방법</h3><dl><dt>이동</dt><dd>방향키, WASD, 화면 끌기</dd><dt>스킬</dt><dd>1, 2 또는 스킬 버튼</dd><dt>자동 전투</dt><dd>자동 전투 버튼으로 전환</dd><dt>설명 보기</dt><dd>캐릭터, 동료, 증강체 누르기</dd><dt>일시정지</dt><dd>Esc</dd></dl></section></div></div>
+  </div></div>
   <div class="ov result" id="ovRes"><div class="box"><h1 id="resT"></h1><p class="lead" id="resL"></p><div class="res-aug" id="resA"></div><div class="res-list" id="resList"></div><p class="seen" id="resSeen"></p><div class="two"><button class="go" id="btnAgain">같은 챕터 다시 하기</button><button class="go alt" id="btnOther">다른 챕터나 캐릭터 고르기</button></div></div></div>
 </div>
 </div></div>
-<script src="play2d.js?v=17"></script>
+<script src="play2d.js?v=19"></script>
 </body>
 </html>

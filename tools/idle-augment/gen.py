@@ -145,7 +145,7 @@ def two_line(t):
 # ---------- image slot ----------
 def shot(name, title, note, ratio='8/5'):
     """프로토타입에서 찍은 실제 전투 화면(idle-augment/img2d/shot)"""
-    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp?v=51" alt="{html.escape(note)}" loading="lazy">'
+    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp?v=52" alt="{html.escape(note)}" loading="lazy">'
             f'<figcaption><b>{html.escape(title)}</b>{html.escape(note)}</figcaption></figure>')
 
 def slot(title, note='', ratio='16/9', cls=''):
@@ -495,7 +495,7 @@ timeline = ('<div class="tl"><div class="tl-h"><b>한 전투의 흐름</b><span>
             f'<div class="tl-row">{"".join(cells)}</div></div>')
 
 VIMG = ['bow3', 'pick', 'bow4']  # 프로토타입 화면
-vals = ''.join(f'<div class="val"><div class="val-img"><img src="img2d/shot/{VIMG[int(n) - 1]}.webp?v=51" alt=""></div><span class="val-k">{k}</span><h3>{html.escape(t)}</h3><p>{inline(d)}</p></div>' for n, t, k, d in values)
+vals = ''.join(f'<div class="val"><div class="val-img"><img src="img2d/shot/{VIMG[int(n) - 1]}.webp?v=52" alt=""></div><span class="val-k">{k}</span><h3>{html.escape(t)}</h3><p>{inline(d)}</p></div>' for n, t, k, d in values)
 TITLE_MAIN, TITLE_SUB = title.split(': ', 1)
 keep = open('keep.css', encoding='utf8').read()
 page = open('tpl_clean.html', encoding='utf8').read()
