@@ -283,3 +283,26 @@ body .sht .dat td:nth-child(1){font-weight:500}
 .hero .hb-meta dt{margin:0 0 7px;color:var(--mute);font-size:12.5px}.hero .hb-meta dd{margin:0;font-size:15px}
 @media (min-width:1001px){.hb-say{white-space:nowrap}}
 @media (max-width:640px){.hb-say .nb{display:block}.hero .hb-meta{grid-template-columns:auto auto;gap:18px 28px}}
+
+/* 읽기 쉬운 설명(2026-12-22 사용자: 설명글이 안 읽힌다, 따로 떠 있는 글도 별로): 회색 상자를 없애고, 진하고 큰 글씨, 같은 틀 */
+.dt{background:none!important;padding:0!important;border-radius:0!important}
+.dt-h{margin-bottom:16px!important}.dt-h b{font-size:18px!important;font-weight:800!important;color:var(--ink)!important}
+.dt-b>*+*{margin-top:18px!important}
+.dt-b .nts,.dt-b>.tblwrap{background:#fff!important;border:1px solid #cfd8e8!important;border-radius:14px!important;overflow:hidden;padding:0!important}
+.dt-b>.tblwrap{overflow-x:auto}
+.nt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:8px 32px;padding:20px 24px}.nt+.nt{border-top:1px solid #e1e7f2}
+.nt b{font:800 17px/1.6 'Pre';color:var(--ink);word-break:keep-all;letter-spacing:-.01em}.nt p{margin:0!important;max-width:none!important;font:500 16px/1.75 'Pre'!important;color:#2d374d!important;word-break:keep-all}
+.nt.one{display:block}.nt.one p{font-weight:600!important;color:var(--ink)!important}
+.dt-b>.tblwrap table.tbl{margin:0!important;width:100%;border-collapse:collapse;font-size:16px!important}
+.dt-b>.tblwrap .tbl th{background:#eef3fc!important;color:#3a4766!important;font:700 14.5px/1.4 'Pre'!important;padding:13px 20px!important;border:0!important;border-bottom:1px solid #cfd8e8!important;text-align:left}
+.dt-b>.tblwrap .tbl td{padding:17px 20px!important;border:0!important;border-top:1px solid #e1e7f2!important;font:500 16px/1.7 'Pre'!important;color:#2d374d!important;word-break:keep-all;vertical-align:top;background:none!important}
+.dt-b>.tblwrap .tbl tr:first-child td{border-top:0!important}
+.dt-b>.tblwrap .tbl td:first-child,.dt-b>.tblwrap .tbl td:first-child *{font-weight:800!important;color:var(--ink)!important}
+.tbl td .cl{display:block;font-weight:800;color:var(--ink);margin-bottom:2px}
+.tbl td .cl.more{margin-top:10px}.nt i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;margin-right:10px;border-radius:50%;background:#e4ecfd;color:#2f5fe0;font:800 14px/1 'Pop','Pre'}
+.dt-b a{white-space:nowrap}
+.dt-b>ul.list li,.dt-b>ol.steps li{font-size:16px;line-height:1.75;color:#2d374d}
+.dt-b p.lead{font:800 18px/1.5 'Pre'!important;color:var(--ink)!important;margin-top:36px!important}
+@media (max-width:760px){.nt{grid-template-columns:1fr;padding:16px 18px}.dt-b>.tblwrap .tbl td,.dt-b>.tblwrap .tbl th{padding:12px 14px!important}}
+@media print{.nt b,.nt p,.dt-b>.tblwrap .tbl td{font-size:11px!important;line-height:1.55!important}.dt-b>.tblwrap .tbl th{font-size:10.5px!important}.nt{padding:10px 14px;break-inside:avoid}.dt-b>.tblwrap .tbl td{padding:8px 12px!important}}
+body .sht table.tbl{font-size:15px}body .sht .tbl th{font-size:14px}body .sht .tbl td{line-height:1.6}

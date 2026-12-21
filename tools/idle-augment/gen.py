@@ -133,10 +133,51 @@ def qa(md):
     assert all(len(x) == 3 for x in rows)
     return f'<p class="kb-msg qa-m">{inline(msg)}</p><div class="qa">' + ''.join(f'<section><div class="qa-q"><span>Q{n}</span><h4>{inline(q)}</h4></div><div class="qa-a"><h5>{inline(a)}</h5><p>{inline(d)}</p></div></section>' for n, (q, a, d) in enumerate(rows, 1)) + '</div>'
 
+def readable(h):
+    """설명 글을 표처럼 읽히게 한다(사용자 2026-12-22: 설명글이 안 읽히고, 따로 떠 있는 글이 별로).
+    떠 있는 문단, 회색 칸, 목록을 모두 같은 틀(왼쪽 굵은 핵심, 오른쪽 설명)로 바꾸고, 표 칸의 '이름: 설명'은 이름을 굵게 위로"""
+    from bs4 import BeautifulSoup
+    so = BeautifulSoup(f'<div id="r">{h}</div>', 'html.parser'); root = so.find(id='r'); grp = None
+    def ok(x): return x.count('<') == 2 * x.count('</') + x.count('<br')
+    def cut_(t):
+        """글 → (핵심, 설명)"""
+        m_ = re.match(r'^<(strong|b)(?:\s[^>]*)?>(.*?)</\1>\s*(?:<br\s*/?>)?\s*:?\s*(.+)$', t, flags=re.S)
+        if m_: return m_.group(2), m_.group(3)
+        m_ = re.match(r'^([^<:]{2,40}): (.{8,})$', t, flags=re.S)
+        if m_ and '다.' not in m_.group(1): return m_.group(1), m_.group(2)
+        for q in re.finditer(r'[다)]\.\s+', t):
+            if ok(t[:q.end()]): return t[:q.end()].strip(), t[q.end():].strip()
+        return None, t
+    def row(t, no=''):
+        l_, r_ = cut_(t); n_ = f'<i>{no}</i>' if no else ''
+        return BeautifulSoup(f'<div class="nt"><b>{n_}{l_}</b><p>{r_}</p></div>' if l_ else f'<div class="nt one"><p>{n_}{r_}</p></div>', 'html.parser')
+    for c in list(root.children):
+        if getattr(c, 'name', None) is None:
+            if str(c).strip(): grp = None
+            continue
+        cl = c.get('class') or []; rows = None
+        if c.name == 'p' and 'lead' not in cl: rows = [row(c.decode_contents().strip())]
+        elif c.name == 'div' and 'callout' in cl:
+            t = c.decode_contents().strip(); m_ = re.match(r'^<(?:strong|b|p|h\d)[^>]*>(.*?)</(?:strong|b|p|h\d)>\s*(?:<br\s*/?>)?\s*(.+)$', t, flags=re.S)
+            if m_: rows = [BeautifulSoup(f'<div class="nt"><b>{re.sub(r"</?(?:strong|b)>", "", m_.group(1))}</b><p>{re.sub(r"^<p[^>]*>|</p>$", "", m_.group(2).strip())}</p></div>', 'html.parser')]
+        elif c.name in ('ul', 'ol') and set(cl) & {'list', 'steps'}:
+            rows = [row(re.sub(r'^<(?:div|p|span)[^>]*>|</(?:div|p|span)>$', '', x.decode_contents().strip()), str(n) if c.name == 'ol' else '') for n, x in enumerate(c.find_all('li', recursive=False), 1)]
+        if not rows: grp = None; continue
+        if grp is None or c.name in ('ul', 'ol'): grp = so.new_tag('div', attrs={'class': 'nts'}); c.insert_before(grp)
+        for n in rows: grp.append(n)
+        c.extract()
+    for td in root.select('.tblwrap table.tbl td'):
+        if td.find_parent(class_='sht'): continue
+        t = td.decode_contents().strip(); L_ = r'([^:<(.]{2,18}(?:\([^)<:]*\))?): (?=.{6})'
+        if re.match('^' + L_, t):
+            t = re.sub('^' + L_, r'<b class="cl">\1</b>', t); t = re.sub(r'(?<=다\.) ' + L_, r'<b class="cl more">\1</b>', t)
+            td.clear(); td.append(BeautifulSoup(t, 'html.parser'))
+    return root.decode_contents()
+
 def detail(h, name=''):   # 이름은 내용에 맞춘다(사용자 2026-12-21: '세부 자료'가 어울리지 않음)
     if not h.strip(): return ''
     name = name or ('반론별 답변' if '<th>예상 반론</th>' in h else '근거 자료' if 'class="evidence"' in h or 'href="http' in h else '자세한 설명')
-    return f'<div class="dt"><div class="dt-h"><b>{name}</b></div><div class="dt-b">{h}</div></div>'
+    return f'<div class="dt"><div class="dt-h"><b>{name}</b></div><div class="dt-b">{readable(h)}</div></div>'
 
 def li(x):
     m = re.match(r'^([^:：]{2,24}): (.+)$', x)
