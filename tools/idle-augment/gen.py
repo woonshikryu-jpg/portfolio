@@ -127,6 +127,12 @@ def keyblock(md, hook=''):
            f'<ol class="kb-pts n{len(cards)}">{"".join(cards)}</ol></div>{img}</div>')
     return top, rest
 
+def qa(md):
+    msg = re.search(r'^\*\*(.+)\*\*$', md, flags=re.M).group(1)
+    rows = [[c.strip() for c in l.strip().strip('|').split(' | ')] for l in md.split('\n') if l.startswith('| ')][2:]
+    assert all(len(x) == 3 for x in rows)
+    return f'<p class="kb-msg qa-m">{inline(msg)}</p><div class="qa">' + ''.join(f'<section><div class="qa-q"><span>Q{n}</span><h4>{inline(q)}</h4></div><div class="qa-a"><h5>{inline(a)}</h5><p>{inline(d)}</p></div></section>' for n, (q, a, d) in enumerate(rows, 1)) + '</div>'
+
 def detail(h, name=''):   # 이름은 내용에 맞춘다(사용자 2026-12-21: '세부 자료'가 어울리지 않음)
     if not h.strip(): return ''
     name = name or ('반론별 답변' if '<th>예상 반론</th>' in h else '근거 자료' if 'class="evidence"' in h or 'href="http' in h else '자세한 설명')
@@ -359,6 +365,8 @@ for p in rest:
             if key == '7-2':
                 msg = re.search(r'\*\*(.+)\*\*', content).group(1)
                 bhtml = '<div class="oneline"><span>핵심 메시지</span><p>' + two_line(msg) + '</p></div>'
+            elif '| 질문 | 결론 | 설명 |' in content:   # 질문과 답: 요약 칸 없이 바로 읽히게(사용자 2026-12-21)
+                bhtml = qa(content)
             elif kb:
                 top, rest = kb
                 up = 'slot' in hook or 'afig' in hook or key in ('3-1', '4-5', '3-4')
