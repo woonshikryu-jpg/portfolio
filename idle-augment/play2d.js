@@ -389,7 +389,7 @@ const COMBO = {'sw_giant+sw_wave':'검기가 두 배로 커집니다', 'bw_blade
 function detailHTML(k, g, b, btn) {
   const d = CARDS[k], sy = synergy(k);
   return `<div class="dh"><img src="${ICON[k].src}" alt=""><div><b>${d.name}</b><span class="gr g-${g}">${GNAME[g]} ${TNAME[d.t]}</span></div></div><p>${descOf(k)}</p>
-    <h4>정확한 효과</h4><ul>${cardLines(k, b).map(l => `<li>${l}</li>`).join('')}</ul>${boosted(k, b) ? `<p class="bn">늦게 고른 만큼 <b>${b}배</b> 강해진 효과입니다</p>` : ''}
+    <h4>정확한 효과</h4><ul>${cardLines(k, b).map(l => `<li>${l}</li>`).join('')}</ul>${boosted(k, b) ? `<p class="bn">후반 강화로 인해 <b>${b}배</b> 강해진 효과입니다</p>` : ''}
     ${sy.length ? `<h4>지금 조합과 만나면</h4><ul>${sy.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}${btn || ''}`;
 }
 function paintDetail() {
