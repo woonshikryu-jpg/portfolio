@@ -393,7 +393,7 @@ function detailHTML(k, g, b, btn) {
 function paintDetail() {
   const i = S.hov >= 0 ? S.hov : S.sel, p = $('pickD');
   document.querySelectorAll('#cards .card').forEach((el, n) => el.classList.toggle('sel', n === S.sel));
-  if (i < 0) { p.innerHTML = '<p class="hint">카드를 누르면<br>정확한 효과와 고르기 버튼이 나옵니다</p>'; return; }
+  if (i < 0) { p.innerHTML = '<p class="hint">증강체 카드를 누르면<br>정확한 효과와 고르기 버튼이 나옵니다</p>'; return; }
   const c = S.cardsNow[i];
   p.innerHTML = detailHTML(c.k, c.g, BOOST[S.pickIdx], i === S.sel ? `<button class="go" id="btnPick">이 증강체 고르기</button>` : '');
 }
