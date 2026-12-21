@@ -380,7 +380,7 @@ _p6['arts'] = [(k_, h) for k_, h in _p6['arts'] if k_ != '6-3']
 _p6['body'] = _p6['pre'] + ''.join(h for _, h in _p6['arts'])
 _s63 = [s for s in _p6['subs'] if s[1] == '6-3']
 _p6['subs'] = [s for s in _p6['subs'] if s[1] != '6-3']
-_res = dict(k='result', label='RESULT', name='결과: 기대효과와 결론', head='회사는 증강체를 팔지 않아도 손해 보지 않습니다',
+_res = dict(k='result', label='RESULT', name='결과: 기대효과와 결론', head='유저의 즐거움이, 회사의 기회로 이어집니다',
             subs=_s63 + _p7['subs'], body=_a63 + _p7['body'], band='')
 for n_ in range(1, 7):
     _by[f'p{n_}']['label'] = f'CHAPTER 0{n_}'

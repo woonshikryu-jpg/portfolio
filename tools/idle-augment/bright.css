@@ -159,16 +159,25 @@ body{word-break:keep-all}
 .pr-l .big,.pr-l .big.wd{color:var(--blue)!important;-webkit-text-stroke:0!important}
 .pr-l .btn{border-radius:14px!important;font-size:17px!important;padding:19px 28px!important;box-shadow:0 5px 0 #2C52B8;transition:transform .12s,box-shadow .12s}
 .pr-l .btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 #2C52B8}.pr-l .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #2C52B8}
-/* 챕터 띠: 숫자는 색을 채우고 글씨에는 어두운 테두리 */
-.part-band{--ol:#1B2233}
-.part-band .part-big,.part-band .part-big.wd{color:#fff!important;-webkit-text-stroke:7px var(--ol)!important;paint-order:stroke fill;letter-spacing:-.02em}
-.part-band .part-big.wd{-webkit-text-stroke-width:5px!important}
-.part-band .part-h{-webkit-text-stroke:4.5px var(--ol);paint-order:stroke fill;stroke-linejoin:round;letter-spacing:0!important}
-.part-band .part-no,.part-band .part-name,.part-band .part-meta>span:not(.seg),.part-band .part-sub{color:#fff!important;-webkit-text-stroke:2.5px var(--ol);paint-order:stroke fill;font-size:16px!important;letter-spacing:.02em!important}
-.part-band .part-meta .seg i{height:7px!important;background:rgba(27,34,51,.35)!important}.part-band .part-meta .seg i.d{background:#fff!important}.part-band .part-meta .seg i.c{background:#1B2233!important}
-/* 띠 오른쪽 그림은 쓰지 않음 (12/21 사용자) */
+/* 챕터 띠: 색 띠 위에 흰 판을 놓고 진한 글씨 (12/21 사용자: 흰 글씨와 테두리는 읽기 불편) */
+.part-band{padding:44px 0 100px!important}
 .part-band .ph-grid::after{display:none!important}
+.part-band .ph-grid{background:none}
+.part-band .ph-grid{display:grid!important;grid-template-columns:auto 1fr!important;gap:44px!important;align-items:center}
+.part-band .ph-grid::before{content:'';position:absolute;inset:0 32px;background:#fff;border-radius:28px;box-shadow:0 24px 40px -24px rgba(20,25,45,.45)}
+.part-band .ph-grid>*{position:relative}
+.part-band .part-big{margin:40px 0 40px 44px;color:var(--num,var(--band))!important;-webkit-text-stroke:0!important;font-size:112px!important;line-height:1!important;letter-spacing:-.03em}
+.part-band .part-big.wd{font-size:58px!important}
+.part-band .ph-grid>div:last-child{padding:38px 44px 38px 0}
+.part-band .part-no{color:var(--num,var(--band))!important;font-size:15px!important;letter-spacing:.04em!important}
+.part-band .part-name{color:#1B2233!important;font-size:16px!important}
+.part-band .part-h{color:#1B2233!important;margin-top:14px!important;letter-spacing:-.02em!important}
+.part-band .part-sub,.part-band .part-meta{color:#4A5468!important}
+.part-band .part-meta{font-size:14px!important;margin-top:22px!important}
+.part-band .part-meta .seg i{height:6px!important;background:#E3E7F0!important}.part-band .part-meta .seg i.d{background:#B4BED2!important}.part-band .part-meta .seg i.c{background:var(--num,var(--band))!important}
+#pv-p1{--num:#B87400}#pv-p2{--num:#1B8757}#pv-p3{--num:#2F5AD8}#pv-p5{--num:#CF4338}#pv-p6{--num:#0F7C8D}#pv-detail{--num:#BE5A12}
+@media print{.part-band .ph-grid::before{display:none}}
 @media(max-width:1340px) and (min-width:821px){body.inpart .route .wrap{padding-left:104px!important}}
 @media(max-width:1100px){.tabs-p{grid-template-columns:repeat(5,minmax(0,1fr))}.tab-p.sel::after{display:none!important}}
-@media(max-width:820px){.tabs-p{grid-template-columns:repeat(3,minmax(0,1fr))}.tab-p{min-height:112px}.tab-p .tp-n,.tab-p.read .tp-n{font-size:20px}.part-band .part-h{-webkit-text-stroke-width:3.5px}.part-band .part-big{-webkit-text-stroke-width:5px!important}.part-band .part-no,.part-band .part-name,.part-band .part-meta>span:not(.seg){font-size:14px!important;-webkit-text-stroke-width:2.2px}}
-@media print{.part-band .part-h,.part-band .part-no,.part-band .part-name,.part-band .part-sub{-webkit-text-stroke:0}}
+@media(max-width:820px){.tabs-p{grid-template-columns:repeat(3,minmax(0,1fr))}.tab-p{min-height:112px}.tab-p .tp-n,.tab-p.read .tp-n{font-size:20px}}
+@media(max-width:820px){.part-band .ph-grid{grid-template-columns:1fr!important;gap:0!important}.part-band .ph-grid::before{inset:0 16px}.part-band .part-big,.part-band .part-big.wd{margin:24px 0 0 22px;font-size:58px!important}.part-band .ph-grid>div:last-child{padding:12px 22px 26px}}

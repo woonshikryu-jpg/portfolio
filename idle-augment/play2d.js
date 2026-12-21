@@ -247,7 +247,7 @@ function openPick() {
   if (force && CARDS[force]) { S.cardsNow[0].k = force; S.cardsNow[0].g = CARDS[force].g; }
   S.pickTimer = AUTO ? .5 : 10;
   $('pickT').textContent = `증강체 선택 ${idx + 1}/4, ${['챕터 시작', '3웨이브 뒤', '7웨이브 뒤', '11웨이브 뒤'][idx]}`;
-  $('pickS').innerHTML = `이번 선택은 <b>${GNAME[g]}</b> 등급입니다. 무기, 속성, 스킬, 동료 증강체가 섞여 나옵니다${BOOST[idx] > 1 ? ` (후반 보정 ×${BOOST[idx]})` : ''}.<br>지금 무기 <b>${WNAME[S.weapon]}</b>, 공격력 <b>${ATK()}</b>. 카드 아래 버튼으로 카드마다 1번 다시 뽑을 수 있습니다.`;
+  $('pickS').innerHTML = `이번 선택은 <b>${GNAME[g]}</b> 등급입니다. 무기, 속성, 스킬, 동료 증강체가 섞여 나옵니다${BOOST[idx] > 1 ? ` (후반 보정 ×${BOOST[idx]}, 카드의 피해에 이미 반영)` : ''}.<br>지금 무기 <b>${WNAME[S.weapon]}</b>, 공격력 <b>${ATK()}</b>. 카드 아래 버튼으로 카드마다 1번 다시 뽑을 수 있습니다.`;
   renderCards(); $('ovPick').classList.add('on');
 }
 /* 카드 3장은 서로 다른 종류에서 나온다. exclude: 지금 화면에 있는 다른 카드, not: 다시 뽑기로 버리는 카드 */
@@ -267,11 +267,14 @@ const N = (v, c) => `<em class="${c}">${v}</em>`;
 const P = v => Math.round(v * 100) + '%';
 function cardLines(k, b) {
   const wm = WPN[S.weapon].mul;
-  const ad = (r, c = 'c-atk') => `${N('공격력의 ' + P(r * b), c)}(약 ${Math.round(ATK() * r * b)})`;
-  const wd = r => `${N('공격력의 ' + P(r * b * wm), 'c-atk')}(약 ${Math.round(ATK() * r * b * wm)})`;   // 무기 공격
+  const num = (v, c) => `<em class="${c} big">${Math.round(v)}</em> 피해`;
+  const ad = (r, c = 'c-atk') => `${num(ATK() * r * b, c)} <small>(공격력 ${ATK()}의 ${P(r * b)})</small>`;
+  const wd = r => `${num(ATK() * r * b * wm, 'c-atk')} <small>(공격력 ${ATK()}의 ${P(r * b * wm)})</small>`;   // 무기 공격
+  const hit0 = Math.round(ATK() * wm), NM = {hero:'검사', ally_archer:'궁수', ally_mage:'마법사', merc_ice:'용병'};
+  const allies = n => S.party.slice(1).map(p => `${NM[p.k]} ${N(Math.round(p.dmg * b), 'c-atk')}`).join(', ') + ` 피해${n}`;
   const el = {fire:[`모든 공격에 화상: ${N('3초', 'c-fire')} 동안 초당 ${ad(R.burn, 'c-fire')}`, `불탄 적은 죽을 때 폭발: ${ad(R.boom, 'c-fire')}`],
     frost:[`${N('2번', 'c-ice')} 맞은 적은 ${N('2초', 'c-ice')} 동안 빙결(보스 5번, 1초)`, `언 적이 죽으면 파편: ${ad(R.shatter, 'c-ice')}`],
-    bolt:[`공격이 옆의 적 ${N('3마리', 'c-bolt')}에게 튐: 그 피해의 ${N(P(R.zap * b), 'c-bolt')}`]}[CARDS[k].el] || [];
+    bolt:[`공격이 옆의 적 ${N('3마리', 'c-bolt')}에게 튐`, `튄 번개: ${num(hit0 * R.zap * b, 'c-bolt')} <small>(기본 공격 ${hit0}의 ${P(R.zap * b)})</small>`]}[CARDS[k].el] || [];
   switch (k) {
     case 'sw_double': return [`2번째 베기: ${wd(R.double)}`];
     case 'sw_spin':   return [`베는 범위: ${N('앞쪽 → 주위 전체', 'c-atk')}`, `회전 베기: ${wd(R.spin)}`];
@@ -308,12 +311,12 @@ function cardLines(k, b) {
     case 'sk_zone':   return [`장판 위의 적: 0.5초마다 ${ad(R.zone)}`, `파티의 속성이 장판에도 붙음`];
     case 'sk_burst':  return [`폭발: 주위의 적에게 ${ad(R.sburst)}`];
     case 'sk_storm':  return [`충격파 ${N('1번 → 5번', 'c-atk')}: 한 번에 ${ad(R.skill)}`];
-    case 'al_follow': return [`동료의 추가 공격: 동료 공격력의 ${N(P(b), 'c-atk')}`];
+    case 'al_follow': return [`한 번에 ${allies('')}`];
     case 'al_thorn':  return [`가시 파동: ${ad(R.thorn, 'c-hp')}`];
-    case 'al_guard':  return [`보호막: ${N('최대 체력의 ' + P(R.shield * b), 'c-hp')}`, `깨질 때 폭발: ${ad(R.guard)}`];
+    case 'al_guard':  return [`보호막: <em class="c-hp big">${Math.round(S.hpMax * R.shield * b)}</em> 흡수 <small>(최대 체력 ${S.hpMax}의 ${P(R.shield * b)})</small>`, `깨질 때 폭발: ${ad(R.guard)}`];
     case 'al_merc':   return [`얼음 베기: ${N('0.7초', 'c-tm')}마다 ${ad(R.merc, 'c-ice')}`, `한 전투에 용병은 1명만`];
     case 'al_king':   return [`얼음 베기: ${N('0.7초', 'c-tm')}마다 ${ad(R.king, 'c-ice')}`, `서리 폭발: ${ad(R.nova, 'c-ice')}`, `한 전투에 용병은 1명만`];
-    case 'al_all':    return [`한 번에 동료 공격력의 ${N(P(b), 'c-atk')}, ${N('6번', 'c-atk')}`];
+    case 'al_all':    return [`한 번에 ${allies(`, ${N('6번', 'c-atk')} 연속`)}`];
   }
   return [];
 }
