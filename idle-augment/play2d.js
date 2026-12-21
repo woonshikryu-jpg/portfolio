@@ -428,7 +428,7 @@ const boosted = (k, b) => b > 1 && k !== 'sk_wide';
 function renderCards() {
   const boost = PL().boost[S.pickIdx];
   $('cards').innerHTML = S.cardsNow.map((c, i) => { const d = CARDS[c.k];
-    return `<div class="cwrap"><div class="card ${c.g} t-${d.t}${d.el ? ` e-${d.el}` : ''}${S.sel === i ? ' sel' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="${d.name}"><span class="gr g-${c.g}">${GNAME[c.g]} ${TNAME[d.t]}</span><img src="${ICON[c.k].src}" alt=""><b>${d.name}</b>
+    return `<div class="cwrap"><div class="card ${c.g}${S.sel === i ? ' sel' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="${d.name}"><span class="tp"><em class="g-${c.g}">${GNAME[c.g]}</em><b class="ty k-${d.el || d.t}">${d.el ? EN[d.el] + ' ' : ''}${TNAME[d.t]}</b></span><img src="${ICON[c.k].src}" alt=""><b>${d.name}</b>
       <p>${descOf(c.k)}</p>${boost > 1 ? `<span class="bst">${boosted(c.k, boost) ? `${boost}배 강해진 효과` : ''}</span>` : ''}<ul>${cardLines(c.k, boost).map(l => `<li>${l}</li>`).join('')}${d.el && elN(d.el) ? `<li class="up">${EN[d.el]} ${elN(d.el) + 1}장째: <b>${ESET[d.el][elN(d.el) - 1].n}</b></li>` : ''}</ul></div>
       <button class="rr" data-r="${i}" ${c.rr ? '' : 'disabled'} title="${c.rr ? '이 카드만 다시 뽑기(1번)' : '이미 다시 뽑았습니다'}" aria-label="다시 뽑기"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${c.rr ? '다시 뽑기 1번' : '다시 뽑음'}</button></div>`; }).join('');
   paintDetail();

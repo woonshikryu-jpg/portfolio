@@ -143,14 +143,15 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
 .pr{display:grid;gap:16px}.pr h3{margin-bottom:12px}
 .pa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pa div{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 4px}.pa img,.pa i{width:56px;height:56px;object-fit:contain;margin-bottom:8px}.pa i{display:grid;place-items:center;border:2px dashed var(--ln);border-radius:50%;color:var(--t2);font-size:18px;font-weight:700}.pa b{font-size:15px;line-height:22px}
 .pg{display:grid;grid-template-columns:1fr 1fr;gap:24px}.ln2{display:flex;justify-content:space-between;align-items:center;height:40px}.ln2+.ln2{border-top:1px solid #2b3552}.ln2 span:last-child{color:var(--t2);text-align:right}.ln2 .tg{height:32px;min-width:48px;margin-left:4px}.ln2 b.num{font-size:18px}
-/* 증강체 카드 색(사용자 2026-12-22): 시작 화면과 같은 차분한 톤. 종류마다 색이 다르고, 속성은 화염, 냉기, 번개로 다시 나눔. 등급은 이름표 색으로 구분 */
+/* 증강체 카드 색(사용자 2026-12-22): 등급 3가지로만 나눔. 일반 회색, 희귀 파랑, 전설 금색. 종류는 카드 오른쪽 위 색 이름표로 크게 표시 */
 #ovPick{background:rgba(20,26,38,.94)}
-#ovPick .card{--cb:#343f63;--ca:#4a5c94;background:var(--cb)}
-#ovPick .card.t-s{--cb:#463a5e;--ca:#684f8c}#ovPick .card.t-h{--cb:#533638;--ca:#704346}#ovPick .card.t-a{--cb:#2c4b44;--ca:#3b6f5f}
-#ovPick .card.e-frost{--cb:#2b4a5f;--ca:#3d6d8a}#ovPick .card.e-fire{--cb:#543a2d;--ca:#6f4733}#ovPick .card.e-bolt{--cb:#4d4529;--ca:#665a30}
+#ovPick .card{--cb:#3d4452;--ca:#535c6d;background:var(--cb)}
+#ovPick .card.r{--cb:#2c4468;--ca:#3c5c8b}#ovPick .card.l{--cb:#564623;--ca:#6f5b2c}
 #ovPick .card:hover{border-color:#8f9bb8}#ovPick .card.sel{background:var(--ca);border-color:#f0cd72}
-#ovPick .card li{background:rgba(14,19,30,.42)}#ovPick .card li small,#ovPick .card small{color:#d3dae7}
-#ovPick .card .gr{padding:2px 12px;line-height:20px;border-radius:12px;background:rgba(14,19,30,.5)}
+#ovPick .card li{background:rgba(14,19,30,.42)}#ovPick .card small{color:#d3dae7}
+#ovPick .tp{display:flex;align-items:center;justify-content:space-between;width:100%;line-height:28px}#ovPick .tp em{font-size:15px;font-weight:800}
+#ovPick .ty{box-shadow:0 0 0 1.5px rgba(255,255,255,.45);padding:0 14px;border-radius:14px;font-size:15px;font-weight:800;color:#fff;background:#4763b8}#ovPick .k-s{background:#7d50b5}#ovPick .k-h{background:#b04450}#ovPick .k-a{background:#2f8060}#ovPick .k-fire{background:#b8541f}#ovPick .k-frost{background:#28769f}#ovPick .k-bolt{background:#8a6b0a}
+#ovPick .card img{margin:6px 0 10px}
 #ovPick #pickD{--p:#262e3f;--c:#35405a;background:var(--p)}
 #ovPick .rr{background:#303a50}
 </style>
@@ -194,6 +195,6 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
   </div></div>
 </div>
 </div></div>
-<script src="play2d.js?v=51"></script>
+<script src="play2d.js?v=53"></script>
 </body>
 </html>
