@@ -1168,8 +1168,8 @@ function end() {
   S.state = 'end';
   $('resT').textContent = S.won ? '승리' : '패배';
   $('resL').textContent = S.won
-    ? `보스를 ${S.bossT.toFixed(0)}초 만에 잡았습니다. 증강체 ${PL().at.length}장으로 완성한 나만의 ${CLASS[S.weapon].name}입니다. 다른 캐릭터를 고르거나 다른 증강체를 쌓으면 같은 챕터에서도 전혀 다르게 싸웁니다.`
-    : '증강체는 보스를 잡기 위한 전제입니다. ' + `이 챕터의 약점은 ${EN[TH.weak]}입니다. 약점 속성과 무대를 함께 노리거나 캐릭터를 바꿔 다시 도전해 보세요.`;
+    ? `보스를 ${S.bossT.toFixed(0)}초 만에 잡았습니다. 증강체 ${PL().at.length}장으로 완성한 나만의 ${CLASS[S.weapon].name}입니다. 다른 무기를 고르거나 다른 증강체를 쌓으면 같은 챕터에서도 전혀 다르게 싸웁니다.`
+    : '증강체는 보스를 잡기 위한 전제입니다. ' + `이 챕터의 약점은 ${EN[TH.weak]}입니다. 약점 속성과 무대를 함께 노리거나 무기를 바꿔 다시 도전해 보세요.`;
   $('resA').innerHTML = S.aug.map(augCell).join('');
   const st = S.stats, ln = (k, v) => `<p class="ln2"><span>${k}</span><b class="num">${v}</b></p>`, rx = Object.values(S.react).reduce((a, v) => a + v, 0);
   $('resList').innerHTML = `<div>${ln('전투 시간', fmt(S.fightT))}${ln('처치한 적', st.kills + '마리')}${ln('속성 반응', rx + '번')}</div><div>${ln('풀숲 불길', st.fieldFire + '번')}${ln('얼린 물웅덩이', st.fieldIce + '번')}${ln('물웅덩이 전기', st.fieldBolt + '번')}</div>`;
@@ -1600,7 +1600,8 @@ function paintStart() {
   document.querySelectorAll('.chp').forEach(b => { b.setAttribute('aria-pressed', b.dataset.c === chapKey); b.querySelector('.ok').innerHTML = ['sword', 'bow', 'staff'].map(w => { const y = SAVE.win[winKey(b.dataset.c, w)]; return `<i class="${y ? 'y' : ''}" role="img" aria-label="${CLASS[w].name} ${y ? '클리어' : '아직 못 깸'}" title="${CLASS[w].name}: ${y ? '클리어' : '아직 못 깸'}"><s><img src="img2d/web/${WPN[w].img}.webp" alt=""></s></i>`; }).join(''); });   // 깬 캐릭터는 밝게 체크, 못 깬 캐릭터는 흐리게(사용자 2026-12-21)
   document.querySelectorAll('.wpn').forEach(b => { b.setAttribute('aria-pressed', b.dataset.w === WEAPON); b.classList.toggle('win', !!SAVE.win[winKey(chapKey, b.dataset.w)]); });
   const c = CLASS[WEAPON]; $('ovStart').dataset.c = chapKey;
-  $('stName').textContent = c.name; $('stRole').textContent = c.role; $('stWpn').textContent = WNAME[WEAPON]; $('stHp').textContent = c.hp.toLocaleString();
+  $('stName').textContent = `${WNAME[WEAPON]} ${c.name}`;   // 증강체는 무기를 따른다(사용자 2026-12-22)
+  $('stRole').textContent = c.role; $('stWpn').textContent = WNAME[WEAPON]; $('stHp').textContent = c.hp.toLocaleString();
   $('btnGo').textContent = `${TH.name}으로 출발하기`; document.querySelectorAll('.md').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === MODE)); $('mdD').textContent = MODE === 'h' ? '적이 강하고, 증강체를 6번 고릅니다' : '증강체를 4번 고릅니다'; $('stSeen').innerHTML = album(); $('stClass').innerHTML = classHTML(WEAPON);
 }
 document.querySelectorAll('.chp').forEach(b => b.onclick = () => { setChap(b.dataset.c); reset(); paintStart(); });

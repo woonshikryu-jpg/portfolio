@@ -157,6 +157,7 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
 #ovPick .card img{margin:6px 0 10px}
 #ovPick #pickD{--p:#262e3f;--c:#35405a;background:var(--p)}
 #ovPick .rr{background:#303a50}
+.st[hidden]{display:none}
 </style>
 <script>if(/embed/.test(location.search))document.documentElement.classList.add('embed')</script>
 </head>
@@ -182,7 +183,7 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
   <div class="ov start on" id="ovStart">
     <header class="sth"><h1>오늘은 어떤 전투를 만들어 볼까요?</h1><p class="seen" id="stSeen"></p></header>
     <nav class="pn c1" aria-label="챕터"><h2>챕터</h2><div class="mdr"><button class="cl md" data-m="n">보통</button><button class="cl md" data-m="h">어려움</button></div><small id="mdD"></small><button class="chp cl" data-c="forest"><img src="img2d/web/boss_ember_lord.webp" alt=""><span><b>잿불의 숲</b><em class="wk w-f">약점 냉기</em><small>작은 적이 떼로 몰려옵니다</small><span class="ok"></span></span></button><button class="chp cl" data-c="snow"><img src="img2d/web/boss_ember_lord_ice.webp" alt=""><span><b>서리 설원</b><em class="wk w-r">약점 화염</em><small>단단한 골렘이 자주 나옵니다</small><span class="ok"></span></span></button><button class="chp cl" data-c="swamp"><img src="img2d/web/boss_ember_lord_water.webp" alt=""><span><b>천둥 늪</b><em class="wk w-b">약점 번개</em><small>빠른 박쥐와 궁수가 많습니다</small><span class="ok"></span></span></button></nav>
-    <section class="pn c2"><h2>캐릭터</h2><div class="hero"><div class="ped"></div><canvas class="big" id="stHero" width="1040" height="800" aria-label="공격 모션 미리 보기"></canvas></div><div class="nm"><div><b class="h" id="stName"></b><span id="stRole"></span></div><div class="st"><small>무기</small><b id="stWpn"></b></div><div class="st"><small>체력</small><b id="stHp"></b></div></div><div class="wpns" role="group" aria-label="캐릭터"><button class="wpn cl" data-w="sword"><span class="th"><img src="img2d/web/hero.webp" alt=""></span><b>전사</b></button><button class="wpn cl" data-w="bow"><span class="th"><img src="img2d/web/ally_archer.webp" alt=""></span><b>궁수</b></button><button class="wpn cl" data-w="staff"><span class="th"><img src="img2d/web/ally_mage.webp" alt=""></span><b>마법사</b></button></div></section>
+    <section class="pn c2"><h2>무기</h2><div class="hero"><div class="ped"></div><canvas class="big" id="stHero" width="1040" height="800" aria-label="공격 모션 미리 보기"></canvas></div><div class="nm"><div><b class="h" id="stName"></b><span id="stRole"></span></div><div class="st" hidden><b id="stWpn"></b></div><span></span><div class="st"><small>체력</small><b id="stHp"></b></div></div><div class="wpns" role="group" aria-label="무기"><button class="wpn cl" data-w="sword"><span class="th"><img src="img2d/web/hero.webp" alt=""></span><b>검 전사</b></button><button class="wpn cl" data-w="bow"><span class="th"><img src="img2d/web/ally_archer.webp" alt=""></span><b>활 궁수</b></button><button class="wpn cl" data-w="staff"><span class="th"><img src="img2d/web/ally_mage.webp" alt=""></span><b>지팡이 마법사</b></button></div></section>
     <aside class="pn c3"><h2>공격과 스킬</h2><div id="stClass"></div><button class="go" id="btnGo">시작하기</button></aside>
   </div>
   <div class="ov pick" id="ovPick"><h1 id="pickT">증강체 선택</h1><p class="lead" id="pickS"></p><div class="prow"><button class="tg" id="btnAutoP" aria-pressed="false">자동 선택 꺼짐</button><div class="cards" id="cards"></div><aside class="pn dsc" id="pickD" aria-live="polite"></aside></div></div>
@@ -199,6 +200,6 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
   </div></div>
 </div>
 </div></div>
-<script src="play2d.js?v=54"></script>
+<script src="play2d.js?v=55"></script>
 </body>
 </html>
