@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>증강체 프로토타입: 잿불의 숲</title>
+<title>증강체 프로토타입</title>
 <style>
 @font-face{font-family:Pre;src:url(../assets/fonts/PretendardVariable.woff2) format('woff2');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -52,7 +52,7 @@ canvas{position:absolute;inset:0;width:1280px;height:720px}
 .speed button{pointer-events:auto;font:700 14px Pre;color:#fff;background:rgba(20,24,40,.85);border:2px solid #4b557a;border-radius:10px;padding:8px 13px;cursor:pointer}
 .speed button.on{border-color:#ffd34d;color:#ffd34d}
 /* toast */
-.toast{position:absolute;left:50%;top:128px;transform:translateX(-50%);background:rgba(20,24,40,.9);border:2px solid #ffd34d;color:#fff;font-weight:800;font-size:19px;padding:10px 22px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast{position:absolute;left:50%;top:178px;transform:translateX(-50%);background:rgba(20,24,40,.9);border:2px solid #ffd34d;color:#fff;font-weight:800;font-size:19px;padding:10px 22px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
 .toast small{display:block;font-weight:500;font-size:13.5px;color:#c9d2ea;margin-top:3px;text-align:center}
 /* overlays */
@@ -91,6 +91,49 @@ canvas{position:absolute;inset:0;width:1280px;height:720px}
 .wpn:hover,.wpn:focus-visible{transform:translateY(-4px);box-shadow:0 9px 0 #2f56b8,0 0 0 3px #4f7ff5;outline:0}
 .wpn:active{transform:translateY(3px);box-shadow:0 1px 0 #2f56b8,0 0 0 3px #4f7ff5}
 .wpn img{height:118px;display:block;margin:0 auto 8px}.wpn b{display:block;font-size:20px;font-weight:800}.wpn span{font-size:13.5px;color:#4a5163}
+.start .box{width:960px;padding:14px 28px 12px}.start .box h1{font-size:24px}.start .box .lead{margin-top:2px;font-size:14.5px;line-height:1.5}.start .box .info{display:none}.ov{z-index:6}.start .box h2.st{margin:9px 0 7px}.start .ci{margin-top:12px;padding:10px 14px;gap:6px 18px}.start .go{margin-top:12px;padding:11px}.start .seen{margin-top:9px}
+.box h2.st{font-size:16px;font-weight:800;margin:14px 0 8px}
+.chps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.chp,.wpn{position:relative;font-family:Pre;cursor:pointer;background:#fff;border:0;border-radius:16px;box-shadow:0 5px 0 #b9c6e4,0 0 0 3px #d5def1;color:#1e2433;transition:transform .12s,box-shadow .12s}
+.chp{display:flex;align-items:center;gap:8px;text-align:left;padding:10px 10px 10px 8px}
+.chp img{width:76px;height:76px;object-fit:contain;flex:none}.chp .tx{min-width:0}.chp b{display:block;font-size:18px;font-weight:800}
+.chp em{display:inline-block;font-style:normal;font-size:13px;font-weight:800;color:#fff;border-radius:99px;padding:3px 9px;margin:5px 0}
+.w-f{background:#2f7fe0}.w-r{background:#d9541a}.w-b{background:#8f6900}
+.chp small{display:block;font-size:12.5px;line-height:1.4;color:#4a5163;word-break:keep-all}
+.wpns{margin-top:0!important}.wpn{padding:10px!important}.wpn img{height:66px!important;margin-bottom:4px!important}.wpn b{font-size:18px!important}
+.chp:hover,.wpn:hover{transform:translateY(-3px)}
+.chp[aria-pressed=true],.wpn[aria-pressed=true]{background:#fff6d8;box-shadow:0 5px 0 #c79200,0 0 0 3px #ffc93c}
+.chp:focus-visible,.wpn:focus-visible{outline:3px solid #2f56b8;outline-offset:3px}
+.ok{position:absolute;right:8px;top:8px;font-style:normal;font-size:12px;font-weight:800;color:#157a4a}
+.seen{margin-top:12px;font-size:14px;color:#4a5163;display:flex;justify-content:center;gap:22px}.seen b{color:#1e2433}
+.start .go{margin-top:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .go{margin-top:12px;font-size:16px}.go.alt{background:#1e2433;box-shadow:0 5px 0 #000}
+.prow{display:flex;gap:26px;margin-top:20px;align-items:flex-start}.prow .cards{margin-top:0;gap:16px}.prow .card{width:246px;min-height:360px}
+.card.sel{box-shadow:0 0 0 5px #ffc93c,0 14px 0 rgba(0,0,0,.25);transform:translateY(-6px)}.card:focus-visible{outline:4px solid #ffc93c;outline-offset:3px}
+.pd{width:330px;background:#fff;color:#1e2433;border-radius:18px;padding:18px 20px;min-height:360px;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.pd .dh{display:flex;gap:12px;align-items:center}.pd .dh img{width:64px;height:64px;object-fit:contain}.pd .dh b{display:block;font-size:21px;font-weight:800;margin-bottom:5px}
+.pd .ty,.pd .gr{font-size:12.5px;font-weight:800;padding:3px 9px;border-radius:99px;color:#fff;display:inline-block}.g-n{background:#6d7893}.g-r{background:#2f6fe0}.g-l{background:#a87400}
+.pd p{font-size:15px;line-height:1.55;font-weight:600;margin-top:12px;word-break:keep-all}.pd h4{font-size:13.5px;font-weight:800;color:#4a5163;margin-top:14px}
+.pd ul,.tip ul{list-style:none;margin-top:6px}.pd li,.tip li{font-size:14px;line-height:1.55;padding-left:12px;position:relative;word-break:keep-all;margin-bottom:3px}.pd li::before,.tip li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#7c88a6}
+.pd em,.tip em{font-style:normal;font-weight:800;color:#c94f12}.pd em.big{font-size:18px}.pd small{font-size:12.5px;color:#4a5163;white-space:nowrap}
+.pd .bn,.pd .em2{font-size:13px;font-weight:500;color:#4a5163}.pd .em{font-weight:500;color:#4a5163;margin-top:0}.pd .go{font-size:16px;margin-top:16px;padding:13px 8px}
+.pd.info{display:none;position:absolute;right:22px;top:112px;min-height:0;max-height:356px;overflow:auto;z-index:3}.pd.info.on{display:block}.pd .x{position:absolute;right:10px;top:8px;width:34px;height:34px;border:0;background:none;font:700 24px Pre;color:#4a5163;cursor:pointer}
+.tip{display:none;position:absolute;right:204px;bottom:186px;width:300px;background:#141a2e;color:#fff;border:2px solid #ffd34d;border-radius:12px;padding:12px 14px;pointer-events:none!important;z-index:3}.tip.on{display:block}.tip b{font-size:16px}.tip em{color:#ffd34d}.tip small{color:#d3dbf0;font-size:12px}
+.slot{padding:0;font-family:Pre;font-size:16px;cursor:pointer;pointer-events:auto}.slot:disabled{cursor:default}
+.skillb{position:absolute;bottom:84px;width:88px;height:88px;border-radius:50%;border:4px solid #8b98c4;background:#2b3250;padding:0;overflow:hidden;cursor:pointer}.skillb.s1{right:302px}.skillb.s2{right:204px}
+.skillb img{width:100%;height:100%;display:block}.skillb::after{content:'';position:absolute;inset:0;background:conic-gradient(rgba(8,10,20,.72) var(--p,0deg),transparent 0)}.skillb span{position:absolute;inset:0;display:grid;place-items:center;font:900 28px Pre;color:#fff;text-shadow:0 2px 4px #000;z-index:1}.skillb.rdy{border-color:#ffd34d;box-shadow:0 0 16px rgba(255,211,77,.7)}
+.hp{display:flex;gap:10px;align-items:center;width:330px!important;padding:8px 12px!important}.pf{position:relative;width:62px;height:62px;border-radius:12px;overflow:hidden;background:#48557f;border:2px solid #8b98c4;padding:0;flex:none;display:block}.pf img{width:100%;display:block;object-fit:cover;object-position:top;height:135%}
+#btnClass{cursor:pointer;pointer-events:auto}#btnClass em{position:absolute;left:0;right:0;bottom:0;font:800 12px/18px Pre;color:#fff;background:rgba(10,14,26,.8)}#btnClass:hover{border-color:#ffd34d}
+.hb{flex:1}.hl{display:flex;justify-content:space-between;align-items:baseline}.hl b{font-size:16px}.hp .hl span{font-size:14px;font-weight:700;color:#fff}.hp .bar{margin-top:4px}.trr{display:flex;align-items:center;gap:8px;margin-top:5px}.trr small{font-size:12px;color:#d3dbf0;white-space:nowrap}.hp .bar.tr{flex:1;height:7px;margin:0}.hp .bar.tr i{background:#ffb347}
+.tac{position:absolute;left:20px;bottom:104px;width:330px;background:rgba(20,24,40,.8);border-radius:12px;padding:10px 12px}.tac .tr1{display:flex;gap:6px;align-items:center}.tac b{font-size:13px;width:32px;flex:none}.tac p{font-size:12.5px;color:#d3dbf0;margin:6px 0 8px 38px;line-height:1.4;word-break:keep-all}
+.tac button{flex:1;font:700 12.5px Pre;color:#e6ecfa;background:#2b3250;border:2px solid #56628f;border-radius:9px;padding:7px 2px;cursor:pointer;white-space:nowrap}.tac button:hover{border-color:#ffd34d}.tac button[aria-pressed=true]{background:#ffd34d;border-color:#ffd34d;color:#1b2233}
+.allies{display:flex;gap:8px}.al{display:flex;gap:7px;align-items:center;background:rgba(20,24,40,.78);border-radius:12px;padding:6px 9px;width:122px}.al .pf{width:38px;height:38px;border-radius:9px}.al b{font-size:13px;display:block}.al .bar{width:60px;height:7px;border-radius:4px;background:#3a4262;overflow:hidden;margin:3px 0}.al .bar i{display:block;height:100%;background:#7db4ff}.al small{font-size:11.5px;color:#d3dbf0}.al.down{opacity:.6}
+.boss{position:absolute!important;left:50%;top:-560px;transform:translateX(-50%);width:640px}
+.ci{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:14px;background:#f2f5fb;border-radius:14px;padding:12px 16px}.ci h4{font-size:14px;font-weight:800;color:#2f56b8;margin:0}.ci p{font-size:13px!important;line-height:1.5!important;font-weight:500!important;color:#3a4256!important;margin:2px 0 0!important;min-height:0!important;word-break:keep-all}.ci em{font-style:normal;font-weight:800;color:#c94f12}.ci .sk{display:flex;gap:9px}.ci .sk img{width:42px;height:42px;flex:none}
+.pd .ci{grid-template-columns:1fr;background:none;padding:0}.pd .dh span:not(.ty):not(.gr){font-size:13.5px;color:#4a5163}
+.manh{display:none;position:absolute;left:20px;bottom:232px;font-size:14px;font-weight:600;color:#fff;background:rgba(20,24,40,.78);border-radius:10px;padding:9px 14px}.manh.on{display:block}
+.speed #btnAuto{min-width:98px;border-color:#57d28a;color:#8ef0b0}.speed #btnAuto.man{border-color:#ffd34d;color:#ffd34d}
+canvas{touch-action:none}
 .rr{display:flex;align-items:center;justify-content:center;margin:12px auto 0;width:46px;height:46px;color:#fff;background:#2b3250;border:2px solid #6b7aa8;border-radius:12px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.3)}
 .rr:hover:not(:disabled){background:#3a4570;transform:rotate(-30deg)}
 .rr{transition:transform .15s}
@@ -118,26 +161,30 @@ canvas{position:absolute;inset:0;width:1280px;height:720px}
 <canvas id="cv" width="1280" height="720"></canvas>
 <div class="ui">
   <div class="hud">
-    <div class="chap"><b>잿불의 숲</b><span>샘플 챕터 프로토타입</span><br><span class="weak">보스 약점: 냉기</span></div>
+    <div class="chap"><b id="chName">잿불의 숲</b><span class="weak" id="chWeak">보스 약점: 냉기</span></div>
     <div class="waves"><div class="row" id="wrow"></div><div class="lab"><span id="wlab"><b>웨이브 1</b> / 15</span><span id="tlab">전투 시간 0:00</span></div></div>
   </div>
   <div class="slots" id="slots"></div>
+  <div class="tac" id="tac"><div class="tr1"><b>작전</b><button data-t="atk">공격적으로</button><button data-t="def">수비적으로</button><button data-t="rng">원거리 먼저</button></div><p id="tacD"></p><div class="tr1"><b>후퇴</b><button data-f="0">안 함</button><button data-f="0.2">체력 20%</button><button data-f="0.3">30%</button><button data-f="0.5">50%</button></div></div>
+  <div class="tip" id="tip"></div><aside class="pd info" id="info"></aside>
+  <button class="skillb s1" data-s="0"><img alt=""><span></span></button><button class="skillb s2" data-s="1"><img alt=""><span></span></button><p class="manh" id="manHelp">이동: 방향키, WASD, 화면 끌기 / 스킬: 1, 2</p>
   <div class="toast" id="toast"></div>
   <div class="bars">
-    <div class="hp"><span>파티 체력</span><div class="bar"><i id="hpbar"></i></div></div>
-    <div class="boss" id="bossbox"><div class="top"><b>잿불 군주</b><span id="bosst">제한 120초</span></div><div class="bar"><i id="bossbar"></i></div></div>
-    <div class="speed"><button id="sp1" class="on">×1</button><button id="sp2">×2</button></div>
+    <div class="hp"><button class="pf" id="btnClass" aria-label="캐릭터 설명 보기"><img id="hpImg" alt=""><em>정보</em></button><div class="hb"><div class="hl"><b id="hpName">전사</b><span id="hpn"></span></div><div class="bar"><i id="hpbar"></i></div><div class="trr"><small id="trt"></small><div class="bar tr"><i id="trb"></i></div></div></div></div><div class="allies" id="allies"></div>
+    <div class="boss" id="bossbox"><div class="top"><b id="bossName">잿불 군주</b><span id="bosst">제한 120초</span></div><div class="bar"><i id="bossbar"></i></div></div>
+    <div class="speed"><button id="btnAuto" aria-pressed="true">자동 전투</button><button id="sp1" class="on">×1</button><button id="sp2">×2</button></div>
   </div>
   <div class="ov start on" id="ovStart"><div class="box">
-    <h1>무기를 고르고 전투를 시작하세요</h1>
-    <p class="lead">파티는 자동으로 싸웁니다. 챕터 시작과 3, 7, 11웨이브 뒤에 증강체를 고르면 공격이 나가는 방식이 바뀝니다.</p>
-    <div class="wpns"><button class="wpn" data-w="sword"><img src="img2d/web/hero.webp" alt=""><b>검</b><span>앞의 적을 벱니다</span></button><button class="wpn" data-w="bow"><img src="img2d/web/ally_archer.webp" alt=""><b>활</b><span>화살을 한 발 쏩니다</span></button><button class="wpn" data-w="staff"><img src="img2d/web/ally_mage.webp" alt=""><b>지팡이</b><span>구체를 날립니다</span></button></div>
-    <div class="info"><div><span>적의 속성</span><b>화염</b></div><div><span>보스의 약점</span><b>냉기 (피해 ×1.5)</b></div><div><span>보스 제한 시간</span><b>120초, 넘으면 분노</b></div></div>
+    <h1>오늘은 어떤 전투를 만들어 볼까요?</h1>
+    <p class="lead">챕터와 캐릭터를 고르세요. 전투 중에 고르는 증강체 네 장이 내 캐릭터의 공격과 스킬을 바꿉니다.</p>
+    <h2 class="st">챕터</h2><div class="chps"><button class="chp" data-c="forest"><img src="img2d/web/boss_ember_lord.webp" alt=""><span class="tx"><b>잿불의 숲</b><em class="w-f">약점 냉기</em><small>작은 적이 떼로 몰려옵니다</small></span><i class="ok"></i></button><button class="chp" data-c="snow"><img src="img2d/web/boss_ember_lord_ice.webp" alt=""><span class="tx"><b>서리 설원</b><em class="w-r">약점 화염</em><small>단단한 골렘이 자주 나옵니다</small></span><i class="ok"></i></button><button class="chp" data-c="swamp"><img src="img2d/web/boss_ember_lord_water.webp" alt=""><span class="tx"><b>천둥 늪</b><em class="w-b">약점 번개</em><small>빠른 박쥐와 궁수가 많습니다</small></span><i class="ok"></i></button></div>
+    <h2 class="st">캐릭터</h2><div class="wpns"><button class="wpn" data-w="sword"><i class="ok"></i><img src="img2d/web/hero.webp" alt=""><b>전사</b><span>검, 가까이서 버티며 벱니다</span></button><button class="wpn" data-w="bow"><i class="ok"></i><img src="img2d/web/ally_archer.webp" alt=""><b>궁수</b><span>활, 멀리서 표식을 터뜨립니다</span></button><button class="wpn" data-w="staff"><i class="ok"></i><img src="img2d/web/ally_mage.webp" alt=""><b>마법사</b><span>지팡이, 넓은 곳을 휩씁니다</span></button></div>
+    <div id="stClass"></div><button class="go" id="btnGo">시작하기</button><p class="seen" id="stSeen"></p>
   </div></div>
-  <div class="ov pick" id="ovPick"><h2 id="pickT">증강체 선택</h2><p class="sub" id="pickS"></p><p class="timer" id="pickTimer"></p><div class="cards" id="cards"></div></div>
-  <div class="ov result" id="ovRes"><div class="box"><h1 id="resT"></h1><p class="lead" id="resL"></p><div class="res-aug" id="resA"></div><div class="res-list" id="resList"></div><button class="go" id="btnAgain">무기를 골라 다시 도전</button></div></div>
+  <div class="ov pick" id="ovPick"><h2 id="pickT">증강체 선택</h2><p class="sub" id="pickS"></p><div class="prow"><div class="cards" id="cards"></div><aside class="pd" id="pickD" aria-live="polite"></aside></div></div>
+  <div class="ov result" id="ovRes"><div class="box"><h1 id="resT"></h1><p class="lead" id="resL"></p><div class="res-aug" id="resA"></div><div class="res-list" id="resList"></div><p class="seen" id="resSeen"></p><div class="two"><button class="go" id="btnAgain">같은 챕터 다시 하기</button><button class="go alt" id="btnOther">다른 챕터나 캐릭터 고르기</button></div></div></div>
 </div>
 </div></div>
-<script src="play2d.js?v=7"></script>
+<script src="play2d.js?v=12"></script>
 </body>
 </html>

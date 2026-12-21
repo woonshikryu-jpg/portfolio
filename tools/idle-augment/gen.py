@@ -267,7 +267,7 @@ HOOKS = {
  '3-2': '<figure class="afig"><canvas data-anim="pick"></canvas><figcaption><b>고르는 기준</b>유저는 이번 챕터 적의 약점을 보고 통하는 카드를 고르고, 맞지 않는 카드는 그 카드만 리롤합니다</figcaption></figure>',
  '3-3': '<figure class="afig"><canvas data-anim="time"></canvas><figcaption><b>한 전투의 시간</b>유저는 증강체를 짧게 고르고, 고른 효과가 바꾼 전투를 길게 지켜봅니다</figcaption></figure>',
  '3-4': growth_bars(),
- '3-6': slots(shot('sword1', '검: 검기', '검을 벨 때마다 검기 3개가 날아갑니다'), shot('bow3', '활: 부채꼴 사격', '화살 한 발이 다섯 발로 퍼집니다'), shot('staff1', '지팡이: 마법 검', '구체 대신 마법 검으로 벱니다')),
+ '3-6': slots(shot('sword1', '검: 검기(전설)', '거대한 검기 3개가 화면 끝까지 날아갑니다'), shot('bow3', '활: 부채꼴 사격', '화살 한 발이 다섯 발로 퍼집니다'), shot('staff1', '지팡이: 마법 검', '구체 대신 마법 검으로 벱니다')),
  '4-1': slots(shot('bow1', '챕터 시작', '이중 사격: 화살이 두 번 날아갑니다'), shot('bow2', '3웨이브 뒤', '서리 칼날: 맞은 적이 얼어붙습니다'), shot('bow3', '7웨이브 뒤', '부채꼴 사격: 얼음 화살이 퍼집니다'), shot('bow4', '11웨이브 뒤', '서리 폭발: 주위를 통째로 얼립니다'), cols=2),
  '4-3': slots(shot('f_fire', '화염과 풀숲', '불길이 번져 적이 탑니다'), shot('f_ice', '냉기와 물웅덩이', '땅이 얼어 적이 느려집니다'), shot('f_bolt', '번개와 물웅덩이', '전기가 물을 타고 퍼집니다')),
  '4-5': shot('pick', '증강체 선택 화면(프로토타입)', '무기, 속성, 동료 카드가 한 화면에 섞여 나오고, 카드마다 정확한 피해 수치와 리롤 버튼이 있습니다', '9/4'),
@@ -400,8 +400,8 @@ _res = dict(k='result', label='RESULT', name='결과: 기대효과와 결론', h
 for n_ in range(1, 7):
     _by[f'p{n_}']['label'] = f'CHAPTER 0{n_}'
 _det = _by['detail']; _det.update(label='CHAPTER 07', name='샘플 챕터: 잿불의 숲')
-_prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='규칙을 읽는 대신, 직접 한 전투를 돌려 보세요',
-                                 subs=[('play', 'P-1', '플레이해 보기'), ('proof-b', 'P-2', '증명 계획')],
+_prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='내가 고른 선택이, 전투를 어떻게 바꾸는지 만나 보세요',
+                                 subs=[('play', 'P-1', '직접 플레이하기'), ('proof-b', 'P-2', '증명 계획')],
                                  body='{{PLAYBOARD}}' + _prf['body'].replace('<article class="sub" id="proof-b"><div class="sub-b">', '<article class="sub" id="proof-b"><div class="sub-h"><span class="sub-no">P-2</span><h3>증명 계획</h3></div><div class="sub-b">'))
 PARTS = [_by['p1'], _by['p2'], _by['p3'], _by['p4'], _by['p5'], _by['p6'], _det, _prf, _res]
 GATE = {}  # 12/18 사용자: 증강체(핵심 카드) 강제 선택 연출 삭제
@@ -501,7 +501,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>플레이해 보기</h3></div><div class="sub-b"><p class="play-note">샘플 챕터 「잿불의 숲」 한 판입니다. 파티는 자동으로 싸우고, 챕터 시작과 3, 7, 11웨이브 뒤에 증강체를 고릅니다. 10초 안에 고르지 않으면 한 장이 무작위로 골라집니다. 보스 약점과 무대에 맞게 고르면 보스를 더 빨리 잡습니다.</p><div class="play-frame"><iframe src="play2d.html?v=5" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="play-note">챕터 3개와 캐릭터 3명 가운데 하나씩 골라 시작합니다. 파티는 자동으로 싸우고, 전투 중에 증강체를 네 번 고르면 캐릭터의 공격과 스킬이 바뀝니다. 작전에서 싸우는 성향과 후퇴할 체력을 정할 수 있고, 원하면 직접 움직일 수도 있습니다. 재미를 빠르게 느끼도록 세 등급이 같은 확률로 나옵니다.</p><div class="play-frame"><iframe src="play2d.html?v=12" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())
