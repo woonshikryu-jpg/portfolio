@@ -145,10 +145,13 @@ const descOf = k => CARDS[k].desc.replace(/\{E\}/g, EN[TH.weak]);
 const GNAME = {n:'일반', r:'희귀', l:'전설'}, GCOL = {n:'#cfd8ea', r:'#5aa8ff', l:'#ffb02e'};
 /* 난이도: 보통은 증강체 4번, 어려움은 6번. 어려움은 적과 보스가 강하고 보스 패턴이 빨리 온다(사용자 2026-12-21) */
 const PLAN = {
-  n:{name:'보통', at:[0, 3, 7, 11], boost:[1, 1.2, 1.35, 1.5], foe:1.7, dmg:2.3, gap:1, boss:1},
-  h:{name:'어려움', at:[0, 2, 4, 7, 10, 13], boost:[1, 1.1, 1.2, 1.3, 1.4, 1.5], foe:3.2, dmg:3.3, gap:.7, boss:2.2}};
+  n:{name:'보통', at:[0, 3, 7, 11], boost:[1, 1.2, 1.35, 1.5], foe:1.7, dmg:2.3, gap:1, boss:1, heal:1, p2:.5, limit:120, pct:0, chain:0},
+  h:{name:'어려움', at:[0, 2, 4, 7, 10, 13], boost:[1, 1.1, 1.2, 1.3, 1.4, 1.5], foe:3.4, dmg:3.2, gap:.75, boss:1.9, heal:.75, p2:.5, limit:120, pct:.03, chain:1}};
 let MODE = 'n';
-const PL = () => PLAN[MODE], atName = i => PL().at[i] ? PL().at[i] + '웨이브 뒤' : '챕터 시작';
+/* 서리 설원은 단단한 골렘이 많아 같은 배수면 훨씬 어렵다. 어려움에서만 보스 체력과 피해를 따로 낮춘다(사용자 2026-12-21: 숲은 쉽고 설원은 못 깸) */
+const EASE = {snow:{boss:.78, dmg:.78, foe:.86}};
+const PLX = {}; const PL = () => { const e = MODE === 'h' && EASE[chapKey]; if (!e) return PLAN[MODE]; const k = MODE + chapKey; return PLX[k] = PLX[k] || {...PLAN[MODE], boss:PLAN[MODE].boss * e.boss, dmg:PLAN[MODE].dmg * e.dmg, foe:PLAN[MODE].foe * e.foe}; };
+const atName = i => PL().at[i] ? PL().at[i] + '웨이브 뒤' : '챕터 시작';
 
 /* 그림이 없는 증강체의 아이콘: 공격이 나가는 모양을 그린 약도 */
 const ICON = {};
@@ -212,7 +215,7 @@ const ICON = {};
     hp_leech:g => { g.beginPath(); g.moveTo(64, 104); g.bezierCurveTo(4, 62, 22, 18, 64, 46); g.bezierCurveTo(106, 18, 124, 62, 64, 104); g.fill(); D.arrow(g, 64, 124, -1.571, 1); },
     hp_quake:g => { g.save(); g.translate(20, -8); g.scale(.7, .7); g.beginPath(); g.moveTo(64, 104); g.bezierCurveTo(4, 62, 22, 18, 64, 46); g.bezierCurveTo(106, 18, 124, 62, 64, 104); g.fill(); g.restore(); D.ring(g, 64, 94, 28, 6); D.ring(g, 64, 94, 52, 6); },
     hp_revive:g => { g.beginPath(); g.moveTo(64, 104); g.bezierCurveTo(4, 62, 22, 18, 64, 46); g.bezierCurveTo(106, 18, 124, 62, 64, 104); g.fill(); g.lineWidth = 7; g.beginPath(); g.arc(64, 64, 58, 3.6, 5.8); g.stroke(); },
-    hp_titan:g => { D.man(g, 64, 66, 2.6); },
+    hp_titan:g => { g.beginPath(); g.arc(64, 28, 15, 0, 7); g.fill(); g.beginPath(); g.moveTo(22, 52); g.quadraticCurveTo(64, 38, 106, 52); g.lineTo(88, 80); g.lineTo(80, 116); g.lineTo(48, 116); g.lineTo(40, 80); g.closePath(); g.fill(); g.lineWidth = 15; g.beginPath(); g.moveTo(24, 58); g.lineTo(12, 88); g.moveTo(104, 58); g.lineTo(116, 88); g.stroke(); },
     al_follow:g => { D.man(g, 30, 44, .9); D.man(g, 30, 94, .9); D.arrow(g, 48, 44, .3, 48); D.arrow(g, 48, 92, -.3, 48); },
     al_all:g => { [30, 64, 98].forEach(y => { D.man(g, 24, y, .6); D.arrow(g, 40, y, 0, 22); D.arrow(g, 72, y, 0, 32); }); },
   };
@@ -266,7 +269,7 @@ function reset() {
     S.props.push({k:pud ? 'obj_puddle' : 'obj_bush', r:pud ? rnd(185, 250) : 0, x:(c + .5) / 5 * (WW - 240) + 120 + rnd(-90, 90), y:(r + .5) / 4 * (WH - 260) + 140 + rnd(-60, 60), on:false, t:0, cd:0}); }
 }
 /* 기술 피해 비율: 공격력(또는 최대 체력)의 몇 배인지. 카드 설명과 전투가 이 표를 같이 읽는다 */
-const R = {double:.8, spin:1.15, dash:2.3, wave:1.25, quake:2.6, clone:.9, throwS:1.9, giant:2.2,
+const R = {double:.8, spin:1.15, dash:2.3, wave:.8, quake:2.6, clone:.9, throwS:1.9, giant:2.2,
   arrow2:.8, pierceA:1, bounce:.75, fan:.7, bomb:1.1, rain:.6, blade:1.9, snipe:7.5,
   twin:.8, burstO:.8, ret:.9, orbit:.75, split:.7, beam:1.3, mblade:1.7, mbladeX:.9, hole:.5, holeX:3.4,
   burn:.35, boom:.8, meteor:2.2, nova:1.3, shatter:.6, sky:1.7, zap:.45, storm:.6, spear:2.2,
@@ -275,7 +278,7 @@ const R = {double:.8, spin:1.15, dash:2.3, wave:1.25, quake:2.6, clone:.9, throw
   hThorn:.08, hLeech:.01, hQuake:.18, hRev:.8, hTitan:.08, hTitanUp:1.6};   // 생존: 최대 체력의 몇 배인지
 const BASE_ATK = 120;
 const ATK = () => BASE_ATK;
-const WPN = {sword:{img:'hero', rate:.45, mul:1}, bow:{img:'ally_archer', rate:.5, mul:1.35}, staff:{img:'ally_mage', rate:.65, mul:1.55}};
+const WPN = {sword:{img:'hero', rate:.45, mul:1}, bow:{img:'ally_archer', rate:.5, mul:1.35}, staff:{img:'ally_mage', rate:.65, mul:1.7}};
 const reach = () => L('sw_giant') ? 270 : L('bw_blade') ? 170 + (L('bw_pierce') ? 50 : 0) : L('st_blade') ? 165 : 115;
 const SZ = 78, heroSz = () => L('hp_titan') ? 108 : 86;   // 사용자 2026-12-21: 주인공은 동료보다 살짝만 크게(머리 위 표시와 발밑 고리로도 구분)
 const ELS = () => Object.keys(S.el);
@@ -288,7 +291,7 @@ function startWave() {
   else S.queue.sort(() => Math.random() - .5);
   S.spawnT = 0; S.state = 'fight';
   updWaves();
-  if (S.wave === 15) { $('bossbox').style.display = 'block'; toast('보스: ' + TH.boss, `약점은 ${EN[TH.weak]}입니다. 체력 50%에서 2단계가 시작됩니다`); }
+  if (S.wave === 15) { $('bossbox').style.display = 'block'; toast('보스: ' + TH.boss, `약점은 ${EN[TH.weak]}입니다. 체력 ${PL().p2 * 100}%에서 2단계가 시작됩니다`); }
   else if (S.wave === 8) toast('궁수와 공중 적', '멀리서 쏘는 적이 나옵니다');
   else if (S.wave === 4) toast('단단한 적이 나옵니다', TH.tip);
 }
@@ -348,7 +351,7 @@ function cardLines(k, b) {
     case 'sw_double': return [`2번째 베기: ${wd(R.double)}`];
     case 'sw_spin':   return [`베는 범위: ${N('앞쪽 → 주위 전체', 'c-atk')}`, `회전 베기: ${wd(R.spin)}`];
     case 'sw_dash':   return [`${N('1.5초', 'c-tm')}마다 돌진, 길 위의 적: ${wd(R.dash)}`];
-    case 'sw_wave':   return [`싸움 방식: ${N('근접 → 원거리', 'c-atk')}`, `검기 ${N('3개', 'c-atk')}: 하나에 ${wd(R.wave)}`, `길 위의 적을 모두 꿰뚫음`];
+    case 'sw_wave':   return [`싸움 방식: ${N('근접 → 원거리', 'c-atk')}`, `검기 ${N('3개', 'c-atk')}: 하나에 ${wd(R.wave)}`, `길 위의 적을 모두 꿰뚫음`, `원거리라서 벨 때 차는 체력 회복이 없음`];
     case 'sw_quake':  return [`솟는 땅: ${wd(R.quake)}`, `앞쪽 ${N('5칸', 'c-tm')}까지 이어짐`];
     case 'sw_clone':  return [`분신 ${N('2명', 'c-atk')}: 하나에 ${wd(R.clone)}`];
     case 'sw_throw':  return [`날아갈 때와 돌아올 때 각각 ${wd(R.throwS)}`];
@@ -469,7 +472,7 @@ function choose(i) {
   if (k === 'hp_titan') { const q = S.hp / S.hpMax; S.hpMax = Math.round(S.hpMax * R.hTitanUp); S.hp = S.hpMax * q; }
   if (c.el) S.el[c.el] = Math.max(S.el[c.el] || 0, b);
   if (c.merc) S.party.push({k:MERC[TH.weak], x:S.hero.x + 70, y:S.hero.y - 30, sz:g === 'l' ? 88 : SZ, cd:0, rate:.7, dmg:ATK() * (g === 'l' ? R.king : R.merc) * b, kind:'lance', el:TH.weak, bob:.7, ox:74, oy:-34, join:1, hp:1700, hpMax:1700, down:0, scd:99});
-  S.hp = Math.min(S.hpMax, S.hp + S.hpMax * .25); S.party.forEach(p => { if (!p.main) { p.hp = p.hpMax; p.down = 0; } });
+  heal(S.hpMax * .25); S.party.forEach(p => { if (!p.main) { p.hp = p.hpMax; p.down = 0; } });
   $('ovPick').classList.remove('on'); showInfo(-1);
   S.pickIdx++; renderSlots();
   S.cine = {k, g, t:0, life:1.5};   // 고르는 순간 연출
@@ -518,14 +521,14 @@ function heroAttack(h) {
   if (w === 'sword') {
     if (L('sw_wave')) {   // 검기: 베기가 거대한 검기가 되어 날아간다
       const vol = (a0, k) => (L('sw_spin') ? [0, 1, 2, 3, 4, 5].map(i => i * 1.047) : [-.28, 0, .28]).forEach(da => shoot(h, a0 + da, {type:'wave', dmg:A * R.wave * L('sw_wave') * k * (L('sw_giant') ? 1.4 : 1), pierce:1, els, size:L('sw_giant') ? 3.6 : 2, big:L('sw_giant') ? 1 : 0, sp:760, life:1.05}));
-      S.fx.push({type:'slash', x:h.x, y:h.y - 30, a:ang, r:120, t:0, life:.3, c:col, w:1.6}); vol(ang, 1); rage(5); if (S.zerk > 0) S.hp = Math.min(S.hpMax, S.hp + 7); S.shake = Math.max(S.shake, 4);
+      S.fx.push({type:'slash', x:h.x, y:h.y - 30, a:ang, r:120, t:0, life:.3, c:col, w:1.6}); vol(ang, 1); rage(5); S.shake = Math.max(S.shake, 4);
       if (L('sw_double')) later(.16, () => vol(ang + .14, R.double * L('sw_double')));
     } else {
       const m = L('sw_giant') ? R.giant * L('sw_giant') : 1, one = (k, a) => {
         if (L('sw_giant')) { S.fx.push({type:'giant', x:h.x, y:h.y - 20, a, r:rng, c:col, t:0, life:.4}); S.shake = Math.max(S.shake, 7); }
-        if (L('sw_spin')) { spinAt(h, rng, A * m * k * R.spin * L('sw_spin'), col); rage(5); if (S.zerk > 0) S.hp = Math.min(S.hpMax, S.hp + 6); }
+        if (L('sw_spin')) { spinAt(h, rng, A * m * k * R.spin * L('sw_spin'), col); rage(5); if (S.zerk > 0) heal(6); }
         else { S.fx.push({type:'slash', dir:[1, -1, 1][S.nAtk % 3] * h.face, x:h.x, y:h.y - 30, a, r:rng, t:0, life:.3, c:col, w:L('sw_giant') ? 2.2 : 1});
-          alive().forEach(e => { if (dist(h, e) < rng + e.r && Math.cos(Math.atan2(e.y - h.y, e.x - h.x) - a) > -.1) { hit(e, A * m * k, {els, big:!!L('sw_giant') || last, kb:last ? {x:h.x, y:h.y, f:90} : null}); rage(1.6); if (S.zerk > 0) S.hp = Math.min(S.hpMax, S.hp + 2); } }); } };
+          alive().forEach(e => { if (dist(h, e) < rng + e.r && Math.cos(Math.atan2(e.y - h.y, e.x - h.x) - a) > -.1) { hit(e, A * m * k, {els, big:!!L('sw_giant') || last, kb:last ? {x:h.x, y:h.y, f:90} : null}); rage(1.6); if (S.zerk > 0) heal(2); } }); } };
       one(1, ang); if (last) { S.fx.push({type:'quake', x:h.x + Math.cos(ang) * rng * .6, y:h.y + Math.sin(ang) * rng * .6, t:0, life:.35, r:rng * .7, c:'#ffe9a0'}); S.shake = Math.max(S.shake, 5); }
       if (L('sw_double')) later(.13, () => one(R.double * L('sw_double'), ang + .5));
     }
@@ -568,8 +571,8 @@ function heroAttack(h) {
     }
   }
   if (L('st_blade') && L('st_hole') && S.nAtk % 4 === 0) hole(h, ang, A, els);
-  if (w === 'sword' || melee) S.hp = Math.min(S.hpMax, S.hp + S.hpMax * .002);   // 흡혈: 전사와 근접 전설은 공격할 때마다 최대 체력의 0.2% 회복
-  if (L('hp_titan')) { flashSlot('hp_titan'); S.fx.push({type:'ring', x:h.x, y:h.y, r:200, c:'#ffb0bc', t:0, life:.3}); area(h.x, h.y, 190, S.hpMax * R.hTitan * L('hp_titan'), {els:ELS(), noCrit:1}); }
+  if (melee) heal(S.hpMax * .002);   // 흡혈: 가까이서 싸울 때만(검기는 원거리라 없음, 사용자 2026-12-21). 전사와 근접 전설은 공격할 때마다 최대 체력의 0.2% 회복
+  if (L('hp_titan')) { flashSlot('hp_titan'); S.fx.push({type:'wave0', x:h.x, y:h.y, r:215, c:'#ff5470', t:0, life:.34}, {type:'shock', x:h.x, y:h.y + 14, r:215, c:'#ff8296', t:0, life:.42}, {type:'quake', x:h.x, y:h.y, r:205, c:'#ff6a80', t:0, life:.5}); S.shake = Math.max(S.shake, 3); area(h.x, h.y, 190, S.hpMax * R.hTitan * L('hp_titan'), {els:ELS(), noCrit:1}); }
   if (L('bw_homing') && S.nAtk % 3 === 0) { flashSlot('bw_homing'); for (let i = 0; i < 3; i++) S.shots.push({type:'arrow', hom:1, x:h.x, y:h.y - 60, vx:(i - 1) * 260 + rnd(-40, 40), vy:-300, life:2.2, age:0, spd:700, dmg:ATK() * WPN.bow.mul * R.homing * L('bw_homing'), els:ELS(), size:1, hs:0, hitSet:new Set()}); }
   if (L('al_follow') && S.nAtk % 3 === 0) { flashSlot('al_follow'); S.party.forEach((p, i) => { if (i) later(.05 * i, () => allyAttack(p, L('al_follow'))); }); }
   ['sw_double','sw_spin','sw_wave','sw_clone','sw_giant','bw_double','bw_pierce','bw_bounce','bw_fan','bw_bomb','bw_blade','bw_snipe','st_twin','st_burst','st_return','st_split','st_beam','st_blade','st_hole'].forEach(flashSlot);
@@ -711,7 +714,7 @@ function react(e, name, c, r, k, els) {
 }
 function killed(e) {
   S.stats.kills++;
-  if (L('hp_leech') && S.hp > 0) { S.hp = Math.min(S.hpMax, S.hp + S.hpMax * R.hLeech * L('hp_leech')); flashSlot('hp_leech'); }
+  if (L('hp_leech') && S.hp > 0) { heal(S.hpMax * R.hLeech * L('hp_leech')); flashSlot('hp_leech'); }
   S.fx.push({type:'pop', x:e.x, y:e.y - e.sz * .3, t:0, life:.35, r:e.r * 1.4});
   if (e.burnT > 0 && S.el.fire) {   // 불탄 적은 터진다(연쇄)
     S.stats.explodes++; boom(e.x, e.y - 10, '#ff8a2a', 110, true); S.shake = Math.max(S.shake, 2);
@@ -916,7 +919,7 @@ function update(dt) {
   S.slotFlash = S.slotFlash.map(v => Math.max(0, v - dt));
 
   if (S.state === 'fight' && !S.queue.length && !S.enemies.length && S.wave < 15) {
-    S.hp = Math.min(S.hpMax, S.hp + S.hpMax * .12); S.party.forEach(p => { if (!p.main) { p.hp = Math.min(p.hpMax, p.hp + p.hpMax * .3); } });
+    heal(S.hpMax * .12); S.party.forEach(p => { if (!p.main) { p.hp = Math.min(p.hpMax, p.hp + p.hpMax * .3); } });
     if (PL().at.includes(S.wave)) openPick(); else startWave();
   }
   if (S.hp <= 0 && S.state === 'fight') { S.won = false; S.state = 'over'; setTimeout(end, 500); }
@@ -968,11 +971,11 @@ $('allies').addEventListener('click', ev => { const b = ev.target.closest('.al')
 const TAC = {atk:{n:'공격적으로', d:'적이 몰린 곳으로 파고듭니다', near:.75}, def:{n:'수비적으로', d:'거리를 벌리며 싸웁니다', near:1.5}, rng:{n:'원거리 먼저', d:'궁수와 나는 적부터 노립니다', near:1}};
 let TACK = 'atk', FLEE = .3;
 function pickFoe(p, r) { if (TACK === 'rng') { const t = nearestTo(p, r, e => e.ranged || e.fly); if (t) return t; } if (TACK === 'atk' && p.main && r > 1000) return crowd(1200, 160) || nearestTo(p, r); return nearestTo(p, r); }
-function paintTac() { document.querySelectorAll('#tac [data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === TACK)); document.querySelectorAll('#tac [data-f]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.f === FLEE)); $('tacD').textContent = TAC[TACK].d; }
+function paintTac() { document.querySelectorAll('#tac [data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === TACK)); document.querySelectorAll('#tac [data-f]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.f === FLEE)); $('tacD').textContent = TAC[TACK].d; $('fleeD').textContent = FLEE ? `체력이 ${Math.round(FLEE * 100)}% 남으면 물러납니다` : '끝까지 물러나지 않습니다'; }
 document.querySelectorAll('#tac [data-t]').forEach(b => b.onclick = () => { TACK = b.dataset.t; if (S.hero) S.hero.retT = 0; paintTac(); b.blur(); });
 document.querySelectorAll('#tac [data-f]').forEach(b => b.onclick = () => { FLEE = +b.dataset.f; paintTac(); b.blur(); });
 function regen(dt) {
-  S.calm += dt; if (S.calm > 2.5 && S.hp < S.hpMax) S.hp = Math.min(S.hpMax, S.hp + S.hpMax * (S.flee ? .1 : .05) * dt);
+  S.calm += dt; if (S.calm > 2.5 && S.hp < S.hpMax) heal(S.hpMax * (S.flee ? .1 : .05) * dt);
   S.party.forEach(p => { if (p.main || p.down) return; p.calm = (p.calm || 0) + dt; if (p.calm > 2.5) p.hp = Math.min(p.hpMax, p.hp + p.hpMax * .05 * dt); });
   const q = S.hp / S.hpMax;
   if (!S.flee && !MANUAL && FLEE && q < FLEE && S.fleeCd <= 0) { S.flee = true; S.fleeT = 9; label(S.hero.x, S.hero.y - 110, '물러나 체력을 채웁니다'); }
@@ -1022,9 +1025,11 @@ function dmgParty(d, amb) {
   if (S.hp <= 0 && L('hp_revive') && !S.revived) { const h = S.hero; S.revived = 1; S.hp = S.hpMax * .5; flashSlot('hp_revive'); label(h.x, h.y - 120, '불굴: 다시 일어납니다'); S.shake = 18; boom(h.x, h.y - 30, '#ff6a80', 300, true); S.fx.push({type:'shock', x:h.x, y:h.y, t:0, life:.6, c:'#ffd0d8', r:380});
     later(.02, () => alive().forEach(e => { if (dist(e, h) < 340 + e.r) hit(e, S.hpMax * R.hRev * L('hp_revive'), {els:ELS(), big:1, noCrit:1, kb:{x:h.x, y:h.y, f:260}}); })); }
 }
+/* 회복은 모두 여기를 지난다. 어려움에서는 절반만 찬다(사용자 2026-12-21: 전사는 어려움도 무조건 깬다) */
+function heal(v) { S.hp = Math.min(S.hpMax, S.hp + v * PL().heal); }
 function onHurt() {   // 맞을 때 나가는 증강체: 가시 갑옷, 반격
   const h = S.hero, tm = S.tm;
-  if (L('hp_thorn') && S.t >= (tm.hThorn || 0)) { tm.hThorn = S.t + .5; flashSlot('hp_thorn'); S.fx.push({type:'ring', x:h.x, y:h.y - 20, r:170, c:'#ff8a9c', t:0, life:.3}); later(.01, () => area(h.x, h.y, 170, S.hpMax * R.hThorn * L('hp_thorn'), {els:ELS(), noCrit:1})); }
+  if (L('hp_thorn') && S.t >= (tm.hThorn || 0)) { tm.hThorn = S.t + .5; flashSlot('hp_thorn'); S.fx.push({type:'wave0', x:h.x, y:h.y, r:180, c:'#c9d6ea', t:0, life:.25}); for (let i = 0; i < 8; i++) S.fx.push({type:'spike', x:h.x + Math.cos(i * .785) * 110, y:h.y + Math.sin(i * .785) * 70, t:0, life:.32, s:.6, c:'#d5e0f2'}); later(.01, () => area(h.x, h.y, 170, S.hpMax * R.hThorn * L('hp_thorn'), {els:ELS(), noCrit:1})); }
   if (L('sw_counter') && S.t >= (tm.counter || 0) && S.hold <= 0) { tm.counter = S.t + .6; flashSlot('sw_counter'); later(.01, () => spinAt(h, 165, ATK() * R.counter * L('sw_counter'), elCol(ELS(), '#ffffff'))); }
 }
 /* 보스 패턴: 보스마다 3가지를 차례로 쓴다. 바닥에 위험한 곳을 먼저 보여 주고 때린다(사용자 2026-12-21: 화염, 냉기 보스가 샌드백 같다) */
@@ -1055,7 +1060,7 @@ function warnHit(f) {   // 예고가 끝나면 터진다
   if (b && f.k === 'charge') { b.ch = {x:b.x, y:b.y, x2:f.x + Math.cos(f.a) * (f.len - 90), y2:f.y + Math.sin(f.a) * (f.len - 90), t:0}; }
   if (f.k === 'pool') haz(f.x, f.y, f.r, 5, 24);
   if (f.k === 'frz' && inWarn(f, h)) { S.hold = 1; label(h.x, h.y - 110, '얼어붙었습니다'); }
-  S.party.forEach(p => { if (!p.down && inWarn(f, p)) dmgOne(p, f.d); });
+  S.party.forEach(p => { if (!p.down && inWarn(f, p)) dmgOne(p, f.d + (p.main ? S.hpMax * PL().pct / PL().dmg : 0)); });   // 어려움: 최대 체력의 5%를 더해, 체력이 많아도 아프다
 }
 /* 자동 전투도 위험한 곳을 피한다. 수비적일수록 잘 피하고, 직접 조작하면 유저가 피한다 */
 const DODGE = {atk:.45, rng:.6, def:.85};
@@ -1075,14 +1080,15 @@ function bossAct(b, dt, d) {
   if ((b.atkT -= dt) <= 0) {
     b.lunge = .5; const p = P.list[(b.pi = (b.pi === undefined ? 0 : b.pi + 1)) % P.list.length];
     b.atkT = P.gap * (S.phase2 ? .78 : 1) * PL().gap; $('bossName').textContent = `${TH.boss}: ${p[0]}`; p[1](b, S.hero, enr);
+    if (PL().chain && S.phase2) later(.9, () => { if (b.hp <= 0 || S.state !== 'fight') return; const q = P.list[(b.pi = b.pi + 1) % P.list.length]; $('bossName').textContent = `${TH.boss}: ${p[0]}, ${q[0]}`; q[1](b, S.hero, enr); });   // 어려움 2단계: 두 패턴을 이어서
   }
-  if (!S.phase2 && b.hp < b.max * .5) {
+  if (!S.phase2 && b.hp < b.max * PL().p2) {
     S.phase2 = true; toast(TH.p2[0], TH.p2[1]);
     if (chapKey === 'forest') S.props.filter(p => p.k === 'obj_bush').forEach(igniteBush);
   }
   const guard = chapKey === 'forest' ? S.props.some(p => p.k === 'obj_puddle' && p.on) : chapKey === 'snow' ? S.props.some(p => p.k === 'obj_bush' && p.on) : S.shockT > 0;
   if (S.phase2) dmgParty((guard ? 4 : 16) * dt * enr, guard);
-  if (!S.enraged && S.bossT > 120) { S.enraged = true; toast('분노: 보스의 피해가 2배가 됩니다', '제한 시간 120초가 지났습니다'); }
+  if (!S.enraged && S.bossT > PL().limit) { S.enraged = true; toast('분노: 보스의 피해가 2배가 됩니다', `제한 시간 ${PL().limit}초가 지났습니다`); }
 }
 /* 도감: 지금까지 고른 증강체와 깬 조합을 이 브라우저에 남긴다 */
 let SAVE = {seen:{}, win:{}}; try { SAVE = JSON.parse(localStorage.getItem('ia-proto') || '') || SAVE; } catch (e) {}
@@ -1136,7 +1142,7 @@ function hud() {
   $('tlab').textContent = `전투 시간 ${fmt(S.fightT)}`;
   document.querySelectorAll('.slot').forEach((el, i) => el.classList.toggle('glow', S.slotFlash[i] > 0));
   const b = S.enemies.find(e => e.boss);
-  if (b) { $('bossbar').style.width = Math.max(0, b.hp / b.max * 100) + '%'; $('bosst').textContent = S.enraged ? '분노' : `남은 시간 ${Math.max(0, 120 - S.bossT).toFixed(0)}초`; }
+  if (b) { $('bossbar').style.width = Math.max(0, b.hp / b.max * 100) + '%'; $('bosst').textContent = S.enraged ? '분노' : `남은 시간 ${Math.max(0, PL().limit - S.bossT).toFixed(0)}초`; }
 }
 
 /* ---------- 그리기 ---------- */

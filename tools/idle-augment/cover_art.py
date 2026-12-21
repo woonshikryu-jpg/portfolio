@@ -1,5 +1,5 @@
 """표지 그림: 전사가 고른 증강체(검기)로 보스를 베는 장면. 이미 있는 게임 그림을 합쳐 img2d/cover.webp(투명)로 저장한다.
-카드 3장은 규칙대로 같은 등급(전설), 서로 다른 종류: 혹한의 창(속성), 검기(무기, 고른 카드), 용병 대장(동료). 숫자 225 = 검기 150 × 후반 강화 1.5"""
+카드 3장은 규칙대로 같은 등급(전설), 서로 다른 종류: 혹한의 창(속성), 검기(무기, 고른 카드), 용병 대장(동료). 숫자 144 = 검기 96 × 후반 강화 1.5"""
 import io, os
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -9,7 +9,7 @@ def moon(x, y, s, a, o=1):   # 초승달 모양 검기
 def card(x, y, r, ic, t, n, on=0):
     w, h = (384, 508) if on else (318, 420)
     return f'<div class="c{" on" if on else ""}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({r}deg)"><small>전설 {t}</small><img src="file://{W}/{ic}.webp"><b>{n}</b></div>'
-num = lambda x, y, s, r=0: f'<b class="n" style="left:{x}px;top:{y}px;font-size:{s}px;transform:rotate({r}deg)">225</b>'
+num = lambda x, y, s, r=0: f'<b class="n" style="left:{x}px;top:{y}px;font-size:{s}px;transform:rotate({r}deg)">144</b>'
 H = f'''<!doctype html><meta charset="utf-8"><style>
 @font-face{{font-family:P;src:url(file://{os.path.abspath("../../assets/fonts")}/PretendardVariable.woff2);font-weight:100 900}}
 *{{margin:0;box-sizing:border-box}}body{{width:1320px;height:1000px;position:relative;font-family:P,Pretendard,"Noto Sans CJK KR",sans-serif;overflow:hidden}}
