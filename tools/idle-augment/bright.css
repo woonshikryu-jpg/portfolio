@@ -238,7 +238,19 @@ body{word-break:keep-all}
 .spflow{overflow-x:auto;background:#fff;border:1px solid #d5dbe8;border-radius:14px;padding:22px;margin:0 0 28px}.spflow svg{display:block;min-width:860px;width:100%;height:auto}
 .spflow .b{fill:#fff;stroke:#7d8bab;stroke-width:1.6}.spflow .e{fill:#26324d}.spflow .q{fill:#fff4d6;stroke:#c98a0b;stroke-width:1.6}.spflow .l{fill:none;stroke:#5a6680;stroke-width:1.8}.spflow .l.d{stroke-dasharray:5 5}
 .spflow text{font-family:inherit;text-anchor:middle}.spflow .t{font-size:18px;font-weight:700;fill:#1b2234}.spflow .e+.t{fill:#fff}.spflow .s{font-size:14px;fill:#4a5468}.spflow .k{font-size:14px;font-weight:700;fill:#8a5a00}
-.sp-h{font-size:18px;font-weight:700;color:#1b2234;margin:30px 0 10px}.sp-h span{font-size:15px;font-weight:500;color:#4a5468;margin-left:6px}
-.sptb td b{display:block;white-space:nowrap}.sptb td small{display:block;font-size:12px;color:#5b667c;font-weight:400}.sptb td:nth-child(2),.sptb td:nth-child(3){white-space:nowrap}.sptb td:nth-child(5){min-width:300px}
 .sg{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:6px;background:#eceff5;color:#3c465a}.sg.r{background:#e2ecff;color:#1f55c4}.sg.l{background:#fdf0cc;color:#7a5200}
 .spflow .e~.s:nth-of-type(2){fill:#4a5468}.spflow .e+.t+.s{fill:#d5dcec}
+/* 명세 표: 엑셀처럼 칸마다 선을 긋고, 긴 표는 안에서 스크롤 */
+.sht{margin:26px 0 0}.sht-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}.sht-h b{font-size:18px;font-weight:700;color:#1b2234}
+.sht-c,.sx-dl{font:inherit;font-size:15px;font-weight:700;border-radius:8px;padding:8px 16px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.sht-c{background:#fff;color:#2b3a5c;border:1px solid #b9c3d8}.sht-c:hover{background:#eef2fa}.sht-c.ok{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+.sx{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#eaf6ef;border:1px solid #b5dcc6;border-radius:12px;padding:16px 20px;margin:0 0 24px}.sx p{margin:0;font-size:15px;color:#26324d}.sx-dl{background:#1f7a4d;color:#fff!important}.sx-dl:hover{background:#17633e}
+body .sht .tblwrap{border:1px solid #bcc5d6;border-radius:6px;background:#fff;max-height:560px;overflow:auto;margin:0;padding:0}
+body .sht table.tbl{border-collapse:separate;border-spacing:0;margin:0;font-size:14px;width:100%}
+body .sht .tbl th{position:sticky;top:0;z-index:2;background:#e4e9f3;color:#1b2234;font-size:13px;letter-spacing:0;text-align:left;padding:9px 12px;border:0;border-right:1px solid #bcc5d6;border-bottom:1px solid #8f9cb6;white-space:nowrap}
+body .sht .tbl td{padding:8px 12px;border:0;border-right:1px solid #d9dfea;border-bottom:1px solid #d9dfea;color:#1b2234;vertical-align:top}
+body .sht .tbl :is(th,td):last-child{border-right:0}body .sht .tbl tr:last-child td{border-bottom:0}
+body .sht .dat td{white-space:nowrap}body .sht .dat td.nu{text-align:right;font-variant-numeric:tabular-nums}
+body .sht .dat td:nth-child(1){font-weight:500}
+@media(max-width:760px){.sx{flex-direction:column;align-items:flex-start}}
+@media print{.sht-c,.sx{display:none}body .sht .tblwrap{max-height:none;overflow:visible;break-inside:auto}body .sht .tbl th{position:static}body .sht .tbl :is(th,td){font-size:8px;padding:3px 4px;white-space:normal}}

@@ -334,7 +334,7 @@ function cardLines(k, b) {
     case 'bw_bomb':   return [`폭발: 주위의 적에게 ${wd(R.bomb)}`];
     case 'bw_rain':   return [`화살 ${N('14발', 'c-atk')}: 한 발에 ${wd(R.rain)}`];
     case 'bw_blade':  return [`싸움 방식: ${N('원거리 → 근접', 'c-atk')}`, `활대 베기: 주위의 적을 밀어내며 모두에게 ${wd(R.blade)}`, `가까이서 싸우는 대신 받는 피해 ${N('30% 감소', 'c-def')}`];
-    case 'bw_snipe':  return [`${N('1.6초', 'c-tm')} 동안 힘을 모아 한 발`, `거대한 화살: ${wd(R.snipe)}, 모두 꿰뚫음`];
+    case 'bw_snipe':  return [`${N('1.5초', 'c-tm')} 동안 힘을 모아 한 발`, `거대한 화살: ${wd(R.snipe)}, 모두 꿰뚫음`];
     case 'st_twin':   return [`구체 ${N('1개 → 2개', 'c-atk')}: 하나에 ${wd(R.twin)}`];
     case 'st_burst':  return [`폭발: 주위의 적에게 ${wd(R.burstO)}`];
     case 'st_return': return [`갈 때와 올 때 각각 ${wd(R.ret)}`, `구체가 적을 꿰뚫음`];

@@ -481,6 +481,16 @@ table.tbl{font-size:14.5px}
 <script>
 {{AUGJS}}
 </script>
+<script>
+/* 시스템 명세: 표를 엑셀에 붙일 수 있는 글(탭으로 칸, 줄바꿈으로 줄)로 복사 */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.sht-c');if(!b)return;
+  var s=[].map.call(b.closest('.sht').querySelectorAll('tr'),function(r){return [].map.call(r.cells,function(c){return c.textContent.replace(/\s+/g,' ').trim();}).join('\t');}).join('\r\n');
+  function done(ok){b.textContent=ok?'복사했습니다':'복사하지 못했습니다';b.classList.toggle('ok',ok);clearTimeout(b._t);b._t=setTimeout(function(){b.textContent='표 복사';b.classList.remove('ok');},1800);}
+  function old(){var a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(_){ }a.remove();done(ok);}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(function(){done(true);},old);else old();
+});
+</script>
 <script>{{ANIMJS}}</script>
 </body>
 </html>

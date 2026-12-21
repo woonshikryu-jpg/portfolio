@@ -423,29 +423,37 @@ def spec_flow():
     box(0, 2, '증강체 적용', '보정을 곱해 파티에 붙임'); box(1, 2, '체력 회복', '주인공 25%, 동료 전부'); box(2, 2, '연출 1.5초'); box(3, 2, '다음 웨이브 시작', kind='e')
     lab(542, Y[0] + 28, '예'); lab(X[3] + BW / 2 + 12, Y[1] + BH + 28, '예', 'start')
     ln(f'M{X[1]+BW/2} {Y[0]-10}V18H{X[0]+BW/2}V{Y[0]-3}', 1); lab(X[1] - 34, 12, '아니요: 다음 웨이브 진행')
-    ln(f'M{X[3]+BW/2} {Y[1]-10}V{Y[1]-26}H{X[2]+BW/2}V{Y[1]-3}', 1); lab(X[2] + BW + 34, Y[1] - 10, '다른 카드를 누름')
+    ln(f'M{X[3]+BW/2} {Y[1]-10}V{Y[1]-26}H{X[2]+BW/2}V{Y[1]-3}', 1); lab(X[2] + BW + 34, Y[1] - 33, '아니요: 다른 카드를 누름')
     o.append('</svg></div>'); return ''.join(o)
-def spec_cards():
-    C = json.load(open('cards.json', encoding='utf8')); out = []
-    for t, w, h in [('무기', '검', '무기: 검(전사)'), ('무기', '활', '무기: 활(궁수)'), ('무기', '지팡이', '무기: 지팡이(마법사)'), ('속성', None, '속성(공용)'), ('스킬', None, '스킬'), ('동료', None, '동료(공용)')]:
-        R = [c for c in C if c['t'] == t and (not w or c['w'] == w)]
-        tr = ''.join(f'<tr><td><b>{c["name"]}</b><small>{c["k"]}</small></td><td><span class="sg {dict(일반="n", 희귀="r", 전설="l")[c["g"]]}">{c["g"]}</span></td><td>{c["w"]}</td><td>{html.escape(c["desc"])}</td><td>{"<br>".join(html.escape(x) for x in c["lines"])}</td></tr>' for c in R)
-        out.append(f'<h4 class="sp-h">{h} <span>{len(R)}장</span></h4><div class="tblwrap"><table class="tbl wide sptb"><thead><tr><th>카드</th><th>등급</th><th>무기</th><th>바뀌는 모습</th><th>정확한 수치</th></tr></thead><tbody>{tr}</tbody></table></div>')
-    return ''.join(out)
+import spec_tables as ST
+def spec_data():
+    def tb(t):
+        G = dict(일반='n', 희귀='r', 전설='l')
+        td = lambda x: f'<td{" class=nu" if re.fullmatch(r"-?[0-9.]+", x) else ""}>' + (f'<span class="sg {G[x]}">{x}</span>' if x in G else html.escape(x)) + '</td>'
+        return '<div class="tblwrap"><table class="tbl wide dat"><thead><tr>' + ''.join(f'<th>{h}</th>' for h in t[0]) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(td(x) for x in r) + '</tr>' for r in t[1]) + '</tbody></table></div>'
+    return ''.join(tb(t) for t in (ST.HER, ST.PICK, ST.CARD, ST.EFF))
 def spec_ui(name, w, h, alt, boxes):
     bx = ''.join(f'<i style="left:{a/w*100:.2f}%;top:{b/h*100:.2f}%;width:{(c-a)/w*100:.2f}%;height:{(d-b)/h*100:.2f}%"><b>{n}</b></i>' for n, (a, b, c, d) in enumerate(boxes, 1))
     return f'<figure class="slot refshot"><div class="rs"><img src="img2d/shot/{name}.webp?v=59" alt="{alt}" loading="lazy">{bx}</div></figure>'
-SPX = {'@@FLOW@@': spec_flow(), '@@CARDS@@': spec_cards(),
+SPX = {'@@FLOW@@': spec_flow(), '@@DATA@@': spec_data(),
        '@@UI1@@': spec_ui('pick', 1600, 838, '증강체 선택 화면에 번호를 붙인 그림', [(380, 48, 1220, 138), (36, 164, 371, 500), (394, 512, 730, 684), (394, 697, 729, 749), (1110, 164, 1564, 640), (1130, 657, 1543, 729)]),
        '@@UI2@@': spec_ui('battle', 1600, 900, '전투 화면에 번호를 붙인 그림', [(233, 20, 1260, 90), (1272, 20, 1580, 90), (20, 596, 380, 770), (28, 788, 368, 873), (378, 788, 882, 873), (1026, 788, 1202, 873), (1216, 788, 1572, 873)])}
 sp_sub, sp_list = [], []
-for s_ in re.split(r'^## ', open('spec.md', encoding='utf8').read(), flags=re.M)[1:]:
+for s_ in re.split(r'^## ', open('spec.md', encoding='utf8').read().replace('@@N@@', str(len(ST.EFF[1]))), flags=re.M)[1:]:
     sh, _, sb = s_.partition('\n'); mm = re.match(r'^(\d+)\. (.+)$', sh.strip()); key, stitle = mm.group(1), mm.group(2)
     fig = next((x for x in ('@@FLOW@@', '@@UI1@@', '@@UI2@@') if x in sb), '')
     top, rest = keyblock(sb.replace(fig, '') if fig else sb)
-    bh = top + SPX.get(fig, '') + detail(blocks(rest).replace('<p>@@CARDS@@</p>', SPX['@@CARDS@@']))
+    bh = top + SPX.get(fig, '') + detail(blocks(rest).replace('<p>@@DATA@@</p>', SPX['@@DATA@@']))
     sp_list.append(('sp' + key, 'S-' + key, stitle))
     sp_sub.append(f'<article class="sub" id="sp{key}"><div class="sub-h"><span class="sub-no">S-{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bh}</div></article>')
+# 표마다 이름과 복사 버튼을 붙이고, 같은 표를 엑셀 파일(spec_xlsx.py)로도 만든다
+SPT = iter(['용어', '처리 단계', '등급별 카드 수', '예외 처리', '캐릭터 기준값', '선택 시점과 보정', '카드 목록', '카드 효과', '선택 화면 요소', '전투 화면 요소'])
+_xl = '<a class="sx-dl" href="augment-spec.xlsx" download="증강체_시스템_명세.xlsx">엑셀 파일 받기</a>'
+def _sht(m): return f'<div class="sht"><div class="sht-h"><b>{next(SPT)}</b><button type="button" class="sht-c">표 복사</button></div>{m.group(0)}</div>'
+sp_sub = [re.sub(r'<div class="tblwrap">.*?</div>', _sht, a, flags=re.S) for a in sp_sub]
+assert next(SPT, None) is None
+for n in (0, 3): sp_sub[n] = sp_sub[n].replace('<div class="dt">', f'<div class="sx"><p><b>모든 표를 엑셀 파일 하나로 받을 수 있습니다.</b> 표마다 있는 표 복사 버튼을 누르고 엑셀에 붙여 넣어도 칸이 그대로 나뉩니다.</p>{_xl}</div><div class="dt">', 1)
+open('spec_tables.html', 'w', encoding='utf8').write(''.join(sp_sub))
 _spec = dict(k='spec', label='CHAPTER 08', name='시스템 명세', head='규칙과 수치를, 바로 개발할 수 있게 정리합니다', subs=sp_list, body=''.join(sp_sub), band='')
 
 # ---- chapter restructure (site only) ----
