@@ -107,12 +107,16 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
 .pick .lead{color:var(--t2);margin:4px 0 20px}.pick .lead b{font-weight:800}
 .prow{position:relative}#btnAutoP{position:absolute;right:0;top:-56px;height:40px;padding:0 16px;font-size:15px;font-weight:700;background:#3b4a72;color:#fff;border:2px solid #6377ab}#btnAutoP:hover{background:#4a5c8c;border-color:#8fa4da}#btnAutoP[aria-pressed=true]{background:var(--y);color:#1d1600;border-color:var(--y);font-weight:800}
 .prow{display:grid;grid-template-columns:auto 336px;gap:16px;align-items:stretch}.cards{display:grid;grid-template-columns:repeat(3,248px);gap:16px}.cwrap{display:flex;flex-direction:column;gap:8px}
-.card{flex:1;background:var(--p);border:2px solid transparent;border-radius:16px;padding:16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:380px}.card:hover{border-color:var(--ln)}.card.sel{border-color:var(--y)}
+.card{flex:1;background:var(--p);border:2px solid transparent;border-radius:16px;padding:16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:456px}.card:hover{border-color:var(--ln)}.card.sel{border-color:var(--y)}
 .card .gr{line-height:18px}.card img{width:88px;height:88px;object-fit:contain;margin:12px 0}.card>b{font-size:18px;font-weight:800;line-height:24px}.card p{min-height:68px;margin:6px 0 12px}
 .card .bst{align-self:flex-start;min-height:20px;margin:-6px 0 6px;font-size:13px;font-weight:700;line-height:20px;color:var(--y)}.dsc .bn b{color:var(--y)}
 .card ul{width:100%;display:grid;gap:4px;text-align:left}.card li{background:var(--c);border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.45}.card li em{font-size:15px}
 .rr{height:40px;display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(21,27,45,.95);border:2px solid var(--ln);border-radius:10px}.rr:hover:not(:disabled){border-color:#8794bb}.rr:disabled{color:#8b96b3;cursor:default}
-#pickD{display:flex;flex-direction:column;min-height:0}#pickD .go{margin-top:auto}#pickD .hint{margin:auto;text-align:center;color:var(--t2)}
+/* 설명창은 카드 높이를 넘지 않는다. 설명이 길면 안에서 스크롤되고, 고르기 버튼은 늘 아래에 붙어 있다(사용자 2026-12-21) */
+#pickD{display:flex;flex-direction:column;min-height:0;contain:size;overflow-y:auto;padding-bottom:0}#pickD>*{flex-shrink:0}#pickD .go{margin-top:auto;position:sticky;bottom:16px;margin-bottom:16px;box-shadow:0 0 0 12px var(--p),0 20px 0 12px var(--p)}#pickD ul:last-of-type{margin-bottom:24px}
+#pickD,.info{overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:auto;scrollbar-color:auto}#pickD::-webkit-scrollbar,.info::-webkit-scrollbar{width:10px}#pickD::-webkit-scrollbar-track,.info::-webkit-scrollbar-track{background:transparent;margin:10px 0}#pickD::-webkit-scrollbar-thumb,.info::-webkit-scrollbar-thumb{background:#6377ab;border-radius:6px;border:2px solid var(--p)}
+.info{max-height:528px;overflow-y:auto}
+#pickD .hint{margin:auto;text-align:center;color:var(--t2)}
 
 /* 일시정지와 결과: 왼쪽 버튼, 오른쪽 내용 */
 .mod{display:grid;grid-template-columns:304px 1fr;gap:16px;width:992px}.mod .pl{display:flex;flex-direction:column;gap:8px}.mod .pl p{color:var(--t2);margin-bottom:12px}.mod .pl .go{margin-top:auto}
@@ -161,6 +165,6 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
   </div></div>
 </div>
 </div></div>
-<script src="play2d.js?v=48"></script>
+<script src="play2d.js?v=49"></script>
 </body>
 </html>

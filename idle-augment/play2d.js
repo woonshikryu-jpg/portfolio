@@ -455,7 +455,7 @@ function paintDetail() {
   const i = S.hov >= 0 ? S.hov : S.sel, p = $('pickD');
   document.querySelectorAll('#cards .card').forEach((el, n) => el.classList.toggle('sel', n === S.sel));
   if (i < 0) { p.innerHTML = '<p class="hint">증강체 카드를 누르면<br>정확한 효과와 고르기 버튼이 나옵니다</p>'; return; }
-  const c = S.cardsNow[i];
+  const c = S.cardsNow[i]; if (p.dataset.k !== c.k) { p.dataset.k = c.k; p.scrollTop = 0; }   // 다른 카드를 보면 맨 위부터
   p.innerHTML = detailHTML(c.k, c.g, PL().boost[S.pickIdx], i === S.sel ? `<button class="go" id="btnPick">이 증강체 고르기</button>` : '');
 }
 $('btnAutoP').onclick = () => { setAuto(!OPT.auto); $('btnAutoP').blur(); };
@@ -482,7 +482,7 @@ const head = (img, name, role) => `<button class="x" aria-label="닫기">×</but
 let infoI = -1;
 const mark = () => { $('btnClass').classList.toggle('sel', infoI === 9); document.querySelectorAll('#allies .al').forEach((e, i) => e.classList.toggle('sel', infoI === 11 + i)); document.querySelectorAll('#slots .slot').forEach((e, i) => e.classList.toggle('sel', infoI === i)); };
 new MutationObserver(mark).observe($('info'), {attributes:true, childList:true});
-function showInfo(i) { infoI = i; const a = S.aug[i], p = $('info'); p.classList.add('dsc'); if (!a) { p.classList.remove('on'); infoI = -1; return; } p.innerHTML = '<button class="x" aria-label="닫기">×</button>' + detailHTML(a.k, a.g, a.boost); p.classList.add('on'); }
+function showInfo(i) { infoI = i; const a = S.aug[i], p = $('info'); p.classList.add('dsc'); if (!a) { p.classList.remove('on'); infoI = -1; return; } p.innerHTML = '<button class="x" aria-label="닫기">×</button>' + detailHTML(a.k, a.g, a.boost); p.classList.add('on'); p.scrollTop = 0; }
 $('slots').addEventListener('click', ev => { const b = ev.target.closest('.slot'); if (!b) return; const i = +b.dataset.i; showInfo(infoI === i ? -1 : i); $('tip').classList.remove('on'); });
 $('slots').addEventListener('mouseover', ev => { const b = ev.target.closest('.slot'), t = $('tip'), a = b && S.aug[+b.dataset.i]; if (!a || infoI >= 0) { t.classList.remove('on'); return; }
   t.innerHTML = `<b>${CARDS[a.k].name}</b><ul>${cardLines(a.k, a.boost).map(l => `<li>${l}</li>`).join('')}</ul><small>누르면 자세한 설명이 열립니다</small>`; t.classList.add('on'); });
