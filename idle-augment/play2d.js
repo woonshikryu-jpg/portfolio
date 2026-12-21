@@ -996,7 +996,7 @@ function draw() {
   const sh = S.shake;
   cx.translate(-Math.round(S.cam.x) + (sh ? rnd(-sh, sh) * .6 : 0), -Math.round(S.cam.y) + (sh ? rnd(-sh, sh) * .6 : 0));
   cx.drawImage(groundOf(chapKey), 0, 0);
-  S.props.filter(p => p.k === 'obj_puddle').forEach(p => { const im = IMG[p.on ? 'obj_puddle_ice' : chapKey === 'snow' ? 'obj_puddle' : TH.pud]; if (im.naturalWidth) cx.drawImage(im, p.x - p.r, p.y - p.r * .4, p.r * 2, p.r * .8); });
+  S.props.filter(p => p.k === 'obj_puddle').forEach(drawPond);
   if (S.phase2 && chapKey === 'forest') S.props.filter(p => p.k === 'obj_bush').forEach(p => { cx.save(); cx.globalAlpha = .28 + Math.sin(S.t * 6) * .06; cx.fillStyle = '#ff5a1f'; cx.beginPath(); cx.ellipse(p.x, p.y, 170, 70, 0, 0, 7); cx.fill(); cx.restore(); });
   const h = S.hero;
   const orbs = L('el_storm') ? stormPos() : [];
@@ -1100,6 +1100,34 @@ function draw() {
   weather();
   if (S.phase2) { cx.save(); cx.globalAlpha = .1 + Math.sin(S.t * 3) * .03; cx.fillStyle = TH.c; cx.fillRect(0, 0, W, H); cx.restore(); }
   if (S.cine) drawCine();
+}
+/* 물웅덩이: 검은 테두리 없이 젖은 물가, 얕은 물, 깊은 물이 부드럽게 이어지고 물결이 움직인다(사용자 2026-12-21) */
+const POND = {forest:{shore:'#7a6238', edge:'#a9e2ee', mid:'#58b7e0', deep:'#2378b8'}, snow:{shore:'#ffffff', edge:'#c9ecfa', mid:'#6db9e2', deep:'#2f7cb5'}, swamp:{shore:'#2c2620', edge:'#7fbf9f', mid:'#3f9480', deep:'#175a55'}, ice:{shore:'#ffffff', edge:'#ffffff', mid:'#d3effb', deep:'#9fd3ee'}};
+function pondPath(g, p, k) {   // 웅덩이마다 다른 모양
+  const n = 16, pt = []; for (let i = 0; i < n; i++) { const a = i / n * 6.2832, q = k * (1 + .09 * Math.sin(a * 3 + p.seed) + .06 * Math.sin(a * 5 + p.seed * 2.3)); pt.push([Math.cos(a) * p.r * q, Math.sin(a) * p.r * .4 * q]); }
+  g.beginPath(); for (let i = 0; i < n; i++) { const c = pt[i], d = pt[(i + 1) % n], mx = (c[0] + d[0]) / 2, my = (c[1] + d[1]) / 2; if (!i) { const l = pt[n - 1]; g.moveTo((l[0] + c[0]) / 2, (l[1] + c[1]) / 2); } g.quadraticCurveTo(c[0], c[1], mx, my); } g.closePath();
+}
+function pondImg(p, st) {
+  p.im = p.im || {}; if (p.im[st]) return p.im[st];
+  const c = document.createElement('canvas'), W2 = p.r + 50, H2 = p.r * .4 + 50, t = POND[st]; c.width = W2 * 2; c.height = H2 * 2; const g = c.getContext('2d'); g.translate(W2, H2);
+  g.filter = 'blur(9px)'; g.globalAlpha = .6; g.fillStyle = t.shore; pondPath(g, p, 1.05); g.fill();
+  g.filter = 'blur(4px)'; g.globalAlpha = .95; g.fillStyle = t.edge; pondPath(g, p, .97); g.fill();
+  g.filter = 'blur(8px)'; g.globalAlpha = 1; g.fillStyle = t.mid; pondPath(g, p, .87); g.fill();
+  g.filter = 'blur(16px)'; g.fillStyle = t.deep; g.globalAlpha = .85; pondPath(g, p, .62); g.fill(); g.filter = 'none';
+  if (st === 'ice') { g.save(); pondPath(g, p, .93); g.clip(); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineCap = 'round';
+    for (let i = 0; i < 9; i++) { let x = Math.cos(i * 2.4 + p.seed) * p.r * .55, y = Math.sin(i * 1.7 + p.seed) * p.r * .22, a = i * 1.3 + p.seed; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x, y); for (let q = 0; q < 4; q++) { a += Math.sin(i * 3 + q * 5) * .8; x += Math.cos(a) * p.r * .14; y += Math.sin(a) * p.r * .06; g.lineTo(x, y); } g.stroke(); }
+    g.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(-p.r * .5 + i * p.r * .33, -p.r * .14 + (i % 2) * p.r * .16, p.r * .15, p.r * .028, -.12, 0, 7); g.fill(); } g.restore(); }
+  return p.im[st] = c;
+}
+function drawPond(p) {
+  if (p.seed === undefined) p.seed = p.x * .013 + p.y * .007;
+  if (p.x + p.r < S.cam.x - 60 || p.x - p.r > S.cam.x + W + 60 || p.y + p.r < S.cam.y - 60 || p.y - p.r > S.cam.y + H + 60) return;
+  const im = pondImg(p, p.on ? 'ice' : chapKey); cx.drawImage(im, p.x - im.width / 2, p.y - im.height / 2);
+  if (p.on) return;
+  cx.save(); cx.translate(p.x, p.y); cx.strokeStyle = '#ffffff'; cx.lineCap = 'round';
+  for (let i = 0; i < 3; i++) { const q = (S.t * .22 + i / 3 + p.seed) % 1, ox = Math.sin(p.seed + i * 2.1) * p.r * .3, oy = Math.cos(p.seed + i * 1.7) * p.r * .1; cx.globalAlpha = .5 * (1 - q) * Math.min(1, q * 6); cx.lineWidth = 2; cx.beginPath(); cx.ellipse(ox, oy, p.r * .34 * q + 4, p.r * .13 * q + 2, 0, 0, 7); cx.stroke(); }
+  for (let i = 0; i < 6; i++) { const x = Math.sin(p.seed * 3 + i * 1.9) * p.r * .6 + Math.sin(S.t * .8 + i) * 9, y = Math.cos(p.seed + i * 2.6) * p.r * .22, l = p.r * (.05 + (i % 3) * .025); cx.globalAlpha = .28 + .22 * Math.sin(S.t * 1.7 + i * 1.3); cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x - l, y); cx.quadraticCurveTo(x, y - 4, x + l, y); cx.stroke(); }
+  cx.restore();
 }
 /* 챕터 날씨: 설원은 눈, 늪은 비 (2단계에서 거세짐) */
 const FL = Array.from({length:150}, () => ({x:Math.random(), y:Math.random(), s:Math.random()}));
