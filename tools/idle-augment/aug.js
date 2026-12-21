@@ -27,7 +27,7 @@
   function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
   function synergy(list){
     var set={};list.forEach(function(p){set[p.el]=1;});var ks=Object.keys(set).sort();
-    var SYN={'fire+ice':'증기 폭발','bolt+fire':'플라스마','bolt+ice':'전도 결빙','bolt+fire+ice':'원소 폭주'};
+    var SYN={'fire+ice':'증기 폭발','bolt+fire':'플라스마','bolt+ice':'연쇄 감전','bolt+fire+ice':'원소 폭주'};
     if(ks.length>=2)return SYN[ks.join('+')]||'';
     if(list.length>=2)return EL[ks[0]].name+' 집중';
     return '';

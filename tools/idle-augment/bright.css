@@ -254,3 +254,6 @@ body .sht .dat td{white-space:nowrap}body .sht .dat td.nu{text-align:right;font-
 body .sht .dat td:nth-child(1){font-weight:500}
 @media(max-width:760px){.sx{flex-direction:column;align-items:flex-start}}
 @media print{.sht-c,.sx{display:none}body .sht .tblwrap{max-height:none;overflow:visible;break-inside:auto}body .sht .tbl th{position:static}body .sht .tbl :is(th,td){font-size:8px;padding:3px 4px;white-space:normal}}
+/* 표지 그림: 판 밖으로 조금 나오게 */
+.hb-cover{position:absolute;right:-6%;top:50%;width:112%;max-width:690px;height:auto;transform:translateY(-50%)}
+@media(max-width:1000px){.hb-cover{right:50%;transform:translate(50%,-50%);width:100%;max-width:560px}}

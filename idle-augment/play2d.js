@@ -222,7 +222,7 @@ const waveFoes = w => w === 15 ? [['boss_ember_lord', 1], ['ember_spirit', 20]] 
 let S, WEAPON = Q.get('w') || 'sword';
 const L = k => S.lv[k] || 0;   // 그 증강체를 가진 만큼(보정 포함)
 function reset() {
-  S = {state:'start', wave:0, t:0, fightT:0, bossT:0, speed:FAST || 1, queue:[], spawnT:0,
+  S = {state:'start', wave:0, t:0, fightT:0, bossT:0, queue:[], spawnT:0,
     party:[], enemies:[], props:[], shots:[], fx:[], texts:[], bolts:[], later:[], trail:[],
     aug:[], lv:{}, flow:null, pickIdx:0, cam:{x:WW / 2 - W / 2, y:WH / 2 - H / 2},
     hp:CLASS[WEAPON].hp, hpMax:CLASS[WEAPON].hp, calm:9, flee:false, fleeT:0, fleeCd:0, rage:0, zerk:0, charge:0, whirl:0, wt:0, hst:0, hstT:0, sk:[2.5, 6], shield:0, shieldMax:0, el:{}, weapon:WEAPON, nAtk:0, zones:[], dealt:0, shockT:0, react:{},
@@ -377,7 +377,7 @@ function renderCards() {
 }
 /* 오른쪽 설명창: 커서를 올리면 미리 보이고, 누르면 고정된다. 고르기 버튼을 눌러야 전투가 이어진다 */
 function synergy(k) {   // 지금 조합과 만났을 때
-  const c = CARDS[k], els = ELS(), out = [], RX = {'fire,frost':'증기 폭발', 'bolt,frost':'전도 방전', 'bolt,fire':'플라스마'};
+  const c = CARDS[k], els = ELS(), out = [], RX = {'fire,frost':'증기 폭발', 'bolt,frost':'연쇄 감전', 'bolt,fire':'플라스마'};
   if (c.el) els.filter(e => e !== c.el).forEach(e => out.push(`${EN[e]}과 만나면 <strong>${RX[[c.el, e].sort().join(',')]}</strong>이 터집니다`.replace('화염과', '화염과').replace('냉기과', '냉기와').replace('번개과', '번개와').replace('플라스마</strong>이', '플라스마</strong>가')));
   if (!c.el && els.length && c.t !== 'a') out.push(`이 공격에도 <strong>${els.map(e => EN[e]).join(', ')}</strong> 속성이 붙습니다`);
   if (c.el === TH.weak || c.merc) out.push(`보스의 약점 <strong>${EN[TH.weak]}</strong> 공격입니다(피해 ×1.5)`);
@@ -621,7 +621,7 @@ function hit(e, dmg, o = {}) {
   if (!o.react && !(e.rx > 0) && els.length) {   // 속성 반응: 두 속성이 한 적에게서 만나면 터진다
     const k = Math.max(...els.map(x => S.el[x] || 1));
     if (e.frozen > 0 && els.includes('fire')) { react(e, '증기 폭발', '#ffffff', 125, 1.1 * k, ['fire']); if (!e.boss) e.frozen = 0; }
-    else if (e.frozen > 0 && els.includes('bolt')) { react(e, '전도 방전', '#fff36b', 0, .8 * k, ['bolt']); }
+    else if (e.frozen > 0 && els.includes('bolt')) { react(e, '연쇄 감전', '#fff36b', 0, .8 * k, ['bolt']); }
     else if (e.burnT > 0 && els.includes('bolt')) { react(e, '플라스마', '#ff7af0', 115, .9 * k, ['bolt']); }
   }
   if (els.includes('fire')) { e.burnT = 3; fieldReact(e, 'fire'); }
@@ -1342,7 +1342,10 @@ function aura(p) {
 
 /* ---------- 일시정지(Esc): 이어 하기, 다시 시작, 첫 화면으로, 화면 설정, 조작 방법 ---------- */
 let PAUSE = false, ASK = '', BACK = null;
-const OPT = {shake:1, num:1, ...(SAVE.opt || {})};
+const OPT = {shake:1, num:1, speed:1, ...(SAVE.opt || {})}; if (FAST) OPT.speed = FAST;
+/* 전투 속도는 OPT.speed 한 곳에만 둔다. 바꾸는 곳은 setSpeed뿐이라 버튼 표시와 실제 속도가 늘 같다. 전투를 다시 시작하거나 새로 고쳐도 이어진다 */
+function setSpeed(v) { OPT.speed = v; [1, 2].forEach(n => { $('sp' + n).classList.toggle('on', n === v); $('sp' + n).setAttribute('aria-pressed', n === v); }); if (!FAST) { SAVE.opt = OPT; save(); } }
+setSpeed(OPT.speed);
 const augCell = a => `<div class="cl"><img src="${ICON[a.k].src}" alt=""><b>${CARDS[a.k].name}</b><span class="gr g-${a.g}">${GNAME[a.g]} ${TNAME[CARDS[a.k].t]}</span></div>`;
 function paintPause() {
   $('psInfo').textContent = `${TH.name}, ${CLASS[S.weapon].name}, 웨이브 ${Math.max(1, S.wave)} / 15, 전투 시간 ${fmt(S.fightT)}`;
@@ -1350,7 +1353,7 @@ function paintPause() {
   $('psRe').textContent = ASK === 're' ? '한 번 더 누르면 다시 시작합니다' : '이 챕터 처음부터 다시 하기'; $('psHome').textContent = ASK === 'home' ? '한 번 더 누르면 첫 화면으로 나갑니다' : '첫 화면으로 나가기';
   $('psRe').classList.toggle('ask', ASK === 're'); $('psHome').classList.toggle('ask', ASK === 'home');
   document.querySelectorAll('#ovPause [data-o]').forEach(b => { const on = OPT[b.dataset.o]; b.textContent = on ? '켬' : '끔'; b.setAttribute('aria-pressed', !!on); });
-  document.querySelectorAll('#ovPause [data-v]').forEach(b => b.setAttribute('aria-pressed', S.speed === +b.dataset.v));
+  document.querySelectorAll('#ovPause [data-v]').forEach(b => b.setAttribute('aria-pressed', OPT.speed === +b.dataset.v));
 }
 function pause(v) {
   if (v === PAUSE || (v && (!['fight', 'pick', 'cine'].includes(S.state) || $('ovStart').classList.contains('on')))) return;
@@ -1362,8 +1365,8 @@ addEventListener('keydown', e => { if (e.code !== 'Escape' || e.repeat) return; 
 document.addEventListener('visibilitychange', () => { if (document.hidden && !AUTO && S.state === 'fight') pause(true); });   // 다른 창을 보고 오면 멈춰 있다
 $('btnPause').onclick = () => pause(true); $('psGo').onclick = () => pause(false);
 $('psRe').onclick = () => { if (ASK !== 're') { ASK = 're'; paintPause(); return; } leave(); begin(S.weapon); };
-$('psHome').onclick = () => { if (ASK !== 'home') { ASK = 'home'; paintPause(); return; } leave(); const sp = S.speed; WEAPON = S.weapon; reset(); S.speed = sp; $('bossbox').style.display = 'none'; paintStart(); $('ovStart').classList.add('on'); $('btnGo').focus(); };
-$('ovPause').addEventListener('click', e => { const o = e.target.closest('[data-o]'), v = e.target.closest('[data-v]'); if (o) { OPT[o.dataset.o] = OPT[o.dataset.o] ? 0 : 1; SAVE.opt = OPT; save(); paintPause(); } if (v) { $('sp' + v.dataset.v).click(); paintPause(); } });
+$('psHome').onclick = () => { if (ASK !== 'home') { ASK = 'home'; paintPause(); return; } leave(); WEAPON = S.weapon; reset(); $('bossbox').style.display = 'none'; paintStart(); $('ovStart').classList.add('on'); $('btnGo').focus(); };
+$('ovPause').addEventListener('click', e => { const o = e.target.closest('[data-o]'), v = e.target.closest('[data-v]'); if (o) { OPT[o.dataset.o] = OPT[o.dataset.o] ? 0 : 1; SAVE.opt = OPT; save(); paintPause(); } if (v) { setSpeed(+v.dataset.v); paintPause(); } });
 $('ovPause').addEventListener('keydown', e => { if (e.key !== 'Tab') return; const f = [...$('ovPause').querySelectorAll('button')], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); });
 
 /* ---------- 반복 ---------- */
@@ -1373,13 +1376,13 @@ function loop(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   if ($('ovStart').classList.contains('on')) { drawDemo(dt); requestAnimationFrame(loop); return; }
   if (PAUSE) { requestAnimationFrame(loop); return; }
-  for (let i = 0; i < S.speed; i++) update(dt);
+  for (let i = 0; i < OPT.speed; i++) update(dt);
   draw(); requestAnimationFrame(loop);
 }
 if (!Q.has('sim')) requestAnimationFrame(loop);
 renderSlots(); updWaves(); hud();
 function setChap(k) { chapKey = k; TH = CHAP[k]; $('chName').textContent = TH.name; $('chWeak').textContent = '약점 ' + EN[TH.weak]; $('chWeak').className = 'wk ' + {frost:'w-f', fire:'w-r', bolt:'w-b'}[TH.weak]; $('bossName').textContent = TH.boss; }
-function begin(w) { WEAPON = w; const sp = S.speed; reset(); S.speed = sp; $('ovStart').classList.remove('on'); $('ovRes').classList.remove('on'); $('bossbox').style.display = 'none'; renderSlots(); updWaves(); hud(); openPick(); }
+function begin(w) { WEAPON = w; reset(); $('ovStart').classList.remove('on'); $('ovRes').classList.remove('on'); $('bossbox').style.display = 'none'; renderSlots(); updWaves(); hud(); openPick(); }
 /* 시작 화면: 고른 캐릭터가 공격 모션을 되풀이해 보여 준다 */
 const DEMO = {p:null, fx:[]};
 function drawDemo(dt) {
@@ -1403,7 +1406,7 @@ document.querySelectorAll('.wpn').forEach(b => b.onclick = () => { WEAPON = b.da
 $('btnGo').onclick = () => begin(WEAPON);
 $('btnAgain').onclick = () => begin(WEAPON);
 $('btnOther').onclick = () => { $('ovRes').classList.remove('on'); paintStart(); $('ovStart').classList.add('on'); };
-['sp1','sp2'].forEach((id, i) => $(id).onclick = () => { S.speed = i + 1; $('sp1').classList.toggle('on', i === 0); $('sp2').classList.toggle('on', i === 1); });
+[1, 2].forEach(n => $('sp' + n).onclick = () => { setSpeed(n); $('sp' + n).blur(); });
 if (AUTO) setTimeout(() => begin(WEAPON), 300);
 /* 테스트용(?sim): 화면을 그리지 않고 한 전투를 끝까지 계산한다 */
 window.__sim = (w, pick, c) => { if (c) setChap(c); begin(w); let n = 0; while (S.state !== 'over' && S.state !== 'end' && n++ < 60000) { if (S.state === 'pick') choose(pick === 'best' ? bestIdx() : Math.floor(Math.random() * 3)); else if (S.state === 'cine') { S.cine = null; startWave(); } else update(1 / 30); }
