@@ -205,3 +205,15 @@ body{word-break:keep-all}
 .dt-h b{font-size:16px!important}
 }
 @media screen and (max-width:820px){.sub{padding-top:72px!important}.kb-pts{row-gap:20px!important}}
+/* 1-1 소울 스트라이크 화면 */
+.refshot{margin:36px 0 0!important}.rs{position:relative}
+.refshot .rs img{display:block;width:100%;height:auto!important;aspect-ratio:auto!important;border:0!important;border-radius:18px!important}
+.rs i{position:absolute;border:3px solid #FFD24A;border-radius:12px;box-shadow:0 0 0 2px rgba(20,25,40,.65)}
+.rs i b{position:absolute;left:-3px;top:-34px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#FFD24A;color:#1B2233;font:700 16px/1 'Pop','Pre',sans-serif;font-style:normal}
+.refshot figcaption{margin-top:18px!important;color:#3A4358!important;font-weight:500!important}
+.refshot ol{list-style:none;counter-reset:r;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.refshot li{counter-increment:r;position:relative;padding-left:40px;font-size:16px;line-height:1.5;word-break:keep-all}
+.refshot li::before{content:counter(r);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#FFD24A;color:#1B2233;font:700 15px/1 'Pop','Pre',sans-serif}
+.refshot li b{display:block;font-size:17px;color:#1B2233}
+.refshot small{display:block;margin-top:14px;font-size:13.5px;color:#5F6A80}
+@media(max-width:820px){.refshot ol{grid-template-columns:1fr;gap:14px}.rs i{border-width:2px;border-radius:6px}.rs i b{width:20px;height:20px;top:-22px;left:-2px;font-size:12px}}
