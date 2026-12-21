@@ -181,3 +181,9 @@ body{word-break:keep-all}
 @media(max-width:1100px){.tabs-p{grid-template-columns:repeat(5,minmax(0,1fr))}.tab-p.sel::after{display:none!important}}
 @media(max-width:820px){.tabs-p{grid-template-columns:repeat(3,minmax(0,1fr))}.tab-p{min-height:112px}.tab-p .tp-n,.tab-p.read .tp-n{font-size:20px}}
 @media(max-width:820px){.part-band .ph-grid{grid-template-columns:1fr!important;gap:0!important}.part-band .ph-grid::before{inset:0 16px}.part-band .part-big,.part-band .part-big.wd{margin:24px 0 0 22px;font-size:58px!important}.part-band .ph-grid>div:last-child{padding:12px 22px 26px}}
+/* 프로토타입 화면 */
+.shot img{border:0!important;border-radius:18px!important;box-shadow:0 14px 30px -18px rgba(20,25,45,.5)}
+.shot figcaption{font-size:15px!important;font-weight:500!important;color:#4A5468!important;margin-top:12px!important}.shot figcaption b{display:block;color:#1B2233;font-size:17px;font-weight:700;margin-bottom:3px}
+.slots.c2 .shot{margin-bottom:14px}
+.val-img img{width:100%;height:100%;object-fit:cover;border-radius:22px;display:block}
+.val-k{margin-top:18px!important}.val p{color:#4A5468!important}

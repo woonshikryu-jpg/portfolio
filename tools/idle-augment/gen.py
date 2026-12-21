@@ -143,6 +143,11 @@ def two_line(t):
     return html.escape(t)
 
 # ---------- image slot ----------
+def shot(name, title, note, ratio='8/5'):
+    """프로토타입에서 찍은 실제 전투 화면(idle-augment/img2d/shot)"""
+    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp" alt="{html.escape(note)}" loading="lazy">'
+            f'<figcaption><b>{html.escape(title)}</b>{html.escape(note)}</figcaption></figure>')
+
 def slot(title, note='', ratio='16/9', cls=''):
     return (f'<figure class="slot {cls}" style="--r:{ratio}"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true">'
             '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5.5-5 4 3.5L17 13l3 3"/></svg>'
@@ -172,9 +177,9 @@ def card(grade, icon, name, kind, text, rec=False):
     return (f'<div class="aug {g}">{r}<div class="aug-top"><span class="aug-g">{grade}</span><span class="aug-k">{kind}</span></div>'
             f'<div class="aug-ic">{ic(icon)}</div><div class="aug-n">{name}</div><div class="aug-t">{text}</div></div>')
 
-HERO_CARDS = (card('희귀', 'fire', '불씨', '속성 효과', '모든 공격에 화상이 붙고, 쌓이면 폭발합니다') +
-              card('희귀', 'ice', '서리 칼날', '속성 효과', '공격에 냉기가 쌓이면 적이 얼어붙습니다', rec=True) +
-              card('희귀', 'arrow', '꿰뚫는 화살', '공격 모양', '투사체가 적을 관통합니다'))
+HERO_CARDS = (card('희귀', 'sword', '검기', '무기', '벨 때마다 검기 3개가 날아갑니다') +
+              card('희귀', 'ice', '서리 폭발', '속성', '5초마다 주위를 통째로 얼립니다') +
+              card('희귀', 'shield', '수호 결계', '동료', '동료가 6초마다 보호막을 겁니다'))
 
 PHONE_PICK = f'''
 <div class="mock-wrap">
@@ -183,10 +188,10 @@ PHONE_PICK = f'''
    <div class="ph-icons"><i class="on">{ic('sword')}</i><i class="on">{ic('arrow')}</i><i></i><i></i></div>
    <div class="ph-dim"></div><div class="ph-title">증강체 선택 3 / 4</div>
   </div>
-  <div class="ph-cards">{card('희귀', 'ice', '서리 칼날', '속성', '냉기가 쌓이면 적이 얼어붙습니다', rec=True)}{card('희귀', 'arrow', '꿰뚫는 화살', '공격 모양', '투사체가 적을 관통합니다')}{card('희귀', 'shield', '수호 결계', '동료', '동료가 번갈아 보호막')}</div>
+  <div class="ph-cards">{card('희귀', 'arrow', '부채꼴 사격', '무기', '화살 5발이 부채꼴로 퍼집니다')}{card('희귀', 'ice', '서리 폭발', '속성', '5초마다 주위를 얼립니다')}{card('희귀', 'shield', '수호 결계', '동료', '6초마다 보호막을 겁니다')}</div>
   <div class="ph-reroll">리롤 1</div>
  </div>
- <div class="mock-note"><span class="mn-k">화면 예시</span><p>증강체 카드는 유저의 엄지가 닿는 화면 아래에서 올라옵니다. 게임은 이번 챕터 보스의 약점(냉기)에 맞는 카드에 추천 표시를 붙이고, 화면 위쪽에는 유저가 고른 증강체 아이콘 4칸이 쌓입니다.</p></div>
+ <div class="mock-note"><span class="mn-k">화면 예시</span><p>증강체 카드는 유저의 엄지가 닿는 화면 아래에서 올라옵니다. 한 화면에 무기, 속성, 동료처럼 서로 다른 종류의 카드가 섞여 나오고, 화면 위쪽에는 유저가 고른 증강체 아이콘 4칸이 쌓입니다.</p></div>
 </div>'''
 
 PHONE_START = f'''
@@ -194,7 +199,7 @@ PHONE_START = f'''
  <div class="phone">
   <div class="ph-scene ph-start"><div class="ph-hud"><span>챕터 12</span><span>잿불의 숲</span></div>
    <div class="ps-weak"><span>보스의 약점</span><b>{ic('ice')} 냉기</b></div>
-   <div class="ps-field"><span>필드 오브젝트</span><div><em>풀숲</em><em>물웅덩이 3</em><em>쇠 기둥</em><em>나무 벽</em></div></div>
+   <div class="ps-field"><span>필드 오브젝트</span><div><em>풀숲</em><em>물웅덩이 3</em></div></div>
   </div>
   <div class="ps-set"><div class="ps-row"><span>저장한 세팅</span><b>냉기 세팅 A</b></div>
    <div class="ps-slots"><i class="ice">{ic('ice')}</i><i class="ice">{ic('ice')}</i><i>{ic('fire')}</i><i>{ic('bolt')}</i><i>{ic('shield')}</i><i>{ic('sword')}</i></div>
@@ -252,13 +257,14 @@ HOOKS = {
  '3-2': '<figure class="afig"><canvas data-anim="pick"></canvas><figcaption><b>고르는 기준</b>유저는 이번 챕터 적의 약점을 보고 통하는 카드를 고르고, 맞지 않는 카드는 그 카드만 리롤합니다</figcaption></figure>',
  '3-3': '<figure class="afig"><canvas data-anim="time"></canvas><figcaption><b>한 전투의 시간</b>유저는 증강체를 짧게 고르고, 고른 효과가 바꾼 전투를 길게 지켜봅니다</figcaption></figure>',
  '3-4': growth_bars(),
- '4-1': slots(slot('챕터 시작', '같은 캐릭터 4컷 ①: 강화 빛만 감도는 출발', '4/5'), slot('3웨이브 뒤', '② 원거리 공격이 관통하기 시작', '4/5'), slot('7웨이브 뒤', '③ 공격마다 화상이 붙습니다', '4/5'), slot('11웨이브 뒤, 보스', '④ 투사체가 지나간 길마다 불길이 이어집니다', '4/5')),
- '4-3': slots(slot('화염과 풀숲', '풀숲에 불길이 번져 적이 탑니다', '1/1'), slot('냉기와 물웅덩이', '물웅덩이가 얼어붙어 적이 미끄러집니다', '1/1'), slot('번개와 쇠 기둥', '전기가 쇠 기둥을 타고 멀리 갑니다', '1/1'), slot('관통과 나무 벽', '나무 벽이 부서지며 숨은 적이 드러납니다', '1/1')),
- '4-5': PHONE_PICK,
+ '3-6': slots(shot('sword1', '검: 검기', '검을 벨 때마다 검기 3개가 날아갑니다'), shot('bow3', '활: 부채꼴 사격', '화살 한 발이 다섯 발로 퍼집니다'), shot('staff1', '지팡이: 마법 검', '구체 대신 마법 검으로 벱니다')),
+ '4-1': slots(shot('bow1', '챕터 시작', '이중 사격: 화살이 두 번 날아갑니다'), shot('bow2', '3웨이브 뒤', '서리 칼날: 맞은 적이 얼어붙습니다'), shot('bow3', '7웨이브 뒤', '부채꼴 사격: 얼음 화살이 퍼집니다'), shot('bow4', '11웨이브 뒤', '서리 폭발: 주위를 통째로 얼립니다'), cols=2),
+ '4-3': slots(slot('화염과 풀숲', '풀숲에 불길이 번져 적이 탑니다', '1/1'), slot('냉기와 물웅덩이', '물웅덩이가 얼어붙어 적이 미끄러집니다', '1/1'), slot('번개와 물웅덩이', '전기가 물웅덩이를 타고 퍼집니다', '1/1')),
+ '4-5': shot('pick', '증강체 선택 화면(프로토타입)', '무기, 속성, 동료 카드가 한 화면에 섞여 나오고, 카드마다 정확한 피해 수치와 리롤 버튼이 있습니다', '9/4'),
  '5-5': slot('관리자의 시험 화면', '관리자의 시험: 이번 주 보스, 공통 카드 풀, 순위표', '21/9'),
 }
 CHOOKS = {
- '1': slot('잿불의 숲 무대 그림', '샘플 챕터 무대: 풀숲, 물웅덩이, 쇠 기둥, 나무 벽이 보이는 전경', '21/9'),
+ '1': slot('잿불의 숲 무대 그림', '샘플 챕터 무대: 풀숲과 물웅덩이가 보이는 전경', '21/9'),
  '4': slots(slot('잿불 군주 1단계', '보스 1단계: 화염 돌진과 불꽃 장판'), slot('2단계: 얼린 물웅덩이가 불길을 막는 장면', '보스 2단계: 냉기 빌드의 답이 보이는 장면')),
  '6': boss_bars(),
 }
@@ -369,7 +375,7 @@ for s_ in cparts[1:]:
     ch_list.append(('c' + key, 'C-' + key, stitle))
     ch_sub.append(f'<article class="sub" id="c{key}"><div class="sub-h"><span class="sub-no">C-{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bh}{hook}</div></article>')
 ci = [l for l in ch_intro.split('\n') if l.strip()]
-PARTS.append(dict(k='detail', label='DETAIL', name='상세 기획서: 샘플 챕터', head='잿불의 숲에서 증강체 규칙이 실제로 굴러가는지 보여 줍니다',
+PARTS.append(dict(k='detail', label='DETAIL', name='상세 기획서: 샘플 챕터', head='잿불의 숲에서, 증강체가 움직이는 모습을 보여 줍니다',
                   sub=inline(ci[1]), subs=ch_list, body=''.join(ch_sub), band='ember'))
 
 # ---- chapter restructure (site only) ----
@@ -465,8 +471,8 @@ for w in range(16):
 timeline = ('<div class="tl"><div class="tl-h"><b>한 전투의 흐름</b><span>유저는 챕터 시작과 3, 7, 11웨이브를 깬 직후, 모두 4번 증강체를 고릅니다</span></div>'
             f'<div class="tl-row">{"".join(cells)}</div></div>')
 
-VIMG = ['3D 이미지 (서리 칼날 카드)', '3D 이미지 (보스 슬라임)', '3D 이미지 (금화)']
-vals = ''.join(f'<div class="val"><div class="val-img"><div class="ph"><span>{VIMG[int(n) - 1] if str(n).isdigit() and int(n) <= 3 else "3D 이미지"}</span></div></div><span class="val-k">{k}</span><h3>{html.escape(t)}</h3><p>{inline(d)}</p></div>' for n, t, k, d in values)
+VIMG = ['bow3', 'pick', 'bow4']  # 프로토타입 화면
+vals = ''.join(f'<div class="val"><div class="val-img"><img src="img2d/shot/{VIMG[int(n) - 1]}.webp" alt=""></div><span class="val-k">{k}</span><h3>{html.escape(t)}</h3><p>{inline(d)}</p></div>' for n, t, k, d in values)
 TITLE_MAIN, TITLE_SUB = title.split(': ', 1)
 keep = open('keep.css', encoding='utf8').read()
 page = open('tpl_clean.html', encoding='utf8').read()

@@ -1,7 +1,7 @@
 
 (() => {
 const TAU = Math.PI * 2, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const COL = { night: '#F3F7FD', floor: '#F6E6C4', tile: 'rgba(160,110,50,.16)', ink: '#1F3150', mute: '#6A7895', ice: '#2EA8F0', fire: '#FF7A2E', pierce: '#F2B90F', base: '#1F3150', hero: '#3F74E0', slime: ['#5CC85A', '#38B6D6', '#E07AD8'], amber: '#FF9F1C', boss: '#F0445E' };
+const COL = { night: '#F3F7FD', floor: '#F6E6C4', tile: 'rgba(160,110,50,.16)', ink: '#1F3150', mute: '#6A7895', ice: '#2EA8F0', fire: '#FF7A2E', pierce: '#F2B90F', base: '#1F3150', shield: '#1F8A64', hero: '#3F74E0', slime: ['#5CC85A', '#38B6D6', '#E07AD8'], amber: '#FF9F1C', boss: '#F0445E' };
 const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
 function txt(g, s, x, y, size, color, weight = 600, align = 'left') { g.font = `${weight} ${size}px Pre, sans-serif`; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y); }
@@ -9,7 +9,7 @@ function floor(g, W, H) { g.fillStyle = COL.floor; g.fillRect(0, 0, W, H); g.str
 function shadow(g, x, y, r) { g.fillStyle = 'rgba(80,50,20,.22)'; g.beginPath(); g.ellipse(x, y + r * .7, r * 1.05, r * .38, 0, 0, TAU); g.fill(); }
 function slime(g, x, y, r, c, t, frozen) { const s = 1 + Math.sin(t * 6 + x) * .06; shadow(g, x, y, r); g.fillStyle = frozen ? '#BFE9FF' : c; g.beginPath(); g.ellipse(x, y - r * .1, r * s, r * .82 / s, 0, 0, TAU); g.fill(); g.lineWidth = 2; g.strokeStyle = '#1F3150'; g.stroke(); g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.ellipse(x - r * .35, y - r * .45, r * .28, r * .16, -.5, 0, TAU); g.fill(); g.fillStyle = '#141820'; g.beginPath(); g.arc(x - r * .28, y - r * .05, r * .1, 0, TAU); g.arc(x + r * .18, y - r * .05, r * .1, 0, TAU); g.fill(); }
 function hero(g, x, y, r, aura) { shadow(g, x, y, r); if (aura) { g.strokeStyle = aura; g.globalAlpha = .55; g.lineWidth = 2; g.beginPath(); g.arc(x, y + r * .4, r * 2.2, 0, TAU); g.stroke(); g.globalAlpha = 1; } g.fillStyle = COL.hero; rr(g, x - r * .7, y - r * .5, r * 1.4, r * 1.3, r * .45); g.fill(); g.fillStyle = '#F2C9A0'; g.beginPath(); g.arc(x, y - r * .75, r * .52, 0, TAU); g.fill(); g.fillStyle = '#C9CED8'; g.beginPath(); g.arc(x, y - r * .85, r * .55, Math.PI, TAU); g.fill(); g.fillStyle = '#E04A4A'; g.fillRect(x - r * .06, y - r * 1.6, r * .12, r * .35); }
-function icon(g, k, x, y, s, c) { g.save(); g.translate(x, y); g.scale(s / 24, s / 24); g.translate(-12, -12); g.strokeStyle = c; g.lineWidth = 1.8; g.lineCap = g.lineJoin = 'round'; const p = { fire: 'M12 22c4.4 0 7-2.9 7-6.6 0-3.5-2.4-5.4-3.6-8.4-.6 2.2-1.6 3.3-2.9 3.9C12.9 7.6 11.4 4.4 8.6 2c.4 3.6-1.3 5.9-2.6 7.7C4.9 11.3 5 13 5 15.4 5 19.1 7.6 22 12 22z', ice: 'M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5', pierce: 'M3 12h16M13 6l6 6-6 6M3 7l4 5-4 5' }[k]; g.stroke(new Path2D(p)); g.restore(); }
+function icon(g, k, x, y, s, c) { g.save(); g.translate(x, y); g.scale(s / 24, s / 24); g.translate(-12, -12); g.strokeStyle = c; g.lineWidth = 1.8; g.lineCap = g.lineJoin = 'round'; const p = { fire: 'M12 22c4.4 0 7-2.9 7-6.6 0-3.5-2.4-5.4-3.6-8.4-.6 2.2-1.6 3.3-2.9 3.9C12.9 7.6 11.4 4.4 8.6 2c.4 3.6-1.3 5.9-2.6 7.7C4.9 11.3 5 13 5 15.4 5 19.1 7.6 22 12 22z', ice: 'M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5', pierce: 'M3 12h16M13 6l6 6-6 6M3 7l4 5-4 5', shield: 'M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5zM8.5 12l2.5 2.5 4.5-5' }[k]; g.stroke(new Path2D(p)); g.restore(); }
 function card(g, x, y, w, h, k, name, sel, a = 1) { g.save(); g.globalAlpha = a; const c = COL[k]; g.fillStyle = 'rgba(31,49,80,1)'; rr(g, x, y + 5, w, h, 12); g.fill(); g.fillStyle = sel ? '#FFF3C4' : '#FFFFFF'; rr(g, x, y, w, h, 12); g.fill(); g.strokeStyle = sel ? c : '#1F3150'; g.lineWidth = sel ? 3.5 : 2.5; g.stroke(); if (sel) { g.shadowColor = c; g.shadowBlur = 24; g.stroke(); g.shadowBlur = 0; } g.fillStyle = '#4FB6FF'; rr(g, x + 10, y + 10, 30, 15, 7); g.fill(); txt(g, '희귀', x + 25, y + 17.5, 9, '#fff', 800, 'center'); g.fillStyle = 'rgba(31,49,80,.07)'; g.beginPath(); g.arc(x + w / 2, y + h * .42, w * .2, 0, TAU); g.fill(); icon(g, k, x + w / 2, y + h * .42, w * .22, c); txt(g, name, x + w / 2, y + h * .74, Math.max(11, w * .12), '#1F3150', 800, 'center'); g.restore(); }
 
 const anims = {
@@ -59,7 +59,7 @@ const anims = {
     rr(g, W * .5 - 112, H * .08, 224, 34, 17); g.fillStyle = '#FFFFFF'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#1F3150'; g.stroke();
     icon(g, 'ice', W * .5 - 88, H * .08 + 17, 16, COL.ice); txt(g, '이번 챕터 보스의 약점: 냉기', W * .5 + 12, H * .08 + 17, 12.5, COL.ink, 700, 'center');
     const flipT = T > 1.6 && T < 2.2, after = T >= 2.2, chosen = T > 3.2;
-    const set = [['fire', '불씨'], after ? ['ice', '서리 칼날'] : ['fire', '화염 폭풍'], ['pierce', '꿰뚫는 화살']];
+    const set = [['pierce', '부채꼴 사격'], after ? ['ice', '서리 폭발'] : ['fire', '운석'], ['shield', '수호 결계']];
     const cw = W * .2, chh = cw * 1.3, sx = W / 2 - cw * 1.6, y = H * .22;
     set.forEach(([k, n], j) => {
       const cx = sx + j * cw * 1.1, sel = chosen && j === 1, flip = j === 1 && flipT ? Math.abs(Math.cos((T - 1.6) / .6 * Math.PI)) : 1;
