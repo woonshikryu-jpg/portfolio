@@ -256,8 +256,8 @@ def refshot():
         return f'<i style="left:{x0/23.4:.2f}%;top:{y0/10.8:.2f}%;width:{(x1-x0)/23.4:.2f}%;height:{(y1-y0)/10.8:.2f}%"><b>{n}</b></i>'
     return ('<figure class="slot refshot"><div class="rs"><img src="img2d/ref/soulstrike.webp" alt="소울 스트라이크 자동전투 화면. 동료 5명과 스킬 6개가 오른쪽에 보이고, 가운데에서 파티가 싸웁니다">'
             + bx(1, 1050, 335, 1500, 645) + bx(2, 1818, 482, 2290, 598) + bx(3, 1818, 742, 2290, 1050) + '</div>'
-            '<figcaption><ol><li><b>자동전투 장면</b>파티가 알아서 싸웁니다</li><li><b>유저가 고른 동료 5명</b>누가 어떤 역할을 했는지 장면만으로는 알기 어렵습니다</li>'
-            '<li><b>유저가 고른 스킬 6개</b>스킬을 바꾼 효과가 전투력 숫자에 묻힙니다</li></ol><small>소울 스트라이크 직접 플레이 화면(2026년 12월). 닉네임은 가렸습니다.</small></figcaption></figure>')
+            '<figcaption><ol><li><b>자동전투 장면</b>파티가 알아서 싸웁니다. 전투 중에 새로 고를 일이 거의 없습니다</li><li><b>유저가 고른 동료 5명</b>전투 전에 정한 조합이 전투 내내 이어집니다</li>'
+            '<li><b>유저가 고른 스킬 6개</b>같은 스킬이 반복돼 전투마다 흐름이 비슷합니다</li></ol><small>소울 스트라이크 직접 플레이 화면(2026년 12월). 닉네임은 가렸습니다.</small></figcaption></figure>')
 
 def refcard(name, size, alt, boxes, items, src):
     """참고 게임 화면 한 장: 왼쪽 그림에 번호 표시, 오른쪽에 설명"""
