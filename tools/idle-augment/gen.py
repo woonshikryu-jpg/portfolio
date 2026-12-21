@@ -402,6 +402,52 @@ ci = [l for l in ch_intro.split('\n') if l.strip()]
 PARTS.append(dict(k='detail', label='DETAIL', name='상세 기획서: 샘플 챕터', head='잿불의 숲에서, 증강체가 움직이는 모습을 보여 줍니다',
                   sub=inline(ci[1]), subs=ch_list, body=''.join(ch_sub), band='ember'))
 
+# ---- 시스템 명세(spec.md, cards.json) ----
+def spec_flow():
+    W, H, BW, BH = 1080, 510, 208, 76
+    X = [24, 300, 576, 852]; Y = [56, 232, 408]
+    o = [f'<div class="spflow"><svg viewBox="0 0 {W} {H}" role="img" aria-label="웨이브가 끝난 뒤 증강체를 고르고 적용하기까지의 순서도"><defs><marker id="spa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5a6680"/></marker></defs>']
+    def box(c, r_, t, s='', kind=''):
+        x, y = X[c], Y[r_]; cx, cy = x + BW / 2, y + BH / 2
+        if kind == 'q': o.append(f'<path class="q" d="M{x} {cy}L{cx} {y-10}L{x+BW} {cy}L{cx} {y+BH+10}z"/>')
+        else: o.append(f'<rect class="{kind or "b"}" x="{x}" y="{y}" width="{BW}" height="{BH}" rx="{38 if kind == "e" else 10}"/>')
+        o.append(f'<text class="t" x="{cx}" y="{cy + (-4 if s else 6)}">{t}</text>' + (f'<text class="s" x="{cx}" y="{cy+19}">{s}</text>' if s else ''))
+    ln = lambda d, dash='': o.append(f'<path class="l{" d" if dash else ""}" d="{d}" marker-end="url(#spa)"/>')
+    lab = lambda x, y, t, a='middle': o.append(f'<text class="k" x="{x}" y="{y}" style="text-anchor:{a}">{t}</text>')
+    for r_ in range(3):
+        for c in range(3): ln(f'M{X[c]+BW} {Y[r_]+38}H{X[c+1]-3}')
+    for r_ in range(2):
+        m = Y[r_] + BH + 30; ln(f'M{X[3]+BW/2} {Y[r_]+BH + (10 if r_ else 0)}V{m}H{X[0]+BW/2}V{Y[r_+1]-3}')
+    box(0, 0, '웨이브 종료', '첫 선택은 챕터 시작', 'e'); box(1, 0, '선택 시점인가?', '시작, 3, 7, 11', 'q'); box(2, 0, '전투 멈춤'); box(3, 0, '등급 정하기', '세 등급 각 3분의 1')
+    box(0, 1, '카드 3장 뽑기', '같은 등급'); box(1, 1, '선택 화면', '다시 뽑기는 카드마다 1번'); box(2, 1, '카드 누름', '설명 고정'); box(3, 1, '고르기 버튼?', '', 'q')
+    box(0, 2, '증강체 적용', '보정을 곱해 파티에 붙임'); box(1, 2, '체력 회복', '주인공 25%, 동료 전부'); box(2, 2, '연출 1.5초'); box(3, 2, '다음 웨이브 시작', kind='e')
+    lab(542, Y[0] + 28, '예'); lab(X[3] + BW / 2 + 12, Y[1] + BH + 28, '예', 'start')
+    ln(f'M{X[1]+BW/2} {Y[0]-10}V18H{X[0]+BW/2}V{Y[0]-3}', 1); lab(X[1] - 34, 12, '아니요: 다음 웨이브 진행')
+    ln(f'M{X[3]+BW/2} {Y[1]-10}V{Y[1]-26}H{X[2]+BW/2}V{Y[1]-3}', 1); lab(X[2] + BW + 34, Y[1] - 10, '다른 카드를 누름')
+    o.append('</svg></div>'); return ''.join(o)
+def spec_cards():
+    C = json.load(open('cards.json', encoding='utf8')); out = []
+    for t, w, h in [('무기', '검', '무기: 검(전사)'), ('무기', '활', '무기: 활(궁수)'), ('무기', '지팡이', '무기: 지팡이(마법사)'), ('속성', None, '속성(공용)'), ('스킬', None, '스킬'), ('동료', None, '동료(공용)')]:
+        R = [c for c in C if c['t'] == t and (not w or c['w'] == w)]
+        tr = ''.join(f'<tr><td><b>{c["name"]}</b><small>{c["k"]}</small></td><td><span class="sg {dict(일반="n", 희귀="r", 전설="l")[c["g"]]}">{c["g"]}</span></td><td>{c["w"]}</td><td>{html.escape(c["desc"])}</td><td>{"<br>".join(html.escape(x) for x in c["lines"])}</td></tr>' for c in R)
+        out.append(f'<h4 class="sp-h">{h} <span>{len(R)}장</span></h4><div class="tblwrap"><table class="tbl wide sptb"><thead><tr><th>카드</th><th>등급</th><th>무기</th><th>바뀌는 모습</th><th>정확한 수치</th></tr></thead><tbody>{tr}</tbody></table></div>')
+    return ''.join(out)
+def spec_ui(name, w, h, alt, boxes):
+    bx = ''.join(f'<i style="left:{a/w*100:.2f}%;top:{b/h*100:.2f}%;width:{(c-a)/w*100:.2f}%;height:{(d-b)/h*100:.2f}%"><b>{n}</b></i>' for n, (a, b, c, d) in enumerate(boxes, 1))
+    return f'<figure class="slot refshot"><div class="rs"><img src="img2d/shot/{name}.webp?v=59" alt="{alt}" loading="lazy">{bx}</div></figure>'
+SPX = {'@@FLOW@@': spec_flow(), '@@CARDS@@': spec_cards(),
+       '@@UI1@@': spec_ui('pick', 1600, 838, '증강체 선택 화면에 번호를 붙인 그림', [(380, 48, 1220, 138), (36, 164, 371, 500), (394, 512, 730, 684), (394, 697, 729, 749), (1110, 164, 1564, 640), (1130, 657, 1543, 729)]),
+       '@@UI2@@': spec_ui('battle', 1600, 900, '전투 화면에 번호를 붙인 그림', [(233, 20, 1260, 90), (1272, 20, 1580, 90), (20, 596, 380, 770), (28, 788, 368, 873), (378, 788, 882, 873), (1026, 788, 1202, 873), (1216, 788, 1572, 873)])}
+sp_sub, sp_list = [], []
+for s_ in re.split(r'^## ', open('spec.md', encoding='utf8').read(), flags=re.M)[1:]:
+    sh, _, sb = s_.partition('\n'); mm = re.match(r'^(\d+)\. (.+)$', sh.strip()); key, stitle = mm.group(1), mm.group(2)
+    fig = next((x for x in ('@@FLOW@@', '@@UI1@@', '@@UI2@@') if x in sb), '')
+    top, rest = keyblock(sb.replace(fig, '') if fig else sb)
+    bh = top + SPX.get(fig, '') + detail(blocks(rest).replace('<p>@@CARDS@@</p>', SPX['@@CARDS@@']))
+    sp_list.append(('sp' + key, 'S-' + key, stitle))
+    sp_sub.append(f'<article class="sub" id="sp{key}"><div class="sub-h"><span class="sub-no">S-{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bh}</div></article>')
+_spec = dict(k='spec', label='CHAPTER 08', name='시스템 명세', head='규칙과 수치를, 바로 개발할 수 있게 정리합니다', subs=sp_list, body=''.join(sp_sub), band='')
+
 # ---- chapter restructure (site only) ----
 _by = {P['k']: P for P in PARTS}
 _p6, _p7 = _by['p6'], _by['p7']
@@ -418,17 +464,17 @@ _det = _by['detail']; _det.update(label='CHAPTER 07', name='샘플 챕터: 잿�
 _prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='내가 고른 선택이, 전투를 어떻게 바꾸는지 만나 보세요',
                                  subs=[('play', 'P-1', '직접 플레이하기'), ('proof-b', 'P-2', '증명 계획')],
                                  body='{{PLAYBOARD}}' + _prf['body'].replace('<article class="sub" id="proof-b"><div class="sub-b">', '<article class="sub" id="proof-b"><div class="sub-h"><span class="sub-no">P-2</span><h3>증명 계획</h3></div><div class="sub-b">'))
-PARTS = [_by['p1'], _by['p2'], _by['p3'], _by['p4'], _by['p5'], _by['p6'], _det, _prf, _res]
+PARTS = [_by['p1'], _by['p2'], _by['p3'], _by['p4'], _by['p5'], _by['p6'], _det, _spec, _prf, _res]
 GATE = {}  # 12/18 사용자: 증강체(핵심 카드) 강제 선택 연출 삭제
 
 def short(P):
     return {'detail': '샘플 챕터', 'proof': '프로토타입', 'result': '결과'}.get(P['k'], P['name'])
 def big(P):
     m = re.match(r'p(\d)$', P['k'])
-    return f'0{m.group(1)}' if m else {'detail': '07', 'proof': 'PLAY', 'result': 'END'}[P['k']]
+    return f'0{m.group(1)}' if m else {'detail': '07', 'spec': '08', 'proof': 'PLAY', 'result': 'END'}[P['k']]
 def stlab(P):
     m = re.match(r'p(\d)$', P['k'])
-    return f'0{m.group(1)}' if m else {'detail': '07', 'proof': 'PLAY', 'result': 'RESULT'}[P['k']]
+    return f'0{m.group(1)}' if m else {'detail': '07', 'spec': '08', 'proof': 'PLAY', 'result': 'RESULT'}[P['k']]
 N = len(PARTS)
 
 views = []

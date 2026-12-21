@@ -349,7 +349,7 @@ function cardLines(k, b) {
     case 'el_sky':    return [el[0], `번개 ${N('6번', 'c-bolt')}: 한 번에 ${ad(R.sky, 'c-bolt')}`];
     case 'el_storm':  return [`회오리: 초당 ${ad(R.storm * 4, 'c-fire')}`, el[0], `닿은 풀숲에 불이 번짐`];
     case 'el_spear':  return [`얼음 창: 하나에 ${ad(R.spear, 'c-ice')}, 꿰뚫음`, el[0], `창이 지나간 물웅덩이를 얼림`];
-    case 'sk_echo':   return [`${SKN()}이 한 번 더 나감: 원래 피해의 ${N(P(.6 * b), 'c-atk')}`, ...skNow(.6 * b)];
+    case 'sk_echo':   return [`${SKN()} 한 번 더: 원래 피해의 ${N(P(.6 * b), 'c-atk')}`, ...skNow(.6 * b)];
     case 'sk_wide':   return [`${SKN()}의 범위 ${N('+55%', 'c-atk')}`];
     case 'sk_zone':   return [`장판 위의 적: 0.5초마다 ${ad(R.zone)}`, `파티의 속성이 장판에도 붙음`];
     case 'sk_burst':  return [`폭발: 주위의 적에게 ${ad(R.sburst)}`];
