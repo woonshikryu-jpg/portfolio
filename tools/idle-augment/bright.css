@@ -412,3 +412,11 @@ body .dt-b>.tblwrap .tbl.gt tr.gs>td:first-child .cl{color:var(--ink)!important}
 .dt-b .bh{margin-top:40px!important;display:grid;gap:4px}.dt-b>.bh:first-child{margin-top:0!important}.dt-b .bh b{font:700 19px/1.45 'Pre';color:var(--ink)}.dt-b .bh span{font:500 15.5px/1.6 'Pre';color:#59627a;word-break:keep-all}
 @media print{.dt-b .bh{margin-top:18px!important;break-after:avoid}.dt-b .bh b{font-size:13px}.dt-b .bh span{font-size:11px}}
 .dt-b .bh+*{margin-top:12px!important}
+
+/* PLAY 안내: 제안하는 부분과 시험용을 나눔(사용자 2026-12-22 4시 44분: 중요한 설명인데 안 읽힌다) */
+.pg{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:28px}
+.pg section{border-radius:16px;padding:22px 26px;border:1px solid #d5dcea;background:#fff}
+.pg small{display:block;font:700 14px/1.4 'Pre';color:#59627a}.pg b{display:block;margin-top:6px;font:800 21px/1.4 'Pre';color:var(--ink)}.pg p{margin:8px 0 0;font:500 15.5px/1.65 'Pre';color:#4d5872;word-break:keep-all}
+.pg .pg-a{background:#2f55b8;border-color:#2f55b8}.pg .pg-a small{color:#d3defa}.pg .pg-a b{color:#fff;font-size:26px}.pg .pg-a p{color:#eaf0ff}
+.pg-s{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 20px;padding:0;list-style:none}.pg-s li{display:flex;align-items:center;gap:9px;font:600 16px/1.5 'Pre';color:var(--ink)}.pg-s i{flex:none;width:26px;height:26px;border-radius:50%;background:#e3e9f6;color:#2f55b8;display:grid;place-items:center;font:800 14px/1 'Pre'}
+@media(max-width:760px){.pg{grid-template-columns:1fr}.pg section{padding:18px 20px}.pg .pg-a b{font-size:22px}.pg-s{flex-direction:column}}
