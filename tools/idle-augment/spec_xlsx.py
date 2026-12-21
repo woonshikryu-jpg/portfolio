@@ -13,7 +13,7 @@ def num(x):
     if re.fullmatch(r'-?\d+\.\d+', x): return float(x)
     return x or None
 T = [(s.select_one('.sht-h b').text, [[re.sub(r'\s+', ' ', c.get_text()).strip() for c in r.find_all(['th', 'td'])] for r in s.find_all('tr')]) for s in so.select('.sht')]
-order = ['증강체 카드 목록', '증강체 카드 효과', '속성 반응', '캐릭터 기준값', '선택 시점과 후반 강화', '등급별 증강체 카드 수', '예외 처리', '처리 단계', '선택 화면 요소', '전투 화면 요소', '동료 행동', '난이도', '보스 패턴', '용어']
+order = ['증강체 카드 목록', '증강체 카드 효과', '속성 반응', '캐릭터 기준값', '선택 시점과 후반 강화', '등급별 증강체 카드 수', '예외 처리', '처리 단계', '선택 화면 요소', '전투 화면 요소', '동료 행동', '작전과 후퇴', '난이도', '보스 패턴', '용어']
 T.sort(key=lambda t: order.index(t[0])); W = {}
 for name, rows in T:
     ws = W[name] = wb.create_sheet(name)

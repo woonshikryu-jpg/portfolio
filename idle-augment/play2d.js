@@ -146,7 +146,7 @@ const GNAME = {n:'일반', r:'희귀', l:'전설'}, GCOL = {n:'#cfd8ea', r:'#5aa
 /* 난이도: 보통은 증강체 4번, 어려움은 6번. 어려움은 적과 보스가 강하고 보스 패턴이 빨리 온다(사용자 2026-12-21) */
 const PLAN = {
   n:{name:'보통', at:[0, 3, 7, 11], boost:[1, 1.2, 1.35, 1.5], foe:1.7, dmg:2.3, gap:1, boss:1, heal:1, p2:.5, limit:120, pct:0, chain:0},
-  h:{name:'어려움', at:[0, 2, 4, 7, 10, 13], boost:[1, 1.1, 1.2, 1.3, 1.4, 1.5], foe:3.4, dmg:3.2, gap:.75, boss:1.9, heal:.75, p2:.5, limit:120, pct:.03, chain:1}};
+  h:{name:'어려움', at:[0, 2, 4, 7, 10, 13], boost:[1, 1.1, 1.2, 1.3, 1.4, 1.5], foe:3.4, dmg:3.2, gap:.75, boss:2.1, heal:.75, p2:.5, limit:120, pct:.03, chain:1}};
 let MODE = 'n';
 /* 서리 설원은 단단한 골렘이 많아 같은 배수면 훨씬 어렵다. 어려움에서만 보스 체력과 피해를 따로 낮춘다(사용자 2026-12-21: 숲은 쉽고 설원은 못 깸) */
 const EASE = {snow:{boss:.78, dmg:.78, foe:.86}};
@@ -588,20 +588,20 @@ const heroRate = () => WPN[S.weapon].rate * (L('bw_snipe') && !L('bw_blade') ? 2
    근접: 적에게 달려가 벤다. 원거리: 적과 거리를 두고 서로 다른 쪽에 선다. 주인공에게서 너무 멀어지거나 후퇴할 때는 돌아온다 */
 const LEASH = {slash:430, far:330};
 function allyMove(p, i, dt) {
-  const h = S.hero, melee = p.kind === 'slash', lim = melee ? LEASH.slash * (TACK === 'def' ? .7 : 1) : LEASH.far, hd = dist(p, h);
+  const h = S.hero, melee = p.kind === 'slash', lim = melee ? LEASH.slash * (STANCE === 'def' ? .7 : 1) : LEASH.far, hd = dist(p, h);
   { const q = dodgeDir(p); if (q) { p.x = Math.max(80, Math.min(WW - 80, p.x + q[0] * 285 * dt)); p.y = Math.max(110, Math.min(WH - 60, p.y + q[1] * 285 * dt)); p.moving = true; if (Math.abs(q[0]) > .2) p.face = q[0] < 0 ? -1 : 1; return; } }
   let tx = h.x + p.ox * 1.5, ty = h.y + p.oy * 1.5, sp = 250, fast = false;
   if (S.flee || hd > lim + 160) fast = true;   // 주인공 곁으로 돌아온다
   else {
     if (!p.foe || p.foe.hp <= 0 || (p.foeT = (p.foeT || 0) - dt) <= 0) {
       const ok = e => dist(e, h) < lim + (melee ? 60 : 330) + e.r;
-      p.foe = (TACK === 'rng' && nearestTo(p, 900, e => (e.ranged || e.fly) && ok(e))) || nearestTo(p, 900, ok); p.foeT = .7; p.turn = (i % 2 ? 1 : -1) * rnd(.5, 1);
+      p.foe = nearestTo(p, 900, e => WANT[TACK](e) && ok(e)) || nearestTo(p, 900, ok); p.foeT = .7; p.turn = (i % 2 ? 1 : -1) * rnd(.5, 1);
     }
     const e = p.foe;
     if (e) {
       const a = Math.atan2(p.y - e.y, p.x - e.x), d = dist(p, e);
       if (melee) { const w = e.r + p.reach * .55; if (d > w) { tx = e.x + Math.cos(a) * w; ty = e.y + Math.sin(a) * w; sp = 300; } else { tx = p.x; ty = p.y; } }
-      else { const w = Math.max(240, e.r + 200) * (TACK === 'def' ? 1.25 : 1), b = Math.atan2(h.y - e.y, h.x - e.x) + p.turn * .6; tx = e.x + Math.cos(b) * w; ty = e.y + Math.sin(b) * w;   // 주인공 쪽 반원에서 좌우로 갈라 선다
+      else { const w = Math.max(240, e.r + 200) * (STANCE === 'def' ? 1.25 : 1), b = Math.atan2(h.y - e.y, h.x - e.x) + p.turn * .6; tx = e.x + Math.cos(b) * w; ty = e.y + Math.sin(b) * w;   // 주인공 쪽 반원에서 좌우로 갈라 선다
         const hx = tx - h.x, hy = ty - h.y, hh = Math.hypot(hx, hy); if (hh > lim) { tx = h.x + hx / hh * lim; ty = h.y + hy / hh * lim; } }
     }
   }
@@ -978,37 +978,41 @@ $('allies').addEventListener('click', ev => { const b = ev.target.closest('.al')
   infoI = 10 + i; $('tip').classList.remove('on'); const [name, role, body] = allyHTML(p);
   el.classList.remove('dsc'); el.innerHTML = head(p.k, name, `${role}, 최대 체력 ${p.hpMax.toLocaleString()}`) + `<div class="ci">${body}</div>`; el.classList.add('on'); });
 /* 작전: 유저는 조작 대신 파티가 싸우는 성향과 후퇴할 체력을 정한다(사용자 2026-12-21). 안 맞으면 체력이 찬다 */
-const TAC = {atk:{n:'공격적으로', d:'적이 몰린 곳으로 파고듭니다', near:.75}, def:{n:'수비적으로', d:'거리를 벌리며 싸웁니다', near:1.5}, rng:{n:'원거리 먼저', d:'궁수와 나는 적부터 노립니다', near:1}};
-let TACK = 'atk', FLEE = .3;
-function pickFoe(p, r) { if (TACK === 'rng') { const t = nearestTo(p, r, e => e.ranged || e.fly); if (t) return t; } if (TACK === 'atk' && p.main && r > 1000) return crowd(1200, 160) || nearestTo(p, r); return nearestTo(p, r); }
-function paintTac() { document.querySelectorAll('#tac [data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === TACK)); document.querySelectorAll('#tac [data-f]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.f === FLEE)); $('tacD').textContent = TAC[TACK].d; $('fleeD').textContent = FLEE ? `체력이 ${Math.round(FLEE * 100)}% 남으면 물러납니다` : '끝까지 물러나지 않습니다'; }
-document.querySelectorAll('#tac [data-t]').forEach(b => b.onclick = () => { TACK = b.dataset.t; if (S.hero) S.hero.retT = 0; paintTac(); b.blur(); });
-document.querySelectorAll('#tac [data-f]').forEach(b => b.onclick = () => { FLEE = +b.dataset.f; paintTac(); b.blur(); });
+const TAC = {boss:{d:'보스와 덩치 큰 적부터 노립니다'}, near:{d:'가까이 온 적부터 노립니다'}, rng:{d:'궁수와 나는 적부터 노립니다'}};
+/* 후퇴: 얼마나 몸을 사릴지. near 적과의 거리, flee 물러나는 체력, dodge 보스 스킬을 피할 확률 */
+const STN = {atk:{d:'붙어서 싸우고, 체력이 20% 남으면 물러납니다', near:.75, flee:.2, dodge:.35}, def:{d:'거리를 벌리고, 체력이 35% 남으면 물러납니다', near:1.5, flee:.35, dodge:.45}};
+let TACK = 'near', STANCE = 'atk';
+const WANT = {boss:e => e.boss || e.elite, rng:e => e.ranged || e.fly, near:e => !e.ranged && !e.fly};
+function pickFoe(p, r) { if (TACK === 'boss') { const b = nearestTo(p, r, e => e.boss); if (b) return b; } if (TACK === 'near' && STANCE === 'atk' && p.main && r > 1000) return crowd(1200, 160) || nearestTo(p, r); return nearestTo(p, r, WANT[TACK]) || nearestTo(p, r); }
+function paintTac() { document.querySelectorAll('#tac [data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === TACK)); document.querySelectorAll('#tac [data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === STANCE)); $('tacD').textContent = TAC[TACK].d; $('fleeD').textContent = STN[STANCE].d; }
+document.querySelectorAll('#tac [data-t]').forEach(b => b.onclick = () => { TACK = b.dataset.t; S.party.forEach(p => { p.foe = null; }); if (S.hero) S.hero.retT = 0; paintTac(); b.blur(); });
+document.querySelectorAll('#tac [data-f]').forEach(b => b.onclick = () => { STANCE = b.dataset.f; if (S.hero) S.hero.retT = 0; paintTac(); b.blur(); });
 function regen(dt) {
   S.calm += dt; if (S.calm > 2.5 && S.hp < S.hpMax) heal(S.hpMax * (S.flee ? .1 : .05) * dt);
   S.party.forEach(p => { if (p.main || p.down) return; p.calm = (p.calm || 0) + dt; if (p.calm > 2.5) p.hp = Math.min(p.hpMax, p.hp + p.hpMax * .05 * dt); });
   const q = S.hp / S.hpMax;
-  if (!S.flee && !MANUAL && FLEE && q < FLEE && S.fleeCd <= 0) { S.flee = true; S.fleeT = 9; label(S.hero.x, S.hero.y - 110, '물러나 체력을 채웁니다'); }
+  if (!S.flee && !MANUAL && q < STN[STANCE].flee && S.fleeCd <= 0) { S.flee = true; S.fleeT = 9; label(S.hero.x, S.hero.y - 110, '물러나 체력을 채웁니다'); }
   if (S.fleeCd > 0) S.fleeCd -= dt;
-  if (S.flee && ((S.fleeT -= dt) <= 0 || q > Math.min(.85, FLEE + .35) || MANUAL)) { S.flee = false; S.fleeCd = 6; S.hero.retT = 0; }
+  if (S.flee && ((S.fleeT -= dt) <= 0 || q > Math.min(.85, STN[STANCE].flee + .35) || MANUAL)) { S.flee = false; S.fleeCd = 6; S.hero.retT = 0; }
 }
-function fleeMove(dt) {   // 적이 적은 쪽으로 달아난다
+function fleeMove(dt) {   // 적이 적은 쪽으로 달아난다. 가는 길에 보스 스킬이 있으면 비켜 간다
   const h = S.hero; let x = (WW / 2 - h.x) / 900, y = (WH / 2 - h.y) / 600;
   alive().forEach(e => { const dx = h.x - e.x, dy = h.y - e.y, d = Math.hypot(dx, dy) || 1; if (d < 520) { const w = (e.boss ? 6 : 1) * (1 - d / 520); x += dx / d * w; y += dy / d * w; } });
+  { const d = Math.hypot(x, y) || 1; if (danger(h.x + x / d * 90, h.y + y / d * 90, 24)) { for (const w of [.7, -.7, 1.4, -1.4, 2.1, -2.1]) { const a = Math.atan2(y, x) + w; if (!danger(h.x + Math.cos(a) * 90, h.y + Math.sin(a) * 90, 24)) { x = Math.cos(a); y = Math.sin(a); break; } } } }
   const d = Math.hypot(x, y) || 1, sp = 275 * dt; h.x = Math.max(110, Math.min(WW - 110, h.x + x / d * sp)); h.y = Math.max(130, Math.min(WH - 90, h.y + y / d * sp)); h.moving = true; h.face = x < 0 ? -1 : 1;
 }
 function heroAI(dt) {
   if (S.hold > 0) { S.hero.moving = false; return; }
   if (MANUAL) { const h = S.hero, m = moveInput(); h.moving = !!m; if (m) { h.x = Math.max(60, Math.min(WW - 60, h.x + m.x * 310 * dt)); h.y = Math.max(90, Math.min(WH - 40, h.y + m.y * 310 * dt)); if (Math.abs(m.x) > .2) h.face = m.x < 0 ? -1 : 1; } return; }   // 몹을 피해 돌며 사냥
+  { const q = dodgeDir(S.hero); if (q) { const h = S.hero, sp0 = S.hp < S.hpMax * .4 ? 310 : 285; h.x = Math.max(110, Math.min(WW - 110, h.x + q[0] * sp0 * dt)); h.y = Math.max(130, Math.min(WH - 90, h.y + q[1] * sp0 * dt)); h.moving = true; h.retT = 0; if (Math.abs(q[0]) > .2) h.face = q[0] < 0 ? -1 : 1; return; } }
   if (S.flee) { fleeMove(dt); return; }
-  { const q = dodgeDir(S.hero); if (q) { const h = S.hero; h.x = Math.max(110, Math.min(WW - 110, h.x + q[0] * 285 * dt)); h.y = Math.max(130, Math.min(WH - 90, h.y + q[1] * 285 * dt)); h.moving = true; h.retT = 0; if (Math.abs(q[0]) > .2) h.face = q[0] < 0 ? -1 : 1; return; } }
   const h = S.hero, near = pickFoe(h, 2400);
   if ((h.retT -= dt) <= 0) {
     h.retT = rnd(.8, 1.4);
     if (!near) h.tgt = {x:WW / 2 + rnd(-300, 300), y:WH / 2 + rnd(-200, 200)};
     else {
       const d = dist(h, near), ang = Math.atan2(near.y - h.y, near.x - h.x), side = Math.random() < .5 ? 1 : -1;
-      const far = (S.weapon !== 'sword' && !L('bw_blade') && !L('st_blade') || L('sw_wave') ? 1.9 : 1) * TAC[TACK].near;
+      const far = (S.weapon !== 'sword' && !L('bw_blade') && !L('st_blade') || L('sw_wave') ? 1.9 : 1) * STN[STANCE].near;
       if (d < 110 * far) h.tgt = {x:h.x - Math.cos(ang) * 140 + Math.cos(ang + side * 1.57) * 120, y:h.y - Math.sin(ang) * 140 + Math.sin(ang + side * 1.57) * 120};
       else if (d > 200 * far) h.tgt = {x:near.x - Math.cos(ang) * 110 * far, y:near.y - Math.sin(ang) * 110 * far};
       else h.tgt = {x:h.x + Math.cos(ang + side * 1.57) * 140, y:h.y + Math.sin(ang + side * 1.57) * 140};
@@ -1072,16 +1076,21 @@ function warnHit(f) {   // 예고가 끝나면 터진다
   if (f.k === 'frz' && inWarn(f, h)) { S.hold = 1; label(h.x, h.y - 110, '얼어붙었습니다'); }
   S.party.forEach(p => { if (!p.down && inWarn(f, p)) dmgOne(p, f.d + (p.main ? S.hpMax * PL().pct / PL().dmg : 0)); });   // 어려움: 최대 체력의 5%를 더해, 체력이 많아도 아프다
 }
-/* 자동 전투도 위험한 곳을 피한다. 수비적일수록 잘 피하고, 직접 조작하면 유저가 피한다 */
-const DODGE = {atk:.45, rng:.6, def:.85};
-function dodgeDir(p) {
-  for (const f of S.fx) if (f.type === 'warn' && !f.done && inWarn(f, p, 26)) {
-    const key = p.main ? 'dg' : 'dg' + p.k; if (f[key] === undefined) f[key] = Math.random() < (p.main ? DODGE[TACK] : .6); if (!f[key]) continue;
-    if (f.len) { const s = -(p.x - f.x) * Math.sin(f.a) + (p.y - f.y) * Math.cos(f.a) < 0 ? -1 : 1; return [-Math.sin(f.a) * s, Math.cos(f.a) * s]; }
-    const dx = p.x - f.x, dy = p.y - f.y, d = Math.hypot(dx, dy); if (d < 8) { const a = (f.s = f.s || rnd(0, 6.28)); return [Math.cos(a), Math.sin(a)]; } return [dx / d, dy / d];
-  }
-  for (const z of S.haz) if (inWarn(z, p, 14)) { const dx = p.x - z.x, dy = p.y - z.y, d = Math.hypot(dx, dy) || 1; return [dx / d, dy / d]; }
-  return null;
+/* 자동 전투도 위험한 곳을 피한다(사용자 2026-12-21: 체력이 낮을 때 더 잘 피해야 자동 전투가 짜증 나지 않는다. 너무 사기여도 안 됨)
+   피할 확률은 후퇴 설정에서 시작해, 체력이 60% 아래로 내려가면 점점 올라 20%에서 75%가 된다. 항상 다 피하지는 않는다 */
+function dodgeChance() { const b = STN[STANCE].dodge, q = S.hp / S.hpMax, u = Math.max(0, Math.min(1, (.6 - q) / .4)); return b + (.75 - b) * u; }
+const danger = (x, y, m) => { const o = {x, y}; let n = 0; for (const f of S.fx) if (f.type === 'warn' && !f.done && inWarn(f, o, m)) n += 1; for (const z of S.haz) if (inWarn(z, o, m)) n += .6; return n; };
+function dodgeDir(p) {   // 지금 위험하면, 열여섯 방향 가운데 가장 빨리 안전해지는 쪽으로 움직인다
+  let go = false;
+  for (const f of S.fx) if (f.type === 'warn' && !f.done && inWarn(f, p, 26)) { const key = p.main ? 'dg' : 'dg' + p.k; if (f[key] === undefined) f[key] = Math.random() < (p.main ? dodgeChance() : .6); if (f[key]) go = true; }
+  if (!go) for (const z of S.haz) if (inWarn(z, p, 14)) { go = true; break; }
+  if (!go) return null;
+  if (p.dgT > S.t && p.dgT - S.t < .13) return p.dgV;   // 0.12초마다 다시 정한다(갈팡질팡하지 않게)
+  const boss = S.enemies.find(e => e.boss); let best = null, bs = 1e9;
+  for (let i = 0; i < 16; i++) { const a = i * .3927, cx0 = Math.cos(a), sy0 = Math.sin(a);
+    for (const d of [60, 120, 190, 270, 360]) { const x = p.x + cx0 * d, y = p.y + sy0 * d; if (x < 110 || x > WW - 110 || y < 130 || y > WH - 90) break;
+      const s = d + danger(x, y, 30) * 600 + (boss && Math.hypot(x - boss.x, y - boss.y) < 230 ? 120 : 0) + (p.dgV && p.dgV[0] * cx0 + p.dgV[1] * sy0 > .8 && p.dgT > S.t - .3 ? -40 : 0); if (s < bs) { bs = s; best = [cx0, sy0]; } } }
+  p.dgT = S.t + .12; p.dgV = best; return best;
 }
 function bossAct(b, dt, d) {
   const enr = S.enraged ? 2 : 1, P = PAT[chapKey];
