@@ -19,8 +19,8 @@ addEventListener('resize', fit); fit();
 /* ---------- 그림 ---------- */
 const IMG = {};
 ['hero','ally_mage','ally_archer','merc_ice','ember_spirit','fire_golem','fire_archer','ash_bat','boss_ember_lord',
- ...['ember_spirit','fire_golem','fire_archer','ash_bat','boss_ember_lord'].flatMap(n => [n + '_ice', n + '_water']), 'merc_fire','merc_bolt','obj_bush_ice','obj_puddle_water',
- 'obj_bush','obj_bush_fire','obj_puddle','obj_puddle_ice',
+ ...['ember_spirit','fire_golem','fire_archer','ash_bat','boss_ember_lord'].flatMap(n => [n + '_ice', n + '_water']), 'merc_fire','merc_bolt','obj_bush_ice','pond','pond_snow','pond_swamp','pond_ice',
+ 'obj_bush','obj_bush_fire',
  'icon_atk','icon_aspd','icon_crit','icon_hp','icon_frost_blade','icon_ember','icon_chain_lightning','icon_pierce','icon_slash_wave',
  'icon_barrier','icon_frost_spear','icon_fire_storm','icon_merc'].forEach(n => { const im = new Image(); im.src = `img2d/web/${n}.webp`; IMG[n] = im; });
 
@@ -66,13 +66,13 @@ const TNAME = {w:'무기', e:'속성', s:'스킬', a:'동료'};
 const WNAME = {sword:'검', bow:'활', staff:'지팡이'};
 /* 캐릭터 고유 공격, 특성, 스킬. 스킬 증강체(t:'s')는 이 스킬을 바꾼다 */
 const CLASS = {
-  sword:{name:'전사', hp:2300, atk:'3단 베기', atkD:'앞의 적을 벱니다. 3번째 베기는 크게 내려찍어 피해가 1.8배이고 적을 밀어냅니다.',
+  sword:{name:'전사', role:'가까이서 버티며 베는 돌격형', hp:2300, atk:'3단 베기', atkD:'앞의 적을 벱니다. 3번째 베기는 크게 내려찍어 피해가 1.8배이고 적을 밀어냅니다.',
     trait:'투지', traitD:'적을 때리거나 맞으면 투지가 찹니다. 가득 차면 6초 동안 광폭화해 공격이 빨라지고, 벨 때마다 체력을 회복합니다.',
     s:[{k:'cs_dash', name:'강철 돌격', cd:8, desc:'검을 앞세워 적이 몰린 곳으로 돌진해 길 위의 적을 기절시키고, 잠시 최대 체력의 12%만큼 피해를 막습니다.'}, {k:'cs_whirl', name:'회오리 베기', cd:11, desc:'2.4초 동안 돌면서 주위의 적을 계속 베고, 받는 피해가 40% 줄어듭니다.'}]},
-  bow:{name:'궁수', hp:2150, atk:'조준 사격', atkD:'멀리서 화살을 쏩니다. 3번째 화살은 힘을 실어 피해가 2배이고 적을 꿰뚫습니다.',
+  bow:{name:'궁수', role:'멀리서 표식을 터뜨리는 저격형', hp:2150, atk:'조준 사격', atkD:'멀리서 화살을 쏩니다. 3번째 화살은 힘을 실어 피해가 2배이고 적을 꿰뚫습니다.',
     trait:'사냥꾼의 표식', traitD:'화살을 3번 맞은 적에게 표식이 터져 추가 피해를 줍니다. 단단한 적과 보스에게 강합니다.',
     s:[{k:'cs_roll', name:'후퇴 사격', cd:7, desc:'가까운 적에게서 뒤로 물러나며 꿰뚫는 화살 7발을 퍼붓습니다.'}, {k:'cs_trap', name:'사냥 덫', cd:10, desc:'주위에 덫 3개를 놓습니다. 밟은 적은 터지는 피해를 입고 2초 동안 움직이지 못합니다.'}]},
-  staff:{name:'마법사', hp:2250, atk:'마력 구체', atkD:'구체를 날립니다. 4번째 구체는 크게 부풀어 맞은 자리에서 폭발합니다.',
+  staff:{name:'마법사', role:'넓은 곳을 한 번에 휩쓰는 폭발형', hp:2250, atk:'마력 구체', atkD:'구체를 날립니다. 4번째 구체는 크게 부풀어 맞은 자리에서 폭발합니다.',
     trait:'마나 충전', traitD:'스킬을 쓰면 4초 동안 기본 공격이 두 번씩 나갑니다.',
     s:[{k:'cs_blink', name:'점멸 폭발', cd:8, desc:'안전한 곳으로 순간 이동하고, 떠난 자리에서 큰 폭발이 일어납니다.'}, {k:'cs_circle', name:'마법진', cd:11, desc:'적이 몰린 곳에 4초 동안 마법진을 펼쳐, 안의 적을 느리게 하고 계속 피해를 줍니다.'}]},
 };
@@ -401,8 +401,8 @@ $('cards').addEventListener('mouseover', ev => { const c = ev.target.closest('.c
 $('cards').addEventListener('mouseleave', () => { if (S.hov >= 0) { S.hov = -1; paintDetail(); } });
 $('cards').addEventListener('keydown', ev => { const c = ev.target.closest('.card'); if (c && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); S.sel = +c.dataset.i; S.hov = -1; paintDetail(); $('btnPick').focus(); } });
 $('pickD').addEventListener('click', ev => { if (ev.target.id === 'btnPick' && S.sel >= 0) choose(S.sel); });
-function classHTML(w) { const c = CLASS[w], wm = WPN[w].mul, a = Math.round(ATK() * wm);
-  return `<div class="ci"><div><h4>기본 공격, ${c.atk}</h4><p>${c.atkD} <em>${a}</em> 피해</p></div><div><h4>고유 특성, ${c.trait}</h4><p>${c.traitD}</p></div>${c.s.map(x => `<div class="sk"><img src="${ICON[x.k].src}" alt=""><div><h4>스킬, ${x.name}</h4><p>${x.desc} ${SKU[x.k]} <em>${Math.round(ATK() * SKD[x.k])}</em> 피해, ${x.cd}초마다</p></div></div>`).join('')}</div>`; }
+function classHTML(w) { const c = CLASS[w], a = Math.round(ATK() * WPN[w].mul), row = (k, n, d, m) => `<section><h4><small>${k}</small>${n}</h4><p>${d}</p>${m ? `<div class="mt">${m}</div>` : ''}</section>`;
+  return `<div class="ci">${row('기본 공격', c.atk, c.atkD, `<span><b>${a}</b> 피해</span>`)}${row('고유 특성', c.trait, c.traitD)}${c.s.map((x, i) => `<div class="skr"><img src="${ICON[x.k].src}" alt="">${row('스킬 ' + (i + 1), x.name, x.desc, `<span>${SKU[x.k]} <b>${Math.round(ATK() * SKD[x.k])}</b> 피해</span><span><b>${x.cd}초</b>마다</span>`)}</div>`).join('')}</div>`; }
 /* 전투 중: 고른 증강체에 커서를 올리면 말풍선, 누르면 오른쪽 설명창 */
 let infoI = -1;
 function showInfo(i) { infoI = i; const a = S.aug[i], p = $('info'); if (!a) { p.classList.remove('on'); infoI = -1; return; } p.innerHTML = '<button class="x" aria-label="닫기">×</button>' + detailHTML(a.k, a.g, a.boost); p.classList.add('on'); }
@@ -1101,28 +1101,21 @@ function draw() {
   if (S.phase2) { cx.save(); cx.globalAlpha = .1 + Math.sin(S.t * 3) * .03; cx.fillStyle = TH.c; cx.fillRect(0, 0, W, H); cx.restore(); }
   if (S.cine) drawCine();
 }
-/* 물웅덩이: 검은 테두리 없이 젖은 물가, 얕은 물, 깊은 물이 부드럽게 이어지고 물결이 움직인다(사용자 2026-12-21) */
-const POND = {forest:{shore:'#7a6238', edge:'#a9e2ee', mid:'#58b7e0', deep:'#2378b8'}, snow:{shore:'#ffffff', edge:'#c9ecfa', mid:'#6db9e2', deep:'#2f7cb5'}, swamp:{shore:'#2c2620', edge:'#7fbf9f', mid:'#3f9480', deep:'#175a55'}, ice:{shore:'#ffffff', edge:'#ffffff', mid:'#d3effb', deep:'#9fd3ee'}};
-function pondPath(g, p, k) {   // 웅덩이마다 다른 모양
-  const n = 16, pt = []; for (let i = 0; i < n; i++) { const a = i / n * 6.2832, q = k * (1 + .09 * Math.sin(a * 3 + p.seed) + .06 * Math.sin(a * 5 + p.seed * 2.3)); pt.push([Math.cos(a) * p.r * q, Math.sin(a) * p.r * .4 * q]); }
-  g.beginPath(); for (let i = 0; i < n; i++) { const c = pt[i], d = pt[(i + 1) % n], mx = (c[0] + d[0]) / 2, my = (c[1] + d[1]) / 2; if (!i) { const l = pt[n - 1]; g.moveTo((l[0] + c[0]) / 2, (l[1] + c[1]) / 2); } g.quadraticCurveTo(c[0], c[1], mx, my); } g.closePath();
-}
+/* 물웅덩이: 사용자가 만든 그림(pond.webp, 2026-12-21)에 부드러운 물가와 움직이는 물결을 얹는다 */
+const POND = {forest:['pond', 'rgba(70,52,24,.75)'], snow:['pond_snow', 'rgba(255,255,255,1)'], swamp:['pond_swamp', 'rgba(16,12,10,.9)'], ice:['pond_ice', 'rgba(52,118,180,.8)']};
 function pondImg(p, st) {
   p.im = p.im || {}; if (p.im[st]) return p.im[st];
-  const c = document.createElement('canvas'), W2 = p.r + 50, H2 = p.r * .4 + 50, t = POND[st]; c.width = W2 * 2; c.height = H2 * 2; const g = c.getContext('2d'); g.translate(W2, H2);
-  g.filter = 'blur(9px)'; g.globalAlpha = .6; g.fillStyle = t.shore; pondPath(g, p, 1.05); g.fill();
-  g.filter = 'blur(4px)'; g.globalAlpha = .95; g.fillStyle = t.edge; pondPath(g, p, .97); g.fill();
-  g.filter = 'blur(8px)'; g.globalAlpha = 1; g.fillStyle = t.mid; pondPath(g, p, .87); g.fill();
-  g.filter = 'blur(16px)'; g.fillStyle = t.deep; g.globalAlpha = .85; pondPath(g, p, .62); g.fill(); g.filter = 'none';
-  if (st === 'ice') { g.save(); pondPath(g, p, .93); g.clip(); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineCap = 'round';
-    for (let i = 0; i < 9; i++) { let x = Math.cos(i * 2.4 + p.seed) * p.r * .55, y = Math.sin(i * 1.7 + p.seed) * p.r * .22, a = i * 1.3 + p.seed; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x, y); for (let q = 0; q < 4; q++) { a += Math.sin(i * 3 + q * 5) * .8; x += Math.cos(a) * p.r * .14; y += Math.sin(a) * p.r * .06; g.lineTo(x, y); } g.stroke(); }
-    g.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(-p.r * .5 + i * p.r * .33, -p.r * .14 + (i % 2) * p.r * .16, p.r * .15, p.r * .028, -.12, 0, 7); g.fill(); } g.restore(); }
+  const [n, sh] = POND[st], im = IMG[n]; if (!im.naturalWidth) return null;
+  const c = document.createElement('canvas'), W2 = p.r + 40, H2 = p.r * .4 + 40; c.width = W2 * 2; c.height = H2 * 2; const g = c.getContext('2d'); g.translate(W2, H2); if (Math.sin(p.seed * 9) > 0) g.scale(-1, 1);
+  g.shadowColor = sh; g.shadowBlur = 24; g.drawImage(im, -p.r, -p.r * .4, p.r * 2, p.r * .8); g.shadowBlur = 0; g.shadowColor = 'transparent';
+  if (st === 'ice') { g.globalCompositeOperation = 'source-atop'; g.strokeStyle = '#ffffff'; g.lineCap = 'round';
+    for (let i = 0; i < 9; i++) { let x = Math.cos(i * 2.4 + p.seed) * p.r * .55, y = Math.sin(i * 1.7 + p.seed) * p.r * .22, a = i * 1.3 + p.seed; g.lineWidth = 2.6; g.beginPath(); g.moveTo(x, y); for (let q = 0; q < 4; q++) { a += Math.sin(i * 3 + q * 5) * .8; x += Math.cos(a) * p.r * .14; y += Math.sin(a) * p.r * .06; g.lineTo(x, y); } g.stroke(); } }
   return p.im[st] = c;
 }
 function drawPond(p) {
   if (p.seed === undefined) p.seed = p.x * .013 + p.y * .007;
   if (p.x + p.r < S.cam.x - 60 || p.x - p.r > S.cam.x + W + 60 || p.y + p.r < S.cam.y - 60 || p.y - p.r > S.cam.y + H + 60) return;
-  const im = pondImg(p, p.on ? 'ice' : chapKey); cx.drawImage(im, p.x - im.width / 2, p.y - im.height / 2);
+  const im = pondImg(p, p.on ? 'ice' : chapKey); if (!im) return; cx.drawImage(im, p.x - im.width / 2, p.y - im.height / 2);
   if (p.on) return;
   cx.save(); cx.translate(p.x, p.y); cx.strokeStyle = '#ffffff'; cx.lineCap = 'round';
   for (let i = 0; i < 3; i++) { const q = (S.t * .22 + i / 3 + p.seed) % 1, ox = Math.sin(p.seed + i * 2.1) * p.r * .3, oy = Math.cos(p.seed + i * 1.7) * p.r * .1; cx.globalAlpha = .5 * (1 - q) * Math.min(1, q * 6); cx.lineWidth = 2; cx.beginPath(); cx.ellipse(ox, oy, p.r * .34 * q + 4, p.r * .13 * q + 2, 0, 0, 7); cx.stroke(); }
@@ -1192,9 +1185,11 @@ renderSlots(); updWaves(); hud();
 function setChap(k) { chapKey = k; TH = CHAP[k]; $('chName').textContent = TH.name; $('chWeak').textContent = '보스 약점: ' + EN[TH.weak]; $('chWeak').style.background = {frost:'#2f7fe0', fire:'#d9541a', bolt:'#a87b00'}[TH.weak]; $('bossName').textContent = TH.boss; }
 function begin(w) { WEAPON = w; const sp = S.speed; reset(); S.speed = sp; $('ovStart').classList.remove('on'); $('ovRes').classList.remove('on'); $('bossbox').style.display = 'none'; renderSlots(); updWaves(); hud(); openPick(); }
 function paintStart() {
-  document.querySelectorAll('.chp').forEach(b => { b.setAttribute('aria-pressed', b.dataset.c === chapKey); b.querySelector('.ok').textContent = Object.keys(SAVE.win).filter(k => k.startsWith(b.dataset.c + '-')).length ? '깼습니다' : ''; });
-  document.querySelectorAll('.wpn').forEach(b => { b.setAttribute('aria-pressed', b.dataset.w === WEAPON); b.querySelector('.ok').textContent = SAVE.win[chapKey + '-' + b.dataset.w] ? '깼습니다' : ''; });
-  $('btnGo').textContent = `${TH.name}, ${CLASS[WEAPON].name}로 시작하기`; $('stSeen').innerHTML = album(); $('stClass').innerHTML = classHTML(WEAPON);
+  document.querySelectorAll('.chp').forEach(b => { b.setAttribute('aria-pressed', b.dataset.c === chapKey); b.querySelector('.ok').textContent = Object.keys(SAVE.win).some(k => k.startsWith(b.dataset.c + '-')) ? '깼습니다' : ''; });
+  document.querySelectorAll('.wpn').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === WEAPON));
+  const c = CLASS[WEAPON]; $('ovStart').dataset.c = chapKey; $('stHero').src = `img2d/web/${WPN[WEAPON].img}.webp`; $('stBoss').src = `img2d/web/boss_ember_lord${TH.suf}.webp`;
+  $('stName').textContent = c.name; $('stRole').textContent = c.role; $('stHp').textContent = `${WNAME[WEAPON]}, 체력 ${c.hp.toLocaleString()}`;
+  $('btnGo').textContent = `${TH.name}으로 출발하기`; $('stSeen').innerHTML = album(); $('stClass').innerHTML = classHTML(WEAPON);
 }
 document.querySelectorAll('.chp').forEach(b => b.onclick = () => { setChap(b.dataset.c); reset(); paintStart(); });
 document.querySelectorAll('.wpn').forEach(b => b.onclick = () => { WEAPON = b.dataset.w; reset(); paintStart(); });
