@@ -1041,7 +1041,7 @@ body .sht .dat td:nth-child(1){font-weight:500}
 .dt-b>.tblwrap .tbl th{background:#eef3fc!important;color:#3a4766!important;font:700 14.5px/1.4 'Pre'!important;padding:13px 20px!important;border:0!important;border-bottom:1px solid #cfd8e8!important;text-align:left}
 .dt-b>.tblwrap .tbl td{padding:17px 20px!important;border:0!important;border-top:1px solid #e1e7f2!important;font:500 16px/1.7 'Pre'!important;color:#2d374d!important;word-break:keep-all;vertical-align:top;background:none!important}
 .dt-b>.tblwrap .tbl tr:first-child td{border-top:0!important}
-.dt-b>.tblwrap .tbl td:first-child,.dt-b>.tblwrap .tbl td:first-child *{font-weight:800!important;color:var(--ink)!important}
+.dt-b>.tblwrap .tbl td:first-child,.dt-b>.tblwrap .tbl td:first-child *{font-weight:600!important;color:var(--ink)!important}
 .tbl td .cl{display:block;font-weight:800;color:var(--ink);margin-bottom:2px}
 .tbl td .cl.more{margin-top:10px}.nt i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;margin-right:10px;border-radius:50%;background:#e4ecfd;color:#2f5fe0;font:800 14px/1 'Pop','Pre'}
 .dt-b a{white-space:nowrap}
@@ -1136,6 +1136,9 @@ div.pc-g:not(.pc){background:none}
 :is(#_x,#_y,body) .kb-pts li:not(.hp){padding:17px 20px!important}
 .hb-cta{display:flex;gap:12px;margin:30px 0 0;flex-wrap:wrap}.hb-cta a{padding:15px 26px;border-radius:12px;font:800 17px/1.2 'Pre';text-decoration:none}.hb-cta .go1{background:var(--blue);color:#fff}.hb-cta .go1:hover{background:#3a66dc}.hb-cta .go2{background:#eef3fc;color:#26324d}.hb-cta .go2:hover{background:#dfe8fa}.hero .hb-meta{margin-top:34px!important}
 @media print{.hb-cta{display:none}}
+
+/* 표 첫 칸: 굵은 글씨가 줄줄이 이어져 눈에 부담(사용자 2026-12-22 4시). 모든 표를 보통 굵기로, 표 머리줄과 등급 표시만 굵게 */
+.dt-b>.tblwrap .tbl td:first-child,.dt-b>.tblwrap .tbl td:first-child *,body .sht .tbl td:first-child,body .sht .tbl td:first-child *{font-weight:500!important;color:var(--ink)!important}
 
 
 </style>
