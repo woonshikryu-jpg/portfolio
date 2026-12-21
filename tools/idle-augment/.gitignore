@@ -2,3 +2,5 @@ out.html
 out.pdf
 assets
 *.png
+__pycache__/
+spec_tables.html
