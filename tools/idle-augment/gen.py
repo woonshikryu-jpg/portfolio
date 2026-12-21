@@ -523,7 +523,9 @@ _det = _by['detail']; _det.update(label='CHAPTER 07', name='샘플 챕터: 잿�
 _prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='내가 고른 선택이, 전투를 어떻게 바꾸는지 만나 보세요',
                                  subs=[('play', 'P-1', '직접 플레이하기'), ('proof-b', 'P-2', '증명 계획')],
                                  body='{{PLAYBOARD}}' + _prf['body'].replace('<article class="sub" id="proof-b"><div class="sub-b">', '<article class="sub" id="proof-b"><div class="sub-h"><span class="sub-no">P-2</span><h3>증명 계획</h3></div><div class="sub-b"><p class="kb-msg">핵심 놀이 하나를,<br><em>세 가지 방법</em>으로 증명합니다</p>'))
-PARTS = [_by['p1'], _by['p2'], _by['p3'], _by['p4'], _by['p5'], _by['p6'], _det, _spec, _prf, _res]
+# 프로토타입을 맨 앞에(사용자 2026-12-22 3시 20분). 증명 계획(P-2)은 R-2 표와 C-5에 같은 내용이 있어 뺌
+_prf['subs'] = [x for x in _prf['subs'] if x[1] == 'P-1']; _prf['body'] = '{{PLAYBOARD}}'
+PARTS = [_prf, _by['p1'], _by['p2'], _by['p3'], _by['p4'], _by['p5'], _by['p6'], _det, _spec, _res]
 GATE = {}  # 12/18 사용자: 증강체(핵심 카드) 강제 선택 연출 삭제
 
 def short(P):
@@ -622,7 +624,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">글로 읽은 전투를,<br><em>직접 골라</em> 보세요</p><p class="play-note">챕터 3개와 캐릭터 3명 가운데 하나씩 골라 시작합니다. 파티는 자동으로 싸우고, 전투 중에 증강체를 네 번 고르면 캐릭터의 공격과 스킬이 바뀝니다. 작전에서 싸우는 성향과 후퇴할 체력을 정할 수 있고, 원하면 직접 움직일 수도 있습니다. Esc를 누르면 전투가 멈추고 메뉴가 열립니다.</p><div class="play-frame"><iframe src="play2d.html?v=97" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">읽기 전에 먼저,<br><em>직접 골라</em> 보세요</p><p class="play-note">챕터 3개와 캐릭터 3명 가운데 하나씩 골라 시작합니다. 파티는 자동으로 싸우고, 전투 중에 증강체를 네 번 고르면 캐릭터의 공격과 스킬이 바뀝니다. 작전에서 싸우는 성향과 후퇴할 체력을 정할 수 있고, 원하면 직접 움직일 수도 있습니다. Esc를 누르면 전투가 멈추고 메뉴가 열립니다.</p><div class="play-frame"><iframe src="play2d.html?v=97" title="증강체 프로토타입" loading="lazy"></iframe></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())
