@@ -119,7 +119,8 @@ def keyblock(md, hook=''):
     for n, x in enumerate(pts, 1):
         k, _, v = x.partition(': ')
         if not v: k, v = '', x
-        cards.append(f'<li><em>{n:02d}</em><span class="kp-k">{inline(k)}</span><p>{inline(v)}</p></li>')
+        v, _, d = v.partition(' | '); sub = f'<small class="kp-d">{inline(d)}</small>' if d else ''
+        cards.append(f'<li><em>{n:02d}</em><span class="kp-k">{inline(k)}</span><p>{inline(v)}</p>{sub}</li>')
     has_img = hook and ('class="slot' in hook or 'phone' in hook)
     img = '' if (has_img or not SHOW_IMG) else '<div class="kb-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5.5-5 4 3.5L17 13l3 3"/></svg><b>이미지 자리</b></div>'
     top = (f'<div class="kb{" noimg" if (has_img or not SHOW_IMG) else ""}"><div class="kb-l"><p class="kb-msg">{inline(m.group(1))}</p>'
