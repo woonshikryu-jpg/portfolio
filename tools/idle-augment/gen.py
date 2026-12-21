@@ -16,7 +16,7 @@ def inline(t):
 BADGE = {
     '일반': 'g-common', '희귀': 'g-rare', '전설': 'g-legend', '희귀 이상': 'g-rare',
     '유지': 'k-keep', '추가': 'k-add', '넣지 않음': 'k-no',
-    '실패': 'r-fail', '겨우 성공': 'r-ok', '여유 있게 성공': 'r-good',
+    '실패': 'r-fail', '성공 (목표 시간)': 'r-ok', '여유 있게 성공': 'r-good',
 }
 
 def cell(t, head=False):
@@ -26,7 +26,7 @@ def cell(t, head=False):
         if raw in BADGE:
             c = f'<span class="badge {BADGE[raw]}">{c}</span>'
         else:
-            for k in ('실패', '여유 있게 성공', '겨우 성공'):
+            for k in ('실패', '여유 있게 성공', '성공 (목표 시간)'):
                 if raw.startswith(k):
                     c = f'<span class="badge {BADGE[k]}">{inline(k)}</span>' + inline(raw[len(k):])
                     break
@@ -145,7 +145,7 @@ def two_line(t):
 # ---------- image slot ----------
 def shot(name, title, note, ratio='8/5'):
     """프로토타입에서 찍은 실제 전투 화면(idle-augment/img2d/shot)"""
-    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp" alt="{html.escape(note)}" loading="lazy">'
+    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp?v=51" alt="{html.escape(note)}" loading="lazy">'
             f'<figcaption><b>{html.escape(title)}</b>{html.escape(note)}</figcaption></figure>')
 
 def slot(title, note='', ratio='16/9', cls=''):
@@ -243,7 +243,7 @@ def growth_bars():
     return f'<div class="gbars"><div class="gb-legend"><span><i class="out"></i>전투 밖 성장</span><span><i class="ga"></i>증강체(예시)</span></div>{rows}</div>'
 
 def boss_bars():
-    data = [('증강체 없이', 190, 'fail'), ('일반만 4개', 136, 'fail'), ('기준 세팅', 90, 'ok'), ('무대에 맞춘 증강체', 80, 'good'), ('약점 모두 갖춤', 70, 'good')]
+    data = [('증강체 없이', 190, 'fail'), ('일반만 4개, 약점 없음', 136, 'fail'), ('일반만 4개, 약점 맞춤', 105, 'ok'), ('기준 세팅', 90, 'ok'), ('무대에 맞춘 증강체', 80, 'good'), ('약점 모두 갖춤', 70, 'good')]
     mx = 200
     rows = ''.join(f'<div class="bb-row {c}"><span class="bb-l">{l}</span><div class="bb-track"><i style="width:{v/mx*100:.1f}%"></i><b style="left:{v/mx*100:.1f}%">{v}초</b></div></div>' for l, v, c in data)
     lim = 120 / mx * 100
@@ -259,10 +259,24 @@ def refshot():
             '<figcaption><ol><li><b>자동전투 장면</b>파티가 알아서 싸웁니다</li><li><b>유저가 고른 동료 5명</b>누가 어떤 역할을 했는지 장면만으로는 알기 어렵습니다</li>'
             '<li><b>유저가 고른 스킬 6개</b>스킬을 바꾼 효과가 전투력 숫자에 묻힙니다</li></ol><small>소울 스트라이크 직접 플레이 화면(2026년 12월). 닉네임은 가렸습니다.</small></figcaption></figure>')
 
+def refcard(name, size, alt, boxes, items, src):
+    """참고 게임 화면 한 장: 왼쪽 그림에 번호 표시, 오른쪽에 설명"""
+    w, h = size
+    bx = ''.join(f'<i style="left:{x0/w*100:.2f}%;top:{y0/h*100:.2f}%;width:{(x1-x0)/w*100:.2f}%;height:{(y1-y0)/h*100:.2f}%"><b>{n}</b></i>' for n, x0, y0, x1, y1 in boxes)
+    li = ''.join(f'<li><b>{html.escape(a)}</b>{html.escape(b)}</li>' for a, b in items)
+    return (f'<figure class="slot refshot side"><div class="rs"><img src="img2d/ref/{name}.webp" alt="{html.escape(alt)}" loading="lazy">{bx}</div>'
+            f'<figcaption><ol>{li}</ol><small>{html.escape(src)}</small></figcaption></figure>')
+
 HOOKS = {
  '1-1': refshot(),
- '1-2': slots(slot('소울 스트라이크 전투 화면: 전투 초반', '직접 플레이 캡처: 전투 초반'), slot('같은 전투의 후반', '직접 플레이 캡처: 후반도 모습이 같은 장면')),
- '1-5': slots(slot('TFT 증강 선택 화면', 'TFT 증강 선택 화면 캡처'), slot('궁수의 전설 스킬 선택 화면', '로그라이트의 판 안 선택 화면 캡처')),
+ '1-2': refcard('soulstrike_mid', (820, 461), '소울 스트라이크 전투 화면. 위쪽에 3218단계라는 표시가 있고, 가운데에서 파티가 자동으로 싸웁니다',
+    [(1, 278, 14, 618, 62), (2, 340, 175, 700, 435)],
+    [('단계 표시', '전투가 어디까지 왔는지는 글자와 숫자로 확인합니다'), ('전투 장면', '파티가 싸우는 모습만으로는 초반인지 후반인지 구분하기 어렵습니다')],
+    '소울 스트라이크 직접 플레이 화면(2026년 12월)'),
+ '1-5': refcard('tft', (1080, 636), 'TFT 증강 선택 화면. 증강 카드 3장이 나란히 있고, 카드마다 아래에 다시 뽑기 버튼이 있습니다',
+    [(1, 28, 70, 1050, 556), (2, 130, 566, 942, 618)],
+    [('카드 3장 중 1장', '자동으로 진행되는 전투 사이에 유저가 이번 판의 전략을 고릅니다'), ('카드마다 다시 뽑기', '마음에 들지 않는 카드 한 장만 바꿀 수 있습니다')],
+    'TFT(라이엇 게임즈) 증강 선택 화면'),
  '3-1': '<figure class="afig"><canvas data-anim="farm"></canvas><figcaption><b>두 가지 전투</b>유저는 못 깬 챕터를 증강체를 고르며 깨고, 이미 깬 챕터는 캐릭터가 같은 빌드로 알아서 돕니다</figcaption></figure>',
  '3-2': '<figure class="afig"><canvas data-anim="pick"></canvas><figcaption><b>고르는 기준</b>유저는 이번 챕터 적의 약점을 보고 통하는 카드를 고르고, 맞지 않는 카드는 그 카드만 리롤합니다</figcaption></figure>',
  '3-3': '<figure class="afig"><canvas data-anim="time"></canvas><figcaption><b>한 전투의 시간</b>유저는 증강체를 짧게 고르고, 고른 효과가 바꾼 전투를 길게 지켜봅니다</figcaption></figure>',
@@ -481,7 +495,7 @@ timeline = ('<div class="tl"><div class="tl-h"><b>한 전투의 흐름</b><span>
             f'<div class="tl-row">{"".join(cells)}</div></div>')
 
 VIMG = ['bow3', 'pick', 'bow4']  # 프로토타입 화면
-vals = ''.join(f'<div class="val"><div class="val-img"><img src="img2d/shot/{VIMG[int(n) - 1]}.webp" alt=""></div><span class="val-k">{k}</span><h3>{html.escape(t)}</h3><p>{inline(d)}</p></div>' for n, t, k, d in values)
+vals = ''.join(f'<div class="val"><div class="val-img"><img src="img2d/shot/{VIMG[int(n) - 1]}.webp?v=51" alt=""></div><span class="val-k">{k}</span><h3>{html.escape(t)}</h3><p>{inline(d)}</p></div>' for n, t, k, d in values)
 TITLE_MAIN, TITLE_SUB = title.split(': ', 1)
 keep = open('keep.css', encoding='utf8').read()
 page = open('tpl_clean.html', encoding='utf8').read()

@@ -229,11 +229,11 @@ function reset() {
     tm:{nova:2, meteor:2, sky:1.5, thorn:2, guard:0, spear:1, orb:0, orbT:0, stormTick:0, rain:1, all:2, dash:0},
     shake:0, cine:null,
     stats:{fieldFire:0, fieldIce:0, fieldBolt:0, freezes:0, explodes:0, kills:0}, phase2:false, enraged:false, won:false, slotFlash:[0,0,0,0]};
-  const al = {sword:{k:'hero', sz:80, rate:.7, dmg:70, kind:'slash', reach:105, hp:1500, w:'sword'}, bow:{k:'ally_archer', sz:80, rate:.75, dmg:70, kind:'arrow', hp:1100, w:'bow'}, staff:{k:'ally_mage', sz:80, rate:1.3, dmg:95, kind:'orb', hp:1000, w:'staff'}};
+  const al = {sword:{k:'hero', sz:72, rate:.7, dmg:70, kind:'slash', reach:105, hp:1500, w:'sword'}, bow:{k:'ally_archer', sz:72, rate:.75, dmg:70, kind:'arrow', hp:1100, w:'bow'}, staff:{k:'ally_mage', sz:72, rate:1.3, dmg:95, kind:'orb', hp:1000, w:'staff'}};
   for (const k in al) { al[k].hpMax = al[k].hp; al[k].down = 0; al[k].scd = 5; }
   const [a1, a2] = ['sword','bow','staff'].filter(w => w !== WEAPON);
   S.party = [   // 주인공은 유저가 고른 무기를 들고, 나머지 두 무기는 동료가 든다
-    {k:WPN[WEAPON].img, main:1, x:WW / 2, y:WH / 2, sz:94, cd:0, bob:0, ox:0, oy:0},
+    {k:WPN[WEAPON].img, main:1, x:WW / 2, y:WH / 2, sz:84, cd:0, bob:0, ox:0, oy:0},
     {...al[a1], x:WW / 2 - 60, y:WH / 2 + 40, cd:.3, bob:1.3, ox:-62, oy:38},
     {...al[a2], x:WW / 2 + 55, y:WH / 2 + 45, cd:.6, bob:2.1, ox:60, oy:42},
   ];
@@ -252,7 +252,7 @@ const BASE_ATK = 120;
 const ATK = () => BASE_ATK;
 const WPN = {sword:{img:'hero', rate:.55, mul:1.15}, bow:{img:'ally_archer', rate:.5, mul:1.35}, staff:{img:'ally_mage', rate:.65, mul:1.55}};
 const reach = () => L('sw_giant') ? 270 : L('bw_blade') ? 170 + (L('bw_pierce') ? 50 : 0) : L('st_blade') ? 165 : 115;
-const heroSz = () => 94 + S.aug.length * 6;
+const heroSz = () => 84 + S.aug.length * 5;   // 사용자 2026-12-21: 머리가 커 보여 캐릭터를 약 10% 줄임
 const ELS = () => Object.keys(S.el);
 
 function startWave() {
@@ -423,7 +423,7 @@ function choose(i) {
   S.aug.push({k, g, boost:b}); SAVE.seen[k] = 1; save();
   S.lv[k] = b;
   if (c.el) S.el[c.el] = Math.max(S.el[c.el] || 0, b);
-  if (c.merc) S.party.push({k:MERC[TH.weak], x:S.hero.x + 70, y:S.hero.y - 30, sz:g === 'l' ? 112 : 96, cd:0, rate:.7, dmg:ATK() * (g === 'l' ? R.king : R.merc) * b, kind:'slash', reach:g === 'l' ? 165 : 130, el:TH.weak, bob:.7, ox:74, oy:-34, join:1, hp:1700, hpMax:1700, down:0, scd:99});
+  if (c.merc) S.party.push({k:MERC[TH.weak], x:S.hero.x + 70, y:S.hero.y - 30, sz:g === 'l' ? 100 : 86, cd:0, rate:.7, dmg:ATK() * (g === 'l' ? R.king : R.merc) * b, kind:'slash', reach:g === 'l' ? 165 : 130, el:TH.weak, bob:.7, ox:74, oy:-34, join:1, hp:1700, hpMax:1700, down:0, scd:99});
   S.hp = Math.min(S.hpMax, S.hp + S.hpMax * .25); S.party.forEach(p => { if (!p.main) { p.hp = p.hpMax; p.down = 0; } });
   $('ovPick').classList.remove('on'); showInfo(-1);
   S.pickIdx++; renderSlots();
