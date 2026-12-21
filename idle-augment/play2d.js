@@ -1173,8 +1173,10 @@ function hud() {
   $('hpbar').style.width = Math.max(0, S.hp / S.hpMax * 100) + '%';
   document.querySelectorAll('.skillb').forEach((b, i) => { const x = CLASS[S.weapon].s[i], c = Math.max(0, S.sk[i]), cd = x.cd; b.classList.toggle('pas', !!x.pas); if (x.pas) { b.querySelector('span').textContent = S.hst || ''; b.style.setProperty('--p2', (1 - S.hst / 10) * 360 + 'deg'); b.classList.toggle('rdy', S.hst >= 10); return; } b.querySelector('span').textContent = c > 0 ? Math.ceil(c) : ''; b.style.setProperty('--p2', Math.min(1, c / cd) * 360 + 'deg'); b.classList.toggle('rdy', c <= 0); });
   $('hpn').textContent = (S.flee ? '후퇴 중, ' : '') + `${Math.max(0, Math.round(S.hp)).toLocaleString()} / ${S.hpMax.toLocaleString()}`;
-  const tr = S.weapon === 'sword' ? (S.zerk > 0 ? S.zerk / 6 : S.rage / 100) : S.weapon === 'staff' ? Math.max(0, S.charge) / 4 : (S.nAtk % 3) / 2;   // 궁수: 두 발을 쏘면 꽉 차고, 그다음 화살이 강하다(사용자 2026-12-21: 끝까지 차지 않던 문제)
-  $('trb').style.width = tr * 100 + '%'; $('trt').textContent = S.weapon === 'sword' ? (S.zerk > 0 ? '광폭화' : '투지') : S.weapon === 'staff' ? '마나 충전' : L('bw_blade') ? (tr >= 1 ? '다음은 강한 베기' : '강한 베기까지') : tr >= 1 ? '다음은 강한 화살' : '강한 화살까지'; $('trb').parentElement.classList.toggle('full', tr >= 1);
+  // 고유 특성 막대: 세 캐릭터 모두 차오르는 동안 노랑, 발동하면 주황(사용자 2026-12-21)
+  const wp = S.weapon, on = wp === 'sword' ? S.zerk > 0 : wp === 'staff' ? S.charge > 0 : S.nAtk % 3 === 2;
+  const tr = wp === 'sword' ? (on ? S.zerk / 6 : S.rage / 100) : wp === 'staff' ? (on ? S.charge / 4 : Math.max(0, Math.min(1, 1 - Math.min(...S.sk.map((v, k) => Math.max(0, v) / CLASS.staff.s[k].cd))))) : (S.nAtk % 3) / 2;
+  $('trb').style.width = tr * 100 + '%'; $('trt').textContent = wp === 'sword' ? (on ? '광폭화' : '광폭화까지') : wp === 'staff' ? (on ? '마나 충전: 공격 2번' : '마나 충전까지') : (on ? '다음은 강한 ' : '강한 ') + (L('bw_blade') ? '베기' : '화살') + (on ? '' : '까지'); $('trb').parentElement.classList.toggle('full', on);
   document.querySelectorAll('#allies .al').forEach((el, i) => { const p = S.party[i + 1]; if (!p) return; el.querySelector('i').style.width = p.hp / p.hpMax * 100 + '%'; el.classList.toggle('down', p.down > 0); el.querySelector('small').textContent = p.down > 0 ? Math.ceil(p.down) + '초 뒤' : Math.round(p.hp).toLocaleString(); });
   $('tlab').textContent = `전투 시간 ${fmt(S.fightT)}`;
   document.querySelectorAll('.slot').forEach((el, i) => el.classList.toggle('glow', S.slotFlash[i] > 0));
