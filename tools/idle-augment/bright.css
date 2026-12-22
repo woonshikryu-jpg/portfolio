@@ -443,9 +443,8 @@ body .sht .tbl.gt tr:not(.gs)>td:first-child,body .sht .tbl.gt tr:not(.gs)>td:fi
 /* 근거: 시사점(답)을 먼저, 기사 내용은 그 아래(사용자 2026-12-22 두괄식) */
 .ev-b .ev-i{padding:0 0 10px!important;border-top:0!important;margin:0!important}.ev-b .ev-i p{font-weight:650!important;color:var(--ink)!important}.ev-b .ev-q{color:#4A5468!important;font-weight:500!important}
 
-/* CORE 아래 질문 칸(사용자 2026-12-22 23시, 12-23 0시): 검은 바탕만 바꾸고 위 흐름도 디자인은 그대로 둠 */
-.co-qa{margin-top:14px;padding:6px 26px;border-radius:18px;background:#fff;border:1px solid #DCE3F2}
-.co-qa>div{padding:24px 0}.co-qa>div+div{border-top:1px solid #E4E9F3}
-.co-qa h3{margin:0;font:700 21px/1.45 'Pre';letter-spacing:-.015em;color:var(--ink);word-break:keep-all}
-.co-qa p{margin:10px 0 0;font:500 17px/1.8 'Pre';color:#3D465A;word-break:keep-all}.co-qa b{font-weight:700;color:var(--blue)}
-@media(max-width:760px){.co-qa{padding:2px 20px}.co-qa h3{font-size:19px}.co-qa p{font-size:16px}}
+/* RISK(사용자 2026-12-23 0시): CORE와 같은 디자인으로 한 구역 더. 왼쪽 질문, 오른쪽 답 */
+.risk{padding-top:20px}.core:has(+.risk){padding-bottom:56px}
+.risk .co-r{grid-template-columns:320px 1fr;gap:8px 36px;padding:26px 28px}.risk .co-r>b{grid-row:1/3;font-size:18px;line-height:1.55;word-break:keep-all}
+.risk .co-r li{white-space:normal;word-break:keep-all;font-size:16.5px}.risk .co-r p{font-size:16px;line-height:1.7}
+@media(max-width:760px){.risk .co-r{grid-template-columns:1fr;gap:12px;padding:20px}.risk .co-r>b{grid-row:auto}}
