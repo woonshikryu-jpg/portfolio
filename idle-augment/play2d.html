@@ -63,7 +63,7 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
 .c2 .ped{position:absolute;bottom:8px;left:50%;margin-left:-130px;width:260px;height:44px;border-radius:50%;background:var(--c)}
 .c2 .big{inset:auto;position:absolute;bottom:0;left:50%;width:468px;height:360px;transform:translateX(-43%);pointer-events:none}
 .nm{display:grid;grid-template-columns:1fr 64px 64px;column-gap:12px;align-items:end;padding:0 4px}.nm b.h{display:block}.nm>div>span{color:var(--t2)}
-.wpns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wpn{height:112px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}.wpn .th{display:block;height:64px;overflow:hidden}.wpn img{height:100px;display:block}.wpn b{font-size:15px}
+.wpns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wpn{height:112px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}.wpn .th{display:block;height:64px;overflow:hidden}.wpn img{height:100px;display:block}.wpn b{font-size:16px;font-weight:800}.wpn b i{margin-left:6px;font:500 13px/1 inherit;font-style:normal;font-size:13px;font-weight:500;color:var(--k2)}.nm b.h i{margin-left:10px;padding:4px 9px;border-radius:7px;background:rgba(255,255,255,.12);font-style:normal;font-size:14px;font-weight:600;vertical-align:4px;color:var(--k2)}.c2 h2 small{margin-left:10px;font-size:13px;font-weight:500}
 .c3 #stClass{flex:1;min-height:0}.c3 .ci{height:100%;grid-auto-rows:1fr}.c3 .rw{align-content:center}
 
 /* 시작 화면 색 구분(사용자 2026-12-22): 묶음마다 다른 색. 흰 판은 눈이 아프다고 해서 차분한 중간 톤으로 낮춤.
@@ -186,7 +186,7 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
   <div class="ov start on" id="ovStart">
     <header class="sth"><div class="kdr" role="group" aria-label="모드"><button class="kd cl" data-k="n">챕터 도전</button><button class="kd cl" data-k="t">관리자의 시험</button></div><p id="kdD"></p><p class="seen" id="stSeen"></p></header>
     <nav class="pn c1" aria-label="챕터"><h2 id="c1T">챕터</h2><div class="mdr"><button class="cl md" data-m="n">보통</button><button class="cl md" data-m="h">어려움</button></div><small id="mdD"></small><button class="chp cl" data-c="forest"><img src="img2d/web/boss_ember_lord.webp" alt=""><span><b>잿불의 숲</b><em class="wk w-f">약점 냉기</em><small>작은 적이 떼로 몰려옵니다</small><span class="ok"></span></span></button><button class="chp cl" data-c="snow"><img src="img2d/web/boss_ember_lord_ice.webp" alt=""><span><b>서리 설원</b><em class="wk w-r">약점 화염</em><small>단단한 골렘이 자주 나옵니다</small><span class="ok"></span></span></button><button class="chp cl" data-c="swamp"><img src="img2d/web/boss_ember_lord_water.webp" alt=""><span><b>천둥 늪</b><em class="wk w-b">약점 번개</em><small>빠른 박쥐와 궁수가 많습니다</small><span class="ok"></span></span></button></nav>
-    <section class="pn c2"><h2>무기</h2><div class="hero"><div class="ped"></div><canvas class="big" id="stHero" width="1040" height="800" aria-label="공격 모션 미리 보기"></canvas></div><div class="nm"><div><b class="h" id="stName"></b><span id="stRole"></span></div><div class="st" hidden><b id="stWpn"></b></div><span></span><div class="st"><small>체력</small><b id="stHp"></b></div></div><div class="wpns" role="group" aria-label="무기"><button class="wpn cl" data-w="sword"><span class="th"><img src="img2d/web/hero.webp" alt=""></span><b>검 전사</b></button><button class="wpn cl" data-w="bow"><span class="th"><img src="img2d/web/ally_archer.webp" alt=""></span><b>활 궁수</b></button><button class="wpn cl" data-w="staff"><span class="th"><img src="img2d/web/ally_mage.webp" alt=""></span><b>지팡이 마법사</b></button></div></section>
+    <section class="pn c2"><h2>무기<small>공격, 스킬, 나오는 증강체가 무기마다 다릅니다</small></h2><div class="hero"><div class="ped"></div><canvas class="big" id="stHero" width="1040" height="800" aria-label="공격 모션 미리 보기"></canvas></div><div class="nm"><div><b class="h" id="stName"></b><span id="stRole"></span></div><div class="st" hidden><b id="stWpn"></b></div><span></span><div class="st"><small>체력</small><b id="stHp"></b></div></div><div class="wpns" role="group" aria-label="무기"><button class="wpn cl" data-w="sword"><span class="th"><img src="img2d/web/hero.webp" alt=""></span><b>검<i>전사</i></b></button><button class="wpn cl" data-w="bow"><span class="th"><img src="img2d/web/ally_archer.webp" alt=""></span><b>활<i>궁수</i></b></button><button class="wpn cl" data-w="staff"><span class="th"><img src="img2d/web/ally_mage.webp" alt=""></span><b>지팡이<i>마법사</i></b></button></div></section>
     <aside class="pn c3"><h2>공격과 스킬</h2><div id="stClass"></div><button class="go" id="btnGo">시작하기</button></aside>
   </div>
   <div class="ov pick" id="ovPick"><h1 id="pickT">증강체 선택</h1><p class="lead" id="pickS"></p><div class="prow"><button class="tg" id="btnAutoP" aria-pressed="false">자동 선택 꺼짐</button><div class="cards" id="cards"></div><aside class="pn dsc" id="pickD" aria-live="polite"></aside></div></div>
@@ -203,6 +203,6 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
   </div></div>
 </div>
 </div></div>
-<script src="play2d.js?v=72"></script>
+<script src="play2d.js?v=73"></script>
 </body>
 </html>

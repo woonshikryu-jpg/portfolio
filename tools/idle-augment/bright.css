@@ -442,3 +442,12 @@ body .sht .tbl.gt tr:not(.gs)>td:first-child,body .sht .tbl.gt tr:not(.gs)>td:fi
 .co-a{margin-top:14px;padding:24px 26px;border-radius:18px;background:var(--ink);color:#fff}.co-a .co-q{margin:0;font:700 18px/1.5 'Pre';color:#FFD34D}.co-a p+p{margin:8px 0 0;font:500 16px/1.75 'Pre';color:#DDE3F0;word-break:keep-all}.co-a b{color:#fff}
 /* 근거: 시사점(답)을 먼저, 기사 내용은 그 아래(사용자 2026-12-22 두괄식) */
 .ev-b .ev-i{padding:0 0 10px!important;border-top:0!important;margin:0!important}.ev-b .ev-i p{font-weight:650!important;color:var(--ink)!important}.ev-b .ev-q{color:#4A5468!important;font-weight:500!important}
+
+/* 첫 페이지 핵심(사용자 2026-12-22 23시: 상자와 색이 많아 눈이 피로하고 글에 집중이 안 됨). 흰 바탕, 상자 없음, 강조색은 파랑 하나 */
+.core{background:#fff}.co-g{gap:0;border-top:1px solid #DDE2EC}.co-r,.co-r.on{padding:24px 0;border:0;border-bottom:1px solid #DDE2EC;border-radius:0;background:none}
+.co-r li,.co-r li.s{padding:0;background:none;color:#4A5468;font:600 17px/1.4 'Pre'}.co-r li.h{padding:0;background:none;color:var(--blue);font-weight:750}.co-r ol{gap:10px 38px}.co-r li+li::before{left:-27px}
+.co-r>b,.co-r.on>b{color:var(--ink)}
+.co-qa>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 48px;padding:44px 0;border-bottom:1px solid #DDE2EC}
+.co-qa h3{margin:0;font:700 clamp(21px,2vw,26px)/1.45 'Pre';letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
+.co-qa b{display:block;font:700 19px/1.55 'Pre';color:var(--blue);word-break:keep-all}.co-qa p{margin:10px 0 0;font:500 17px/1.85 'Pre';color:#3D465A;word-break:keep-all}
+@media(max-width:760px){.co-qa>div{grid-template-columns:1fr;padding:32px 0}.co-r ol{gap:8px}.co-r li+li::before{content:"→";position:static;display:inline;margin-right:8px;transform:none}}
