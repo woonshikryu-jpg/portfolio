@@ -160,6 +160,7 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
 .st[hidden]{display:none}
 .waves i.boss{display:block;position:relative;left:auto;top:auto;width:auto;margin:0;padding:0;border:0}
 .sth{gap:20px}.kdr{display:flex;gap:8px}.start .kd{height:44px;padding:0 22px;font-size:18px;font-weight:800;--a:#4470c4;background:#262e3f}.start .kd[data-k=t]{--a:#7a5aa8}#kdD{flex:1;color:#d5dce8;font-size:15px}.start.tr .chp .ok,.start.tr .wpn.win::after{display:none}
+#bosst.hot{color:#ff8a7a;font-weight:800}
 </style>
 <script>if(/embed/.test(location.search))document.documentElement.classList.add('embed')</script>
 </head>
@@ -172,7 +173,7 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
     <div class="hudp waves"><div class="lab"><span id="wlab"></span><span id="tlab"></span></div><div class="row" id="wrow"></div></div>
     <div class="hudp"><button class="tg" id="btnAuto" aria-pressed="true">자동 전투</button><button class="tg on" id="sp1">×1</button><button class="tg" id="sp2">×2</button><button class="tg" id="btnPause" aria-label="일시정지(Esc)" title="일시정지(Esc)"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z" fill="currentColor"/></svg></button></div>
   </div>
-  <div class="hudp boss" id="bossbox"><div class="hl"><b id="bossName">잿불 군주</b><span id="bosst">제한 120초</span></div><div class="bar"><i id="bossbar"></i></div></div>
+  <div class="hudp boss" id="bossbox"><div class="hl"><b id="bossName">잿불 군주</b><span id="bosst">제한 30초</span></div><div class="bar"><i id="bossbar"></i></div></div>
   <div class="hudp toast" id="toast"></div>
   <button class="tacb" id="tacB" aria-expanded="false" aria-controls="tac"><b>작전</b><span id="tacS"></span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 10.5l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="hudp tac" id="tac" hidden><p><b>작전</b><span id="tacD"></span></p><div class="tr1"><button class="tg" data-t="boss">보스 먼저</button><button class="tg" data-t="near">근거리 먼저</button><button class="tg" data-t="rng">원거리 먼저</button></div><p><b>성향</b><span id="stnD"></span></p><div class="tr1"><button class="tg" data-f="atk">공격적으로</button><button class="tg" data-f="def">수비적으로</button></div><p><b>후퇴</b><span id="fleeD"></span></p><div class="tr1"><button class="tg" data-h="0">안 함</button><button class="tg" data-h="0.2">20%</button><button class="tg" data-h="0.3">30%</button><button class="tg" data-h="0.5">50%</button></div></div>
@@ -202,6 +203,6 @@ button.cl:hover:not(:disabled){border-color:var(--ln)}button[aria-pressed=true].
   </div></div>
 </div>
 </div></div>
-<script src="play2d.js?v=63"></script>
+<script src="play2d.js?v=70"></script>
 </body>
 </html>
