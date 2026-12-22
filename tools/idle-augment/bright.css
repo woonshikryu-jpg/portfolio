@@ -440,3 +440,5 @@ body .sht .tbl.gt tr:not(.gs)>td:first-child,body .sht .tbl.gt tr:not(.gs)>td:fi
 .co-r p{grid-column:2;margin:4px 0 0;font:500 15px/1.6 'Pre';color:#4A5468;word-break:keep-all}.co-m{margin:20px 0 0}.co-m a{font:600 15.5px/1.4 'Pre';color:var(--blue);text-decoration:none}
 @media(max-width:760px){.core{padding:60px 0 52px}.co-r{grid-template-columns:1fr;padding:20px}.co-r p{grid-column:1}.co-r ol{flex-direction:column;align-items:flex-start;gap:26px}.co-r li+li::before{content:'↓';left:16px;top:-14px}}
 .co-a{margin-top:14px;padding:24px 26px;border-radius:18px;background:var(--ink);color:#fff}.co-a .co-q{margin:0;font:700 18px/1.5 'Pre';color:#FFD34D}.co-a p+p{margin:8px 0 0;font:500 16px/1.75 'Pre';color:#DDE3F0;word-break:keep-all}.co-a b{color:#fff}
+/* 근거: 시사점(답)을 먼저, 기사 내용은 그 아래(사용자 2026-12-22 두괄식) */
+.ev-b .ev-i{padding:0 0 10px!important;border-top:0!important;margin:0!important}.ev-b .ev-i p{font-weight:650!important;color:var(--ink)!important}.ev-b .ev-q{color:#4A5468!important;font-weight:500!important}

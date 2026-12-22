@@ -95,7 +95,7 @@ def blocks(text):
                 ih = f'<div class="ev-i"><b>시사점</b><p>{inline(ins)}</p></div>' if ins else ''
                 sub = ' aux' if '경험' in kind else ''
                 lab = kind + (' (보조)' if sub else '')
-                rows.append(f'<div class="ev-r{sub}"><span class="ev-k">{inline(lab)}</span><div class="ev-b"><p class="ev-q">{inline(fact)}</p>{ih}</div></div>')
+                rows.append(f'<div class="ev-r{sub}"><span class="ev-k">{inline(lab)}</span><div class="ev-b">{ih}<p class="ev-q">{inline(fact)}</p></div></div>')
             out.append('<div class="evidence"><div class="ev-top">근거</div>' + ''.join(rows) + '</div>'); continue
         out.append(f'<p>{inline(l)}</p>'); i += 1
     return '\n'.join(out)
@@ -325,8 +325,8 @@ def refcard(name, size, alt, boxes, items, src):
             f'<figcaption><ol>{li}</ol><small>{html.escape(src)}</small></figcaption></figure>')
 
 HOOKS = {
- '1-1': refshot(),
- '1-3': refcard('tft', (1080, 636), 'TFT 증강 선택 화면. 증강 카드 3장이 나란히 있고, 카드마다 아래에 다시 뽑기 버튼이 있습니다',
+ '2-1': refshot(),
+ '2-3': refcard('tft', (1080, 636), 'TFT 증강 선택 화면. 증강 카드 3장이 나란히 있고, 카드마다 아래에 다시 뽑기 버튼이 있습니다',
     [(1, 28, 70, 1050, 556), (2, 130, 566, 942, 618)],
     [('카드 3장 중 1장', '자동전투 사이에 이번 판의 전략을 정합니다'), ('카드마다 다시 뽑기', '마음에 들지 않는 카드 한 장만 바꿀 수 있습니다')],
     'TFT(라이엇 게임즈) 증강 선택 화면'),

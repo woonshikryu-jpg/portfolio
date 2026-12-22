@@ -15,7 +15,7 @@ def path(n, on, last=''): return '<div class="pc pc-l"><div class="pc-p">' + '<i
 BAN = '<svg class="pc-x" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><path d="M21 21L79 79"/></svg>'
 PARTY = (('hero', 30, 12, 62), ('ally_archer', 10, 20, 54), ('ally_mage', 52, 20, 54)); FOE = (('ember_spirit', 78, 40, 26), ('ember_spirit', 84, 14, 26), ('ember_spirit', 72, 8, 22))
 PICS = {
- '2-2': [ph('auto'), ph('fail', pos='left'), ph('retry')],
+ '1-2': [ph('auto'), ph('fail', pos='left'), ph('retry')],
 }
 def im(f, c=''): return f'<img src="{f}.webp" alt="" class="{c}">'
 def node(n, t, s='', c='pk', x=''): return f'<div class="nd {c}"><span>{x or n}</span><b>{t}</b><small>{s}</small></div>'
@@ -23,13 +23,13 @@ def seg(t, *f): return f'<div class="sg"><div>{"".join(im(W + x) for x in f)}</d
 TRACK = (seg('4웨이브', 'ember_spirit', 'fire_golem') + node('', '첫 도전', '증강체 없음', 'bs', im(W + 'boss_ember_lord')) + '<div class="sg"><i></i><small>패배</small></div>'
   + '<div class="sg"><i></i><small>패배</small></div>'.join(node(str(n), f'{n + 1}번째 도전', f'증강체 {n}장') for n in (1, 2, 3, 4)))
 WIDE = {
- '1-2': '<div class="dn"><div><small>방치형 RPG 다운로드</small><b class="r">30%<i>감소</i></b></div><div><small>인앱구매 수익</small><b class="g">57%<i>증가</i></b></div><p>최근 12개월, 전년 대비<br>출처: 센서타워(인벤, 2026년 11월)</p></div>',
+ '2-2': '<div class="dn"><div><small>방치형 RPG 다운로드</small><b class="r">30%<i>감소</i></b></div><div><small>인앱구매 수익</small><b class="g">57%<i>증가</i></b></div><p>최근 12개월, 전년 대비<br>출처: 센서타워(인벤, 2026년 11월)</p></div>',
  '3-1': f'<div class="wd"><h5>질 때마다 증강체가 1장씩 쌓입니다<small>노란 칸은 보스전부터 바로 시작합니다</small></h5><div class="tk big">{TRACK}</div></div>',
  '3-3': '<div class="wd"><h5>증강체가 쌓일수록 늘어나는 파티 피해<small>세 등급의 평균, 예시(C-4)</small></h5><div class="lk">' + ''.join(f'<div class="{c}"><small>{l}</small><i style="width:{x}%"></i><b>+{x}%</b></div>' for l, x, c in (('증강체 1장', 17, ''), ('증강체 2장', 35, 'o'), ('증강체 3장', 52, 'o'), ('증강체 4장', 69, 'e'))) + '</div></div>',
 }
 import re
-DROP, DROP_W, BOARD = {'2-2'}, set(), {}
-TXT = {'2-2': ['쉬운 챕터는 지금처럼 자동으로 지나갑니다', '질 때마다 카드 3장 중 1장을 고르고, 공격 방식이 바뀝니다', '모은 증강체로 보스전부터 다시 싸웁니다. 보스를 깨면 증강체는 사라집니다']}
+DROP, DROP_W, BOARD = {'1-2'}, set(), {}
+TXT = {'1-2': ['쉬운 챕터는 지금처럼 자동으로 지나갑니다', '질 때마다 카드 3장 중 1장을 고르고, 공격 방식이 바뀝니다', '모은 증강체로 보스전부터 다시 싸웁니다. 보스를 깨면 증강체는 사라집니다']}
 def apply(page):
     miss = []
     for no in dict.fromkeys(list(PICS) + list(BOARD)):
