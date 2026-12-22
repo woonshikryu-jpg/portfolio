@@ -71,7 +71,7 @@ async () => {
   $('.zi', vt).append(values); $('.zi', vt).append(el('zt', '<h2>차례</h2><ol></ol>')); const toc = [];
   for (P of parts) {
     page(true); toc.push([P, pages.length]);
-    if (P.id === 'proof') { const s = P.subs[0], a = el('sub', '', 'article'); a.id = 'play'; a.append($('.sub-h', s).cloneNode(true)); const b = el('sub-b'); a.append(b); b.append($('.pg', s).cloneNode(true)); const bar = $('.pg-bar', s).cloneNode(true); b.append(bar); b.append(el('zl2', '<figure><img src="img2d/shot/start.webp" alt=""><figcaption>시작 화면에서 챕터와 무기를 고릅니다</figcaption></figure><figure><img src="img2d/shot/pick.webp?v=pdf" alt=""><figcaption>전투가 멈추면 카드 3장 중 1장을 고릅니다</figcaption></figure>')); const l = el('zlk', '웹에서 직접 플레이하기<span>__SITE__#play</span>', 'a'); l.href = '__SITE__#play'; b.append(l); cur.append(a); continue; }
+    if (P.id === 'proof') { const s = P.subs[0], a = el('sub', '', 'article'); a.id = 'play'; a.append($('.sub-h', s).cloneNode(true)); const b = el('sub-b'); a.append(b); b.append($('.pg', s).cloneNode(true)); const bar = $('.pg-bar', s).cloneNode(true); b.append(bar); b.append(el('zl2', '<figure><img src="img2d/shot/start.webp" alt=""><figcaption>시작 화면에서 챕터와 무기를 고릅니다</figcaption></figure><figure><img src="img2d/shot/pick.webp?v=pdf" alt=""><figcaption>보스에게 지면 카드 3장 중 1장을 고릅니다</figcaption></figure>')); const l = el('zlk', '웹에서 직접 플레이하기<span>__SITE__#play</span>', 'a'); l.href = '__SITE__#play'; b.append(l); cur.append(a); continue; }
     for (const s of P.subs) {
       const n0 = pages.length, m0 = cur, k0 = cur.children.length; let best = null;
       if (k0) {   // 앞 칸 아래에 통째로 들어가면 같은 쪽에

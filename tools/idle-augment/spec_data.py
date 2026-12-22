@@ -15,7 +15,10 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); U = f'http://127.0.0.1:{srv.server_port}/idle-augment/play2d.html'
     pg = b.new_page(); pg.route('**/play2d.js*', lambda r: r.fulfill(body=js, content_type='text/javascript; charset=utf-8')); pg.goto(U + '?sim=1'); pg.wait_for_timeout(500)
     json.dump(pg.evaluate('__cards()'), open(H + '/cards.json', 'w'), ensure_ascii=False, indent=1)
-    pg = b.new_page(viewport={'width': 1280, 'height': 720}, device_scale_factor=2); pg.goto(U + '?w=bow&force=al_merc'); pg.wait_for_timeout(700)
-    pg.click('#btnGo'); pg.wait_for_timeout(300); pg.click('.card[data-i="0"]'); pg.click('#btnPick'); pg.wait_for_timeout(4500)
+    pg = b.new_page(viewport={'width': 1280, 'height': 720}, device_scale_factor=2); pg.goto(U + '?w=bow&flow=r&force=al_merc'); pg.wait_for_timeout(700)
+    pg.click('#btnGo'); pg.wait_for_timeout(300)
+    pg.evaluate("() => { const S = __S(); S.step = 3; S.queue = []; S.enemies = []; }"); pg.wait_for_timeout(1500)
+    pg.evaluate("() => { const S = __S(), b = S.enemies.find(e => e.boss); b.hp = b.max * .4; S.hp = -9999; }"); pg.wait_for_timeout(1200)
+    pg.click('#btnAgain'); pg.wait_for_timeout(500); pg.click('.card[data-i="0"]'); pg.click('#btnPick'); pg.wait_for_timeout(5500)   # 2번째 도전의 보스전
     Image.open(io.BytesIO(pg.screenshot())).convert('RGB').resize((1600, 900), Image.LANCZOS).save(D + '/idle-augment/img2d/shot/battle.webp', quality=85, method=6)
     b.close()

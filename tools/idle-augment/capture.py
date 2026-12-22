@@ -29,7 +29,7 @@ window.__stage = (o, seed) => {
   let s = seed * 7919 + 13; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   setChap('forest'); begin(o.w);
   o.aug.forEach((k, i) => { S.pickIdx = i; S.cardsNow = [{k, g:CARDS[k].g, rr:1}]; choose(0); });
-  S.cine = null; S.shake = 0; S.fx = []; S.wave = o.wave - 1; startWave(); S.queue = [];
+  S.cine = null; S.shake = 0; S.fx = []; S.step = (o.wave > 14 ? 4 : o.wave > 11 ? 3 : o.wave > 7 ? 2 : o.wave > 3 ? 1 : 0) - 1; startWave(); S.queue = [];
   const h = S.hero; let px = h.x, py = h.y;
   if (o.prop) { const c = S.props.filter(p => p.k === o.prop && Math.abs(p.x - WW / 2) < 750 && Math.abs(p.y - WH / 2) < 420), p = c[seed % c.length]; px = p.x; py = p.y; }
   if (o.nova) S.tm.nova = o.nova;
@@ -85,12 +85,12 @@ def pick(pg):
     pg.evaluate("""() => { __stage({w:'bow', aug:['bw_double'], wave:2, n:12}, 2); __step(30); __draw(); __pick(['bw_fan','al_merc','el_meteor']); }""")
     pg.wait_for_timeout(500); pg.screenshot(path='/tmp/cap/pick.png')
     # 명세 그림의 번호 상자 위치(1600×838 기준): 제목, 카드 위쪽, 수치, 다시 뽑기, 설명창, 고르기 버튼
-    R = pg.evaluate("() => ['#pickT','#pickS','#cards .card','#cards .card:nth-child(1) ul','#cards .cwrap:nth-child(2) .card','#cards .cwrap:nth-child(2) .bst','#cards .cwrap:nth-child(2) .rr','#pickD','#btnPick','#btnAutoP'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; })")
+    R = pg.evaluate("() => ['#pickT','#pickS','#cards .card','#cards .card:nth-child(1) ul','#cards .cwrap:nth-child(2) .card','#cards .cwrap:nth-child(2) ul','#cards .cwrap:nth-child(2) .rr','#pickD','#btnPick','#btnAutoP'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; })")
     k = 1600 / 2360; f = lambda r: [round((r[0] * 2 - 100) * k), round((r[1] * 2 - 130) * k), round((r[2] * 2 - 100) * k), round((r[3] * 2 - 130) * k)]
     T, S1, C1, U1, C2, B2, RR, D, G, AU = map(f, R)
     json.dump([[S1[0] - 10, T[1] - 4, S1[2] + 10, S1[3] + 6], [C1[0], C1[1], C1[2], B2[1] - 8], [C2[0], B2[1] - 4, C2[2], C2[3]], RR, [D[0], D[1], D[2], G[1] - 14], G, AU], open(os.path.join(HERE, 'pick-boxes.json'), 'w'))
     Image.open('/tmp/cap/pick.png').convert('RGB').crop((100, 130, 2460, 1366)).resize((1600, 838), Image.LANCZOS).save(f'{OUT}/pick.webp', quality=86, method=6)
 HOOK += r'''
-window.__pick = ks => { S.pickIdx = 1; openPick(); S.cardsNow = ks.map(k => ({k, g:CARDS[k].g, rr:1})); S.sel = 0; $('pickS').innerHTML = '이번 선택은 <b class="g-r">희귀</b> 등급입니다. 고를 때까지 전투가 멈춰 있습니다'; renderCards(); };
+window.__pick = ks => { S.pickIdx = 1; openPick(); S.cardsNow = ks.map(k => ({k, g:CARDS[k].g, rr:1})); S.sel = 0; $('pickS').innerHTML = '이번 선택은 <b class="g-r">희귀</b> 등급입니다. 고르면 보스전부터 다시 시작합니다'; renderCards(); };
 '''
 main()

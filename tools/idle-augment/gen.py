@@ -205,7 +205,7 @@ def two_line(t):
 # ---------- image slot ----------
 def shot(name, title, note, ratio='8/5'):
     """프로토타입에서 찍은 실제 전투 화면(idle-augment/img2d/shot)"""
-    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp?v=88" alt="{html.escape(note)}" loading="lazy">'
+    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp?v=107" alt="{html.escape(note)}" loading="lazy">'
             f'<figcaption><b>{html.escape(title)}</b>{html.escape(note)}</figcaption></figure>')
 
 def slot(title, note='', ratio='16/9', cls=''):
@@ -244,7 +244,7 @@ HERO_CARDS = (card('희귀', 'sword', '검기', '무기', '벨 때마다 검기 
 PHONE_PICK = f'''
 <div class="mock-wrap">
  <div class="phone">
-  <div class="ph-scene"><div class="ph-hud"><span>잿불의 숲</span><span>웨이브 7 / 15</span></div>
+  <div class="ph-scene"><div class="ph-hud"><span>잿불의 숲</span><span>보스전</span></div>
    <div class="ph-icons"><i class="on">{ic('sword')}</i><i class="on">{ic('arrow')}</i><i></i><i></i></div>
    <div class="ph-dim"></div><div class="ph-title">증강체 선택 3 / 4</div>
   </div>
@@ -298,17 +298,14 @@ def flow_svg():
     return ''.join(s)
 
 def growth_bars():
-    data = [('1~3웨이브', 10), ('4~7웨이브', 20), ('8~11웨이브', 30), ('12~15웨이브', 38)]
-    rows = ''.join(f'<div class="gb-row"><span class="gb-l">{l}</span><div class="gb-bar"><i class="out" style="width:{100-v}%"></i><i class="ga" style="width:{v}%"><em>{v if v!=38 else "35~40"}%</em></i></div></div>' for l, v in data)
-    return f'<div class="gbars"><div class="gb-legend"><span><i class="out"></i>전투 밖 성장</span><span><i class="ga"></i>증강체(예시)</span></div>{rows}</div>'
+    data = [('증강체 1장', 15), ('증강체 2장', 26), ('증강체 3장', 34), ('증강체 4장', 41)]
+    rows = ''.join(f'<div class="gb-row"><span class="gb-l">{l}</span><div class="gb-bar"><i class="out" style="width:{100-v}%"></i><i class="ga" style="width:{v}%"><em>{v}%</em></i></div></div>' for l, v in data)
+    return f'<div class="gbars"><div class="gb-legend"><span><i class="out"></i>키워 둔 캐릭터</span><span><i class="ga"></i>증강체(평균, 예시)</span></div>{rows}</div>'
 
 def boss_bars():
-    data = [('증강체 없이', 190, 'fail'), ('일반만 4개, 약점 없음', 136, 'fail'), ('일반만 4개, 약점 맞춤', 105, 'ok'), ('기준 세팅', 90, 'ok'), ('무대에 맞춘 증강체', 80, 'good'), ('약점 모두 갖춤', 70, 'good')]
-    mx = 200
-    rows = ''.join(f'<div class="bb-row {c}"><span class="bb-l">{l}</span><div class="bb-track"><i style="width:{v/mx*100:.1f}%"></i><b style="left:{v/mx*100:.1f}%">{v}초</b></div></div>' for l, v, c in data)
-    lim = 120 / mx * 100
-    return (f'<div class="bbars"><div class="bb-head">보스 처치 시간 (예시 계산)</div>{rows}'
-            f'<div class="bb-lim" style="left:calc(var(--lw) + (100% - var(--lw)) * {lim/100:.3f})"><span>제한 120초</span></div></div>')
+    data = [('첫 도전, 증강체 없음', 5, 'fail'), ('2번째까지, 1장', 30, 'fail'), ('3번째까지, 2장', 66, 'ok'), ('4번째까지, 3장', 89, 'good'), ('5번째까지, 4장', 94, 'good')]
+    rows = ''.join(f'<div class="bb-row {c}"><span class="bb-l">{l}</span><div class="bb-track"><i style="width:{v*.88:.1f}%"></i><b style="left:{v*.88:.1f}%">{v}%</b></div></div>' for l, v, c in data)
+    return f'<div class="bbars"><div class="bb-head">보스를 깬 비율 (프로토타입 자동 전투 180번)</div>{rows}</div>'
 
 def refshot():
     """소울 스트라이크 직접 플레이 캡처(12/21 사용자). 닉네임은 흐리게 처리"""
@@ -316,7 +313,7 @@ def refshot():
         return f'<i style="left:{x0/23.4:.2f}%;top:{y0/10.8:.2f}%;width:{(x1-x0)/23.4:.2f}%;height:{(y1-y0)/10.8:.2f}%"><b>{n}</b></i>'
     return ('<figure class="slot refshot"><div class="rs"><img src="img2d/ref/soulstrike.webp" alt="소울 스트라이크 자동전투 화면. 동료 5명과 스킬 6개가 오른쪽에 보이고, 가운데에서 파티가 싸웁니다">'
             + bx(1, 1050, 335, 1500, 645) + bx(2, 1818, 482, 2290, 598) + bx(3, 1818, 742, 2290, 1050) + '</div>'
-            '<figcaption><ol><li><b>자동전투 장면</b>전투 중에 유저가 할 일이 거의 없습니다</li><li><b>유저가 고른 동료 5명</b>전투 전에 정한 조합을 끝까지 씁니다</li>'
+            '<figcaption><ol><li><b>자동전투 장면</b>보스에 막혀도 이 장면을 다시 볼 뿐입니다</li><li><b>유저가 고른 동료 5명</b>다시 도전해도 같은 조합으로 싸웁니다</li>'
             '<li><b>유저가 고른 스킬 6개</b>같은 스킬이 순서대로 반복됩니다</li></ol><small>소울 스트라이크 직접 플레이 화면(2026년 12월). 닉네임은 가렸습니다.</small></figcaption></figure>')
 
 def refcard(name, size, alt, boxes, items, src):
@@ -334,12 +331,12 @@ HOOKS = {
     [('카드 3장 중 1장', '자동전투 사이에 이번 판의 전략을 정합니다'), ('카드마다 다시 뽑기', '마음에 들지 않는 카드 한 장만 바꿀 수 있습니다')],
     'TFT(라이엇 게임즈) 증강 선택 화면'),
  '3-4': growth_bars(),
- '4-1': slots(shot('bow1', '챕터 시작', '이중 사격: 화살이 두 번 날아갑니다'), shot('bow2', '3웨이브 뒤', '서리 칼날: 맞은 적이 얼어붙습니다'), shot('bow3', '7웨이브 뒤', '부채꼴 사격: 얼음 화살이 퍼집니다'), shot('bow4', '11웨이브 뒤', '서리 폭발: 주위를 통째로 얼립니다'), cols=2),
+ '4-1': slots(shot('bow1', '1번째 패배 뒤', '이중 사격: 화살이 두 번 날아갑니다'), shot('bow2', '2번째 패배 뒤', '서리 칼날: 맞은 적이 얼어붙습니다'), shot('bow3', '3번째 패배 뒤', '부채꼴 사격: 얼음 화살이 퍼집니다'), shot('bow4', '4번째 패배 뒤', '서리 폭발: 주위를 통째로 얼립니다'), cols=2),
  '4-2': slots(shot('f_fire', '화염과 풀숲', '불길이 번져 적이 탑니다'), shot('f_ice', '냉기와 물웅덩이', '땅이 얼어 적이 느려집니다'), shot('f_bolt', '번개와 물웅덩이', '전기가 물을 타고 퍼집니다')),
 }
 CHOOKS = {
  '1': shot('stage', '잿불의 숲', '풀숲과 물웅덩이가 흩어져 있고, 적이 사방에서 몰려옵니다', '21/9'),
- '3': slots(shot('boss1', '1단계', '잿불 군주가 불씨 정령을 이끌고 나타납니다'), shot('boss2', '2단계', '풀숲이 모두 불타올라 파티가 계속 피해를 입습니다')),
+ '3': slots(shot('boss1', '1단계', '잿불 군주가 불씨 정령을 이끌고 나타납니다'), shot('boss2', '2단계', '공격이 빨라지고 넓어집니다. 붉은 표시로 미리 알려 줍니다')),
  '5': boss_bars(),
 }
 
@@ -470,11 +467,11 @@ def spec_flow():
         for c in range(3): ln(f'M{X[c]+BW} {Y[r_]+38}H{X[c+1]-3}')
     for r_ in range(2):
         m = Y[r_] + BH + 30; ln(f'M{X[3]+BW/2} {Y[r_]+BH + (10 if r_ else 0)}V{m}H{X[0]+BW/2}V{Y[r_+1]-3}')
-    box(0, 0, '웨이브 종료', '첫 선택은 챕터 시작', 'e'); box(1, 0, '선택 시점인가?', '시작, 3, 7, 11', 'q'); box(2, 0, '전투 멈춤'); box(3, 0, '등급 정하기', '세 등급 각 3분의 1')
+    box(0, 0, '보스에게 패배', '주인공 체력 0', 'e'); box(1, 0, '받을 수 있나?', '20% 감소, 4장 미만', 'q'); box(2, 0, '결과 화면', '고르고 재도전 누름'); box(3, 0, '등급 정하기', '세 등급 각 3분의 1')
     box(0, 1, '증강체 카드 3장 뽑기', '같은 등급'); box(1, 1, '선택 화면', '다시 뽑기는 한 장에 1번'); box(2, 1, '증강체 카드 누름', '설명 고정'); box(3, 1, '고르기 버튼?', '', 'q')
-    box(0, 2, '증강체 적용', '늦게 고를수록 더 강함'); box(1, 2, '체력 회복', '주인공 25%, 동료 전부'); box(2, 2, '연출 1.5초'); box(3, 2, '다음 웨이브 시작', kind='e')
+    box(0, 2, '증강체 적용', '앞에서 모은 증강체도 유지'); box(1, 2, '체력 회복', '주인공과 동료 전부'); box(2, 2, '연출 1.5초'); box(3, 2, '보스전 시작', '보스 체력 100%', 'e')
     lab(542, Y[0] + 28, '예'); lab(X[3] + BW / 2 + 12, Y[1] + BH + 28, '예', 'start')
-    ln(f'M{X[1]+BW/2} {Y[0]-10}V18H{X[0]+BW/2}V{Y[0]-3}', 1); lab(X[1] - 34, 12, '아니요: 다음 웨이브 진행')
+    ln(f'M{X[1]+BW/2} {Y[0]-10}V18H{X[0]+BW/2}V{Y[0]-3}', 1); lab(X[1] - 34, 12, '아니요: 증강체 없이 보스전 재도전')
     ln(f'M{X[3]+BW/2} {Y[1]-10}V{Y[1]-26}H{X[2]+BW/2}V{Y[1]-3}', 1); lab(X[2] + BW + 34, Y[1] - 33, '아니요: 다른 증강체 카드를 누름')
     o.append('</svg></div>'); return ''.join(o)
 import spec_tables as ST
@@ -486,7 +483,7 @@ def spec_data():
     return ''.join(tb(t) for t in (ST.HER, ST.PICK, ST.CARD, ST.EFF))
 def spec_ui(name, w, h, alt, boxes):
     bx = ''.join(f'<i style="left:{a/w*100:.2f}%;top:{b/h*100:.2f}%;width:{(c-a)/w*100:.2f}%;height:{(d-b)/h*100:.2f}%"><b>{n}</b></i>' for n, (a, b, c, d) in enumerate(boxes, 1))
-    return f'<figure class="slot refshot"><div class="rs"><img src="img2d/shot/{name}.webp?v=88" alt="{alt}" loading="lazy">{bx}</div></figure>'
+    return f'<figure class="slot refshot"><div class="rs"><img src="img2d/shot/{name}.webp?v=107" alt="{alt}" loading="lazy">{bx}</div></figure>'
 SPX = {'@@FLOW@@': spec_flow(), '@@DATA@@': spec_data(),
        '@@UI1@@': spec_ui('pick', 1600, 838, '증강체 선택 화면에 번호를 붙인 그림', json.load(open('pick-boxes.json'))),
        '@@UI2@@': spec_ui('battle', 1600, 900, '전투 화면에 번호를 붙인 그림', [(233, 20, 1260, 90), (1272, 20, 1580, 90), (20, 724, 420, 772), (28, 788, 368, 873), (378, 788, 882, 873), (1026, 788, 1202, 873), (1216, 788, 1572, 873)])}
@@ -499,7 +496,7 @@ for s_ in re.split(r'^## ', open('spec.md', encoding='utf8').read().replace('@@N
     sp_list.append(('sp' + key, 'S-' + key, stitle))
     sp_sub.append(f'<article class="sub" id="sp{key}"><div class="sub-h"><span class="sub-no">S-{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bh}</div></article>')
 # 표마다 이름을 붙인다. 엑셀 파일과 표 복사 버튼은 사이트에서 뺌(사용자 2026-12-22: 너무 퍼주는 느낌)
-SPT = iter(['시스템 개요', '수치 기준', '용어', '처리 단계', '상태별 조작', '상태 전환', '등급별 증강체 카드 수', '예외 처리', '주는 피해', '받는 피해', '피해 계산 예시', '캐릭터 기준값', '선택 시점과 후반 강화', '증강체 카드 목록', '증강체 카드 효과', '데이터 항목 정의', '속성 반응', '속성 단계', '선택 화면 요소', '전투 화면 요소', '중단 처리', '저장 항목', 'QA 확인 항목', '시험용 캐릭터', '동료 행동', '작전', '성향', '후퇴', '난이도', '보스 패턴'])
+SPT = iter(['시스템 개요', '수치 기준', '용어', '처리 단계', '상태별 조작', '상태 전환', '등급별 증강체 카드 수', '예외 처리', '주는 피해', '받는 피해', '피해 계산 예시', '캐릭터 기준값', '증강체 획득 시점', '증강체 카드 목록', '증강체 카드 효과', '데이터 항목 정의', '속성 반응', '속성 단계', '선택 화면 요소', '전투 화면 요소', '중단 처리', '저장 항목', 'QA 확인 항목', '시험용 캐릭터', '동료 행동', '작전', '성향', '후퇴', '난이도', '보스 패턴'])
 def _sht(m): return f'<div class="sht"><div class="sht-h"><b>{next(SPT)}</b></div>{m.group(0)}</div>'
 sp_sub = [re.sub(r'<div class="tblwrap">.*?</div>', _sht, a, flags=re.S) for a in sp_sub]
 assert next(SPT, None) is None
@@ -515,7 +512,7 @@ _p6['arts'] = [(k_, h) for k_, h in _p6['arts'] if k_ != '6-5']
 _p6['body'] = _p6['pre'] + ''.join(h for _, h in _p6['arts'])
 _s63 = [s for s in _p6['subs'] if s[1] == '6-5']
 _p6['subs'] = [s for s in _p6['subs'] if s[1] != '6-5']
-_res = dict(k='result', label='RESULT', name='결과: 기대효과와 결론', head='유저는 덜 질리고, 회사는 유저를 지킵니다',
+_res = dict(k='result', label='RESULT', name='결과: 기대효과와 결론', head='유저는 다시 도전하고, 회사는 유저를 지킵니다',
             subs=_s63 + _p7['subs'], body=_a63 + _p7['body'], band='')
 for o_, n_ in (('6-5', 'R-1'), ('7-1', 'R-2'), ('7-2', 'R-3')):   # 결과 챕터도 C-, S-, P-처럼 자기 번호를 쓴다
     assert f'<span class="sub-no">{o_}</span>' in _res['body'], o_
@@ -591,19 +588,7 @@ for j, P in enumerate(PARTS):
     prevs.append(f'<div class="pr" data-k="{P["k"]}"><div class="pr-l"><span class="big{"" if bg.isdigit() else " wd"}">{bg}</span><p class="k">{P["label"]}. {html.escape(P["name"])}</p>'
                  f'<h3>{two_line(P["head"])}</h3><a class="btn" href="#{P["k"]}">이 챕터 열기 <i>→</i></a></div>'
                  f'<div class="pr-r"><p>이 챕터의 항목</p><ol>{li_}</ol></div></div>')
-# wave timeline: 0 = chapter start, 1..15 waves
-PICK = {0: ('증강체 1', '출발'), 3: ('증강체 2', '방향'), 7: ('증강체 3', '굳히기'), 11: ('증강체 4', '대비')}
-cells = []
-for w in range(16):
-    if w in PICK:
-        a, b = PICK[w]
-        cells.append(f'<div class="w pick"><b>{a}<em>{b}</em></b><i></i><small>{"시작" if w == 0 else w}</small></div>')
-    elif w == 15:
-        cells.append('<div class="w boss"><b>보스</b><i></i><small>15</small></div>')
-    else:
-        cells.append(f'<div class="w"><i></i><small>{w}</small></div>')
-timeline = ('<div class="tl"><div class="tl-h"><b>한 전투의 흐름</b><span>유저는 챕터 시작과 3, 7, 11웨이브를 깬 직후, 모두 4번 증강체를 고릅니다</span></div>'
-            f'<div class="tl-row">{"".join(cells)}</div></div>')
+timeline = ''
 
 VIMG = ['bow3', 'pick', 'bow4']  # 프로토타입 화면
 VALT = ['고르기 전에는 화살 1발, 부채꼴 사격을 고른 뒤에는 화살 5발이 나가는 비교', '같은 궁수가 화염, 냉기, 번개 증강체로 싸우는 세 장면', '소울 스트라이크 전투 화면 위에 증강체 카드 세 장을 얹은 적용 예시']
@@ -627,7 +612,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 부분</small><b>전투 중에 고르는 증강체</b><p>전투가 네 번 멈추고, 카드 3장 중 1장을 고릅니다. 고른 카드가 공격 방식을 바꿉니다</p></section><section class="pg-b"><small>시험을 위해 만든 부분</small><b>캐릭터, 챕터, 보스</b><p>증강체를 실제 전투에서 확인하려고 만든 게임입니다. 제안에는 들어가지 않습니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>챕터와 무기를 고릅니다</li><li><i>2</i>전투는 자동으로 진행됩니다</li><li><i>3</i>전투가 멈추면 증강체를 고릅니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=105" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 부분</small><b>보스에게 지면 고르는 증강체</b><p>카드 3장 중 1장을 고르고 보스전부터 다시 싸웁니다. 고른 카드가 공격 방식을 바꿉니다</p></section><section class="pg-b"><small>시험을 위해 만든 부분</small><b>캐릭터, 챕터, 보스</b><p>증강체를 실제 전투에서 확인하려고 만든 게임입니다. 제안에는 들어가지 않습니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>챕터와 무기를 고릅니다</li><li><i>2</i>자동 전투로 보스까지 갑니다</li><li><i>3</i>지면 증강체를 고르고 다시 도전합니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=106" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())
