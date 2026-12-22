@@ -157,15 +157,15 @@ const EASE = {};
 const PLX = {}; const PL = () => { const e = MODE === 'h' && EASE[chapKey]; if (!e) return PLAN[MODE]; const k = MODE + chapKey; return PLX[k] = PLX[k] || {...PLAN[MODE], boss:PLAN[MODE].boss * e.boss, dmg:PLAN[MODE].dmg * e.dmg, foe:PLAN[MODE].foe * e.foe}; };
 const TR = () => !!PLAN[MODE].trial;
 const atName = i => TR() ? (PL().at[i] ? PL().at[i] + '웨이브 뒤' : '시험 시작') : `${i + 1}번째 패배 뒤`;
-/* 챕터는 4웨이브와 보스전. 증강체는 보스에게 졌을 때만 1장씩, 최대 4장(사용자 2026-12-22) */
-/* 보스전의 세 가지 목표(사용자 2026-12-22 20시 30분): 보스 처치 20초, 대규모 적 모두 처치 30초, 버티기 30초 */
-const GOAL = {boss:{k:'boss', t:20, n:'보스 처치', d:'20초 안에 보스를 잡습니다'}, kill:{k:'kill', t:30, n:'모두 처치', d:'30초 안에 대규모 적을 모두 잡습니다'}, live:{k:'live', t:30, n:'버티기', d:'몰려오는 적에게서 30초를 버팁니다'}};
+/* 챕터는 웨이브 1개와 보스전(사용자 2026-12-22 21시 11분). 증강체는 보스에게 졌을 때만 1장씩, 최대 4장(사용자 2026-12-22) */
+/* 보스전의 세 가지 목표(사용자 2026-12-22 20시 30분): 보스 처치, 대규모 적 모두 처치, 버티기. 모두 30초(12/22 21시 11분 20초가 짧다는 의견으로 30초로 통일) */
+const GOAL = {boss:{k:'boss', t:30, n:'보스 처치', d:'30초 안에 보스를 잡습니다'}, kill:{k:'kill', t:30, n:'모두 처치', d:'30초 안에 대규모 적을 모두 잡습니다'}, live:{k:'live', t:30, n:'버티기', d:'몰려오는 적에게서 30초를 버팁니다'}};
 const goalOf = c => GOAL[{forest:'boss', snow:'kill', swamp:'live'}[c]], goal = () => TR() ? GOAL.boss : goalOf(chapKey), isB = () => goal().k === 'boss';
 /* 시험용: 성장이 없는 프로토타입이라, 무기마다 막히는 정도가 같도록 보스 체력(숲), 적 체력(설원), 적 피해(늪)를 맞춘다 */
-const STUCK = {forest:{sword:.121, bow:.21, staff:.147}, snow:{sword:3.2, bow:4, staff:3.07}, swamp:{sword:5.6, bow:2.5, staff:2.85}};
+const STUCK = {forest:{sword:.165, bow:.285, staff:.195}, snow:{sword:3.2, bow:4, staff:3.07}, swamp:{sword:5.6, bow:2.5, staff:2.85}};
 const stuck = () => TR() ? 1 : (window.__ST || STUCK)[chapKey][S.weapon];
 const army = () => goal().k === 'kill' ? [['ember_spirit', 110], ['ash_bat', 36], ['fire_archer', 8]] : [['ember_spirit', 420], ['ash_bat', 110], ['fire_archer', 40]];
-const SEQ1 = [1, 5, 9, 15], SEQ2 = Array.from({length:15}, (_, i) => i + 1), SEQ = () => TR() ? SEQ2 : SEQ1, NEED = .2;   // NEED: 보스 체력을 이만큼 깎아야 증강체를 받는다(일부러 지는 것 방지)
+const SEQ1 = [5, 15], SEQ2 = Array.from({length:15}, (_, i) => i + 1), SEQ = () => TR() ? SEQ2 : SEQ1, NEED = .2;   // NEED: 보스 체력을 이만큼 깎아야 증강체를 받는다(일부러 지는 것 방지)
 
 /* 그림이 없는 증강체의 아이콘: 공격이 나가는 모양을 그린 약도 */
 const ICON = {};
@@ -1209,7 +1209,7 @@ function updWaves() {
   let h = '';
   for (let i = 0; i < SEQ().length; i++) h += `<i class="${i < S.step ? 'done' : i === S.step ? 'now' : ''}${i === SEQ().length - 1 ? ' boss' : ''}${TR() && PL().at.includes(i + 1) ? ' pick' : ''}"></i>`;
   $('wrow').innerHTML = h;
-  $('wlab').innerHTML = `<b>${S.wave === 15 ? '보스전' : `웨이브 ${Math.max(0, S.step) + 1} / ${SEQ().length - 1}`}</b>${S.fails ? `, ${S.fails + 1}번째 도전` : ''}`;
+  $('wlab').innerHTML = `<b>${S.wave === 15 ? '보스전' : (TR() ? `웨이브 ${Math.max(0, S.step) + 1} / ${SEQ().length - 1}` : '웨이브')}</b>${S.fails ? `, ${S.fails + 1}번째 도전` : ''}`;
 }
 function renderAllies() {
   const NM = {hero:'전사', ally_archer:'궁수', ally_mage:'마법사'};
@@ -1576,7 +1576,7 @@ function setSpeed(v) { OPT.speed = v; [1, 2].forEach(n => { $('sp' + n).classLis
 setSpeed(OPT.speed);
 const augCell = a => `<div class="cl"><img src="${ICON[a.k].src}" alt=""><b>${CARDS[a.k].name}</b><span class="gr g-${a.g}">${GNAME[a.g]} ${TNAME[CARDS[a.k].t]}</span></div>`;
 function paintPause() {
-  $('psInfo').textContent = `${TH.name}, ${CLASS[S.weapon].name}, ${S.wave === 15 ? '보스전' : `웨이브 ${Math.max(0, S.step) + 1} / ${SEQ().length - 1}`}, 전투 시간 ${fmt(S.fightT)}`;
+  $('psInfo').textContent = `${TH.name}, ${CLASS[S.weapon].name}, ${S.wave === 15 ? '보스전' : (TR() ? `웨이브 ${Math.max(0, S.step) + 1} / ${SEQ().length - 1}` : '웨이브')}, 전투 시간 ${fmt(S.fightT)}`;
   $('psRx').innerHTML = Object.values(REACT).map(x => `<li>${reactLine(x)}</li>`).join('');
   $('psAug').classList.toggle('six', PL().at.length > 4); $('psAug').innerHTML = PL().at.map((_, i) => { const a = S.aug[i]; return a ? augCell(a) : `<div class="cl"><i>${i + 1}</i><b>아직 없음</b><small>${atName(i)}</small></div>`; }).join('');
   $('psRe').textContent = ASK === 're' ? '한 번 더 누르면 다시 시작합니다' : '이 챕터 처음부터 다시 하기'; $('psHome').textContent = ASK === 'home' ? '한 번 더 누르면 첫 화면으로 나갑니다' : '첫 화면으로 나가기';

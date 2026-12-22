@@ -29,7 +29,7 @@ window.__stage = (o, seed) => {
   let s = seed * 7919 + 13; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   setChap('forest'); begin(o.w);
   o.aug.forEach((k, i) => { S.pickIdx = i; S.cardsNow = [{k, g:CARDS[k].g, rr:1}]; choose(0); });
-  S.cine = null; S.shake = 0; S.fx = []; S.step = (o.wave > 14 ? 3 : o.wave > 11 ? 2 : o.wave > 7 ? 2 : o.wave > 3 ? 1 : 0) - 1; startWave(); S.queue = [];
+  S.cine = null; S.shake = 0; S.fx = []; S.step = (o.wave > 14 ? 1 : 0) - 1; startWave(); S.queue = [];
   const h = S.hero; let px = h.x, py = h.y;
   if (o.prop) { const c = S.props.filter(p => p.k === o.prop && Math.abs(p.x - WW / 2) < 750 && Math.abs(p.y - WH / 2) < 420), p = c[seed % c.length]; px = p.x; py = p.y; }
   if (o.nova) S.tm.nova = o.nova;
