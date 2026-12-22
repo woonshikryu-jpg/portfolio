@@ -14,7 +14,7 @@ async () => {
   const parts = $$('section.part').map(p => { const cs = getComputedStyle(p), bs = getComputedStyle($('.part-band', p)), st = {}; vars.forEach(v => { const x = cs.getPropertyValue(v).trim(); if (x) st[v] = x; }); st['--band'] = bs.backgroundColor;
     return {id:p.id, st, n:$('.part-big', p).textContent.trim(), no:$('.part-no', p).textContent.trim(), name:$('.part-name', p).textContent.trim(), h:$('.part-h', p).innerHTML.replace(/<br\s*\/?>/g, ' '), subT:($('.part-sub', p) || {}).textContent || '', subs:$$('article.sub', p)}; });
   $$('.nt').forEach(x => { if (/표는 옆으로 밀어서/.test(x.textContent)) x.innerHTML = '<b>빈칸</b><p>해당 효과에 없는 값입니다.</p>'; });   // 화면에서만 맞는 말
-  const hero = $('header.hero').cloneNode(true), values = $('#values').cloneNode(true);
+  const hero = $('header.hero').cloneNode(true), values = $('#values').cloneNode(true), core = $('#core').cloneNode(true); $('.co-m', core).remove();
   const want = parts.map(p => p.subs.map(txt).join('')).join('').length;
   const root = el(''); root.id = 'pdf'; $$('body>*').forEach(x => { if (!/SCRIPT|STYLE/.test(x.tagName)) x.remove(); }); document.body.append(root); document.body.className = ''; document.documentElement.className = '';
   let cur = null, P = null; const pages = [];
@@ -68,6 +68,7 @@ async () => {
   const fit = pg => { const a = $('.zi', pg), b = $('.zb', pg); if (!a) return; let k = 1; while (a.getBoundingClientRect().height > b.clientHeight && k > .6) { k -= .02; [...a.children].forEach(x => { x.dataset.z = x.dataset.z || x.style.zoom || 1; x.style.zoom = x.dataset.z * k; }); } if (k < 1) shrunk.push([pages.indexOf(pg) + 1, +k.toFixed(2)]); }; const shrunk = [];
   /* 표지 */
   P = {st:{}, n:'', no:'', name:'', h:''}; const cv = el('zp zcv'); root.append(cv); pages.push(cv); cv.append(hero); $('.hb-l', hero).insertBefore(el('zck', '방치형 RPG 전투 시스템 기획서', 'p'), $('h1', hero)); const vt = el('zp zv', '<div class="zb" style="top:52px"><div class="zi"></div></div><div class="zf"><span>유운식</span><span class="zn"></span></div>'); root.append(vt); pages.push(vt);
+  { const cp = el('zp zv', '<div class="zb" style="top:52px"><div class="zi"></div></div><div class="zf"><span>유운식</span><span class="zn"></span></div>'); root.insertBefore(cp, vt); pages.splice(pages.indexOf(vt), 0, cp); $('.zi', cp).append(core); }
   $('.zi', vt).append(values); $('.zi', vt).append(el('zt', '<h2>차례</h2><ol></ol>')); const toc = [];
   for (P of parts) {
     page(true); toc.push([P, pages.length]);
