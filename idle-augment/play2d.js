@@ -148,7 +148,9 @@ const PLAN = {
   n:{name:'보통', at:[1, 2, 3, 4], boost:[1, 1, 1, 1], foe:1, dmg:2.3, gap:1, boss:.68, bdmg:1.75, heal:1, p2:.5, limit:120, pct:0, chain:0},
   h:{name:'어려움', at:[1, 2, 3, 4], boost:[1, 1, 1, 1], foe:1.2, dmg:2.4, gap:.95, boss:.74, bdmg:1.8, heal:1, p2:.5, limit:120, pct:0, chain:0},
   /* 관리자의 시험(사용자 2026-12-22: 예전 프로토타입을 이 모드로): 15웨이브, 전투 중 4번 고르기, 정해진 등급 순서, 기록 경쟁 */
-  t:{name:'관리자의 시험', trial:1, order:'rnlr', at:[0, 3, 7, 11], boost:[1, 1.2, 1.35, 1.5], foe:1.7, dmg:2.3, gap:1, boss:1.35, bdmg:1, heal:1, p2:.5, limit:120, pct:0, chain:0}};
+  t:{name:'관리자의 시험', trial:1, order:'rnlr', at:[0, 3, 7, 11], boost:[1, 1.2, 1.35, 1.5], foe:1.7, dmg:2.3, gap:1, boss:1.35, bdmg:1, heal:1, p2:.5, limit:120, pct:0, chain:0},
+  u:{name:'관리자의 시험, 어려움', trial:1, order:'rnlrnl', at:[0, 2, 4, 7, 10, 13], boost:[1, 1.1, 1.2, 1.3, 1.4, 1.5], foe:2.8, dmg:2.9, gap:.8, boss:2.1, bdmg:1, heal:.85, p2:.5, limit:120, pct:0, chain:0}};
+const KIND = {n:['n', 't'], h:['h', 'u']}, hardM = () => MODE === 'h' || MODE === 'u', setMode = (hard, trial) => KIND[hard ? 'h' : 'n'][trial ? 1 : 0];   // 난이도와 모드는 따로 고른다
 let MODE = 'n';
 /* 서리 설원은 단단한 골렘이 많아 같은 배수면 훨씬 어렵다. 어려움에서만 보스 체력과 피해를 따로 낮춘다(사용자 2026-12-21: 숲은 쉽고 설원은 못 깸) */
 const EASE = {};
@@ -296,7 +298,7 @@ function startWave() {
   else S.queue.sort(() => Math.random() - .5);
   S.spawnT = 0; S.state = 'fight';
   updWaves();
-  if (S.wave === 15) { $('bossbox').style.display = 'block'; toast(S.aug.length ? `${S.fails + 1}번째 도전: ${TH.boss}` : '보스: ' + TH.boss, `약점은 ${EN[TH.weak]}입니다. 체력 ${PL().p2 * 100}%에서 2단계가 시작됩니다`); }
+  if (S.wave === 15) { $('bossbox').style.display = 'block'; toast(S.aug.length && !TR() ? `${S.fails + 1}번째 도전: ${TH.boss}` : '보스: ' + TH.boss, `약점은 ${EN[TH.weak]}입니다. 체력 ${PL().p2 * 100}%에서 2단계가 시작됩니다`); }
   else if (S.wave === 9) toast('궁수와 공중 적', '멀리서 쏘는 적이 나옵니다');
   else if (S.wave === 5) toast('단단한 적이 나옵니다', TH.tip);
 }
@@ -1158,7 +1160,7 @@ function bossAct(b, dt, d) {
 }
 /* 도감: 지금까지 고른 증강체와 깬 조합을 이 브라우저에 남긴다 */
 let SAVE = {seen:{}, win:{}}; try { SAVE = JSON.parse(localStorage.getItem('ia-proto') || '') || SAVE; } catch (e) {}
-const recKey = (c, w) => c + '-' + w, tm1 = t => `${Math.floor(t / 60)}분 ${(t % 60).toFixed(1)}초`;
+const recKey = (c, w) => c + '-' + w + (MODE === 'u' ? '-h' : ''), tm1 = t => `${Math.floor(t / 60)}분 ${(t % 60).toFixed(1)}초`;
 const winKey = (c, w) => c + '-' + w + (MODE === 'h' ? '-h' : '');   // 난이도마다 따로 기록
 if (SAVE.mode && PLAN[SAVE.mode]) MODE = SAVE.mode; if (PLAN[Q.get('mode')]) MODE = Q.get('mode');
 function save() { try { localStorage.setItem('ia-proto', JSON.stringify(SAVE)); } catch (e) {} }
@@ -1625,11 +1627,11 @@ function paintStart() {
   const c = CLASS[WEAPON]; $('ovStart').dataset.c = chapKey;
   $('stName').textContent = `${WNAME[WEAPON]} ${c.name}`;   // 증강체는 무기를 따른다(사용자 2026-12-22)
   $('stRole').textContent = c.role; $('stWpn').textContent = WNAME[WEAPON]; $('stHp').textContent = c.hp.toLocaleString();
-  $('btnGo').textContent = TR() ? '시험 시작하기' : `${TH.name}으로 출발하기`; document.querySelectorAll('.kd').forEach(b => b.setAttribute('aria-pressed', (b.dataset.k === 't') === TR())); document.querySelector('.mdr').hidden = TR(); $('ovStart').classList.toggle('tr', TR()); $('c1T').textContent = TR() ? '이번 주 보스' : '챕터'; document.querySelectorAll('.md').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === MODE)); $('mdD').textContent = TR() ? '실제로는 매주 하나만 열립니다. 여기서는 셋 다 해 볼 수 있습니다' : '보스에게 질 때마다 증강체를 1장씩 얻습니다'; $('kdD').textContent = TR() ? '같은 스펙으로 웨이브 14개와 보스전. 전투 중에 증강체를 4번 골라 기록을 겨룹니다' : '웨이브 4개와 보스전. 막히면 증강체를 골라 보스전부터 다시 도전합니다'; $('stSeen').innerHTML = album(); $('stClass').innerHTML = classHTML(WEAPON);
+  $('btnGo').textContent = TR() ? '시험 시작하기' : `${TH.name}으로 출발하기`; document.querySelectorAll('.kd').forEach(b => b.setAttribute('aria-pressed', (b.dataset.k === 't') === TR())); $('ovStart').classList.toggle('tr', TR()); $('c1T').textContent = TR() ? '이번 주 보스' : '챕터'; document.querySelectorAll('.md').forEach(b => b.setAttribute('aria-pressed', (b.dataset.m === 'h') === hardM())); $('mdD').textContent = TR() ? hardM() ? '적이 강하고, 증강체를 6번 고릅니다' : '증강체를 4번 고릅니다' : '보스에게 질 때마다 증강체를 1장씩 얻습니다'; $('kdD').textContent = TR() ? '같은 스펙으로 웨이브 14개와 보스전. 전투 중에 증강체를 골라 기록을 겨룹니다' : '웨이브 4개와 보스전. 막히면 증강체를 골라 보스전부터 다시 도전합니다'; $('stSeen').innerHTML = album(); $('stClass').innerHTML = classHTML(WEAPON);
 }
 document.querySelectorAll('.chp').forEach(b => b.onclick = () => { setChap(b.dataset.c); reset(); paintStart(); });
-document.querySelectorAll('.kd').forEach(b => b.onclick = () => { MODE = b.dataset.k; SAVE.mode = MODE; save(); reset(); renderSlots(); updWaves(); paintStart(); });
-document.querySelectorAll('.md').forEach(b => b.onclick = () => { MODE = b.dataset.m; SAVE.mode = MODE; save(); reset(); paintStart(); });
+document.querySelectorAll('.kd').forEach(b => b.onclick = () => { MODE = setMode(hardM(), b.dataset.k === 't'); SAVE.mode = MODE; save(); reset(); renderSlots(); updWaves(); paintStart(); });
+document.querySelectorAll('.md').forEach(b => b.onclick = () => { MODE = setMode(b.dataset.m === 'h', TR()); SAVE.mode = MODE; save(); reset(); renderSlots(); updWaves(); paintStart(); });
 document.querySelectorAll('.wpn').forEach(b => b.onclick = () => { WEAPON = b.dataset.w; reset(); paintStart(); });
 $('btnGo').onclick = () => begin(WEAPON);
 $('btnAgain').onclick = () => TR() || S.won || S.wave !== 15 ? begin(WEAPON) : retry();
