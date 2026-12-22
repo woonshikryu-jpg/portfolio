@@ -9,7 +9,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=D)); threading.Thread(target=srv.serve_forever, daemon=True).start()
 js = open(D + '/idle-augment/play2d.js').read(); e = js.rindex('})();')
 js = js[:e] + r'''
-window.__cards = () => { const o = []; setChap('forest'); for (const k in CARDS) { const c = CARDS[k]; begin(c.w || 'sword'); o.push({k, t:TNAME[c.t], w:c.w ? WNAME[c.w] : '공용', g:GNAME[c.g], name:c.name, desc:c.desc.replace(/\{E\}/g, '보스 약점 속성의').replace('속성의 폭발', '속성 폭발'), lines:cardLines(k, 1).map(x => { const d = document.createElement('div'); d.innerHTML = x; return d.textContent; })}); } return o; };
+window.__cards = () => { const o = []; setChap('forest'); for (const k in CARDS) { const c = CARDS[k]; begin(c.w || 'sword'); o.push({k, t:TNAME[c.t], w:c.w ? WNAME[c.w] : '공통', g:GNAME[c.g], name:c.name, desc:c.desc.replace(/\{E\}/g, '보스 약점 속성의').replace('속성의 폭발', '속성 폭발'), lines:cardLines(k, 1).map(x => { const d = document.createElement('div'); d.innerHTML = x; return d.textContent; })}); } return o; };
 ''' + js[e:]
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); U = f'http://127.0.0.1:{srv.server_port}/idle-augment/play2d.html'

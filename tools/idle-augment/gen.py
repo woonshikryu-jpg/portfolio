@@ -305,7 +305,7 @@ def growth_bars():
 def boss_bars():
     data = [('첫 도전, 증강체 없음', 5, 'fail'), ('2번째까지, 1장', 30, 'fail'), ('3번째까지, 2장', 66, 'ok'), ('4번째까지, 3장', 89, 'good'), ('5번째까지, 4장', 94, 'good')]
     rows = ''.join(f'<div class="bb-row {c}"><span class="bb-l">{l}</span><div class="bb-track"><i style="width:{v*.88:.1f}%"></i><b style="left:{v*.88:.1f}%">{v}%</b></div></div>' for l, v, c in data)
-    return f'<div class="bbars"><div class="bb-head">보스를 깬 비율 (프로토타입 자동 전투 180번)</div>{rows}</div>'
+    return f'<div class="bbars"><div class="bb-head">보스를 깬 비율 (프로토타입 자동전투 180번)</div>{rows}</div>'
 
 def refshot():
     """소울 스트라이크 직접 플레이 캡처(12/21 사용자). 닉네임은 흐리게 처리"""
@@ -612,7 +612,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 부분</small><b>보스에게 지면 고르는 증강체</b><p>카드 3장 중 1장을 고르고 보스전부터 다시 싸웁니다. 고른 카드가 공격 방식을 바꿉니다</p></section><section class="pg-b"><small>시험을 위해 만든 부분</small><b>캐릭터, 챕터, 보스</b><p>증강체를 실제 전투에서 확인하려고 만든 게임입니다. 제안에는 들어가지 않습니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>챕터와 무기를 고릅니다</li><li><i>2</i>자동 전투로 보스까지 갑니다</li><li><i>3</i>지면 증강체를 고르고 다시 도전합니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=106" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 부분</small><b>보스에게 지면 고르는 증강체</b><p>카드 3장 중 1장을 고르고 보스전부터 다시 싸웁니다. 고른 카드가 공격 방식을 바꿉니다</p></section><section class="pg-b"><small>시험을 위해 만든 부분</small><b>캐릭터, 챕터, 보스</b><p>증강체를 실제 전투에서 확인하려고 만든 게임입니다. 제안에는 들어가지 않습니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>챕터와 무기를 고릅니다</li><li><i>2</i>자동전투로 보스까지 갑니다</li><li><i>3</i>지면 증강체를 고르고 다시 도전합니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=106" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())

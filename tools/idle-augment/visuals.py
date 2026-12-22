@@ -20,7 +20,7 @@ PICS = {
 def im(f, c=''): return f'<img src="{f}.webp" alt="" class="{c}">'
 def node(n, t, s='', c='pk', x=''): return f'<div class="nd {c}"><span>{x or n}</span><b>{t}</b><small>{s}</small></div>'
 def seg(t, *f): return f'<div class="sg"><div>{"".join(im(W + x) for x in f)}</div><i></i><small>{t}</small></div>'
-TRACK = (seg('4웨이브', 'ember_spirit', 'fire_golem') + node('', '첫 도전', '증강체 없음', 'bs', im(W + 'boss_ember_lord')) + '<div class="sg"><i></i><small>패배</small></div>'
+TRACK = (seg('웨이브 4개', 'ember_spirit', 'fire_golem') + node('', '첫 도전', '증강체 없음', 'bs', im(W + 'boss_ember_lord')) + '<div class="sg"><i></i><small>패배</small></div>'
   + '<div class="sg"><i></i><small>패배</small></div>'.join(node(str(n), f'{n + 1}번째 도전', f'증강체 {n}장') for n in (1, 2, 3, 4)))
 WIDE = {
  '2-2': '<div class="dn"><div><small>방치형 RPG 다운로드</small><b class="r">30%<i>감소</i></b></div><div><small>인앱구매 수익</small><b class="g">57%<i>증가</i></b></div><p>최근 12개월, 전년 대비<br>출처: 센서타워(인벤, 2026년 11월)</p></div>',
