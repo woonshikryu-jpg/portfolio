@@ -4,7 +4,7 @@ W, I, S_ = 'img2d/web/', 'img2d/icon/', 'img2d/shot/'
 def st(*sp, bg='g', chip='', extra=''):   # 무대: (그림, 왼쪽 %, 아래 %, 높이 %)
     im = ''.join(f'<img src="{W}{f}.webp" alt="" style="left:{x}%;bottom:{y}%;height:{h}%">' for f, x, y, h in sp)
     return f'<div class="pc pc-{bg}">{im}{extra}{f"<span class=pc-c>{chip}</span>" if chip else ""}</div>'
-def ph(f, chip='', pos='center', d=S_): return f'<div class="pc"><img class="pc-ph" src="{d}{f}.webp?v=108" alt="" style="object-position:{pos}">{f"<span class=pc-c>{chip}</span>" if chip else ""}</div>'
+def ph(f, chip='', pos='center', d=S_): return f'<div class="pc"><img class="pc-ph" src="{d}{f}.webp?v=121" alt="" style="object-position:{pos}">{f"<span class=pc-c>{chip}</span>" if chip else ""}</div>'
 def ics(*k, chip='', dim=(), cls='', bg='n'): return f'<div class="pc pc-{bg}"><div class="pc-i n{len(k)} {cls}">' + ''.join(f'<img src="{I}{x}.webp" alt="" class="{"dim" if x in dim else ""}">' for x in k) + f'</div>{f"<span class=pc-c>{chip}</span>" if chip else ""}</div>'
 def ring(v, u='%', c='b', sub=''): return f'<div class="pc pc-l"><div class="pc-r {c}" style="--v:{v}"><b>{v}{u}</b></div>{f"<span class=pc-c>{sub}</span>" if sub else ""}</div>'
 def big(a, b='', c=''): return f'<div class="pc pc-l"><div class="pc-b {c}"><b>{a}</b><small>{b}</small></div></div>'
@@ -20,7 +20,7 @@ PICS = {
 def im(f, c=''): return f'<img src="{f}.webp" alt="" class="{c}">'
 def node(n, t, s='', c='pk', x=''): return f'<div class="nd {c}"><span>{x or n}</span><b>{t}</b><small>{s}</small></div>'
 def seg(t, *f): return f'<div class="sg"><div>{"".join(im(W + x) for x in f)}</div><i></i><small>{t}</small></div>'
-TRACK = (seg('웨이브 4개', 'ember_spirit', 'fire_golem') + node('', '첫 도전', '증강체 없음', 'bs', im(W + 'boss_ember_lord')) + '<div class="sg"><i></i><small>패배</small></div>'
+TRACK = (seg('웨이브 3개', 'ember_spirit', 'fire_golem') + node('', '첫 도전', '증강체 없음', 'bs', im(W + 'boss_ember_lord')) + '<div class="sg"><i></i><small>패배</small></div>'
   + '<div class="sg"><i></i><small>패배</small></div>'.join(node(str(n), f'{n + 1}번째 도전', f'증강체 {n}장') for n in (1, 2, 3, 4)))
 WIDE = {
  '2-2': '<div class="dn"><div><small>방치형 RPG 다운로드</small><b class="r">30%<i>감소</i></b></div><div><small>인앱구매 수익</small><b class="g">57%<i>증가</i></b></div><p>최근 12개월, 전년 대비<br>출처: 센서타워(인벤, 2026년 11월)</p></div>',

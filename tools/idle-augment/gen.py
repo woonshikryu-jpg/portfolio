@@ -205,7 +205,7 @@ def two_line(t):
 # ---------- image slot ----------
 def shot(name, title, note, ratio='8/5'):
     """프로토타입에서 찍은 실제 전투 화면(idle-augment/img2d/shot)"""
-    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp?v=108" alt="{html.escape(note)}" loading="lazy">'
+    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp?v=121" alt="{html.escape(note)}" loading="lazy">'
             f'<figcaption><b>{html.escape(title)}</b>{html.escape(note)}</figcaption></figure>')
 
 def slot(title, note='', ratio='16/9', cls=''):
@@ -303,9 +303,9 @@ def growth_bars():
     return f'<div class="gbars"><div class="gb-legend"><span><i class="out"></i>키워 둔 캐릭터</span><span><i class="ga"></i>증강체(평균, 예시)</span></div>{rows}</div>'
 
 def boss_bars():
-    data = [('첫 도전, 증강체 없음', 5, 'fail'), ('2번째까지, 1장', 30, 'fail'), ('3번째까지, 2장', 66, 'ok'), ('4번째까지, 3장', 89, 'good'), ('5번째까지, 4장', 94, 'good')]
+    data = [('첫 도전, 증강체 없음', 3, 'fail'), ('2번째까지, 1장', 39, 'fail'), ('3번째까지, 2장', 78, 'ok'), ('4번째까지, 3장', 94, 'good'), ('5번째까지, 4장', 97, 'good')]
     rows = ''.join(f'<div class="bb-row {c}"><span class="bb-l">{l}</span><div class="bb-track"><i style="width:{v*.88:.1f}%"></i><b style="left:{v*.88:.1f}%">{v}%</b></div></div>' for l, v, c in data)
-    return f'<div class="bbars"><div class="bb-head">보스를 깬 비율 (프로토타입 자동전투 180번)</div>{rows}</div>'
+    return f'<div class="bbars"><div class="bb-head">보스전을 깬 비율 (프로토타입 자동전투 180번)</div>{rows}</div>'
 
 def refshot():
     """소울 스트라이크 직접 플레이 캡처(12/21 사용자). 닉네임은 흐리게 처리"""
@@ -332,6 +332,7 @@ HOOKS = {
     'TFT(라이엇 게임즈) 증강 선택 화면'),
  '3-4': growth_bars(),
  '4-1': slots(shot('bow1', '1번째 패배 뒤', '이중 사격: 화살이 두 번 날아갑니다'), shot('bow2', '2번째 패배 뒤', '서리 칼날: 맞은 적이 얼어붙습니다'), shot('bow3', '3번째 패배 뒤', '부채꼴 사격: 얼음 화살이 퍼집니다'), shot('bow4', '4번째 패배 뒤', '서리 폭발: 주위를 통째로 얼립니다'), cols=2),
+ '3-1': slots(shot('g_boss', '보스 처치', '20초 안에 보스를 잡습니다'), shot('g_kill', '모두 처치', '30초 안에 대규모 적을 모두 잡습니다'), shot('g_live', '버티기', '몰려오는 적에게서 30초를 버팁니다')),
  '5-2': shot('trial', '관리자의 시험 화면', '위쪽 노란 마름모가 증강체를 고르는 시점입니다', '16/9'),
  '4-2': slots(shot('f_fire', '화염과 풀숲', '불길이 번져 적이 탑니다'), shot('f_ice', '냉기와 물웅덩이', '땅이 얼어 적이 느려집니다'), shot('f_bolt', '번개와 물웅덩이', '전기가 물을 타고 퍼집니다')),
 }
@@ -468,11 +469,11 @@ def spec_flow():
         for c in range(3): ln(f'M{X[c]+BW} {Y[r_]+38}H{X[c+1]-3}')
     for r_ in range(2):
         m = Y[r_] + BH + 30; ln(f'M{X[3]+BW/2} {Y[r_]+BH + (10 if r_ else 0)}V{m}H{X[0]+BW/2}V{Y[r_+1]-3}')
-    box(0, 0, '보스에게 패배', '주인공 체력 0', 'e'); box(1, 0, '받을 수 있나?', '20% 감소, 4장 미만', 'q'); box(2, 0, '결과 화면', '고르고 재도전 누름'); box(3, 0, '등급 정하기', '세 등급 각 3분의 1')
+    box(0, 0, '보스전 패배', '체력 0 또는 시간 종료', 'e'); box(1, 0, '받을 수 있나?', '20% 달성, 4장 미만', 'q'); box(2, 0, '패배 안내 1.1초', '선택 화면으로 자동 진행'); box(3, 0, '등급 정하기', '세 등급 각 3분의 1')
     box(0, 1, '증강체 카드 3장 뽑기', '같은 등급'); box(1, 1, '선택 화면', '다시 뽑기는 한 장에 1번'); box(2, 1, '증강체 카드 누름', '설명 고정'); box(3, 1, '고르기 버튼?', '', 'q')
-    box(0, 2, '증강체 적용', '앞에서 모은 증강체도 유지'); box(1, 2, '체력 회복', '주인공과 동료 전부'); box(2, 2, '연출 1.5초'); box(3, 2, '보스전 시작', '보스 체력 100%', 'e')
+    box(0, 2, '증강체 적용', '앞에서 모은 증강체도 유지'); box(1, 2, '체력 회복', '주인공과 동료 전부'); box(2, 2, '연출 1.5초'); box(3, 2, '보스전 시작', '처음 상태로', 'e')
     lab(542, Y[0] + 28, '예'); lab(X[3] + BW / 2 + 12, Y[1] + BH + 28, '예', 'start')
-    ln(f'M{X[1]+BW/2} {Y[0]-10}V18H{X[0]+BW/2}V{Y[0]-3}', 1); lab(X[1] - 34, 12, '아니요: 증강체 없이 보스전 재도전')
+    ln(f'M{X[1]+BW/2} {Y[0]-10}V18H{X[0]+BW/2}V{Y[0]-3}', 1); lab(X[1] - 34, 12, '아니요: 결과 화면에서 재도전')
     ln(f'M{X[3]+BW/2} {Y[1]-10}V{Y[1]-26}H{X[2]+BW/2}V{Y[1]-3}', 1); lab(X[2] + BW + 34, Y[1] - 33, '아니요: 다른 증강체 카드를 누름')
     o.append('</svg></div>'); return ''.join(o)
 import spec_tables as ST
@@ -484,7 +485,7 @@ def spec_data():
     return ''.join(tb(t) for t in (ST.HER, ST.PICK, ST.CARD, ST.EFF))
 def spec_ui(name, w, h, alt, boxes):
     bx = ''.join(f'<i style="left:{a/w*100:.2f}%;top:{b/h*100:.2f}%;width:{(c-a)/w*100:.2f}%;height:{(d-b)/h*100:.2f}%"><b>{n}</b></i>' for n, (a, b, c, d) in enumerate(boxes, 1))
-    return f'<figure class="slot refshot"><div class="rs"><img src="img2d/shot/{name}.webp?v=108" alt="{alt}" loading="lazy">{bx}</div></figure>'
+    return f'<figure class="slot refshot"><div class="rs"><img src="img2d/shot/{name}.webp?v=121" alt="{alt}" loading="lazy">{bx}</div></figure>'
 SPX = {'@@FLOW@@': spec_flow(), '@@DATA@@': spec_data(),
        '@@UI1@@': spec_ui('pick', 1600, 838, '증강체 선택 화면에 번호를 붙인 그림', json.load(open('pick-boxes.json'))),
        '@@UI2@@': spec_ui('battle', 1600, 900, '전투 화면에 번호를 붙인 그림', [(233, 20, 1260, 90), (1272, 20, 1580, 90), (20, 724, 420, 772), (28, 788, 368, 873), (378, 788, 882, 873), (1026, 788, 1202, 873), (1216, 788, 1572, 873)])}
@@ -497,7 +498,7 @@ for s_ in re.split(r'^## ', open('spec.md', encoding='utf8').read().replace('@@N
     sp_list.append(('sp' + key, 'S-' + key, stitle))
     sp_sub.append(f'<article class="sub" id="sp{key}"><div class="sub-h"><span class="sub-no">S-{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bh}</div></article>')
 # 표마다 이름을 붙인다. 엑셀 파일과 표 복사 버튼은 사이트에서 뺌(사용자 2026-12-22: 너무 퍼주는 느낌)
-SPT = iter(['시스템 개요', '수치 기준', '용어', '처리 단계', '상태별 조작', '상태 전환', '관리자의 시험에서 달라지는 규칙', '등급별 증강체 카드 수', '예외 처리', '주는 피해', '받는 피해', '피해 계산 예시', '캐릭터 기준값', '증강체 획득 시점', '증강체 카드 목록', '증강체 카드 효과', '데이터 항목 정의', '속성 반응', '속성 단계', '선택 화면 요소', '전투 화면 요소', '중단 처리', '저장 항목', 'QA 확인 항목', '시험용 캐릭터', '동료 행동', '작전', '성향', '후퇴', '난이도', '보스 패턴'])
+SPT = iter(['시스템 개요', '수치 기준', '용어', '처리 단계', '상태별 조작', '상태 전환', '관리자의 시험에서 달라지는 규칙', '등급별 증강체 카드 수', '예외 처리', '주는 피해', '받는 피해', '피해 계산 예시', '캐릭터 기준값', '증강체 획득 시점', '증강체 카드 목록', '증강체 카드 효과', '데이터 항목 정의', '속성 반응', '속성 단계', '선택 화면 요소', '전투 화면 요소', '중단 처리', '저장 항목', 'QA 확인 항목', '시험용 캐릭터', '동료 행동', '작전', '성향', '후퇴', '난이도', '무기별로 맞춘 값', '보스 패턴'])
 def _sht(m): return f'<div class="sht"><div class="sht-h"><b>{next(SPT)}</b></div>{m.group(0)}</div>'
 sp_sub = [re.sub(r'<div class="tblwrap">.*?</div>', _sht, a, flags=re.S) for a in sp_sub]
 assert next(SPT, None) is None
@@ -613,7 +614,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 부분</small><b>챕터 도전과 관리자의 시험</b><p>챕터 도전은 보스에게 졌을 때 증강체를 받습니다. 관리자의 시험은 전투 중에 증강체를 골라 기록을 겨룹니다</p></section><section class="pg-b"><small>시험을 위해 만든 부분</small><b>캐릭터, 챕터, 보스</b><p>증강체를 실제 전투에서 확인하려고 만든 게임입니다. 제안에는 들어가지 않습니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>모드, 난이도, 무기를 고릅니다</li><li><i>2</i>자동전투로 진행됩니다</li><li><i>3</i>증강체를 고르고 보스를 잡습니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=109" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 부분</small><b>챕터 도전과 관리자의 시험</b><p>챕터 도전은 보스전에서 졌을 때 증강체를 받습니다. 관리자의 시험은 전투 중에 증강체를 골라 기록을 겨룹니다</p></section><section class="pg-b"><small>시험을 위해 만든 부분</small><b>캐릭터, 챕터, 보스</b><p>증강체를 실제 전투에서 확인하려고 만든 게임입니다. 제안에는 들어가지 않습니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>모드, 난이도, 무기를 고릅니다</li><li><i>2</i>자동전투로 진행됩니다</li><li><i>3</i>증강체를 고르고 보스를 잡습니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=120" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())
