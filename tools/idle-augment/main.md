@@ -549,3 +549,4 @@ Dec 22, 2026 @ryu
 - [컴투스온, '소울 스트라이크' 유물 결속 추가 (2026년 10월)](https://on.com2us.com/press/%EC%BB%B4%ED%88%AC%EC%8A%A4%ED%99%80%EB%94%A9%EC%8A%A4-%EC%86%8C%EC%9A%B8-%EC%8A%A4%ED%8A%B8%EB%9D%BC%EC%9D%B4%ED%81%AC-%EC%9C%A0%EB%AC%BC-%EA%B2%B0%EC%86%8D-%EC%B6%94/)
 - [스페셜타임스, '소울 스트라이크' 겨울맞이 미니게임 추가 (2026년 12월)](https://www.specialtimes.co.kr/news/articleView.html?idxno=496721)
 - [미디어펜, 방치형 RPG 매출 비중 급증 (2026년 5월)](https://www.mediapen.com/news/view/1101126)
+- [인벤, 센서타워 한국 모바일 게임 수익화 변화 분석 (2026년 11월)](https://www.inven.co.kr/webzine/news/?news=322858)
