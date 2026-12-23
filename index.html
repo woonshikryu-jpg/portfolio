@@ -531,9 +531,9 @@ img{display:block;max-width:100%}
 .ab-vwrap .ab-vside{height:0;min-height:100%;overflow:hidden}
 .ab-vwrap .vs-ch{overscroll-behavior:contain}
 @media(max-width:900px){.ab-vwrap .ab-vside{height:auto;min-height:0}}
-/* 12/22 첫 화면에 이름, 직무, 기획서 보기 버튼 */
-.mtx .mwho{margin:26px auto 0;font-size:clamp(17px,1.5vw,21px);font-weight:500;color:rgba(255,255,255,.88)}.mwho b{font-weight:800;color:#fff}
-.mgo{display:inline-block;margin-top:26px;padding:15px 34px;border-radius:999px;background:#fff;color:var(--ink);font-size:17px;font-weight:800;text-decoration:none;transition:background .2s,color .2s}.mgo:hover{background:var(--gold)}
+/* 12/23 첫 화면 아래쪽 화살표 */
+.mdn{position:absolute;left:50%;bottom:26px;width:52px;height:52px;margin-left:-26px;display:grid;place-items:center;color:#fff;opacity:.85;animation:mdn 2s ease-in-out infinite}.mdn:hover{color:var(--gold);opacity:1}
+@keyframes mdn{50%{transform:translateY(8px)}}
 .wk-tx h3{word-break:keep-all;text-wrap:balance}.wk-d{word-break:keep-all}
 </style></head>
 <body class="l1">
@@ -555,7 +555,8 @@ img{display:block;max-width:100%}
 <section class="main" id="top-main">
   <div class="mgrid" aria-hidden="true"><img src="assets/img/client/main-bg.jpg" alt=""></div>
   <div class="mov">
-    <div class="mtx"><h1><em>새로움</em>은 사람을 <strong>부르고</strong>,<br><em>편리함</em>은 사람을 <strong>붙잡습니다</strong>.</h1><p class="mwho">게임 기획자 <b>유운식</b></p><a class="mgo" href="#cases">기획서 보기</a></div>
+    <div class="mtx"><h1><em>새로움</em>은 사람을 <strong>부르고</strong>,<br><em>편리함</em>은 사람을 <strong>붙잡습니다</strong>.</h1></div>
+    <a class="mdn" href="#why" aria-label="아래 소개로 이동"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
   </div>
 </section>
 
