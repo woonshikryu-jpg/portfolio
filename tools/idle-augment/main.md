@@ -126,21 +126,11 @@ Dec 22, 2026 @ryu
 
 근거(소울 스트라이크 리뷰): 한 유저는 벽 앞에서 시간과 과금 중 하나를 골라야 했고, 결국 지쳐서 포기했다고 썼습니다. 성장이 막힌다는 다른 리뷰에 게임사는 방치하며 여유를 가져 보라고 답했습니다([구글 플레이, 2024년 3월과 11월](https://play.google.com/store/apps/details?id=com.com2usholdings.soulstrike.android.google.global.normal)). 시사점: 지금은 막힌 유저가 기다리거나 결제하는 방법뿐입니다.
 
-근거(세븐나이츠 키우기 리뷰): 「깊은 악몽」 콘텐츠에서 막힌 유저는 한 구간에서 계속 막히면 재미가 떨어지고 흥미를 잃는다며, 유저의 이탈을 걱정했습니다([구글 플레이, 2026년 7월](https://play.google.com/store/apps/details?id=com.netmarble.skiagb)). 시사점: 유저도 막힘을 이탈의 이유로 꼽습니다.
-
 근거(퍼즐 게임 연구): 「앵그리버드 드림 블라스트」 유저 95,266명과 168개 레벨을 분석한 연구에서, 레벨을 깨지 못하고 떠난 유저는 어려운 레벨일수록 많았습니다. 통과율과의 상관계수는 -0.59이고, 7일 동안 접속하지 않으면 이탈로 셌습니다([CHI PLAY, 2020년](https://arxiv.org/pdf/2008.12937)). 시사점: 유저는 막힌 자리에서 떠나기 쉽습니다.
-
-근거(퍼즐 게임 실험): 유저 약 33만 명이 참여한 실험에서, 떠날 위험이 높은 유저에게 퍼즐을 쉽게 바꿔 주자, 한 달 동안 평균 하루 더 접속하고 10판을 더 했습니다([컬럼비아 경영대학원, 2025년](https://business.columbia.edu/research-brief/digital-future/easier-games-more-revenue)). 시사점: 떠나기 쉬운 유저를 게임이 먼저 도우면 더 오래 남습니다.
 
 근거(직접 플레이한 경험): 소울 스트라이크의 콘텐츠를 대부분 경험할 만큼 플레이했습니다. 보스에 막히면 성장하고, 깨면 다시 막히는 과정이 반복됐습니다. 전투 장면도 늘 비슷해 결국 그만두었습니다.
 
-근거(국내 리뷰): 토요경제는 「스톤에이지 키우기」의 전투가 대부분 자동으로 진행되고, 유저가 직접 하는 일은 강화, 장비, 레벨업에 몰려 있다고 썼습니다([토요경제, 2026년 3월](http://sateconomy.co.kr/news/view/1065598655328067)). 시사점: 막혔을 때 유저가 할 수 있는 일도 강화와 장비 같은 성장에 몰려 있습니다.
-
-근거(국내 기사): 비즈워치 기사에서 이승훈 안양대 게임콘텐츠학과 교수는 시장이 포화되어 단순한 방치형으로는 살아남기 어렵다고 보고, 덱빌딩 같은 요소를 결합한 형태를 방향으로 꼽았습니다([비즈워치, 2026년 3월](https://news.bizwatch.co.kr/article/mobile/2026/03/05/0024)). 시사점: 증강체는 카드를 골라 조합을 만드는 덱빌딩의 재미를 방치형에 더합니다.
-
-근거(국내 리뷰): 아이뉴스24는 「윈드러너 키우기」가 콤보로 전투 속도에 변화를 줘 덜 단조롭다고 평가했습니다. 다만 전투 방식 자체는 기존 방치형 RPG와 다르지 않다고 봤습니다([아이뉴스24, 2026년 8월](https://news.nate.com/view/20260822n02187)). 시사점: 속도를 넘어 공격 방식까지 바뀌면 전투의 차이가 더 분명해집니다.
-
-- 자료의 한계: 유저 리뷰는 일부 유저의 의견이고, 연구와 실험은 퍼즐 게임의 결과입니다. 방치형 RPG의 실제 비율은 1단계에서 막힌 뒤 이탈률로 확인합니다(6-2).
+- 자료의 한계: 유저 리뷰는 일부 유저의 의견이고, 연구는 퍼즐 게임의 결과입니다. 방치형 RPG의 실제 비율은 1단계에서 막힌 뒤 이탈률로 확인합니다(6-2).
 
 ### 2-2. 왜 지금인가
 
@@ -559,13 +549,9 @@ Dec 22, 2026 @ryu
 
 - [구글 플레이, 「메이플 키우기」 유저 리뷰 (2026년 12월 23일 확인)](https://play.google.com/store/apps/details?id=com.nexon.ma)
 - [구글 플레이, 「소울 스트라이크」 유저 리뷰 (2026년 12월 23일 확인)](https://play.google.com/store/apps/details?id=com.com2usholdings.soulstrike.android.google.global.normal)
-- [구글 플레이, 「세븐나이츠 키우기」 유저 리뷰 (2026년 12월 23일 확인)](https://play.google.com/store/apps/details?id=com.netmarble.skiagb)
 - [CHI PLAY, 난이도와 이탈률 예측 연구 (2020년)](https://arxiv.org/pdf/2008.12937)
-- [컬럼비아 경영대학원, 난이도 조정 실험 소개 (2025년 논문)](https://business.columbia.edu/research-brief/digital-future/easier-games-more-revenue)
-- [비즈워치, '구경만 하는' 방치형 게임 뜨는 이유 (2026년 3월)](https://news.bizwatch.co.kr/article/mobile/2026/03/05/0024)
 - [토요경제, '스톤에이지'가 키우기 게임으로 (2026년 3월)](http://sateconomy.co.kr/news/view/1065598655328067)
 - [게임뷰, 위메이드 '윈드러너 키우기' (2026년 8월)](https://www.gamevu.co.kr/news/articleView.html?idxno=59838)
-- [아이뉴스24, 방치형은 보는 맛, '윈드러너 키우기' (2026년 8월)](https://news.nate.com/view/20260822n02187)
 - [디지털데일리, '소울 스트라이크' 신규 성장 콘텐츠 추가 (2026년 4월)](https://www.ddaily.co.kr/page/view/2026040917273724878)
 - [컴투스온, '소울 스트라이크' 유물 결속 추가 (2026년 10월)](https://on.com2us.com/press/%EC%BB%B4%ED%88%AC%EC%8A%A4%ED%99%80%EB%94%A9%EC%8A%A4-%EC%86%8C%EC%9A%B8-%EC%8A%A4%ED%8A%B8%EB%9D%BC%EC%9D%B4%ED%81%AC-%EC%9C%A0%EB%AC%BC-%EA%B2%B0%EC%86%8D-%EC%B6%94/)
 - [스페셜타임스, '소울 스트라이크' 겨울맞이 미니게임 추가 (2026년 12월)](https://www.specialtimes.co.kr/news/articleView.html?idxno=496721)
