@@ -4,7 +4,7 @@ W, I, S_ = 'img2d/web/', 'img2d/icon/', 'img2d/shot/'
 def st(*sp, bg='g', chip='', extra=''):   # 무대: (그림, 왼쪽 %, 아래 %, 높이 %)
     im = ''.join(f'<img src="{W}{f}.webp" alt="" style="left:{x}%;bottom:{y}%;height:{h}%">' for f, x, y, h in sp)
     return f'<div class="pc pc-{bg}">{im}{extra}{f"<span class=pc-c>{chip}</span>" if chip else ""}</div>'
-def ph(f, chip='', pos='center', d=S_): return f'<div class="pc"><img class="pc-ph" src="{d}{f}.webp?v=127" alt="" style="object-position:{pos}">{f"<span class=pc-c>{chip}</span>" if chip else ""}</div>'
+def ph(f, chip='', pos='center', d=S_): return f'<div class="pc"><img class="pc-ph" src="{d}{f}.webp?v=128" alt="" style="object-position:{pos}">{f"<span class=pc-c>{chip}</span>" if chip else ""}</div>'
 def ics(*k, chip='', dim=(), cls='', bg='n'): return f'<div class="pc pc-{bg}"><div class="pc-i n{len(k)} {cls}">' + ''.join(f'<img src="{I}{x}.webp" alt="" class="{"dim" if x in dim else ""}">' for x in k) + f'</div>{f"<span class=pc-c>{chip}</span>" if chip else ""}</div>'
 def ring(v, u='%', c='b', sub=''): return f'<div class="pc pc-l"><div class="pc-r {c}" style="--v:{v}"><b>{v}{u}</b></div>{f"<span class=pc-c>{sub}</span>" if sub else ""}</div>'
 def big(a, b='', c=''): return f'<div class="pc pc-l"><div class="pc-b {c}"><b>{a}</b><small>{b}</small></div></div>'
@@ -29,7 +29,7 @@ WIDE = {
 }
 import re
 DROP, DROP_W, BOARD = {'1-2'}, set(), {}
-TXT = {'1-2': ['쉬운 챕터는 지금처럼 자동으로 지나갑니다', '질 때마다 고를 수 있는 장수가 1장씩 늘고, 전부 새로 고릅니다', '달라진 공격 방식으로 보스전부터 다시 싸웁니다. 이기면 증강체는 사라집니다']}
+TXT = {'1-2': ['지금처럼 자동 파밍을 하다가, 보스 아이콘을 누르면 보스가 등장합니다', '질 때마다 1장씩 늘어난 증강체를 전부 새로 고릅니다. 고르는 동안에도 자동 파밍은 계속됩니다', '보스 아이콘을 누르면 달라진 공격 방식으로 보스전부터 다시 싸웁니다. 이기면 증강체는 사라집니다']}
 def apply(page):
     miss = []
     for no in dict.fromkeys(list(PICS) + list(BOARD)):

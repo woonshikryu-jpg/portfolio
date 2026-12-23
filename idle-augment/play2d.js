@@ -303,8 +303,8 @@ function startWave() {
   waveFoes(S.wave).forEach(([k, c]) => { for (let i = 0; i < c; i++) S.queue.push(k); });
   if (S.wave === 15 && isB()) S.queue.sort((a, b) => (b === 'boss_ember_lord') - (a === 'boss_ember_lord'));
   else S.queue.sort(() => Math.random() - .5);
-  S.spawnT = 0; S.state = 'fight';
-  updWaves();
+  S.spawnT = 0; S.state = 'fight'; S.wTot = S.queue.length; S.bg = null;
+  updWaves(); bossTxt = '';
   if (S.wave === 15) {
     if (!TR()) S.sk = [.3, 1.2];   // 짧은 보스전에서도 스킬을 여러 번 쓰도록 준비된 상태로 시작
     S.total = S.queue.length; $('bossbox').style.display = 'block'; $('bossName').textContent = isB() ? TH.boss : `${TH.boss}의 군대`;
@@ -329,7 +329,7 @@ function autoPick(dt) {   // 켜 두면 2초 동안 고를 카드를 보여 주�
   S.autoT -= dt; $('pickS').innerHTML = `자동 선택: ${Math.max(1, Math.ceil(S.autoT))}초 뒤 <b class="g-${c.g}">${CARDS[c.k].name}</b> 증강체를 고릅니다. 다른 카드를 누르면 직접 고를 수 있습니다`;
   if (S.autoT <= 0) choose(i);
 }
-const pickLine = () => { const g = S.cardsNow[0].g; $('pickS').innerHTML = `${!TR() && S.cut ? `${S.late ? '시간이 모자랐습니다. ' : ''}${cutText(S.cut)}. ` : ''}이번 선택은 <b class="g-${g}">${GNAME[g]}</b> 등급입니다. ${TR() ? '고를 때까지 전투가 멈춰 있습니다' : S.grant - S.pickIdx > 1 ? `${S.grant - S.pickIdx}장을 고르면 보스전에 다시 도전합니다` : '고르면 바로 보스전에 다시 도전합니다'}`; };
+const pickLine = () => { const g = S.cardsNow[0].g; $('pickS').innerHTML = `${!TR() && S.cut ? `${S.late ? '시간이 모자랐습니다. ' : ''}${cutText(S.cut)}. ` : ''}이번 선택은 <b class="g-${g}">${GNAME[g]}</b> 등급입니다. ${TR() ? '고를 때까지 전투가 멈춰 있습니다' : S.grant - S.pickIdx > 1 ? `${S.grant - S.pickIdx}장을 고르면 보스에게 다시 도전할 수 있습니다` : '고르면 보스에게 다시 도전할 수 있습니다'}`; };
 function openPick() {
   S.state = 'pick';
   const idx = S.pickIdx;
@@ -342,6 +342,7 @@ function openPick() {
   S.pickTimer = .5; S.autoT = 2; S.autoHold = 0;
   $('pickT').textContent = `증강체 선택 ${idx + 1}/${TR() ? PL().at.length : S.grant || PL().at.length}, ${TR() ? atName(idx) : `${S.fails}번째 패배 뒤`}`;
   pickLine(); paintAuto();
+  $('ovPick').classList.toggle('farm', !!S.bg); $('pickF').hidden = !S.bg;
   renderCards(); $('ovPick').classList.add('on');
 }
 /* 카드 3장은 서로 다른 종류에서 나온다. exclude: 지금 화면에 있는 다른 카드, not: 다시 뽑기로 버리는 카드 */
@@ -776,7 +777,7 @@ function react(e, key, k, els) {
     alive().filter(o => o !== e && dist(o, e) < 340).slice(0, 6).forEach(o => { zap(e, o); Object.assign(S.bolts[S.bolts.length - 1], {big:1, t:.34}); later(.04, () => { boom(o.x, o.y - 12, x.c, 44, true); hit(o, d, {els, react:1, noCrit:1, chain:1, big:1}); }); }); }
 }
 function killed(e) {
-  S.stats.kills++;
+  S.stats.kills++; if (!TR() && S.wave < 15) { FARM.kills++; FARM.gold += 10; }
   if (L('hp_leech') && S.hp > 0) { heal(S.hpMax * R.hLeech * L('hp_leech')); flashSlot('hp_leech'); }
   S.fx.push({type:'pop', x:e.x, y:e.y - e.sz * .3, t:0, life:.35, r:e.r * 1.4});
   if (e.burnT > 0 && S.el.fire) {   // 불탄 적은 터진다(연쇄)
@@ -863,15 +864,48 @@ let toastT = 0;
 function toast(a, b) { const el = $('toast'); el.innerHTML = a + (b ? `<small>${b}</small>` : ''); el.classList.add('on'); toastT = 2.8; }
 
 /* ---------- 업데이트 ---------- */
+/* 챕터 도전: 증강체를 고르는 동안에도 보스전 앞의 웨이브에서 자동 파밍이 계속되어 방치형 보상이 끊기지 않는다(사용자 2026-12-23).
+   보스전과 섞이지 않게 전투 하나(S.bg)를 따로 두고, 그 전투를 움직이거나 그릴 때만 S를 잠깐 바꾼다. 관리자의 시험은 기록 경쟁이라 멈춘다 */
+const FARM = {kills:0, gold:0};
+const HANDS = !Q.has('sim') && !AUTO, FARMING = () => S.bg && ['pick', 'cine', 'ready', 'end'].includes(S.state);
+/* 보스는 유저가 보스 아이콘을 눌러야 등장한다(사용자 2026-12-23, 소울 스트라이크 화면 참고). 누르기 전에는 자동 파밍이 계속된다 */
+function callBoss() {
+  if (TR() || PAUSE) return;
+  if (S.state === 'ready') startWave();
+  else if (S.state === 'fight' && S.wave < 15 && S.ready) { S.hp = Math.max(S.hp, S.readyHp); S.enemies = []; S.queue = []; S.shots = []; S.haz = []; startWave(); }
+}
+let bossTxt = '';
+function paintBoss() {   // 진행 막대 끝의 보스 아이콘: 웨이브의 적을 다 잡으면 켜진다
+  const b = $('btnBoss'), wave = S.state === 'fight' && S.wave < 15, on = S.state === 'ready' || wave && !!S.ready, show = !TR() && (on || wave || S.state === 'pick' || S.state === 'cine');
+  b.hidden = !show; $('wrow').parentElement.classList.toggle('bs', show); if (!show) return;
+  const tot = S.wTot || 1, k = wave && !S.ready ? tot - S.queue.length - S.enemies.length : tot;
+  const t = [chapKey, on, S.fails, k, tot, FARM.gold].join(); if (t === bossTxt) return; bossTxt = t;
+  b.disabled = !on; $('bossImg').src = `img2d/web/boss_ember_lord${{forest:'', snow:'_ice', swamp:'_water'}[chapKey]}.webp`;
+  $('bossL').textContent = S.fails ? '보스 재도전' : '보스 도전';
+  $('wrow').innerHTML = `<i class="fillb"><u style="width:${k / tot * 100}%"></u></i>`;
+  $('wlab').innerHTML = `<b>${on || S.state !== 'fight' ? '자동 파밍 중' : `처치 ${k}/${tot}`}</b>, 재화 +${FARM.gold.toLocaleString()}`;
+}
+function newFarm() { const keep = S; reset(); const f = S; S = keep; f.wave = 5; f.state = 'fight'; f.isFarm = 1; return f; }
+function farmTick(dt) {
+  const keep = S; S = keep.bg;
+  try {
+    S.hp = S.hpMax; if (S.queue.length < 4) S.queue.push(...waveFoes(5).flatMap(([k, c]) => Array(c).fill(k)).sort(() => Math.random() - .5));
+    if (S.enemies.length > 14) S.spawnT = Math.max(S.spawnT, .3);
+    update(dt);
+  } finally { S = keep; }
+  if (S.state === 'pick') $('pickF').innerHTML = `<b>자동 파밍 계속 중</b><span>처치 ${FARM.kills.toLocaleString()}, 재화 +${FARM.gold.toLocaleString()}</span>`;
+}
 function update(dt) {
   if (toastT > 0 && (toastT -= dt) <= 0) $('toast').classList.remove('on');
-  if (S.state === 'pick') { if (AUTO && (S.pickTimer -= dt) <= 0) choose(Q.has('force') ? 0 : Q.has('best') ? bestIdx() : Math.floor(Math.random() * 3)); else if (!AUTO) autoPick(dt / OPT.speed); return; }   // 시간제한 없음: 고를 때까지 전투가 멈춘다
+  if (FARMING()) farmTick(dt);
+  if (S.ready && S.wave < 15) S.hp = Math.max(S.hp, S.hpMax * .5);   // 보스를 부르기 전의 파밍에서는 쓰러지지 않는다
+  if (S.state === 'pick') { if (AUTO && (S.pickTimer -= dt) <= 0) choose(Q.has('force') ? 0 : Q.has('best') ? bestIdx() : Math.floor(Math.random() * 3)); else if (!AUTO) autoPick(dt / OPT.speed); return; }   // 시간제한 없음: 고를 때까지 보스전은 시작하지 않는다
   S.shake = Math.max(0, S.shake - dt * 30);
   if (S.state === 'cine') {
     const c = S.cine; c.t += dt; S.t += dt;
     if (c.t > .55 && !c.burst) { c.burst = 1; S.fx.push({type:'shock', x:S.hero.x, y:S.hero.y, t:0, life:.7, c:GCOL[c.g]}); S.shake = 16; }
     S.fx.forEach(f => f.t += dt); S.fx = S.fx.filter(f => f.t < f.life);
-    if (c.t >= c.life) { S.cine = null; startWave(); }
+    if (c.t >= c.life) { S.cine = null; if (HANDS && !TR()) { S.state = 'ready'; toast('증강체 준비 완료', '보스 아이콘을 누르면 고른 증강체로 도전합니다'); } else startWave(); }
     hud(); return;
   }
   if (S.state !== 'fight' && S.state !== 'over') return;
@@ -989,7 +1023,9 @@ function update(dt) {
 
   if (S.state === 'fight' && !S.queue.length && !S.enemies.length && S.wave < 15) {
     heal(S.hpMax * .12); S.party.forEach(p => { if (!p.main) { p.hp = Math.min(p.hpMax, p.hp + p.hpMax * .3); } });
-    if (TR() && PL().at.includes(S.wave)) openPick(); else startWave();
+    if (TR() && PL().at.includes(S.wave)) openPick();
+    else if (HANDS && !TR()) { if (!S.ready) { S.ready = 1; S.readyHp = S.hp; toast('보스에게 도전할 수 있습니다', '보스 아이콘을 누르면 보스가 등장합니다'); } waveFoes(S.wave).forEach(([k, c]) => { for (let i = 0; i < c; i++) S.queue.push(k); }); S.queue.sort(() => Math.random() - .5); }
+    else startWave();
   }
   if (S.state === 'fight' && S.wave === 15 && S.hp > 0 && (goal().k === 'kill' ? !S.queue.length && !S.enemies.length : goal().k === 'live' && S.bossT >= goal().t)) {
     S.won = true; S.state = 'over'; S.shake = 18; boom(S.hero.x, S.hero.y - 40, '#ffd34d', 420, true); toast(goal().k === 'kill' ? '모두 처치했습니다' : '끝까지 버텼습니다', `${goal().n} 성공`); setTimeout(end, 900);
@@ -1180,7 +1216,7 @@ if (SAVE.mode && PLAN[SAVE.mode]) MODE = SAVE.mode; if (PLAN[Q.get('mode')]) MOD
 function save() { try { localStorage.setItem('ia-proto', JSON.stringify(SAVE)); } catch (e) {} }
 const album = () => TR() ? `<span>가장 빠른 기록<b>${(SAVE.rec || {})[recKey(chapKey, WEAPON)] ? tm1(SAVE.rec[recKey(chapKey, WEAPON)]) : '아직 없음'}</b></span>` : `<span>써 본 증강체<b>${Object.keys(SAVE.seen).filter(k => CARDS[k]).length} / ${Object.keys(CARDS).length}</b></span><span>클리어한 조합<b>${Object.keys(SAVE.win).length} / 18</b></span>`;
 function end() {
-  S.state = 'end';
+  S.state = 'end'; if (!TR() && !S.won && !S.bg) S.bg = newFarm();
   const n = S.aug.length, max = PL().at.length, cut = Math.round((1 - S.bossLeft) * 100), boss = S.wave === 15;
   $('resT').textContent = S.won ? '승리' : S.got ? '새로운 증강체 획득' : '패배';
   $('resL').textContent = S.won ? `${S.fails + 1}번째 도전에 ${isB() ? `보스를 ${S.bossT.toFixed(0)}초 만에 잡았습니다` : goal().k === 'kill' ? `모든 적을 ${S.bossT.toFixed(0)}초 만에 처치했습니다` : '30초를 버텼습니다'}.` + (n ? ` 증강체 ${n}장으로 막힌 구간을 뚫었습니다.` : '')
@@ -1408,6 +1444,7 @@ function tornado(x, y, s) {   // 불 회오리: 겹친 불의 띠
 }
 
 function draw() {
+  if (FARMING()) { const keep = S; S = keep.bg; S.cine = keep.cine; try { draw(); } finally { S = keep; } return; }
   G = cx;
   cx.save();
   const sh = OPT.shake ? S.shake : 0;
@@ -1586,7 +1623,7 @@ function paintPause() {
   document.querySelectorAll('#ovPause [data-v]').forEach(b => b.setAttribute('aria-pressed', OPT.speed === +b.dataset.v));
 }
 function pause(v) {
-  if (v === PAUSE || (v && (!['fight', 'pick', 'cine'].includes(S.state) || $('ovStart').classList.contains('on')))) return;
+  if (v === PAUSE || (v && (!['fight', 'pick', 'cine', 'ready'].includes(S.state) || $('ovStart').classList.contains('on')))) return;
   PAUSE = v; ASK = ''; for (const k in KEY) KEY[k] = 0; DRAG.on = 0; $('ovPause').classList.toggle('on', v);
   if (v) { BACK = document.activeElement; paintPause(); $('psGo').focus(); } else { if (BACK && BACK !== document.body && BACK.focus && S.state === 'pick') BACK.focus(); else if (document.activeElement) document.activeElement.blur(); last = performance.now(); }
 }
@@ -1609,12 +1646,12 @@ function loop(now) {
   if ($('ovStart').classList.contains('on')) { drawDemo(dt); requestAnimationFrame(loop); return; }
   if (PAUSE) { requestAnimationFrame(loop); return; }
   for (let i = 0; i < OPT.speed; i++) update(dt);
-  draw(); requestAnimationFrame(loop);
+  draw(); paintBoss(); requestAnimationFrame(loop);
 }
 if (!Q.has('sim')) requestAnimationFrame(loop);
 renderSlots(); updWaves(); hud();
 function setChap(k) { chapKey = k; TH = CHAP[k]; $('chName').textContent = TH.name; $('chWeak').textContent = '약점 ' + EN[TH.weak]; $('chWeak').className = 'wk ' + {frost:'w-f', fire:'w-r', bolt:'w-b'}[TH.weak]; $('bossName').textContent = TH.boss; }
-function begin(w) { WEAPON = w; reset(); openTac(false); $('bossName').textContent = TH.boss; $('ovStart').classList.remove('on'); $('ovRes').classList.remove('on'); $('bossbox').style.display = 'none'; renderSlots(); updWaves(); hud(); if (TR()) openPick(); else startWave(); }
+function begin(w) { WEAPON = w; reset(); FARM.kills = FARM.gold = 0; openTac(false); $('bossName').textContent = TH.boss; $('ovStart').classList.remove('on'); $('ovRes').classList.remove('on'); $('bossbox').style.display = 'none'; renderSlots(); updWaves(); hud(); if (TR()) openPick(); else startWave(); }
 /* 증강체 한 장을 적용한다 */
 function own(k, g, b) {
   const c = CARDS[k]; S.aug.push({k, g, boost:b}); S.lv[k] = b;
@@ -1637,9 +1674,9 @@ function failPick() { if (S.state === 'over' && S.got) retry(); }
 const nextGrant = () => Math.min(PL().at.length, S.grant + (S.got ? 1 : 0));
 function retry() {
   const cut = Math.round((1 - S.bossLeft) * 100), late = S.late, grant = nextGrant(), fails = S.fails + 1;
-  WEAPON = S.weapon; reset(); S.fails = fails; S.cut = cut; S.late = late; S.grant = grant; S.step = SEQ().length - 2; S.wave = SEQ()[S.step];
+  const wTot0 = S.wTot0; WEAPON = S.weapon; reset(); bossTxt = ''; S.wTot = S.wTot0 = wTot0 || waveFoes(5).reduce((a, x) => a + x[1], 0); S.fails = fails; S.cut = cut; S.late = late; S.grant = grant; S.step = SEQ().length - 2; S.wave = SEQ()[S.step];
   $('ovRes').classList.remove('on'); $('bossbox').style.display = 'none'; $('bossName').textContent = TH.boss; renderSlots(); updWaves(); hud();
-  if (grant) openPick(); else startWave();
+  if (grant) { S.bg = newFarm(); openPick(); } else startWave();
 }
 /* 시작 화면: 고른 캐릭터가 공격 모션을 되풀이해 보여 준다 */
 const DEMO = {p:null, fx:[]};
@@ -1658,7 +1695,7 @@ function paintStart() {
   const c = CLASS[WEAPON]; $('ovStart').dataset.c = chapKey;
   $('stName').innerHTML = `${WNAME[WEAPON]}<i>캐릭터: ${c.name}</i>`;   // 증강체는 무기를 따른다(사용자 2026-12-22)
   $('stRole').textContent = c.role; $('stWpn').textContent = WNAME[WEAPON]; $('stHp').textContent = c.hp.toLocaleString();
-  $('btnGo').textContent = TR() ? '시험 시작하기' : `${TH.name}으로 출발하기`; document.querySelectorAll('.kd').forEach(b => b.setAttribute('aria-pressed', (b.dataset.k === 't') === TR())); $('ovStart').classList.toggle('tr', TR()); $('c1T').textContent = TR() ? '이번 주 보스' : '챕터'; document.querySelectorAll('.md').forEach(b => b.setAttribute('aria-pressed', (b.dataset.m === 'h') === hardM())); $('mdD').textContent = TR() ? hardM() ? '적이 강하고, 증강체를 6번 고릅니다' : '증강체를 4번 고릅니다' : '보스전에서 질 때마다 고를 수 있는 증강체가 1장씩 늘어납니다'; $('kdD').textContent = TR() ? '같은 스펙으로 웨이브 14개와 보스전. 전투 중에 증강체를 골라 기록을 겨룹니다' : '웨이브 1개와 보스전. 지면 증강체를 새로 고르고 보스전에 바로 다시 도전합니다'; $('stSeen').innerHTML = album(); $('stClass').innerHTML = classHTML(WEAPON);
+  $('btnGo').textContent = TR() ? '시험 시작하기' : `${TH.name}으로 출발하기`; document.querySelectorAll('.kd').forEach(b => b.setAttribute('aria-pressed', (b.dataset.k === 't') === TR())); $('ovStart').classList.toggle('tr', TR()); $('c1T').textContent = TR() ? '이번 주 보스' : '챕터'; document.querySelectorAll('.md').forEach(b => b.setAttribute('aria-pressed', (b.dataset.m === 'h') === hardM())); $('mdD').textContent = TR() ? hardM() ? '적이 강하고, 증강체를 6번 고릅니다' : '증강체를 4번 고릅니다' : '보스전에서 질 때마다 고를 수 있는 증강체가 1장씩 늘어납니다'; $('kdD').textContent = TR() ? '같은 스펙으로 웨이브 14개와 보스전. 전투 중에 증강체를 골라 기록을 겨룹니다' : '웨이브 1개와 보스전. 지면 증강체를 새로 고르고 보스에게 바로 다시 도전합니다'; $('stSeen').innerHTML = album(); $('stClass').innerHTML = classHTML(WEAPON);
 }
 document.querySelectorAll('.chp').forEach(b => b.onclick = () => { setChap(b.dataset.c); reset(); paintStart(); });
 document.querySelectorAll('.kd').forEach(b => b.onclick = () => { MODE = setMode(hardM(), b.dataset.k === 't'); SAVE.mode = MODE; save(); reset(); renderSlots(); updWaves(); paintStart(); });
@@ -1666,6 +1703,7 @@ document.querySelectorAll('.md').forEach(b => b.onclick = () => { MODE = setMode
 document.querySelectorAll('.wpn').forEach(b => b.onclick = () => { WEAPON = b.dataset.w; reset(); paintStart(); });
 $('btnGo').onclick = () => begin(WEAPON);
 $('btnAgain').onclick = () => TR() || S.won || S.wave !== 15 ? begin(WEAPON) : retry();
+$('btnBoss').onclick = callBoss;
 $('btnNew').onclick = () => begin(WEAPON);
 $('btnOther').onclick = goHome;
 [1, 2].forEach(n => $('sp' + n).onclick = () => { setSpeed(n); $('sp' + n).blur(); });

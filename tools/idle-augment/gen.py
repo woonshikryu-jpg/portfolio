@@ -205,7 +205,7 @@ def two_line(t):
 # ---------- image slot ----------
 def shot(name, title, note, ratio='8/5'):
     """프로토타입에서 찍은 실제 전투 화면(idle-augment/img2d/shot)"""
-    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp?v=127" alt="{html.escape(note)}" loading="lazy">'
+    return (f'<figure class="slot shot" style="--r:{ratio}"><img src="img2d/shot/{name}.webp?v=128" alt="{html.escape(note)}" loading="lazy">'
             f'<figcaption><b>{html.escape(title)}</b>{html.escape(note)}</figcaption></figure>')
 
 def slot(title, note='', ratio='16/9', cls=''):
@@ -473,7 +473,7 @@ def spec_flow():
         m = Y[r_] + BH + 30; ln(f'M{X[3]+BW/2} {Y[r_]+BH + (10 if r_ else 0)}V{m}H{X[0]+BW/2}V{Y[r_+1]-3}')
     box(0, 0, '보스전 패배', '체력 0 또는 시간 종료', 'e'); box(1, 0, '받을 수 있나?', '목표를 20% 이상 달성', 'q'); box(2, 0, '패배 안내 1.1초', '선택 화면으로 자동 진행'); box(3, 0, '등급 정하기', '세 등급 각 3분의 1')
     box(0, 1, '증강체 카드 3장 뽑기', '같은 등급'); box(1, 1, '선택 화면', '다시 뽑기는 한 장에 1번'); box(2, 1, '증강체 카드 누름', '설명 고정'); box(3, 1, '고르기 버튼?', '', 'q')
-    box(0, 2, '증강체 적용', '받은 장수만큼 반복'); box(1, 2, '체력 회복', '주인공과 동료 전부'); box(2, 2, '연출 1.5초'); box(3, 2, '보스전 시작', '처음 상태로', 'e')
+    box(0, 2, '증강체 적용', '받은 장수만큼 반복'); box(1, 2, '체력 회복', '주인공과 동료 전부'); box(2, 2, '연출 1.5초'); box(3, 2, '보스 아이콘 누르기', '보스전 시작', 'e')
     lab(542, Y[0] + 28, '예'); lab(X[3] + BW / 2 + 12, Y[1] + BH + 28, '예', 'start')
     ln(f'M{X[1]+BW/2} {Y[0]-10}V18H{X[0]+BW/2}V{Y[0]-3}', 1); lab(X[1] - 34, 12, '아니요: 결과 화면에서 재도전')
     ln(f'M{X[3]+BW/2} {Y[1]-10}V{Y[1]-26}H{X[2]+BW/2}V{Y[1]-3}', 1); lab(X[2] + BW + 34, Y[1] - 33, '아니요: 다른 증강체 카드를 누름')
@@ -487,10 +487,10 @@ def spec_data():
     return ''.join(tb(t) for t in (ST.HER, ST.PICK, ST.CARD, ST.EFF))
 def spec_ui(name, w, h, alt, boxes):
     bx = ''.join(f'<i style="left:{a/w*100:.2f}%;top:{b/h*100:.2f}%;width:{(c-a)/w*100:.2f}%;height:{(d-b)/h*100:.2f}%"><b>{n}</b></i>' for n, (a, b, c, d) in enumerate(boxes, 1))
-    return f'<figure class="slot refshot"><div class="rs"><img src="img2d/shot/{name}.webp?v=127" alt="{alt}" loading="lazy">{bx}</div></figure>'
+    return f'<figure class="slot refshot"><div class="rs"><img src="img2d/shot/{name}.webp?v=128" alt="{alt}" loading="lazy">{bx}</div></figure>'
 SPX = {'@@FLOW@@': spec_flow(), '@@DATA@@': spec_data(),
        '@@UI1@@': spec_ui('pick', 1600, 838, '증강체 선택 화면에 번호를 붙인 그림', json.load(open('pick-boxes.json'))),
-       '@@UI2@@': spec_ui('battle', 1600, 900, '전투 화면에 번호를 붙인 그림', [(233, 20, 1260, 90), (1272, 20, 1580, 90), (20, 724, 420, 772), (28, 788, 368, 873), (378, 788, 882, 873), (1026, 788, 1202, 873), (1216, 788, 1572, 873)])}
+       '@@UI2@@': spec_ui('battle', 1600, 900, '전투 화면에 번호를 붙인 그림', [(233, 20, 1130, 90), (1272, 20, 1580, 90), (20, 724, 420, 772), (28, 788, 368, 873), (378, 788, 882, 873), (1026, 788, 1202, 873), (1216, 788, 1572, 873), (1140, 8, 1258, 138)])}
 sp_sub, sp_list = [], []
 for s_ in re.split(r'^## ', open('spec.md', encoding='utf8').read().replace('@@N@@', str(len(ST.EFF[1]))), flags=re.M)[1:]:
     sh, _, sb = s_.partition('\n'); mm = re.match(r'^(\d+)\. (.+)$', sh.strip()); key, stitle = mm.group(1), mm.group(2)
@@ -616,7 +616,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 부분</small><b>챕터 도전과 관리자의 시험</b><p>챕터 도전은 보스전에서 졌을 때 증강체를 받습니다. 관리자의 시험은 전투 중에 증강체를 골라 기록을 겨룹니다</p></section><section class="pg-b"><small>프로토타입에만 있는 부분</small><b>캐릭터, 보스와 약점, 지형</b><p>증강체의 효과를 확인하고 재미를 더하려고 만들었습니다. 기존 게임에 넣는 부분이 아니며, 챕터 07에서 따로 설명합니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>모드, 난이도, 무기를 고릅니다</li><li><i>2</i>자동전투로 진행됩니다</li><li><i>3</i>증강체를 고르고 보스를 잡습니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=127" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 부분</small><b>챕터 도전과 관리자의 시험</b><p>챕터 도전은 보스전에서 졌을 때 증강체를 받습니다. 관리자의 시험은 전투 중에 증강체를 골라 기록을 겨룹니다</p></section><section class="pg-b"><small>프로토타입에만 있는 부분</small><b>캐릭터, 보스와 약점, 지형</b><p>증강체의 효과를 확인하고 재미를 더하려고 만들었습니다. 기존 게임에 넣는 부분이 아니며, 챕터 07에서 따로 설명합니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>모드, 난이도, 무기를 고릅니다</li><li><i>2</i>자동전투로 진행됩니다</li><li><i>3</i>증강체를 고르고 보스를 잡습니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=129" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())
