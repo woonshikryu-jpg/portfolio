@@ -137,7 +137,7 @@ const CARDS = {
   al_follow:{t:'a', g:'n', name:'합동 공격', desc:'주인공이 3번 공격할 때마다 동료가 모두 함께 공격합니다'},
   al_thorn: {t:'a', g:'n', name:'가시 방패', icon:'icon_hp', desc:'동료가 4초마다 가시 파동을 일으켜 적을 밀어냅니다'},
   al_guard: {t:'a', g:'r', name:'수호 결계', icon:'icon_barrier', desc:'동료가 보호막을 걸고, 깨질 때 적을 날려 버립니다'},
-  al_merc:  {t:'a', g:'r', name:'용병 카드', icon:'icon_merc', desc:'{E} 기사가 보스를 깰 때까지 합류해, 멀리서 창을 던져 적을 꿰뚫습니다', merc:1},
+  al_merc:  {t:'a', g:'r', name:'용병 카드', icon:'icon_merc', desc:'{E} 기사가 이번 도전 동안 합류해, 멀리서 창을 던져 적을 꿰뚫습니다', merc:1},
   al_king:  {t:'a', g:'l', name:'용병 대장', icon:'icon_merc', desc:'{E} 기사가 합류해 창을 던지고, 5초마다 {E} 폭발로 주위를 휩씁니다', merc:1},
   al_all:   {t:'a', g:'l', name:'총공격', desc:'5초마다 동료가 모두 6번 연달아 공격합니다'},
 };
@@ -262,7 +262,7 @@ const waveFoes = w => w === 15 && !isB() ? army() : w === 15 ? [['boss_ember_lor
 let S, WEAPON = Q.get('w') || 'sword';
 const L = k => S.lv[k] || 0;   // 그 증강체를 가진 만큼(보정 포함)
 function reset() {
-  S = {state:'start', wave:0, step:-1, fails:0, got:false, bossLeft:1, t:0, fightT:0, bossT:0, queue:[], spawnT:0,
+  S = {state:'start', wave:0, step:-1, fails:0, grant:0, got:false, bossLeft:1, t:0, fightT:0, bossT:0, queue:[], spawnT:0,
     party:[], enemies:[], props:[], shots:[], fx:[], texts:[], bolts:[], later:[], trail:[],
     aug:[], lv:{}, flow:null, pickIdx:0, cam:{x:WW / 2 - W / 2, y:WH / 2 - H / 2},
     hp:CLASS[WEAPON].hp, hpMax:CLASS[WEAPON].hp, calm:9, flee:false, fleeT:0, fleeCd:0, rage:0, zerk:0, charge:0, whirl:0, wt:0, hst:0, hstT:0, sk:[2.5, 6], shield:0, shieldMax:0, el:{}, en:{}, weapon:WEAPON, nAtk:0, zones:[], haz:[], hold:0, dealt:0, shockT:0, react:{},
@@ -329,7 +329,7 @@ function autoPick(dt) {   // 켜 두면 2초 동안 고를 카드를 보여 주�
   S.autoT -= dt; $('pickS').innerHTML = `자동 선택: ${Math.max(1, Math.ceil(S.autoT))}초 뒤 <b class="g-${c.g}">${CARDS[c.k].name}</b> 증강체를 고릅니다. 다른 카드를 누르면 직접 고를 수 있습니다`;
   if (S.autoT <= 0) choose(i);
 }
-const pickLine = () => { const g = S.cardsNow[0].g; $('pickS').innerHTML = `${!TR() && S.cut ? `${S.late ? '시간이 모자랐습니다. ' : ''}${cutText(S.cut)}. ` : ''}이번 선택은 <b class="g-${g}">${GNAME[g]}</b> 등급입니다. ${TR() ? '고를 때까지 전투가 멈춰 있습니다' : '고르면 바로 보스전에 다시 도전합니다'}`; };
+const pickLine = () => { const g = S.cardsNow[0].g; $('pickS').innerHTML = `${!TR() && S.cut ? `${S.late ? '시간이 모자랐습니다. ' : ''}${cutText(S.cut)}. ` : ''}이번 선택은 <b class="g-${g}">${GNAME[g]}</b> 등급입니다. ${TR() ? '고를 때까지 전투가 멈춰 있습니다' : S.grant - S.pickIdx > 1 ? `${S.grant - S.pickIdx}장을 고르면 보스전에 다시 도전합니다` : '고르면 바로 보스전에 다시 도전합니다'}`; };
 function openPick() {
   S.state = 'pick';
   const idx = S.pickIdx;
@@ -340,7 +340,7 @@ function openPick() {
   const force = (Q.get('force') || '').split(',')[idx];   // 테스트용: ?force=sw_wave,el_frost,...
   if (force && CARDS[force]) { S.cardsNow[0].k = force; S.cardsNow[0].g = CARDS[force].g; }
   S.pickTimer = .5; S.autoT = 2; S.autoHold = 0;
-  $('pickT').textContent = `증강체 선택 ${idx + 1}/${PL().at.length}, ${TR() ? atName(idx) : `${S.fails}번째 패배 뒤`}`;
+  $('pickT').textContent = `증강체 선택 ${idx + 1}/${TR() ? PL().at.length : S.grant || PL().at.length}, ${TR() ? atName(idx) : `${S.fails}번째 패배 뒤`}`;
   pickLine(); paintAuto();
   renderCards(); $('ovPick').classList.add('on');
 }
@@ -435,8 +435,8 @@ function cardLines(k, b) {
     case 'al_follow': return [`한 번에 ${allies('')}`];
     case 'al_thorn':  return [`가시 파동: ${ad(R.thorn, 'c-hp')}`];
     case 'al_guard':  return [`보호막: <em class="c-hp big">${Math.round(S.hpMax * R.shield * b)}</em> 흡수 <small>(최대 체력 ${S.hpMax}의 ${P(R.shield * b)})</small>`, `깨질 때 폭발: ${ad(R.guard)}`, `깨지고 ${N(R.shieldCd + '초', 'c-tm')} 뒤에 다시 생김`];
-    case 'al_merc':   return [`${EN[TH.weak]} 창: ${N('0.7초', 'c-tm')}마다 ${ad(R.merc)}, 꿰뚫음`, `한 보스에 용병은 1명만`];
-    case 'al_king':   return [`${EN[TH.weak]} 창: ${N('0.7초', 'c-tm')}마다 ${ad(R.king)}, 꿰뚫음`, `${EN[TH.weak]} 폭발: ${ad(R.nova)}`, `한 보스에 용병은 1명만`];
+    case 'al_merc':   return [`${EN[TH.weak]} 창: ${N('0.7초', 'c-tm')}마다 ${ad(R.merc)}, 꿰뚫음`, `한 도전에 용병은 1명만`];
+    case 'al_king':   return [`${EN[TH.weak]} 창: ${N('0.7초', 'c-tm')}마다 ${ad(R.king)}, 꿰뚫음`, `${EN[TH.weak]} 폭발: ${ad(R.nova)}`, `한 도전에 용병은 1명만`];
     case 'al_all':    return [`한 번에 ${allies(`, ${N('6번', 'c-atk')} 연속`)}`];
   }
   return [];
@@ -513,6 +513,7 @@ function choose(i) {
   heal(S.hpMax * .25); S.party.forEach(p => { if (!p.main) { p.hp = p.hpMax; p.down = 0; } });
   $('ovPick').classList.remove('on'); showInfo(-1);
   S.pickIdx++; renderSlots();
+  if (!TR() && S.pickIdx < S.grant) { openPick(); return; }   // 받은 장수만큼 이어서 고르고, 마지막 장에서 연출 뒤 보스전
   S.cine = {k, g, t:0, life:1.5};   // 고르는 순간 연출
   S.shake = 14;
   S.state = 'cine';
@@ -1027,7 +1028,7 @@ const ALLY = {
 function allyHTML(p) {
   const els = ELS().map(e => EN[e]);
   if (!p.w) { const king = L('al_king'), el = EN[TH.weak], k = king ? 'al_king' : 'al_merc', ic = ICON[k].src;
-    return ['용병', `${el} 기사, 보스를 깰 때까지 합류`, row(ic, '기본 공격', el + ' 창', '멀리서 창을 던져 길 위의 적을 모두 꿰뚫습니다', ['피해', p.dmg], ['간격', p.rate + '초'])
+    return ['용병', `${el} 기사, 이번 도전 동안 합류`, row(ic, '기본 공격', el + ' 창', '멀리서 창을 던져 길 위의 적을 모두 꿰뚫습니다', ['피해', p.dmg], ['간격', p.rate + '초'])
       + row(ic, '고유 특성', '보스 약점 공격', `모든 공격이 ${el} 속성입니다`, ['보스 피해', '×1.5'], null)
       + (king ? row(ic, '스킬', el + ' 폭발', `주위의 적 모두를 ${el} 폭발로 휩씁니다`, ['피해', ATK() * R.nova * king], ['재사용', '5초']) : '')]; }
   const c = ALLY[p.w], [l, v] = c.skn(p)[0];
@@ -1184,9 +1185,9 @@ function end() {
   $('resT').textContent = S.won ? '승리' : S.got ? '새로운 증강체 획득' : '패배';
   $('resL').textContent = S.won ? `${S.fails + 1}번째 도전에 ${isB() ? `보스를 ${S.bossT.toFixed(0)}초 만에 잡았습니다` : goal().k === 'kill' ? `모든 적을 ${S.bossT.toFixed(0)}초 만에 처치했습니다` : '30초를 버텼습니다'}.` + (n ? ` 증강체 ${n}장으로 막힌 구간을 뚫었습니다.` : '')
     : !boss ? '보스전에 가기 전에 쓰러졌습니다. 처음부터 다시 도전합니다.'
-    : `${S.late ? '제한 시간이 끝났습니다. ' : ''}${cutText(cut)}. ` + (S.got ? (`증강체 1장을 고르고 보스전부터 다시 도전합니다.` + (n ? ` 지금까지 고른 ${n}장도 그대로 남습니다.` : '')) : `${n >= max ? `증강체 ${max}장이 사라지고 처음부터 다시 모읍니다. ` : ''}${isB() ? '보스의 체력을 20% 이상 깎으면' : goal().k === 'kill' ? '적의 20% 이상을 처치하면' : '6초 이상 버티면'} 증강체를 얻습니다.`);
+    : `${S.late ? '제한 시간이 끝났습니다. ' : ''}${cutText(cut)}. ` + (S.got ? `증강체 ${nextGrant()}장을 새로 고르고 보스전부터 다시 도전합니다.` : `${S.grant ? `증강체 ${S.grant}장을 새로 고르고 다시 도전합니다. ` : ''}${n >= max ? '' : (isB() ? '보스의 체력을 20% 이상 깎으면' : goal().k === 'kill' ? '적의 20% 이상을 처치하면' : '6초 이상 버티면') + ' 고를 수 있는 증강체가 1장 늘어납니다.'}`);
   $('btnAgain').textContent = S.won || !boss ? '같은 챕터 다시 하기' : S.got ? '증강체 고르고 재도전' : '보스전부터 재도전';
-  $('btnNew').hidden = TR() || S.won || !boss || !n;
+  $('btnNew').hidden = true;
   if (TR()) {   // 관리자의 시험: 승패보다 기록을 보여 준다
     const k = recKey(chapKey, S.weapon), old = (SAVE.rec || {})[k], now = +S.fightT.toFixed(1), best = S.won && (!old || now < old);
     if (best) { SAVE.rec = SAVE.rec || {}; SAVE.rec[k] = now; save(); }
@@ -1614,7 +1615,7 @@ if (!Q.has('sim')) requestAnimationFrame(loop);
 renderSlots(); updWaves(); hud();
 function setChap(k) { chapKey = k; TH = CHAP[k]; $('chName').textContent = TH.name; $('chWeak').textContent = '약점 ' + EN[TH.weak]; $('chWeak').className = 'wk ' + {frost:'w-f', fire:'w-r', bolt:'w-b'}[TH.weak]; $('bossName').textContent = TH.boss; }
 function begin(w) { WEAPON = w; reset(); openTac(false); $('bossName').textContent = TH.boss; $('ovStart').classList.remove('on'); $('ovRes').classList.remove('on'); $('bossbox').style.display = 'none'; renderSlots(); updWaves(); hud(); if (TR()) openPick(); else startWave(); }
-/* 보스 재도전: 쌓은 증강체를 그대로 갖고 보스전부터 시작한다. 조건을 채웠으면 카드를 한 장 더 고른다 */
+/* 증강체 한 장을 적용한다 */
 function own(k, g, b) {
   const c = CARDS[k]; S.aug.push({k, g, boost:b}); S.lv[k] = b;
   if (k === 'hp_titan') { const q = S.hp / S.hpMax; S.hpMax = Math.round(S.hpMax * R.hTitanUp); S.hp = S.hpMax * q; }
@@ -1626,17 +1627,19 @@ const cutText = c => isB() ? `보스의 체력을 ${c}% 깎았습니다` : goal(
 function lose(late) {
   const b = S.enemies.find(e => e.boss);
   S.won = false; S.state = 'over'; S.late = late; S.bossLeft = S.wave !== 15 ? 1 : isB() ? (b ? Math.max(0, b.hp / b.max) : 1) : goal().k === 'kill' ? (S.queue.length + S.enemies.length) / S.total : 1 - S.bossT / goal().t;
-  S.got = !TR() && S.wave === 15 && 1 - S.bossLeft >= NEED; S.full = !TR() && S.aug.length >= PL().at.length; S.shake = 14;   // 증강체는 일회용: 4장으로도 지면 모두 사라지고 1장째부터 다시 고른다(사용자 2026-12-23)
-  if (late || S.got) toast(late ? '제한 시간이 끝났습니다' : '쓰러졌습니다', S.got ? (S.full ? '증강체 4장이 사라졌습니다. 1장째부터 새로 고릅니다' : '새로운 증강체를 고르고 바로 다시 도전합니다') : cutText(Math.round((1 - S.bossLeft) * 100)));
+  S.got = !TR() && S.wave === 15 && 1 - S.bossLeft >= NEED; S.shake = 14;
+  if (late || S.got) toast(late ? '제한 시간이 끝났습니다' : '쓰러졌습니다', S.got ? `증강체 ${nextGrant()}장을 새로 고르고 바로 다시 도전합니다` : cutText(Math.round((1 - S.bossLeft) * 100)));
   setTimeout(S.got ? failPick : end, S.got || late ? 1100 : 500);
 }
 /* 보스에게 지면 결과 화면 없이 바로 증강체를 고른다(사용자 2026-12-22 20시) */
 function failPick() { if (S.state === 'over' && S.got) retry(); }
+/* 증강체는 일회용(사용자 2026-12-23): 질 때마다 고를 수 있는 장수만 1장씩 늘고(최대 4장), 어떤 증강체를 쓸지는 처음부터 전부 다시 고른다 */
+const nextGrant = () => Math.min(PL().at.length, S.grant + (S.got ? 1 : 0));
 function retry() {
-  const cut = Math.round((1 - S.bossLeft) * 100), late = S.late, aug = S.full ? [] : S.aug, fails = S.fails + 1, got = S.got;
-  WEAPON = S.weapon; reset(); S.fails = fails; S.cut = cut; S.late = late; aug.forEach(a => own(a.k, a.g, a.boost)); S.pickIdx = aug.length; S.step = SEQ().length - 2; S.wave = SEQ()[S.step];
+  const cut = Math.round((1 - S.bossLeft) * 100), late = S.late, grant = nextGrant(), fails = S.fails + 1;
+  WEAPON = S.weapon; reset(); S.fails = fails; S.cut = cut; S.late = late; S.grant = grant; S.step = SEQ().length - 2; S.wave = SEQ()[S.step];
   $('ovRes').classList.remove('on'); $('bossbox').style.display = 'none'; $('bossName').textContent = TH.boss; renderSlots(); updWaves(); hud();
-  if (got) openPick(); else startWave();
+  if (grant) openPick(); else startWave();
 }
 /* 시작 화면: 고른 캐릭터가 공격 모션을 되풀이해 보여 준다 */
 const DEMO = {p:null, fx:[]};
@@ -1655,7 +1658,7 @@ function paintStart() {
   const c = CLASS[WEAPON]; $('ovStart').dataset.c = chapKey;
   $('stName').innerHTML = `${WNAME[WEAPON]}<i>캐릭터: ${c.name}</i>`;   // 증강체는 무기를 따른다(사용자 2026-12-22)
   $('stRole').textContent = c.role; $('stWpn').textContent = WNAME[WEAPON]; $('stHp').textContent = c.hp.toLocaleString();
-  $('btnGo').textContent = TR() ? '시험 시작하기' : `${TH.name}으로 출발하기`; document.querySelectorAll('.kd').forEach(b => b.setAttribute('aria-pressed', (b.dataset.k === 't') === TR())); $('ovStart').classList.toggle('tr', TR()); $('c1T').textContent = TR() ? '이번 주 보스' : '챕터'; document.querySelectorAll('.md').forEach(b => b.setAttribute('aria-pressed', (b.dataset.m === 'h') === hardM())); $('mdD').textContent = TR() ? hardM() ? '적이 강하고, 증강체를 6번 고릅니다' : '증강체를 4번 고릅니다' : '보스전에서 질 때마다 증강체를 1장씩 얻습니다'; $('kdD').textContent = TR() ? '같은 스펙으로 웨이브 14개와 보스전. 전투 중에 증강체를 골라 기록을 겨룹니다' : '웨이브 1개와 보스전. 지면 바로 증강체를 고르고 보스전에 다시 도전합니다'; $('stSeen').innerHTML = album(); $('stClass').innerHTML = classHTML(WEAPON);
+  $('btnGo').textContent = TR() ? '시험 시작하기' : `${TH.name}으로 출발하기`; document.querySelectorAll('.kd').forEach(b => b.setAttribute('aria-pressed', (b.dataset.k === 't') === TR())); $('ovStart').classList.toggle('tr', TR()); $('c1T').textContent = TR() ? '이번 주 보스' : '챕터'; document.querySelectorAll('.md').forEach(b => b.setAttribute('aria-pressed', (b.dataset.m === 'h') === hardM())); $('mdD').textContent = TR() ? hardM() ? '적이 강하고, 증강체를 6번 고릅니다' : '증강체를 4번 고릅니다' : '보스전에서 질 때마다 고를 수 있는 증강체가 1장씩 늘어납니다'; $('kdD').textContent = TR() ? '같은 스펙으로 웨이브 14개와 보스전. 전투 중에 증강체를 골라 기록을 겨룹니다' : '웨이브 1개와 보스전. 지면 증강체를 새로 고르고 보스전에 바로 다시 도전합니다'; $('stSeen').innerHTML = album(); $('stClass').innerHTML = classHTML(WEAPON);
 }
 document.querySelectorAll('.chp').forEach(b => b.onclick = () => { setChap(b.dataset.c); reset(); paintStart(); });
 document.querySelectorAll('.kd').forEach(b => b.onclick = () => { MODE = setMode(hardM(), b.dataset.k === 't'); SAVE.mode = MODE; save(); reset(); renderSlots(); updWaves(); paintStart(); });

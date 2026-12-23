@@ -91,6 +91,6 @@ def pick(pg):
     json.dump([[S1[0] - 10, T[1] - 4, S1[2] + 10, S1[3] + 6], [C1[0], C1[1], C1[2], B2[1] - 8], [C2[0], B2[1] - 4, C2[2], C2[3]], RR, [D[0], D[1], D[2], G[1] - 14], G, AU], open(os.path.join(HERE, 'pick-boxes.json'), 'w'))
     Image.open('/tmp/cap/pick.png').convert('RGB').crop((100, 130, 2460, 1366)).resize((1600, 838), Image.LANCZOS).save(f'{OUT}/pick.webp', quality=86, method=6)
 HOOK += r'''
-window.__pick = ks => { S.pickIdx = 1; openPick(); S.cardsNow = ks.map(k => ({k, g:CARDS[k].g, rr:1})); S.sel = 0; $('pickS').innerHTML = '보스의 체력을 <b>57%</b> 깎았습니다. 이번 선택은 <b class="g-r">희귀</b> 등급입니다. 고르면 바로 보스에게 다시 도전합니다'; renderCards(); };
+window.__pick = ks => { S.pickIdx = 1; S.grant = 2; S.fails = 2; openPick(); S.cardsNow = ks.map(k => ({k, g:CARDS[k].g, rr:1})); S.sel = 0; $('pickS').innerHTML = '보스의 체력을 <b>57%</b> 깎았습니다. 이번 선택은 <b class="g-r">희귀</b> 등급입니다. 고르면 바로 보스에게 다시 도전합니다'; renderCards(); };
 '''
 main()

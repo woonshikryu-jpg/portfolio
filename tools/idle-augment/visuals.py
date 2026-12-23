@@ -4,7 +4,7 @@ W, I, S_ = 'img2d/web/', 'img2d/icon/', 'img2d/shot/'
 def st(*sp, bg='g', chip='', extra=''):   # 무대: (그림, 왼쪽 %, 아래 %, 높이 %)
     im = ''.join(f'<img src="{W}{f}.webp" alt="" style="left:{x}%;bottom:{y}%;height:{h}%">' for f, x, y, h in sp)
     return f'<div class="pc pc-{bg}">{im}{extra}{f"<span class=pc-c>{chip}</span>" if chip else ""}</div>'
-def ph(f, chip='', pos='center', d=S_): return f'<div class="pc"><img class="pc-ph" src="{d}{f}.webp?v=122" alt="" style="object-position:{pos}">{f"<span class=pc-c>{chip}</span>" if chip else ""}</div>'
+def ph(f, chip='', pos='center', d=S_): return f'<div class="pc"><img class="pc-ph" src="{d}{f}.webp?v=127" alt="" style="object-position:{pos}">{f"<span class=pc-c>{chip}</span>" if chip else ""}</div>'
 def ics(*k, chip='', dim=(), cls='', bg='n'): return f'<div class="pc pc-{bg}"><div class="pc-i n{len(k)} {cls}">' + ''.join(f'<img src="{I}{x}.webp" alt="" class="{"dim" if x in dim else ""}">' for x in k) + f'</div>{f"<span class=pc-c>{chip}</span>" if chip else ""}</div>'
 def ring(v, u='%', c='b', sub=''): return f'<div class="pc pc-l"><div class="pc-r {c}" style="--v:{v}"><b>{v}{u}</b></div>{f"<span class=pc-c>{sub}</span>" if sub else ""}</div>'
 def big(a, b='', c=''): return f'<div class="pc pc-l"><div class="pc-b {c}"><b>{a}</b><small>{b}</small></div></div>'
@@ -24,12 +24,12 @@ TRACK = (seg('기존 웨이브', 'ember_spirit', 'fire_golem') + node('', '첫 �
   + '<div class="sg"><i></i><small>패배</small></div>'.join(node(str(n), f'{n + 1}번째 도전', f'증강체 {n}장') for n in (1, 2, 3, 4)))
 WIDE = {
  '2-2': '<div class="dn"><div><small>방치형 RPG 다운로드</small><b class="r">30%<i>감소</i></b></div><div><small>인앱구매 수익</small><b class="g">57%<i>증가</i></b></div><p>최근 12개월, 전년 대비<br>출처: 센서타워(인벤, 2026년 11월)</p></div>',
- '3-1': f'<div class="wd"><h5>질 때마다 증강체가 1장씩 쌓입니다<small>노란 칸은 보스전부터 시작합니다. 4장으로도 지면 초기화되고 1장째부터 다시 고릅니다</small></h5><div class="tk big">{TRACK}</div></div>',
- '3-3': '<div class="wd"><h5>증강체가 쌓일수록 늘어나는 파티 피해<small>세 등급의 평균, 예시(C-4)</small></h5><div class="lk">' + ''.join(f'<div class="{c}"><small>{l}</small><i style="width:{x}%"></i><b>+{x}%</b></div>' for l, x, c in (('증강체 1장', 17, ''), ('증강체 2장', 35, 'o'), ('증강체 3장', 52, 'o'), ('증강체 4장', 69, 'e'))) + '</div></div>',
+ '3-1': f'<div class="wd"><h5>질 때마다 고를 수 있는 증강체가 1장씩 늘어납니다<small>어떤 증강체를 쓸지는 도전할 때마다 전부 새로 고릅니다</small></h5><div class="tk big">{TRACK}</div></div>',
+ '3-3': '<div class="wd"><h5>증강체가 많을수록 늘어나는 파티 피해<small>세 등급의 평균, 예시(C-4)</small></h5><div class="lk">' + ''.join(f'<div class="{c}"><small>{l}</small><i style="width:{x}%"></i><b>+{x}%</b></div>' for l, x, c in (('증강체 1장', 17, ''), ('증강체 2장', 35, 'o'), ('증강체 3장', 52, 'o'), ('증강체 4장', 69, 'e'))) + '</div></div>',
 }
 import re
 DROP, DROP_W, BOARD = {'1-2'}, set(), {}
-TXT = {'1-2': ['쉬운 챕터는 지금처럼 자동으로 지나갑니다', '질 때마다 카드 3장 중 1장을 고르고, 공격 방식이 바뀝니다', '모은 증강체로 보스전부터 다시 싸웁니다. 보스를 깨거나 4장으로도 지면 증강체는 사라집니다']}
+TXT = {'1-2': ['쉬운 챕터는 지금처럼 자동으로 지나갑니다', '질 때마다 고를 수 있는 장수가 1장씩 늘고, 전부 새로 고릅니다', '달라진 공격 방식으로 보스전부터 다시 싸웁니다. 이기면 증강체는 사라집니다']}
 def apply(page):
     miss = []
     for no in dict.fromkeys(list(PICS) + list(BOARD)):
