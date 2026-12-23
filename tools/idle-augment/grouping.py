@@ -3,7 +3,7 @@
 import re
 from bs4 import BeautifulSoup
 HUE = {'잿불의 숲': 'f', '잿불 군주': 'f', '화염': 'f', '서리 설원': 'c', '서리 군주': 'c', '냉기': 'c', '천둥 늪': 's', '늪의 군주': 's', '번개': 'y',
-       '증강체 시스템': 'ka', '기존 게임': 'kb', '시험용': 'kd', '시험용 게임': 'kd', '넣지 않음': 'kb'}
+       '증강체 시스템': 'ka', '기존 게임': 'kb', '프로토타입': 'kd', '넣지 않음': 'kb'}
 JOIN = {'시작 조건', '늘어나는 피해'}   # 첫 칸과 늘 같이 움직이는 둘째 칸도 합친다
 def one(html_, sht):
     so = BeautifulSoup(html_, 'html.parser'); T = so.table

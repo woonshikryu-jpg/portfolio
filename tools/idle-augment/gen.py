@@ -332,17 +332,17 @@ HOOKS = {
     'TFT(라이엇 게임즈) 증강 선택 화면'),
  '3-4': growth_bars(),
  '4-1': slots(shot('bow1', '1번째 패배 뒤', '이중 사격: 화살이 두 번 날아갑니다'), shot('bow2', '2번째 패배 뒤', '서리 칼날: 맞은 적이 얼어붙습니다'), shot('bow3', '3번째 패배 뒤', '부채꼴 사격: 얼음 화살이 퍼집니다'), shot('bow4', '4번째 패배 뒤', '서리 폭발: 주위를 통째로 얼립니다'), cols=2),
- '3-1': slots(shot('g_boss', '보스 처치', '30초 안에 보스를 잡습니다'), shot('g_kill', '모두 처치', '30초 안에 대규모 적을 모두 잡습니다'), shot('g_live', '버티기', '몰려오는 적에게서 30초를 버팁니다')),
  '5-2': shot('trial', '관리자의 시험 화면', '위쪽 노란 마름모가 증강체를 고르는 시점입니다', '16/9'),
- '4-2': slots(shot('f_fire', '화염과 풀숲', '불길이 번져 적이 탑니다'), shot('f_ice', '냉기와 물웅덩이', '땅이 얼어 적이 느려집니다'), shot('f_bolt', '번개와 물웅덩이', '전기가 물을 타고 퍼집니다')),
 }
 CHOOKS = {
- '1': shot('stage', '잿불의 숲', '풀숲과 물웅덩이가 흩어져 있고, 적이 사방에서 몰려옵니다', '21/9'),
- '3': slots(shot('boss1', '1단계', '잿불 군주가 불씨 정령을 이끌고 나타납니다'), shot('boss2', '2단계', '공격이 빨라지고 넓어집니다. 붉은 표시로 미리 알려 줍니다')),
  '5': boss_bars(),
 }
 
 # ---------- parse main ----------
+CMARK = {'@@GOAL@@': slots(shot('g_boss', '보스 처치', '30초 안에 보스를 잡습니다'), shot('g_kill', '모두 처치', '30초 안에 대규모 적을 모두 잡습니다'), shot('g_live', '버티기', '몰려오는 적에게서 30초를 버팁니다')),
+ '@@FIELD@@': slots(shot('f_fire', '화염과 풀숲', '불길이 번져 적이 탑니다'), shot('f_ice', '냉기와 물웅덩이', '땅이 얼어 적이 느려집니다'), shot('f_bolt', '번개와 물웅덩이', '전기가 물을 타고 퍼집니다')),
+ '@@STAGE@@': shot('stage', '잿불의 숲', '풀숲과 물웅덩이가 흩어져 있고, 적이 사방에서 몰려옵니다', '21/9'),
+ '@@BOSS@@': slots(shot('boss1', '1단계', '잿불 군주가 불씨 정령을 이끌고 나타납니다'), shot('boss2', '2단계', '공격이 빨라지고 넓어집니다. 붉은 표시로 미리 알려 줍니다'))}   # 프로토타입에만 있는 요소의 그림
 def parse_main(md):
     title = re.search(r'^# (.+)$', md, re.M).group(1)
     parts = re.split(r'^## ', md, flags=re.M)
@@ -447,6 +447,8 @@ for s_ in cparts[1:]:
         bh = blocks(sb)
         if key == '1':
             bh = hook + bh; hook = ''
+    for k_, v_ in CMARK.items(): bh = bh.replace(f'<p>{k_}</p>', v_)
+    assert '@@' not in bh, key
     ch_list.append(('c' + key, 'C-' + key, stitle))
     ch_sub.append(f'<article class="sub" id="c{key}"><div class="sub-h"><span class="sub-no">C-{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bh}{hook}</div></article>')
 ci = [l for l in ch_intro.split('\n') if l.strip()]
@@ -498,7 +500,7 @@ for s_ in re.split(r'^## ', open('spec.md', encoding='utf8').read().replace('@@N
     sp_list.append(('sp' + key, 'S-' + key, stitle))
     sp_sub.append(f'<article class="sub" id="sp{key}"><div class="sub-h"><span class="sub-no">S-{key}</span><h3>{inline(stitle)}</h3></div><div class="sub-b">{bh}</div></article>')
 # 표마다 이름을 붙인다. 엑셀 파일과 표 복사 버튼은 사이트에서 뺌(사용자 2026-12-22: 너무 퍼주는 느낌)
-SPT = iter(['시스템 개요', '수치 기준', '용어', '처리 단계', '상태별 조작', '상태 전환', '관리자의 시험에서 달라지는 규칙', '등급별 증강체 카드 수', '예외 처리', '주는 피해', '받는 피해', '피해 계산 예시', '캐릭터 기준값', '증강체 획득 시점', '증강체 카드 목록', '증강체 카드 효과', '데이터 항목 정의', '속성 반응', '속성 단계', '선택 화면 요소', '전투 화면 요소', '중단 처리', '저장 항목', 'QA 확인 항목', '시험용 캐릭터', '동료 행동', '작전', '성향', '후퇴', '난이도', '무기별로 맞춘 값', '보스 패턴'])
+SPT = iter(['시스템 개요', '수치 기준', '용어', '처리 단계', '상태별 조작', '상태 전환', '관리자의 시험에서 달라지는 규칙', '등급별 증강체 카드 수', '예외 처리', '주는 피해', '받는 피해', '피해 계산 예시', '캐릭터 기준값', '증강체 획득 시점', '증강체 카드 목록', '증강체 카드 효과', '데이터 항목 정의', '속성 반응', '속성 단계', '선택 화면 요소', '전투 화면 요소', '중단 처리', '저장 항목', 'QA 확인 항목', '프로토타입 캐릭터', '동료 행동', '작전', '성향', '후퇴', '난이도', '무기별로 맞춘 값', '보스 패턴'])
 def _sht(m): return f'<div class="sht"><div class="sht-h"><b>{next(SPT)}</b></div>{m.group(0)}</div>'
 sp_sub = [re.sub(r'<div class="tblwrap">.*?</div>', _sht, a, flags=re.S) for a in sp_sub]
 assert next(SPT, None) is None
@@ -521,7 +523,7 @@ for o_, n_ in (('6-5', 'R-1'), ('7-1', 'R-2'), ('7-2', 'R-3')):   # 결과 챕�
     _res['body'] = _res['body'].replace(f'<span class="sub-no">{o_}</span>', f'<span class="sub-no">{n_}</span>'); _res['subs'] = [tuple(n_ if q_ == o_ else q_ for q_ in s_) for s_ in _res['subs']]
 for n_ in range(1, 7):
     _by[f'p{n_}']['label'] = f'CHAPTER 0{n_}'
-_det = _by['detail']; _det.update(label='CHAPTER 07', name='적용 예시: 잿불의 숲')
+_det = _by['detail']; _det.update(label='CHAPTER 07', name='프로토타입 설명', head='증강체의 효과를 확인하고, 재미까지 더했습니다')
 _prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='증강체 시스템을 직접 시험해 보세요',
                                  subs=[('play', 'P-1', '직접 플레이하기'), ('proof-b', 'P-2', '증명 계획')],
                                  body='{{PLAYBOARD}}' + _prf['body'].replace('<article class="sub" id="proof-b"><div class="sub-b">', '<article class="sub" id="proof-b"><div class="sub-h"><span class="sub-no">P-2</span><h3>증명 계획</h3></div><div class="sub-b"><p class="kb-msg">핵심 놀이 하나를,<br><em>세 가지 방법</em>으로 증명합니다</p>'))
@@ -531,7 +533,7 @@ PARTS = [_prf, _by['p1'], _by['p2'], _by['p3'], _by['p4'], _by['p5'], _by['p6'],
 GATE = {}  # 12/18 사용자: 증강체(핵심 카드) 강제 선택 연출 삭제
 
 def short(P):
-    return {'detail': '샘플 챕터', 'proof': '프로토타입', 'result': '결과'}.get(P['k'], P['name'])
+    return {'detail': '프로토타입 설명', 'proof': '프로토타입', 'result': '결과'}.get(P['k'], P['name'])
 def big(P):
     m = re.match(r'p(\d)$', P['k'])
     return f'0{m.group(1)}' if m else {'detail': '07', 'spec': '08', 'proof': 'PLAY', 'result': 'END'}[P['k']]
@@ -614,7 +616,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 부분</small><b>챕터 도전과 관리자의 시험</b><p>챕터 도전은 보스전에서 졌을 때 증강체를 받습니다. 관리자의 시험은 전투 중에 증강체를 골라 기록을 겨룹니다</p></section><section class="pg-b"><small>시험을 위해 만든 부분</small><b>캐릭터, 챕터, 보스</b><p>증강체를 실제 전투에서 확인하려고 만든 게임입니다. 무기마다 캐릭터를 다르게 그려, 증강체로 달라진 공격이 바로 보이게 했습니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>모드, 난이도, 무기를 고릅니다</li><li><i>2</i>자동전투로 진행됩니다</li><li><i>3</i>증강체를 고르고 보스를 잡습니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=124" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 부분</small><b>챕터 도전과 관리자의 시험</b><p>챕터 도전은 보스전에서 졌을 때 증강체를 받습니다. 관리자의 시험은 전투 중에 증강체를 골라 기록을 겨룹니다</p></section><section class="pg-b"><small>프로토타입에만 있는 부분</small><b>캐릭터, 보스와 약점, 지형</b><p>증강체의 효과를 확인하고 재미를 더하려고 만들었습니다. 기존 게임에 넣는 부분이 아니며, 챕터 07에서 따로 설명합니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>모드, 난이도, 무기를 고릅니다</li><li><i>2</i>자동전투로 진행됩니다</li><li><i>3</i>증강체를 고르고 보스를 잡습니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=124" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())
