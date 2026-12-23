@@ -156,7 +156,7 @@ let MODE = 'n';
 const EASE = {};
 const PLX = {}; const PL = () => { const e = MODE === 'h' && EASE[chapKey]; if (!e) return PLAN[MODE]; const k = MODE + chapKey; return PLX[k] = PLX[k] || {...PLAN[MODE], boss:PLAN[MODE].boss * e.boss, dmg:PLAN[MODE].dmg * e.dmg, foe:PLAN[MODE].foe * e.foe}; };
 const TR = () => !!PLAN[MODE].trial;
-const atName = i => TR() ? (PL().at[i] ? PL().at[i] + '웨이브 뒤' : '시험 시작') : `${i + 1}번째 패배 뒤`;
+const atName = i => TR() ? (PL().at[i] ? PL().at[i] + '웨이브 뒤' : '시험 시작') : `${i + 1}장째`;
 /* 챕터는 웨이브 1개와 보스전(사용자 2026-12-22 21시 11분). 증강체는 보스에게 졌을 때만 1장씩, 최대 4장(사용자 2026-12-22) */
 /* 보스전의 세 가지 목표(사용자 2026-12-22 20시 30분): 보스 처치, 대규모 적 모두 처치, 버티기. 모두 30초(12/22 21시 11분 20초가 짧다는 의견으로 30초로 통일) */
 const GOAL = {boss:{k:'boss', t:30, n:'보스 처치', d:'30초 안에 보스를 잡습니다'}, kill:{k:'kill', t:30, n:'모두 처치', d:'30초 안에 대규모 적을 모두 잡습니다'}, live:{k:'live', t:30, n:'버티기', d:'몰려오는 적에게서 30초를 버팁니다'}};
@@ -340,7 +340,7 @@ function openPick() {
   const force = (Q.get('force') || '').split(',')[idx];   // 테스트용: ?force=sw_wave,el_frost,...
   if (force && CARDS[force]) { S.cardsNow[0].k = force; S.cardsNow[0].g = CARDS[force].g; }
   S.pickTimer = .5; S.autoT = 2; S.autoHold = 0;
-  $('pickT').textContent = `증강체 선택 ${idx + 1}/${PL().at.length}, ${atName(idx)}`;
+  $('pickT').textContent = `증강체 선택 ${idx + 1}/${PL().at.length}, ${TR() ? atName(idx) : `${S.fails}번째 패배 뒤`}`;
   pickLine(); paintAuto();
   renderCards(); $('ovPick').classList.add('on');
 }
@@ -1184,7 +1184,7 @@ function end() {
   $('resT').textContent = S.won ? '승리' : S.got ? '새로운 증강체 획득' : '패배';
   $('resL').textContent = S.won ? `${S.fails + 1}번째 도전에 ${isB() ? `보스를 ${S.bossT.toFixed(0)}초 만에 잡았습니다` : goal().k === 'kill' ? `모든 적을 ${S.bossT.toFixed(0)}초 만에 처치했습니다` : '30초를 버텼습니다'}.` + (n ? ` 증강체 ${n}장으로 막힌 구간을 뚫었습니다.` : '')
     : !boss ? '보스전에 가기 전에 쓰러졌습니다. 처음부터 다시 도전합니다.'
-    : `${S.late ? '제한 시간이 끝났습니다. ' : ''}${cutText(cut)}. ` + (S.got ? (`증강체 1장을 고르고 보스전부터 다시 도전합니다.` + (n ? ` 지금까지 고른 ${n}장도 그대로 남습니다.` : '')) : n >= max ? `증강체 ${max}장을 모두 모았습니다. 같은 조합으로 다시 도전하거나, 처음부터 새 조합을 만들 수 있습니다.` : `${isB() ? '보스의 체력을 20% 이상 깎으면' : goal().k === 'kill' ? '적의 20% 이상을 처치하면' : '6초 이상 버티면'} 증강체를 얻습니다.`);
+    : `${S.late ? '제한 시간이 끝났습니다. ' : ''}${cutText(cut)}. ` + (S.got ? (`증강체 1장을 고르고 보스전부터 다시 도전합니다.` + (n ? ` 지금까지 고른 ${n}장도 그대로 남습니다.` : '')) : `${n >= max ? `증강체 ${max}장이 사라지고 처음부터 다시 모읍니다. ` : ''}${isB() ? '보스의 체력을 20% 이상 깎으면' : goal().k === 'kill' ? '적의 20% 이상을 처치하면' : '6초 이상 버티면'} 증강체를 얻습니다.`);
   $('btnAgain').textContent = S.won || !boss ? '같은 챕터 다시 하기' : S.got ? '증강체 고르고 재도전' : '보스전부터 재도전';
   $('btnNew').hidden = TR() || S.won || !boss || !n;
   if (TR()) {   // 관리자의 시험: 승패보다 기록을 보여 준다
@@ -1626,14 +1626,14 @@ const cutText = c => isB() ? `보스의 체력을 ${c}% 깎았습니다` : goal(
 function lose(late) {
   const b = S.enemies.find(e => e.boss);
   S.won = false; S.state = 'over'; S.late = late; S.bossLeft = S.wave !== 15 ? 1 : isB() ? (b ? Math.max(0, b.hp / b.max) : 1) : goal().k === 'kill' ? (S.queue.length + S.enemies.length) / S.total : 1 - S.bossT / goal().t;
-  S.got = !TR() && S.wave === 15 && 1 - S.bossLeft >= NEED && S.aug.length < PL().at.length; S.shake = 14;
-  if (late || S.got) toast(late ? '제한 시간이 끝났습니다' : '쓰러졌습니다', S.got ? '새로운 증강체를 고르고 바로 다시 도전합니다' : cutText(Math.round((1 - S.bossLeft) * 100)));
+  S.got = !TR() && S.wave === 15 && 1 - S.bossLeft >= NEED; S.full = !TR() && S.aug.length >= PL().at.length; S.shake = 14;   // 증강체는 일회용: 4장으로도 지면 모두 사라지고 1장째부터 다시 고른다(사용자 2026-12-23)
+  if (late || S.got) toast(late ? '제한 시간이 끝났습니다' : '쓰러졌습니다', S.got ? (S.full ? '증강체 4장이 사라졌습니다. 1장째부터 새로 고릅니다' : '새로운 증강체를 고르고 바로 다시 도전합니다') : cutText(Math.round((1 - S.bossLeft) * 100)));
   setTimeout(S.got ? failPick : end, S.got || late ? 1100 : 500);
 }
 /* 보스에게 지면 결과 화면 없이 바로 증강체를 고른다(사용자 2026-12-22 20시) */
 function failPick() { if (S.state === 'over' && S.got) retry(); }
 function retry() {
-  const cut = Math.round((1 - S.bossLeft) * 100), late = S.late, aug = S.aug, fails = S.fails + 1, got = S.got;
+  const cut = Math.round((1 - S.bossLeft) * 100), late = S.late, aug = S.full ? [] : S.aug, fails = S.fails + 1, got = S.got;
   WEAPON = S.weapon; reset(); S.fails = fails; S.cut = cut; S.late = late; aug.forEach(a => own(a.k, a.g, a.boost)); S.pickIdx = aug.length; S.step = SEQ().length - 2; S.wave = SEQ()[S.step];
   $('ovRes').classList.remove('on'); $('bossbox').style.display = 'none'; $('bossName').textContent = TH.boss; renderSlots(); updWaves(); hud();
   if (got) openPick(); else startWave();
