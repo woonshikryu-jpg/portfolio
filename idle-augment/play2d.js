@@ -165,7 +165,7 @@ const goalOf = c => GOAL[{forest:'boss', snow:'kill', swamp:'live'}[c]], goal = 
 const STUCK = {forest:{sword:.165, bow:.285, staff:.195}, snow:{sword:3.2, bow:4, staff:3.07}, swamp:{sword:5.6, bow:2.5, staff:2.85}};
 const stuck = () => TR() ? 1 : (window.__ST || STUCK)[chapKey][S.weapon];
 const army = () => goal().k === 'kill' ? [['ember_spirit', 110], ['ash_bat', 36], ['fire_archer', 8]] : [['ember_spirit', 420], ['ash_bat', 110], ['fire_archer', 40]];
-const SEQ1 = [5, 15], SEQ2 = Array.from({length:15}, (_, i) => i + 1), SEQ = () => TR() ? SEQ2 : SEQ1, NEED = .2;   // NEED: 보스 체력을 이만큼 깎아야 증강체를 받는다(일부러 지는 것 방지)
+const SEQ1 = [5, 15], SEQ2 = Array.from({length:15}, (_, i) => i + 1), SEQ = () => TR() ? SEQ2 : SEQ1, NEED = .3;   // NEED: 보스 체력을 이만큼 깎아야 증강체를 받는다(일부러 지는 것 방지)
 
 /* 그림이 없는 증강체의 아이콘: 공격이 나가는 모양을 그린 약도 */
 const ICON = {};
@@ -1221,7 +1221,7 @@ function end() {
   $('resT').textContent = S.won ? '승리' : S.got ? '새로운 증강체 획득' : '패배';
   $('resL').textContent = S.won ? `${S.fails + 1}번째 도전에 ${isB() ? `보스를 ${S.bossT.toFixed(0)}초 만에 잡았습니다` : goal().k === 'kill' ? `모든 적을 ${S.bossT.toFixed(0)}초 만에 처치했습니다` : '30초를 버텼습니다'}.` + (n ? ` 증강체 ${n}장으로 막힌 구간을 뚫었습니다.` : '')
     : !boss ? '보스전에 가기 전에 쓰러졌습니다. 처음부터 다시 도전합니다.'
-    : `${S.late ? '제한 시간이 끝났습니다. ' : ''}${cutText(cut)}. ` + (S.got ? `증강체 ${nextGrant()}장을 새로 고르고 보스전부터 다시 도전합니다.` : `${S.grant ? `증강체 ${S.grant}장을 새로 고르고 다시 도전합니다. ` : ''}${n >= max ? '' : (isB() ? '보스의 체력을 20% 이상 깎으면' : goal().k === 'kill' ? '적의 20% 이상을 처치하면' : '6초 이상 버티면') + ' 고를 수 있는 증강체가 1장 늘어납니다.'}`);
+    : `${S.late ? '제한 시간이 끝났습니다. ' : ''}${cutText(cut)}. ` + (S.got ? `증강체 ${nextGrant()}장을 새로 고르고 보스전부터 다시 도전합니다.` : `${S.grant ? `증강체 ${S.grant}장을 새로 고르고 다시 도전합니다. ` : ''}${n >= max ? '' : (isB() ? '보스의 체력을 30% 이상 깎으면' : goal().k === 'kill' ? '적의 30% 이상을 처치하면' : '9초 이상 버티면') + ' 고를 수 있는 증강체가 1장 늘어납니다.'}`);
   $('btnAgain').textContent = S.won || !boss ? '같은 챕터 다시 하기' : S.got ? '증강체 고르고 재도전' : '보스전부터 재도전';
   $('btnNew').hidden = true;
   if (TR()) {   // 관리자의 시험: 승패보다 기록을 보여 준다
@@ -1709,9 +1709,9 @@ $('btnOther').onclick = goHome;
 [1, 2].forEach(n => $('sp' + n).onclick = () => { setSpeed(n); $('sp' + n).blur(); });
 if (AUTO) setTimeout(() => begin(WEAPON), 300);
 /* 테스트용(?sim): 화면을 그리지 않고 한 전투를 끝까지 계산한다 */
-window.__sim = (w, pick, c) => { if (c) setChap(c); const log = []; begin(w);
-  for (let t = 0; t < (TR() ? 1 : 5); t++) { let n = 0; while (S.state !== 'over' && S.state !== 'end' && n++ < 60000) { if (S.state === 'pick') choose(pick === 'best' ? bestIdx() : Math.floor(Math.random() * 3)); else if (S.state === 'cine') { S.cine = null; startWave(); } else update(1 / 30); }
-    log.push({n:S.aug.length, won:S.won, wave:S.wave, bossT:+S.bossT.toFixed(0), t:+S.fightT.toFixed(0), left:+S.bossLeft.toFixed(2), got:S.got, hp:+(S.hp / S.hpMax).toFixed(2)});
+window.__sim = (w, pick, c, max = 5) => { if (c) setChap(c); const log = []; begin(w);
+  for (let t = 0; t < (TR() ? 1 : max); t++) { let n = 0; while (S.state !== 'over' && S.state !== 'end' && n++ < 60000) { if (S.state === 'pick') choose(pick === 'best' ? bestIdx() : Math.floor(Math.random() * 3)); else if (S.state === 'cine') { S.cine = null; startWave(); } else update(1 / 30); }
+    log.push({n:S.aug.length, a:S.aug.map(a => a.k), won:S.won, wave:S.wave, bossT:+S.bossT.toFixed(0), t:+S.fightT.toFixed(0), left:+S.bossLeft.toFixed(2), got:S.got, hp:+(S.hp / S.hpMax).toFixed(2)});
     if (S.won || S.wave !== 15) break; retry(); }
   return {w, tries:log, g:S.aug.map(a => a.g).join(''), aug:S.aug.map(a => a.k)}; };
 window.__S = () => S; window.__cast = castClass; window.__demo = drawDemo; window.__draw = draw;

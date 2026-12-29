@@ -304,7 +304,7 @@ def growth_bars():
     return f'<div class="gbars"><div class="gb-legend"><span><i class="out"></i>키워 둔 캐릭터</span><span><i class="ga"></i>증강체(평균, 예시)</span></div>{rows}</div>'
 
 def boss_bars():
-    data = [('첫 도전, 증강체 없음', 1, 'fail'), ('2번째까지, 1장', 35, 'fail'), ('3번째까지, 2장', 84, 'good'), ('4번째까지, 3장', 98, 'good'), ('5번째까지, 4장', 100, 'good')]
+    data = [('첫 도전, 증강체 없음', 1, 'fail'), ('2번째까지, 1장', 35, 'fail'), ('3번째까지, 2장', 80, 'good'), ('4번째까지, 3장', 99, 'good'), ('5번째까지, 4장', 100, 'good')]
     rows = ''.join(f'<div class="bb-row {c}"><span class="bb-l">{l}</span><div class="bb-track"><i style="width:{v}%"></i><b style="{f"left:auto;right:{100 - v}%;margin:0 12px 0 0;color:#fff" if v > 80 else f"left:{v}%"}">{v}%</b></div></div>' for l, v, c in data)
     return f'<div class="bbars"><div class="bb-head">보스 클리어 비율 (보스 처치, 자동전투 300번)</div>{rows}</div>'
 
@@ -497,7 +497,7 @@ def spec_flow():
         for c in range(3): ln(f'M{X[c]+BW} {Y[r_]+38}H{X[c+1]-3}')
     for r_ in range(2):
         m = Y[r_] + BH + 30; ln(f'M{X[3]+BW/2} {Y[r_]+BH + (10 if r_ else 0)}V{m}H{X[0]+BW/2}V{Y[r_+1]-3}')
-    box(0, 0, '보스전 패배', '체력 0 또는 시간 종료', 'e'); box(1, 0, '받을 수 있나?', '목표를 20% 이상 달성', 'q'); box(2, 0, '패배 안내 1.1초', '선택 화면으로 자동 진행'); box(3, 0, '등급 정하기', '세 등급 각 3분의 1')
+    box(0, 0, '보스전 패배', '체력 0 또는 시간 종료', 'e'); box(1, 0, '받을 수 있나?', '목표를 30% 이상 달성', 'q'); box(2, 0, '패배 안내 1.1초', '선택 화면으로 자동 진행'); box(3, 0, '등급 정하기', '세 등급 각 3분의 1')
     box(0, 1, '증강체 카드 3장 뽑기', '같은 등급'); box(1, 1, '선택 화면', '다시 뽑기는 한 장에 1번'); box(2, 1, '증강체 카드 누름', '설명 고정'); box(3, 1, '고르기 버튼?', '', 'q')
     box(0, 2, '증강체 적용', '받은 장수만큼 반복'); box(1, 2, '체력 회복', '주인공과 동료 전부'); box(2, 2, '연출 1.5초'); box(3, 2, '보스 아이콘 누르기', '보스전 시작', 'e')
     lab(542, Y[0] + 28, '예'); lab(X[3] + BW / 2 + 12, Y[1] + BH + 28, '예', 'start')
@@ -658,7 +658,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 범위</small><b>챕터 도전과 관리자의 시험</b><p>챕터 도전은 보스전에서 졌을 때 증강체를 받습니다. 관리자의 시험은 전투 중에 증강체를 골라 기록을 겨룹니다</p></section><section class="pg-b"><small>프로토타입에만 있는 범위</small><b>캐릭터, 보스와 약점, 지형</b><p>증강체의 효과를 확인하고 재미를 더하려고 만들었습니다. 기존 게임에 넣는 부분이 아니며, <a class="ref" href="detail.html#detail">상세 문서의 PART A</a>에서 따로 설명합니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>모드, 난이도, 무기를 고릅니다</li><li><i>2</i>보스 아이콘을 눌러 도전합니다</li><li><i>3</i>지면 증강체를 고르고 다시 도전합니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=129" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 범위</small><b>챕터 도전과 관리자의 시험</b><p>챕터 도전은 보스전에서 졌을 때 증강체를 받습니다. 관리자의 시험은 전투 중에 증강체를 골라 기록을 겨룹니다</p></section><section class="pg-b"><small>프로토타입에만 있는 범위</small><b>캐릭터, 보스와 약점, 지형</b><p>증강체의 효과를 확인하고 재미를 더하려고 만들었습니다. 기존 게임에 넣는 부분이 아니며, <a class="ref" href="detail.html#detail">상세 문서의 PART A</a>에서 따로 설명합니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>모드, 난이도, 무기를 고릅니다</li><li><i>2</i>보스 아이콘을 눌러 도전합니다</li><li><i>3</i>지면 증강체를 고르고 다시 도전합니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=130" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())
