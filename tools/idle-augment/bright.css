@@ -478,3 +478,18 @@ body .sht .tbl.gt tr:not(.gs)>td:first-child,body .sht .tbl.gt tr:not(.gs)>td:fi
 :is(#_x,#_y,body) .dt-b :has(>.ht),:is(#_x,#_y,body) .dt :has(>.ht){border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
 @media (max-width:760px){:is(#_x,#_y,body) .ht tr>th:first-child{width:26%}}
 :is(#_x,#_y,body) .ht:has(tbody tr:nth-child(9)) :is(th,td){padding-top:6px!important;padding-bottom:6px!important}
+
+/* 12/29: 1-5 바꾼 결정. 회색 = 전 방식, 노란색 = 지금 방식 */
+:is(#_x,#_y,body) .tbl.chg{table-layout:fixed}:is(#_x,#_y,body) .tbl.chg td{color:#3b4560!important}:is(#_x,#_y,body) .tbl.chg td b{display:block;margin-bottom:3px;font-weight:800!important;font-size:1.06em;color:var(--ink)!important}
+:is(#_x,#_y,body) .tbl.chg .ct{display:block;margin-bottom:4px;font:700 13px/1.3 'Pre'!important;color:#8a5a00!important}
+:is(#_x,#_y,body) .tbl.chg .cg{display:inline-block;margin-left:6px;vertical-align:1px;padding:1px 9px;border-radius:99px;background:#b87400;color:#fff;font:700 12.5px/1.5 'Pre';font-style:normal}
+:is(#_x,#_y,body) .tbl.chg.c-way tr>:nth-child(1){width:9%}:is(#_x,#_y,body) .tbl.chg.c-way tr>:nth-child(2),:is(#_x,#_y,body) .tbl.chg.c-way tr>:nth-child(3){width:26%}
+:is(#_x,#_y,body) .tbl.chg.c-way tbody td:first-child{font-weight:800!important;color:var(--ink)!important}
+:is(#_x,#_y,body) .tbl.chg.c-way tbody tr:nth-child(1) td{background:#f2f4f7!important}:is(#_x,#_y,body) .tbl.chg.c-way tbody tr:nth-child(2) td{background:#fff8e6!important}:is(#_x,#_y,body) .tbl.chg.c-way tbody tr:nth-child(3) td{background:#ffe7a8!important}
+:is(#_x,#_y,body) .tbl.chg.c-why tr>:nth-child(1){width:26%}:is(#_x,#_y,body) .tbl.chg.c-why tr>:nth-child(2){width:40%}
+:is(#_x,#_y,body) .tbl.chg.c-etc tr>:nth-child(1){width:20%}:is(#_x,#_y,body) .tbl.chg.c-etc tr>:nth-child(2){width:26%}:is(#_x,#_y,body) .tbl.chg.c-etc tr>:nth-child(3){width:26%}
+:is(#_x,#_y,body) .tbl.chg:is(.c-why,.c-num,.c-etc) td:nth-child(2){background:#f2f4f7!important}
+:is(#_x,#_y,body) .tbl.chg:is(.c-why,.c-num) td:nth-child(3),:is(#_x,#_y,body) .tbl.chg.c-etc td:nth-child(4){background:#fff1c9!important}
+:is(#_x,#_y,body) .tbl.chg:is(.c-why,.c-etc) tbody tr+tr td{border-top:3px solid #fff!important}:is(#_x,#_y,body) .tbl.chg:is(.c-why,.c-etc) tbody tr+tr td:first-child{border-top:1px solid #cfd8e8!important}
+:is(#_x,#_y,body) .tbl.chg.c-num tr>:nth-child(1){width:40%}:is(#_x,#_y,body) .tbl.chg.c-num td:nth-child(3),:is(#_x,#_y,body) .tbl.chg.c-num td:nth-child(4){font-weight:800!important;color:var(--ink)!important}
+@media (max-width:760px){:is(#_x,#_y,body) .tbl.chg{min-width:820px}:is(#_x,#_y,body) .tbl.chg.c-num{min-width:560px}}

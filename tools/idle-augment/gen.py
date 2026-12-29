@@ -668,6 +668,12 @@ if DOC == 'detail':
     for a, b in (('이 챕터 열기', '이 PART 열기'), ('이 챕터의 항목', '이 PART의 항목'), ('챕터 처음부터 보기', 'PART 처음부터 보기'), ('이전 챕터', '이전 PART'), ('다음 챕터 →', '다음 PART →'), ('챕터 선택으로', 'PART 선택으로')): page = page.replace(a, b)
 page = re.sub(r'<div class="nts"><div class="nt one">(<div class="wd ht">.*?</table><p class="ht-k">.*?</p></div>)</div></div>', r'\1', page, flags=re.S)   # 색 표는 설명 칸으로 한 번 더 감싸지 않음
 import visuals, grouping; page = grouping.apply(visuals.apply(page) if DOC == 'main' else page)   # 카드 위 그림
+if DOC == 'main':   # 1-5: 전 방식은 회색, 지금 방식은 노란색으로 통일(사용자 2026-12-29)
+    i = page.index('id="s1-5"'); j = page.index('</article>', i); seg = page[i:j]; ks = iter(('c-way', 'c-why', 'c-num', 'c-etc'))
+    seg = re.sub(r'<table class="tbl[^"]*">', lambda m: f'<table class="tbl chg {next(ks)}">', seg)
+    seg = seg.replace('[바뀜]', '<em class="cg">바뀜</em>'); n_ = iter(range(9))
+    seg = re.sub(r'<td([^>]*)>(?:<[^>]+>)?\[([^\]]+)\] ?(?:</[^>]+>)?(.*?)</td>', r'<td\1><small class="ct">\2</small><b>\3</b></td>', seg)
+    page = page[:i] + seg + page[j:]
 open('out.html' if DOC == 'main' else 'out-detail.html', 'w', encoding='utf8').write(page)
 print(DOC, 'ok', len(page), 'left:', re.findall(r'\{\{[A-Z]+\}\}', page))
 for bad in ('·', '것'):
