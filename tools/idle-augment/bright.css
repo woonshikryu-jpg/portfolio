@@ -464,3 +464,17 @@ body .sht .tbl.gt tr:not(.gs)>td:first-child,body .sht .tbl.gt tr:not(.gs)>td:fi
 @media (min-width:1001px){.tabs-p{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
 /* 12/29 사용자: 상세 문서의 A, B 상자는 제목 첫 줄 높이에 맞춘다 */
 @media (min-width:821px){.pv#pv-detail .part-band .part-big,.pv#pv-spec .part-band .part-big{align-self:start;margin-top:84px}}
+
+/* 12/29: 능력치별 승률 표. 배경색으로 구분 */
+:is(#_x,#_y,body) .ht table{width:100%;border-collapse:separate!important;border-spacing:4px!important;border:0!important;margin:0!important;table-layout:fixed;background:none!important}
+:is(#_x,#_y,body) .ht th,:is(#_x,#_y,body) .ht td{border:0!important;padding:11px 8px!important;text-align:center!important;vertical-align:middle!important;background:none;font:700 15px/1.3 'Pre'!important;white-space:nowrap;color:var(--ink)!important}
+:is(#_x,#_y,body) .ht thead th small{display:block;margin-top:3px;font:600 13px/1.3 'Pre';color:#5a6478}
+:is(#_x,#_y,body) .ht tr>th:first-child{text-align:left!important;width:23%}:is(#_x,#_y,body) .ht tbody th b{display:inline-block;min-width:56px;font:800 18px/1.2 'Pop','Pre'}:is(#_x,#_y,body) .ht tbody th small{font:600 14px/1.3 'Pre';color:#4c566c}
+:is(#_x,#_y,body) .ht tbody td{border-radius:8px;font:800 17px/1.2 'Pop','Pre'!important}:is(#_x,#_y,body) .ht tbody td.do{font:700 15px/1.35 'Pre'!important;text-align:left!important;padding-left:14px!important}:is(#_x,#_y,body) .ht thead th:last-child:not(:nth-child(6)){text-align:left!important;padding-left:14px!important}
+:is(#_x,#_y,body) .ht .h1{background:#f1f3f7!important;color:#5f687b!important}:is(#_x,#_y,body) .ht .h2{background:#dbe6ff!important}:is(#_x,#_y,body) .ht .h3{background:#a9c2fb!important}:is(#_x,#_y,body) .ht .h4{background:#4a74de!important;color:#fff!important}:is(#_x,#_y,body) .ht .h5{background:#2348a8!important;color:#fff!important}
+:is(#_x,#_y,body) .ht tr.me th:first-child{box-shadow:inset 4px 0 0 #2348a8;padding-left:14px!important;background:#f4f7fe}
+:is(#_x,#_y,body) .ht-k{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0!important;font:600 13.5px/1.4 'Pre'!important;color:#4c566c!important}:is(#_x,#_y,body) .ht-k i{display:inline-block;width:16px;height:16px;border-radius:4px;margin-right:6px;vertical-align:-3px}
+@media (max-width:760px){.ht table{min-width:760px}}
+:is(#_x,#_y,body) .dt-b :has(>.ht),:is(#_x,#_y,body) .dt :has(>.ht){border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
+@media (max-width:760px){:is(#_x,#_y,body) .ht tr>th:first-child{width:26%}}
+:is(#_x,#_y,body) .ht:has(tbody tr:nth-child(9)) :is(th,td){padding-top:6px!important;padding-bottom:6px!important}

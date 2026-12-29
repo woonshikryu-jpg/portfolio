@@ -325,6 +325,19 @@ def refcard(name, size, alt, boxes, items, src):
     return (f'<figure class="slot refshot side"><div class="rs"><img src="img2d/ref/{name}.webp" alt="{html.escape(alt)}" loading="lazy">{bx}</div>'
             f'<figcaption><ol>{li}</ol><small>{html.escape(src)}</small></figcaption></figure>')
 
+def heat(rows, act=True):
+    """3-4, C-5: 능력치별로 보스를 깬 비율. 값은 sim-boss.json에서 바로 계산. 색이 진할수록 많이 깸(사용자 2026-12-29)"""
+    D_ = json.load(open('sim-boss.json')); lv = lambda v: 5 if v >= 90 else 4 if v >= 75 else 3 if v >= 40 else 2 if v >= 10 else 1
+    pct = lambda R, i: round(100 * sum(any(t['won'] for t in r['tries'][:i]) for r in R) / len(R))
+    h = ''.join(f'<th>{a}<small>{b}</small></th>' for a, b in (('첫 도전', '증강체 없음'), ('2번째 도전까지', '증강체 1장'), ('3번째 도전까지', '증강체 2장'), ('4번째 도전까지', '증강체 3장'), ('5번째 도전까지', '증강체 4장')))
+    b = ''
+    for x, name, do in rows:
+        b += f'<tr{" class=me" if x == 1 else ""}><th><b>{x:g}배</b><small>{name}</small></th>' + ''.join(f'<td class="h{lv(v)}">{v}%</td>' for v in (pct(D_[str(float(x))], i) for i in range(1, 6))) + (f'<td class="do">{do}</td>' if act else '') + '</tr>'
+    return ('<div class="wd ht"><h5>보스를 깬 비율<small>프로토타입의 보스 처치 보스전, 자동전투 300번씩</small></h5><table><thead><tr><th>능력치<small>막힌 유저 = 1배</small></th>' + h + ('<th>필요한 행동</th>' if act else '')
+            + '</tr></thead><tbody>' + b + '</tbody></table><p class="ht-k"><span><i class="h1"></i>10% 미만</span><span><i class="h2"></i>10% 이상</span><span><i class="h3"></i>40% 이상</span><span><i class="h4"></i>75% 이상</span><span><i class="h5"></i>90% 이상</span></p></div>')
+
+HEAT = lambda: heat(((1.6, '충분히 키운 유저', '증강체 없이 통과'), (1.2, '조금 부족한 유저', '증강체 1장'), (1, '막힌 유저', '증강체 2, 3장'), (.8, '성장이 느린 유저', '증강체 3, 4장'), (.5, '많이 부족한 유저', '성장이 먼저')))
+
 def stack_fig():
     """1-5: 쌓는 방식과 지금 방식에서 도전마다 새로 고르는 증강체 수"""
     def row(name, note, new):
@@ -349,7 +362,7 @@ CHOOKS = {
 }
 
 # ---------- parse main ----------
-CMARK = {'@@GOAL@@': slots(shot('g_boss', '보스 처치', '30초 안에 보스를 잡습니다'), shot('g_kill', '모두 처치', '30초 안에 대규모 적을 모두 잡습니다'), shot('g_live', '버티기', '몰려오는 적에게서 30초를 버팁니다')),
+CMARK = {'@@HEATALL@@': heat([(x, {1.6: '첫 도전 기준', 1: '막힌 유저'}.get(x, ''), '') for x in (1.6, 1.5, 1.4, 1.3, 1.2, 1, .9, .8, .7, .6, .5)], False), '@@GOAL@@': slots(shot('g_boss', '보스 처치', '30초 안에 보스를 잡습니다'), shot('g_kill', '모두 처치', '30초 안에 대규모 적을 모두 잡습니다'), shot('g_live', '버티기', '몰려오는 적에게서 30초를 버팁니다')),
  '@@FIELD@@': slots(shot('f_fire', '화염과 풀숲', '불길이 번져 적이 탑니다'), shot('f_ice', '냉기와 물웅덩이', '땅이 얼어 적이 느려집니다'), shot('f_bolt', '번개와 물웅덩이', '전기가 물을 타고 퍼집니다')),
  '@@STAGE@@': shot('stage', '잿불의 숲', '풀숲과 물웅덩이가 흩어져 있고, 적이 사방에서 몰려옵니다', '21/9'),
  '@@BOSS@@': slots(shot('boss1', '1단계', '잿불 군주가 불씨 정령을 이끌고 나타납니다'), shot('boss2', '2단계', '공격이 빨라지고 넓어집니다. 붉은 표시로 미리 알려 줍니다'))}   # 프로토타입에만 있는 요소의 그림
@@ -418,7 +431,7 @@ for p in rest:
             if key == '3-10':
                 content = re.sub(r'^\*Diagram:.*\*$', '@@FLOW@@', content, flags=re.M)
             hook = HOOKS.get(key, '')
-            fl = lambda h: h.replace('<p>@@STACK@@</p>', stack_fig()).replace('<p>@@FLOW@@</p>', '<div class="flowwrap">' + flow_svg() + '</div>')
+            fl = lambda h: h.replace('<p>@@STACK@@</p>', stack_fig()).replace('<p>@@HEAT@@</p>', HEAT()).replace('<p>@@FLOW@@</p>', '<div class="flowwrap">' + flow_svg() + '</div>')
             kb = keyblock(content, hook)   # R-3 핵심 메시지도 다른 칸과 같은 틀(사용자 2026-12-29)
             if '| 질문 | 결론 | 설명 |' in content:   # 질문과 답: 요약 칸 없이 바로 읽히게(사용자 2026-12-21)
                 bhtml = qa(content)
@@ -653,6 +666,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{AUGJS}}', open('aug.js', encoding='utf8').read().replace('{{ICONS_JSON}}', json.dumps(ICON, ensure_ascii=False)) + '\n' + open('proto.js', encoding='utf8').read()))
 if DOC == 'detail':
     for a, b in (('이 챕터 열기', '이 PART 열기'), ('이 챕터의 항목', '이 PART의 항목'), ('챕터 처음부터 보기', 'PART 처음부터 보기'), ('이전 챕터', '이전 PART'), ('다음 챕터 →', '다음 PART →'), ('챕터 선택으로', 'PART 선택으로')): page = page.replace(a, b)
+page = re.sub(r'<div class="nts"><div class="nt one">(<div class="wd ht">.*?</table><p class="ht-k">.*?</p></div>)</div></div>', r'\1', page, flags=re.S)   # 색 표는 설명 칸으로 한 번 더 감싸지 않음
 import visuals, grouping; page = grouping.apply(visuals.apply(page) if DOC == 'main' else page)   # 카드 위 그림
 open('out.html' if DOC == 'main' else 'out-detail.html', 'w', encoding='utf8').write(page)
 print(DOC, 'ok', len(page), 'left:', re.findall(r'\{\{[A-Z]+\}\}', page))

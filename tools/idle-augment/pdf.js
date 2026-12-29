@@ -33,7 +33,7 @@ async () => {
     const next = () => { page(false); shell(); };
     const units = []; const head = [$('.sub-h', sub).cloneNode(true)];
     [...$('.sub-b', sub).children].forEach(c => { if (c.classList.contains('dt')) { let g = []; [...$('.dt-b', c).children].forEach(x => { g.push(x.cloneNode(true)); if (!x.classList.contains('bh')) { units.push({k:'d', e:g}); g = []; } }); if (g.length) units.push({k:'d', e:g}); } else if (c.classList.contains('kb-msg')) head.push(c.cloneNode(true)); else units.push({k:'b', e:[c.cloneNode(true)]}); });
-    $$('table', sub); units.forEach(u => u.e.forEach(e => $$('table', e).forEach(t => { if ($$('th', t).length > 12) t.classList.add('many'); })));
+    $$('table', sub); units.forEach(u => u.e.forEach(e => $$('table', e).forEach(t => { if (!t.closest('.ht') && $$('th', t).length > 12) t.classList.add('many'); })));
     /* 제목만 있고 설명 칸으로 이어지는 문단은 다음 표와 함께 둔다 */
     for (let i = units.length - 2; i >= 0; i--) { const u = units[i], w = units[i + 1], l = u.e[u.e.length - 1]; if (u.k === 'd' && w.k === 'd' && l.classList.contains('nts') && l.children.length === 1 && l.offsetHeight === 0 && /표|sht/.test(w.e[0].className + (w.e[0].className.includes('sht') ? '표' : '')) && txt(l).length < 160) { w.e = [...u.e, ...w.e]; units.splice(i, 1); } }
     shell(); const h = head[0], bx = art; bx.insertBefore(h, box.b); head.slice(1).forEach(x => box.b.append(x));
