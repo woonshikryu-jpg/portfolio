@@ -336,7 +336,7 @@ def heat(rows, act=True):
     return ('<div class="wd ht"><h5>보스 클리어 비율<small>프로토타입의 보스 처치 보스전, 자동전투 300번씩</small></h5><table><thead><tr><th>능력치<small>막힌 유저 = 1배</small></th>' + h + ('<th>필요한 행동</th>' if act else '')
             + '</tr></thead><tbody>' + b + '</tbody></table><p class="ht-k"><span><i class="h1"></i>10% 미만</span><span><i class="h2"></i>10% 이상</span><span><i class="h3"></i>40% 이상</span><span><i class="h4"></i>75% 이상</span><span><i class="h5"></i>90% 이상</span></p></div>')
 
-HEAT = lambda: heat(((1.6, '충분히 키운 유저', '증강체 없이 통과'), (1.2, '조금 부족한 유저', '증강체 1장'), (1, '막힌 유저', '증강체 2, 3장'), (.8, '성장이 느린 유저', '증강체 3, 4장'), (.5, '많이 부족한 유저', '성장이 먼저')))
+HEAT = lambda: heat(((1.6, '충분히 키운 유저', '증강체 없이 클리어'), (1.2, '조금 부족한 유저', '증강체 1장'), (1, '막힌 유저', '증강체 2, 3장'), (.8, '성장이 느린 유저', '증강체 3, 4장'), (.5, '많이 부족한 유저', '성장이 먼저')))
 
 def stack_fig():
     """1-5: 쌓는 방식과 지금 방식에서 도전마다 새로 고르는 증강체 수"""
@@ -658,7 +658,7 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 부분</small><b>챕터 도전과 관리자의 시험</b><p>챕터 도전은 보스전에서 졌을 때 증강체를 받습니다. 관리자의 시험은 전투 중에 증강체를 골라 기록을 겨룹니다</p></section><section class="pg-b"><small>프로토타입에만 있는 부분</small><b>캐릭터, 보스와 약점, 지형</b><p>증강체의 효과를 확인하고 재미를 더하려고 만들었습니다. 기존 게임에 넣는 부분이 아니며, <a class="ref" href="detail.html#detail">상세 문서의 PART A</a>에서 따로 설명합니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>모드, 난이도, 무기를 고릅니다</li><li><i>2</i>보스 아이콘을 눌러 도전합니다</li><li><i>3</i>지면 증강체를 고르고 다시 도전합니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=129" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 범위</small><b>챕터 도전과 관리자의 시험</b><p>챕터 도전은 보스전에서 졌을 때 증강체를 받습니다. 관리자의 시험은 전투 중에 증강체를 골라 기록을 겨룹니다</p></section><section class="pg-b"><small>프로토타입에만 있는 범위</small><b>캐릭터, 보스와 약점, 지형</b><p>증강체의 효과를 확인하고 재미를 더하려고 만들었습니다. 기존 게임에 넣는 부분이 아니며, <a class="ref" href="detail.html#detail">상세 문서의 PART A</a>에서 따로 설명합니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>모드, 난이도, 무기를 고릅니다</li><li><i>2</i>보스 아이콘을 눌러 도전합니다</li><li><i>3</i>지면 증강체를 고르고 다시 도전합니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=129" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())
