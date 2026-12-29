@@ -304,9 +304,9 @@ def growth_bars():
     return f'<div class="gbars"><div class="gb-legend"><span><i class="out"></i>키워 둔 캐릭터</span><span><i class="ga"></i>증강체(평균, 예시)</span></div>{rows}</div>'
 
 def boss_bars():
-    data = [('첫 도전, 증강체 없음', 4, 'fail'), ('2번째까지, 1장', 32, 'fail'), ('3번째까지, 2장', 74, 'ok'), ('4번째까지, 3장', 94, 'good'), ('5번째까지, 4장', 98, 'good')]
-    rows = ''.join(f'<div class="bb-row {c}"><span class="bb-l">{l}</span><div class="bb-track"><i style="width:{v*.88:.1f}%"></i><b style="left:{v*.88:.1f}%">{v}%</b></div></div>' for l, v, c in data)
-    return f'<div class="bbars"><div class="bb-head">보스전을 깬 비율 (프로토타입 자동전투 180번)</div>{rows}</div>'
+    data = [('첫 도전, 증강체 없음', 1, 'fail'), ('2번째까지, 1장', 35, 'fail'), ('3번째까지, 2장', 84, 'good'), ('4번째까지, 3장', 98, 'good'), ('5번째까지, 4장', 100, 'good')]
+    rows = ''.join(f'<div class="bb-row {c}"><span class="bb-l">{l}</span><div class="bb-track"><i style="width:{v}%"></i><b style="{f"left:auto;right:{100 - v}%;margin:0 12px 0 0;color:#fff" if v > 80 else f"left:{v}%"}">{v}%</b></div></div>' for l, v, c in data)
+    return f'<div class="bbars"><div class="bb-head">보스를 깬 비율 (보스 처치, 자동전투 300번)</div>{rows}</div>'
 
 def refshot():
     """소울 스트라이크 직접 플레이 캡처(12/21 사용자). 닉네임은 흐리게 처리"""
@@ -419,11 +419,8 @@ for p in rest:
                 content = re.sub(r'^\*Diagram:.*\*$', '@@FLOW@@', content, flags=re.M)
             hook = HOOKS.get(key, '')
             fl = lambda h: h.replace('<p>@@STACK@@</p>', stack_fig()).replace('<p>@@FLOW@@</p>', '<div class="flowwrap">' + flow_svg() + '</div>')
-            kb = None if key == '7-2' else keyblock(content, hook)
-            if key == '7-2':
-                msg = re.search(r'\*\*(.+)\*\*', content).group(1)
-                bhtml = '<div class="oneline"><span>핵심 메시지</span><p>' + two_line(msg) + '</p></div>'
-            elif '| 질문 | 결론 | 설명 |' in content:   # 질문과 답: 요약 칸 없이 바로 읽히게(사용자 2026-12-21)
+            kb = keyblock(content, hook)   # R-3 핵심 메시지도 다른 칸과 같은 틀(사용자 2026-12-29)
+            if '| 질문 | 결론 | 설명 |' in content:   # 질문과 답: 요약 칸 없이 바로 읽히게(사용자 2026-12-21)
                 bhtml = qa(content)
             elif kb:
                 top, rest = kb
