@@ -1,4 +1,5 @@
 async () => {
+  const DET = !document.querySelector('#core'), DOCN = DET ? '방치형 RPG 전투 시스템 상세 문서' : '방치형 RPG 전투 시스템 기획서';   // 상세 문서에는 CORE, RISK, VALUE가 없다
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], el = (c, h = '', t = 'div') => { const e = document.createElement(t); e.className = c; e.innerHTML = h; return e; };
   await document.fonts.ready;
   $$('img').forEach(i => { i.loading = 'eager'; i.removeAttribute('decoding'); });
@@ -14,13 +15,13 @@ async () => {
   const parts = $$('section.part').map(p => { const cs = getComputedStyle(p), bs = getComputedStyle($('.part-band', p)), st = {}; vars.forEach(v => { const x = cs.getPropertyValue(v).trim(); if (x) st[v] = x; }); st['--band'] = bs.backgroundColor;
     return {id:p.id, st, n:$('.part-big', p).textContent.trim(), no:$('.part-no', p).textContent.trim(), name:$('.part-name', p).textContent.trim(), h:$('.part-h', p).innerHTML.replace(/<br\s*\/?>/g, ' '), subT:($('.part-sub', p) || {}).textContent || '', subs:$$('article.sub', p)}; });
   $$('.nt').forEach(x => { if (/표는 옆으로 밀어서/.test(x.textContent)) x.innerHTML = '<b>빈칸</b><p>해당 효과에 없는 값입니다.</p>'; });   // 화면에서만 맞는 말
-  const hero = $('header.hero').cloneNode(true), values = $('#values').cloneNode(true), core = $('#core').cloneNode(true), risk = $('#risk').cloneNode(true); $('.co-m', risk).remove();
+  const hero = $('header.hero').cloneNode(true), [values, core, risk] = ['#values', '#core', '#risk'].map(q => $(q) ? $(q).cloneNode(true) : null); if (risk) $('.co-m', risk).remove();
   const want = parts.map(p => p.subs.map(txt).join('')).join('').length;
   const root = el(''); root.id = 'pdf'; $$('body>*').forEach(x => { if (!/SCRIPT|STYLE/.test(x.tagName)) x.remove(); }); document.body.append(root); document.body.className = ''; document.documentElement.className = '';
   let cur = null, P = null; const pages = [];
   function page(op) {
     const pg = el('zp' + (op ? ' zo' : '')); for (const k in P.st) pg.style.setProperty(k, P.st[k]);
-    pg.innerHTML = (op ? `<div class="zc"><div class="zz9">${P.n}</div><div><small>${P.no}　${P.name}</small><h2>${P.h}</h2></div></div>` : `<div class="zh"><span>방치형 RPG 전투 시스템 기획서</span><span><b>${P.n}</b>${P.name}</span></div>`) + '<div class="zb"><div class="zi"></div></div><div class="zf"><span>유운식</span><span class="zn"></span></div>';
+    pg.innerHTML = (op ? `<div class="zc"><div class="zz9">${P.n}</div><div><small>${P.no}　${P.name}</small><h2>${P.h}</h2></div></div>` : `<div class="zh"><span>${DOCN}</span><span><b>${P.n}</b>${P.name}</span></div>`) + '<div class="zb"><div class="zi"></div></div><div class="zf"><span>유운식</span><span class="zn"></span></div>';
     if (op) pg.id = P.id; root.append(pg); pages.push(pg); return cur = $('.zi', pg);
   }
   const room = () => cur.parentNode.clientHeight, over = () => cur.getBoundingClientRect().height > room() + .5, used = () => cur.getBoundingClientRect().height, empty = () => !cur.children.length;
@@ -67,9 +68,10 @@ async () => {
   /* 그래도 넘치는 쪽은 그 쪽만 줄여서 맞춘다 */
   const fit = pg => { const a = $('.zi', pg), b = $('.zb', pg); if (!a) return; let k = 1; while (a.getBoundingClientRect().height > b.clientHeight && k > .6) { k -= .02; [...a.children].forEach(x => { x.dataset.z = x.dataset.z || x.style.zoom || 1; x.style.zoom = x.dataset.z * k; }); } if (k < 1) shrunk.push([pages.indexOf(pg) + 1, +k.toFixed(2)]); }; const shrunk = [];
   /* 표지 */
-  P = {st:{}, n:'', no:'', name:'', h:''}; const cv = el('zp zcv'); root.append(cv); pages.push(cv); cv.append(hero); $('.hb-l', hero).insertBefore(el('zck', '방치형 RPG 전투 시스템 기획서', 'p'), $('h1', hero)); const vt = el('zp zv', '<div class="zb" style="top:52px"><div class="zi"></div></div><div class="zf"><span>유운식</span><span class="zn"></span></div>'); root.append(vt); pages.push(vt);
-  [core, risk].forEach(sec => { const cp = el('zp zv', '<div class="zb" style="top:52px"><div class="zi"></div></div><div class="zf"><span>유운식</span><span class="zn"></span></div>'); root.insertBefore(cp, vt); pages.splice(pages.indexOf(vt), 0, cp); $('.zi', cp).append(sec); });
-  $('.zi', vt).append(values); $('.zi', vt).append(el('zt', '<h2>차례</h2><ol></ol>')); const toc = [];
+  P = {st:{}, n:'', no:'', name:'', h:''}; const cv = el('zp zcv'); root.append(cv); pages.push(cv); cv.append(hero); $('.hb-l', hero).insertBefore(el('zck', DOCN, 'p'), $('h1', hero)); const vt = el('zp zv', '<div class="zb" style="top:52px"><div class="zi"></div></div><div class="zf"><span>유운식</span><span class="zn"></span></div>'); root.append(vt); pages.push(vt);
+  [core, risk].filter(Boolean).forEach(sec => { const cp = el('zp zv', '<div class="zb" style="top:52px"><div class="zi"></div></div><div class="zf"><span>유운식</span><span class="zn"></span></div>'); root.insertBefore(cp, vt); pages.splice(pages.indexOf(vt), 0, cp); $('.zi', cp).append(sec); });
+  if (values) $('.zi', vt).append(values); $('.zi', vt).append(el('zt' + (DET ? ' det' : ''), '<h2>차례</h2><ol></ol>')); const toc = [], FRONT = pages.length;
+  $('.zi', vt).append(el('zd', DET ? '<b>본 기획서</b>방치형 RPG 전투 시스템 기획서<a href="__SITE__">__SITE__</a>' : '<b>상세 문서</b>프로토타입 설명과 시스템 명세는 별도 파일로 나눴습니다<a href="__SITE__detail.html">__SITE__detail.html</a>', 'p'));
   for (P of parts) {
     page(true); toc.push([P, pages.length]);
     if (P.id === 'proof') { const s = P.subs[0], a = el('sub', '', 'article'); a.id = 'play'; a.append($('.sub-h', s).cloneNode(true)); const b = el('sub-b'); a.append(b); b.append($('.pg', s).cloneNode(true)); const bar = $('.pg-bar', s).cloneNode(true); b.append(bar); b.append(el('zl2', '<figure><img src="img2d/shot/start.webp" alt=""><figcaption>시작 화면에서 모드, 보스, 무기를 고릅니다</figcaption></figure><figure><img src="img2d/shot/pick.webp?v=pdf" alt=""><figcaption>보스에게 지면 카드 3장 중 1장을 고릅니다</figcaption></figure>')); const l = el('zlk', '웹에서 직접 플레이하기<span>__SITE__#play</span>', 'a'); l.href = '__SITE__#play'; b.append(l); cur.append(a); continue; }
@@ -85,11 +87,13 @@ async () => {
       flow(s, pick[0]);
     }
   }
-  $('.zt ol', vt).innerHTML = toc.map(([p, n]) => `<li><a href="#${p.id}"><b>${p.n}</b>${p.name}<span>${n}</span></a></li>`).join('');
+  if (DET) $('.zt ol', vt).innerHTML = toc.map(([p, n]) => `<li><a class="zt1" href="#${p.id}"><b>${p.n}</b>${p.name}<span>${n}</span></a>` + $$('[id]', root).filter(e => /^(c|sp)\d+$/.test(e.id) && (e.id[0] === 'c') === (p.id === 'detail')).map(e => `<a href="#${e.id}"><b>${$('.sub-no', e).textContent}</b>${$('.sub-h h3', e).textContent}<span>${pages.indexOf(e.closest('.zp')) + 1}</span></a>`).join('') + '</li>').join('');
+  else $('.zt ol', vt).innerHTML = toc.map(([p, n]) => `<li><a href="#${p.id}"><b>${p.n}</b>${p.name}<span>${n}</span></a></li>`).join('');
   pages.forEach((p, i) => { const n = $('.zn', p); if (n) n.textContent = `${i + 1} / ${pages.length}`; });
   await new Promise(r => setTimeout(r, 1200)); $$('.zl2 img').forEach(jpg); await new Promise(r => setTimeout(r, 600)); pages.forEach(fit);
   const over_ = pages.map((p, i) => { const a = $('.zi', p), b = $('.zb', p); if (!a) return 0; const w = $$('.zi *', p).some(e => { const r = e.getBoundingClientRect(), q = b.getBoundingClientRect(); return r.width && r.right > q.right + 2; }); return a.getBoundingClientRect().height > b.clientHeight + 1 || w ? i + 1 : 0; }).filter(Boolean);
+  $$('a[href]').forEach(a => { const h = a.getAttribute('href'); if (/^(index|detail|play2d)\.html/.test(h)) a.setAttribute('href', '__SITE__' + h); });   // 다른 문서로 가는 링크는 웹 주소로
   const ids = new Set($$('[id]').map(e => e.id)); const dead = $$('a[href^="#"]').filter(a => !ids.has(a.getAttribute('href').slice(1))); dead.forEach(a => { const s = document.createElement('span'); s.innerHTML = a.innerHTML; a.replaceWith(s); });
-  const got = pages.slice(3).map(p => $$('article', p).map(a => { const c = a.cloneNode(true); $$('.zk', c).forEach(x => x.remove()); return txt(c); }).join('')).join('').length;
+  const got = pages.slice(FRONT - 1).map(p => $$('article', p).map(a => { const c = a.cloneNode(true); $$('.zk', c).forEach(x => x.remove()); return txt(c); }).join('')).join('').length;
   return {shrunk, n:pages.length, over:over_, lost:[want, got, dead.length], toc:toc.map(t => t[1])};
 }

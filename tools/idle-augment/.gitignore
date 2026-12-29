@@ -4,3 +4,4 @@ assets
 *.png
 __pycache__/
 spec_tables.html
+out-detail.html

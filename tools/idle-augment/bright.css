@@ -448,3 +448,17 @@ body .sht .tbl.gt tr:not(.gs)>td:first-child,body .sht .tbl.gt tr:not(.gs)>td:fi
 .risk .co-r{grid-template-columns:320px 1fr;gap:8px 36px;padding:26px 28px}.risk .co-r>b{grid-row:1/3;font-size:18px;line-height:1.55;word-break:keep-all}
 .risk .co-r li{white-space:normal;word-break:keep-all;font-size:16.5px}.risk .co-r p{font-size:16px;line-height:1.7}
 @media(max-width:760px){.risk .co-r{grid-template-columns:1fr;gap:12px;padding:20px}.risk .co-r>b{grid-row:auto}}
+
+/* 12/29: 1-5 쌓는 방식 비교, 3-5 과금 유저 흐름, 상세 문서 분리 */
+.sk h5 small i{display:inline-block;width:14px;height:14px;border-radius:4px;margin:0 6px 0 12px;vertical-align:-2px}.sk i.n{background:#ffc533}.sk i.o{background:#cfd6e3}
+.sk-g{display:grid;gap:14px}.sk-r{display:grid;grid-template-columns:170px repeat(5,1fr);gap:12px;align-items:center}.sk-r p{margin:0}.sk-r p b{display:block;font:800 16px/1.3 'Pre';color:var(--ink)}.sk-r p small{font:600 13.5px/1.4 'Pre';color:#5a6478}
+.sk-h div{font:700 14px/1.3 'Pre';color:#5a6478}.sk-r span{display:flex;gap:5px}.sk-r span i{width:24px;height:32px;border-radius:6px}
+.pfr{display:flex;align-items:stretch;gap:8px}.pf{flex:1;min-width:0;padding:16px 10px;border-radius:12px;background:#eef3fc;text-align:center}.pf b{display:block;font:800 16px/1.35 'Pre';color:var(--ink);word-break:keep-all}.pf small{display:block;margin-top:6px;font:600 13.5px/1.45 'Pre';color:#4c566c;word-break:keep-all}
+.pf.x{background:#fde8e6}.pf.p{background:#e8e2fb}.pf.g{background:#dff3e8}.pf.y{background:#ffefc4}.pf-a{align-self:center;font:700 16px/1 'Pre';color:#7a849b}
+.pf-n{margin:16px 0 0;font:500 15.5px/1.6 'Pre';color:#3b4560}.pf-n b{margin-right:12px;font-weight:800;color:var(--ink)}
+.bar .side{gap:8px}
+.doc2{padding:0 0 56px}.doc2 a{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center;padding:26px 30px;border:1px solid #d8dfec;border-radius:16px;background:#fff;text-decoration:none;color:var(--ink)}.doc2 span{grid-column:1;font:700 14px/1.3 'Pre';color:var(--blue)}.doc2 b{grid-column:1;font:800 21px/1.35 'Pre'}.doc2 p{grid-column:1;margin:4px 0 0;font:500 15.5px/1.6 'Pre';color:#4c566c}.doc2 em{grid-column:2;grid-row:1/4;font:800 16px/1.2 'Pre';color:var(--blue);white-space:nowrap}.doc2 a:hover{border-color:var(--blue)}
+.dc-l{display:grid;gap:16px}.dc-l a{display:block;padding:28px 30px;border:1.5px solid #d8dfec;border-radius:18px;background:#fff;text-decoration:none;color:var(--ink)}.dc-l span{font:800 15px/1.2 'Pop','Pre';color:var(--blue)}.dc-l b{display:block;margin:8px 0 6px;font:800 24px/1.35 'Pre'}.dc-l p{margin:0;font:500 16px/1.6 'Pre';color:#4c566c;word-break:keep-all}.dc-l a:hover{border-color:var(--blue)}
+@media (max-width:760px){.sk-g,.pfr{min-width:760px}.doc2 a{grid-template-columns:1fr}.doc2 em{grid-column:1;grid-row:auto;margin-top:10px}}
+.doc2{padding-top:56px}
+@media (min-width:1001px){.tabs-p{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}

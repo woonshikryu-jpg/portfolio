@@ -1,5 +1,6 @@
-import json
+import json, sys
 import re, html
+DOC = 'detail' if 'detail' in sys.argv[1:] else 'main'   # main: 본 기획서(index.html), detail: 상세 문서(detail.html). 사용자 2026-12-29: 7장과 8장은 다른 문서로 분리
 
 MAIN = open('main.md', encoding='utf8').read()
 CHAP = open('chapter.md', encoding='utf8').read()
@@ -324,6 +325,15 @@ def refcard(name, size, alt, boxes, items, src):
     return (f'<figure class="slot refshot side"><div class="rs"><img src="img2d/ref/{name}.webp" alt="{html.escape(alt)}" loading="lazy">{bx}</div>'
             f'<figcaption><ol>{li}</ol><small>{html.escape(src)}</small></figcaption></figure>')
 
+def stack_fig():
+    """1-5: 쌓는 방식과 지금 방식에서 도전마다 새로 고르는 증강체 수"""
+    def row(name, note, new):
+        c = ''.join(f'<div><span>{"".join('<i class="n"></i>' if j >= n - k else '<i class="o"></i>' for j in range(n))}</span></div>' for n, k in new)
+        return f'<div class="sk-r"><p><b>{name}</b><small>{note}</small></p>{c}</div>'
+    hd = ''.join(f'<div>{x}</div>' for x in ('2번째 도전', '3번째 도전', '4번째 도전', '5번째 도전', '6번째부터'))
+    return ('<div class="wd sk"><h5>도전마다 새로 고르는 증강체<small><i class="n"></i>새로 고름 <i class="o"></i>지난 도전과 같음</small></h5><div class="sk-g"><div class="sk-r sk-h"><p></p>' + hd + '</div>'
+            + row('쌓는 방식', '1장만 새로 고름', ((1, 1), (2, 1), (3, 1), (4, 1), (4, 0))) + row('지금 방식', '전부 새로 고름', ((1, 1), (2, 2), (3, 3), (4, 4), (4, 4))) + '</div></div>')
+
 HOOKS = {
  '2-1': refshot(),
  '2-3': refcard('tft', (1080, 636), 'TFT 증강 선택 화면. 증강 카드 3장이 나란히 있고, 카드마다 아래에 다시 뽑기 버튼이 있습니다',
@@ -376,6 +386,12 @@ def refl(h):
     h = re.sub(r'\((본문 )?((?:[1-7]-\d{1,2})(?:, [1-7]-\d{1,2})*)\)', rep, h)
     h = re.sub(r'\(PART 0([1-7])\)', lambda m: f'(<a class="ref" href="#p{m.group(1)}">챕터 0{m.group(1)}</a>)', h)
     h = re.sub(r'>PART 0([1-7])\. ', lambda m: f'><a class="ref" href="#p{m.group(1)}">챕터 0{m.group(1)}</a>. ', h)
+    X = 'detail.html' if DOC == 'main' else 'index.html'
+    if DOC == 'main':   # 상세 문서의 번호로 바로 가는 링크
+        no = lambda k: f'<a class="ref" href="{X}#{"c" if k[0] == "C" else "sp"}{k[2:]}">{k}</a>'
+        h = re.sub(r'(상세 문서(?:의)? )([CS]-\d+)(과 )?([CS]-\d+)?', lambda m: m.group(1) + no(m.group(2)) + (m.group(3) or '') + (no(m.group(4)) if m.group(4) else ''), h)
+        h = re.sub(r'(상세 문서(?:의)? )(PART [AB])', lambda m: f'{m.group(1)}<a class="ref" href="{X}#{"detail" if m.group(2)[-1] == "A" else "spec"}">{m.group(2)}</a>', h)
+    else: h = re.sub(r'href="#([sp]\d[\d-]*)"', rf'href="{X}#\1"', h)
     return h
 
 for p in rest:
@@ -402,7 +418,7 @@ for p in rest:
             if key == '3-10':
                 content = re.sub(r'^\*Diagram:.*\*$', '@@FLOW@@', content, flags=re.M)
             hook = HOOKS.get(key, '')
-            fl = lambda h: h.replace('<p>@@FLOW@@</p>', '<div class="flowwrap">' + flow_svg() + '</div>')
+            fl = lambda h: h.replace('<p>@@STACK@@</p>', stack_fig()).replace('<p>@@FLOW@@</p>', '<div class="flowwrap">' + flow_svg() + '</div>')
             kb = None if key == '7-2' else keyblock(content, hook)
             if key == '7-2':
                 msg = re.search(r'\*\*(.+)\*\*', content).group(1)
@@ -506,7 +522,7 @@ sp_sub = [re.sub(r'<div class="tblwrap">.*?</div>', _sht, a, flags=re.S) for a i
 assert next(SPT, None) is None
 
 open('spec_tables.html', 'w', encoding='utf8').write(''.join(sp_sub))
-_spec = dict(k='spec', label='CHAPTER 08', name='시스템 명세', head='증강체 시스템의 규칙과 수치입니다', subs=sp_list, body=''.join(sp_sub), band='')
+_spec = dict(k='spec', label='PART B', name='시스템 명세', head='증강체 시스템의 규칙과 수치입니다', subs=sp_list, body=''.join(sp_sub), band='')
 
 # ---- chapter restructure (site only) ----
 _by = {P['k']: P for P in PARTS}
@@ -523,23 +539,23 @@ for o_, n_ in (('6-5', 'R-1'), ('7-1', 'R-2'), ('7-2', 'R-3')):   # 결과 챕�
     _res['body'] = _res['body'].replace(f'<span class="sub-no">{o_}</span>', f'<span class="sub-no">{n_}</span>'); _res['subs'] = [tuple(n_ if q_ == o_ else q_ for q_ in s_) for s_ in _res['subs']]
 for n_ in range(1, 7):
     _by[f'p{n_}']['label'] = f'CHAPTER 0{n_}'
-_det = _by['detail']; _det.update(label='CHAPTER 07', name='프로토타입 설명', head='증강체의 효과를 확인하고, 재미까지 더했습니다')
+_det = _by['detail']; _det.update(label='PART A', name='프로토타입 설명', head='증강체의 효과를 확인하고, 재미까지 더했습니다')
 _prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='증강체 시스템을 직접 시험해 보세요',
                                  subs=[('play', 'P-1', '직접 플레이하기'), ('proof-b', 'P-2', '증명 계획')],
                                  body='{{PLAYBOARD}}' + _prf['body'].replace('<article class="sub" id="proof-b"><div class="sub-b">', '<article class="sub" id="proof-b"><div class="sub-h"><span class="sub-no">P-2</span><h3>증명 계획</h3></div><div class="sub-b"><p class="kb-msg">핵심 놀이 하나를,<br><em>세 가지 방법</em>으로 증명합니다</p>'))
 # 프로토타입을 맨 앞에(사용자 2026-12-22 3시 20분). 증명 계획(P-2)은 R-2 표와 C-5에 같은 내용이 있어 뺌
 _prf['subs'] = [x for x in _prf['subs'] if x[1] == 'P-1']; _prf['body'] = '{{PLAYBOARD}}'
-PARTS = [_prf, _by['p1'], _by['p2'], _by['p3'], _by['p4'], _by['p5'], _by['p6'], _det, _spec, _res]
+PARTS = [_prf, _by['p1'], _by['p2'], _by['p3'], _by['p4'], _by['p5'], _by['p6'], _res] if DOC == 'main' else [_det, _spec]
 GATE = {}  # 12/18 사용자: 증강체(핵심 카드) 강제 선택 연출 삭제
 
 def short(P):
     return {'detail': '프로토타입 설명', 'proof': '프로토타입', 'result': '결과'}.get(P['k'], P['name'])
 def big(P):
     m = re.match(r'p(\d)$', P['k'])
-    return f'0{m.group(1)}' if m else {'detail': '07', 'spec': '08', 'proof': 'PLAY', 'result': 'END'}[P['k']]
+    return f'0{m.group(1)}' if m else {'detail': 'A', 'spec': 'B', 'proof': 'PLAY', 'result': 'END'}[P['k']]
 def stlab(P):
     m = re.match(r'p(\d)$', P['k'])
-    return f'0{m.group(1)}' if m else {'detail': '07', 'spec': '08', 'proof': 'PLAY', 'result': 'RESULT'}[P['k']]
+    return f'0{m.group(1)}' if m else {'detail': 'A', 'spec': 'B', 'proof': 'PLAY', 'result': 'RESULT'}[P['k']]
 N = len(PARTS)
 
 views = []
@@ -600,6 +616,22 @@ vals = ''.join(f'<div class="val"><div class="val-img"><img src="img2d/value/v{n
 TITLE_MAIN, _, TITLE_SUB = title.partition(': ')
 keep = open('keep.css', encoding='utf8').read()
 page = open('tpl_clean.html', encoding='utf8').read()
+def between(s, a, b, new):
+    i = s.index(a); j = s.index(b, i) + len(b); return s[:i] + new + s[j:]
+if DOC == 'detail':
+    title = '방치형 RPG 전투 시스템 상세 문서: 프로토타입 설명과 시스템 명세'
+    page = between(page, '<header class="hero hero-b"', '</header>', '''<header class="hero hero-b" id="top"><div class="wrap hb-grid">
+  <div class="hb-l"><p class="eyebrow-en">IDLE RPG COMBAT, DETAIL</p><h1>프로토타입 설명과<br>시스템 명세</h1>
+    <p class="hb-say">방치형 RPG 전투 시스템 기획서의 <mark>상세 문서</mark>입니다</p>
+    <p class="hb-cta"><a class="go1" href="#detail">상세 문서 읽기</a><a class="go2" href="index.html">본 기획서로 가기</a></p>
+    <dl class="hb-meta"><div><dt>기획 대상</dt><dd>증강체 시스템</dd></div><div><dt>본 기획서</dt><dd>방치형 RPG 전투 시스템 기획서</dd></div><div><dt>작성</dt><dd>유운식</dd></div></dl></div>
+  <div class="dc-l"><a href="#detail"><span>PART A</span><b>프로토타입 설명</b><p>증강체의 효과를 어떻게 시험했고, 어떤 결과가 나왔는지 설명합니다</p></a><a href="#spec"><span>PART B</span><b>시스템 명세</b><p>증강체 시스템을 만드는 데 필요한 규칙, 데이터, 화면, 저장, 확인 항목입니다</p></a></div>
+</div></header>''')
+    page = between(page, '<section class="core" id="core">', '</section>\n\n', ''); page = between(page, '<section class="core risk" id="risk">', '</section>\n\n', ''); page = between(page, '<section class="values" id="values">', '</section>\n', '')
+    page = between(page, '<section class="doc2"', '</section>', ''); page = between(page, '<h2>출처</h2>', '{{SOURCES}}', '<h2>본 기획서</h2><p><a href="index.html">방치형 RPG 전투 시스템 기획서로 가기</a></p>')
+    for a, b in (('<b>방치형 RPG 전투 시스템 기획서</b></a>', '<b>방치형 RPG 전투 시스템 상세 문서</b></a>'), ('<a href="detail.html">상세 문서</a>', '<a href="index.html">본 기획서</a>'), ('CHAPTER</p><h2>챕터 선택</h2>', 'PART</p><h2>PART 선택</h2>')):
+        assert page.count(a) == 1, a; page = page.replace(a, b)
+    for a, b in (('챕터 버튼', 'PART 버튼'), ('그 챕터로', '그 PART로'), ('이 챕터 열기', '이 PART 열기'), ("'챕터 선택'", "'PART 선택'"), ("'ia-read'", "'ia-read-d'")): assert a in page, a; page = page.replace(a, b)
 page = (page.replace('{{KEEP}}', keep)
             .replace('{{TITLE}}', html.escape(title))
             .replace('{{TMAIN}}', html.escape(TITLE_MAIN))
@@ -616,14 +648,16 @@ page = (page.replace('{{KEEP}}', keep)
             .replace('{{PREVIEWS}}', ''.join(prevs))
             .replace('{{VIEWS}}', '\n'.join(views))
             .replace('{{SOURCES}}', sources)
-            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 부분</small><b>챕터 도전과 관리자의 시험</b><p>챕터 도전은 보스전에서 졌을 때 증강체를 받습니다. 관리자의 시험은 전투 중에 증강체를 골라 기록을 겨룹니다</p></section><section class="pg-b"><small>프로토타입에만 있는 부분</small><b>캐릭터, 보스와 약점, 지형</b><p>증강체의 효과를 확인하고 재미를 더하려고 만들었습니다. 기존 게임에 넣는 부분이 아니며, 챕터 07에서 따로 설명합니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>모드, 난이도, 무기를 고릅니다</li><li><i>2</i>보스 아이콘을 눌러 도전합니다</li><li><i>3</i>지면 증강체를 고르고 다시 도전합니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=129" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
+            .replace('{{PLAYBOARD}}', '<article class="sub" id="play"><div class="sub-h"><span class="sub-no">P-1</span><h3>직접 플레이하기</h3></div><div class="sub-b"><p class="kb-msg">증강체를 <em>직접 골라</em> 보세요</p><div class="pg"><section class="pg-a"><small>이 기획서가 제안하는 부분</small><b>챕터 도전과 관리자의 시험</b><p>챕터 도전은 보스전에서 졌을 때 증강체를 받습니다. 관리자의 시험은 전투 중에 증강체를 골라 기록을 겨룹니다</p></section><section class="pg-b"><small>프로토타입에만 있는 부분</small><b>캐릭터, 보스와 약점, 지형</b><p>증강체의 효과를 확인하고 재미를 더하려고 만들었습니다. 기존 게임에 넣는 부분이 아니며, <a class="ref" href="detail.html#detail">상세 문서의 PART A</a>에서 따로 설명합니다</p></section></div><div class="pg-box"><div class="pg-bar"><b>하는 방법</b><ol class="pg-s"><li><i>1</i>모드, 난이도, 무기를 고릅니다</li><li><i>2</i>보스 아이콘을 눌러 도전합니다</li><li><i>3</i>지면 증강체를 고르고 다시 도전합니다</li></ol></div><div class="play-frame"><iframe src="play2d.html?v=129" title="증강체 프로토타입" loading="lazy"></iframe></div></div><a class="play-open" href="play2d.html" target="_blank" rel="noopener">전체 화면으로 열기</a></div></article>')
             .replace('{{KBCSS}}', open('kb.css', encoding='utf8').read())
             .replace('{{BRIGHTCSS}}', open('bright.css', encoding='utf8').read())
             .replace('{{ANIMJS}}', open('anim.js', encoding='utf8').read())
             .replace('{{AUGCSS}}', open('aug.css', encoding='utf8').read() + open('play.css', encoding='utf8').read())
             .replace('{{AUGJS}}', open('aug.js', encoding='utf8').read().replace('{{ICONS_JSON}}', json.dumps(ICON, ensure_ascii=False)) + '\n' + open('proto.js', encoding='utf8').read()))
-import visuals, grouping; page = grouping.apply(visuals.apply(page))   # 카드 위 그림
-open('out.html', 'w', encoding='utf8').write(page)
-print('ok', len(page), 'left:', re.findall(r'\{\{[A-Z]+\}\}', page))
+if DOC == 'detail':
+    for a, b in (('이 챕터 열기', '이 PART 열기'), ('이 챕터의 항목', '이 PART의 항목'), ('챕터 처음부터 보기', 'PART 처음부터 보기'), ('이전 챕터', '이전 PART'), ('다음 챕터 →', '다음 PART →'), ('챕터 선택으로', 'PART 선택으로')): page = page.replace(a, b)
+import visuals, grouping; page = grouping.apply(visuals.apply(page) if DOC == 'main' else page)   # 카드 위 그림
+open('out.html' if DOC == 'main' else 'out-detail.html', 'w', encoding='utf8').write(page)
+print(DOC, 'ok', len(page), 'left:', re.findall(r'\{\{[A-Z]+\}\}', page))
 for bad in ('·', '것'):
     print(bad, page.count(bad))

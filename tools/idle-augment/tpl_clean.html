@@ -341,7 +341,7 @@ table.tbl{font-size:14.5px}
 <nav class="bar" id="nav">
   <a class="home" href="#top"><b>방치형 RPG 전투 시스템 기획서</b></a>
   <div class="steps">{{TABS}}</div>
-  <div class="side"><a href="index.html">포트폴리오</a></div>
+  <div class="side"><a href="detail.html">상세 문서</a><a href="../index.html">포트폴리오</a></div>
 </nav>
 {{RAIL}}
 <button type="button" class="bk-btn" hidden><b>← 이전 위치로</b><span></span></button>
@@ -386,6 +386,8 @@ table.tbl{font-size:14.5px}
   <div class="preview">{{PREVIEWS}}</div>
 </div></section>
 
+<section class="doc2" id="doc2"><div class="wrap"><a href="detail.html"><span>상세 문서</span><b>프로토타입 설명과 시스템 명세</b><p>시험 방법과 결과, 카드 54장의 수치, 화면과 저장 규칙은 상세 문서로 나눴습니다</p><em>상세 문서 열기 →</em></a></div></section>
+
 <footer class="foot"><div class="wrap">
   <h2>출처</h2>
   {{SOURCES}}
@@ -416,6 +418,7 @@ table.tbl{font-size:14.5px}
   function route(hash,smooth){
     var id=(hash||'').replace(/^#/,'');
     closeDr();
+    if(!document.getElementById(id)&&/^(detail|spec|c\d+|sp\d+)$/.test(id)){location.replace('detail.html#'+id);return;}   /* 12/29 분리 전의 주소도 이어지게 */
     if(!id||id==='top'){show('home');window.scrollTo(0,0);return;}
     if(pvs[id]){var same=cur===id;show(id);if(same)scrollToEl(pvs[id],smooth);else window.scrollTo(0,0);return;}
     var el=document.getElementById(id);if(!el){show('home');return;}

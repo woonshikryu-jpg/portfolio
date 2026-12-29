@@ -25,8 +25,13 @@ TRACK = (seg('기존 웨이브', 'ember_spirit', 'fire_golem') + node('', '첫 �
 WIDE = {
  '2-2': '<div class="dn"><div><small>방치형 RPG 다운로드</small><b class="r">30%<i>감소</i></b></div><div><small>인앱구매 수익</small><b class="g">57%<i>증가</i></b></div><p>최근 12개월, 전년 대비<br>출처: 센서타워(인벤, 2026년 11월)</p></div>',
  '3-1': f'<div class="wd"><h5>질 때마다 고를 수 있는 증강체가 1장씩 늘어납니다<small>어떤 증강체를 쓸지는 도전할 때마다 전부 새로 고릅니다</small></h5><div class="tk big">{TRACK}</div></div>',
- '3-3': '<div class="wd"><h5>증강체가 많을수록 늘어나는 파티 피해<small>세 등급의 평균, 예시(C-4)</small></h5><div class="lk">' + ''.join(f'<div class="{c}"><small>{l}</small><i style="width:{x}%"></i><b>+{x}%</b></div>' for l, x, c in (('증강체 1장', 17, ''), ('증강체 2장', 35, 'o'), ('증강체 3장', 52, 'o'), ('증강체 4장', 69, 'e'))) + '</div></div>',
+ '3-3': '<div class="wd"><h5>증강체가 많을수록 늘어나는 파티 피해<small>세 등급의 평균, 예시(상세 문서 C-4)</small></h5><div class="lk">' + ''.join(f'<div class="{c}"><small>{l}</small><i style="width:{x}%"></i><b>+{x}%</b></div>' for l, x, c in (('증강체 1장', 17, ''), ('증강체 2장', 35, 'o'), ('증강체 3장', 52, 'o'), ('증강체 4장', 69, 'e'))) + '</div></div>',
 }
+def pf(c, t, s): return f'<div class="pf {c}"><b>{t}</b><small>{s}</small></div>'
+AR = '<i class="pf-a">→</i>'
+WIDE['3-5'] = ('<div class="wd"><h5>결제한 뒤의 플레이 흐름<small>비율은 프로토타입 시험 결과</small></h5><div class="pfr">' + AR.join((
+    pf('x', '보스에 막힘', '능력치 100%, 첫 도전 4%'), pf('p', '결제와 성장', '장비, 동료, 레벨'), pf('g', '첫 도전에 돌파', '능력치 200%, 87%'), pf('', '연속 돌파', '증강체 없이 자동전투'), pf('x', '다시 막힘', '새 보스 기준 140%, 26%'), pf('y', '증강체 1장', '2번째 도전까지 83%')))
+  + '</div><p class="pf-n"><b>그다음 선택</b>증강체로 계속 도전하거나, 다시 결제해 첫 도전에 깨는 능력치까지 키웁니다</p></div>')
 import re
 DROP, DROP_W, BOARD = {'1-2'}, set(), {}
 TXT = {'1-2': ['지금처럼 자동 파밍을 하다가, 보스 아이콘을 누르면 보스가 등장합니다', '질 때마다 1장씩 늘어난 증강체를 전부 새로 고릅니다. 고르는 동안에도 자동 파밍은 계속됩니다', '보스 아이콘을 누르면 달라진 공격 방식으로 보스전부터 다시 싸웁니다. 이기면 증강체는 사라집니다']}
