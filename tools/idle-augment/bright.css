@@ -490,6 +490,6 @@ body .sht .tbl.gt tr:not(.gs)>td:first-child,body .sht .tbl.gt tr:not(.gs)>td:fi
 :is(#_x,#_y,body) .tbl.chg.c-etc tr>:nth-child(1){width:20%}:is(#_x,#_y,body) .tbl.chg.c-etc tr>:nth-child(2){width:26%}:is(#_x,#_y,body) .tbl.chg.c-etc tr>:nth-child(3){width:26%}
 :is(#_x,#_y,body) .tbl.chg:is(.c-why,.c-num,.c-etc) td:nth-child(2){background:#f2f4f7!important}
 :is(#_x,#_y,body) .tbl.chg:is(.c-why,.c-num) td:nth-child(3),:is(#_x,#_y,body) .tbl.chg.c-etc td:nth-child(4){background:#fff1c9!important}
-:is(#_x,#_y,body) .tbl.chg:is(.c-why,.c-etc) tbody tr+tr td{border-top:3px solid #fff!important}:is(#_x,#_y,body) .tbl.chg:is(.c-why,.c-etc) tbody tr+tr td:first-child{border-top:1px solid #cfd8e8!important}
+:is(#_x,#_y,body) .tbl.chg:is(.c-why,.c-num,.c-etc) tbody tr+tr td{border-top:1px solid #b9c4d8!important}
 :is(#_x,#_y,body) .tbl.chg.c-num tr>:nth-child(1){width:40%}:is(#_x,#_y,body) .tbl.chg.c-num td:nth-child(3),:is(#_x,#_y,body) .tbl.chg.c-num td:nth-child(4){font-weight:800!important;color:var(--ink)!important}
 @media (max-width:760px){:is(#_x,#_y,body) .tbl.chg{min-width:820px}:is(#_x,#_y,body) .tbl.chg.c-num{min-width:560px}}

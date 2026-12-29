@@ -306,7 +306,7 @@ def growth_bars():
 def boss_bars():
     data = [('첫 도전, 증강체 없음', 1, 'fail'), ('2번째까지, 1장', 35, 'fail'), ('3번째까지, 2장', 84, 'good'), ('4번째까지, 3장', 98, 'good'), ('5번째까지, 4장', 100, 'good')]
     rows = ''.join(f'<div class="bb-row {c}"><span class="bb-l">{l}</span><div class="bb-track"><i style="width:{v}%"></i><b style="{f"left:auto;right:{100 - v}%;margin:0 12px 0 0;color:#fff" if v > 80 else f"left:{v}%"}">{v}%</b></div></div>' for l, v, c in data)
-    return f'<div class="bbars"><div class="bb-head">보스를 깬 비율 (보스 처치, 자동전투 300번)</div>{rows}</div>'
+    return f'<div class="bbars"><div class="bb-head">보스 클리어 비율 (보스 처치, 자동전투 300번)</div>{rows}</div>'
 
 def refshot():
     """소울 스트라이크 직접 플레이 캡처(12/21 사용자). 닉네임은 흐리게 처리"""
@@ -333,7 +333,7 @@ def heat(rows, act=True):
     b = ''
     for x, name, do in rows:
         b += f'<tr{" class=me" if x == 1 else ""}><th><b>{x:g}배</b><small>{name}</small></th>' + ''.join(f'<td class="h{lv(v)}">{v}%</td>' for v in (pct(D_[str(float(x))], i) for i in range(1, 6))) + (f'<td class="do">{do}</td>' if act else '') + '</tr>'
-    return ('<div class="wd ht"><h5>보스를 깬 비율<small>프로토타입의 보스 처치 보스전, 자동전투 300번씩</small></h5><table><thead><tr><th>능력치<small>막힌 유저 = 1배</small></th>' + h + ('<th>필요한 행동</th>' if act else '')
+    return ('<div class="wd ht"><h5>보스 클리어 비율<small>프로토타입의 보스 처치 보스전, 자동전투 300번씩</small></h5><table><thead><tr><th>능력치<small>막힌 유저 = 1배</small></th>' + h + ('<th>필요한 행동</th>' if act else '')
             + '</tr></thead><tbody>' + b + '</tbody></table><p class="ht-k"><span><i class="h1"></i>10% 미만</span><span><i class="h2"></i>10% 이상</span><span><i class="h3"></i>40% 이상</span><span><i class="h4"></i>75% 이상</span><span><i class="h5"></i>90% 이상</span></p></div>')
 
 HEAT = lambda: heat(((1.6, '충분히 키운 유저', '증강체 없이 통과'), (1.2, '조금 부족한 유저', '증강체 1장'), (1, '막힌 유저', '증강체 2, 3장'), (.8, '성장이 느린 유저', '증강체 3, 4장'), (.5, '많이 부족한 유저', '성장이 먼저')))
@@ -344,8 +344,8 @@ def stack_fig():
         c = ''.join(f'<div><span>{"".join('<i class="n"></i>' if j >= n - k else '<i class="o"></i>' for j in range(n))}</span></div>' for n, k in new)
         return f'<div class="sk-r"><p><b>{name}</b><small>{note}</small></p>{c}</div>'
     hd = ''.join(f'<div>{x}</div>' for x in ('2번째 도전', '3번째 도전', '4번째 도전', '5번째 도전', '6번째부터'))
-    return ('<div class="wd sk"><h5>도전마다 새로 고르는 증강체<small><i class="n"></i>새로 고름 <i class="o"></i>지난 도전과 같음</small></h5><div class="sk-g"><div class="sk-r sk-h"><p></p>' + hd + '</div>'
-            + row('쌓는 방식', '1장만 새로 고름', ((1, 1), (2, 1), (3, 1), (4, 1), (4, 0))) + row('지금 방식', '전부 새로 고름', ((1, 1), (2, 2), (3, 3), (4, 4), (4, 4))) + '</div></div>')
+    return ('<div class="wd sk"><h5>도전마다 새로 선택하는 증강체<small><i class="n"></i>새로 선택 <i class="o"></i>지난 도전과 같음</small></h5><div class="sk-g"><div class="sk-r sk-h"><p></p>' + hd + '</div>'
+            + row('2차안', '누적 방식, 1장만 새로 선택', ((1, 1), (2, 1), (3, 1), (4, 1), (4, 0))) + row('최종안', '재선택 방식, 전부 새로 선택', ((1, 1), (2, 2), (3, 3), (4, 4), (4, 4))) + '</div></div>')
 
 HOOKS = {
  '2-1': refshot(),
@@ -550,7 +550,7 @@ for o_, n_ in (('6-5', 'R-1'), ('7-1', 'R-2'), ('7-2', 'R-3')):   # 결과 챕�
 for n_ in range(1, 7):
     _by[f'p{n_}']['label'] = f'CHAPTER 0{n_}'
 _det = _by['detail']; _det.update(label='PART A', name='프로토타입 설명', head='증강체의 효과를 확인하고, 재미까지 더했습니다')
-_prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='증강체 시스템을 직접 시험해 보세요',
+_prf = _by['proof']; _prf.update(label='PROTOTYPE', name='프로토타입', head='증강체 시스템을 직접 체험해 보세요',
                                  subs=[('play', 'P-1', '직접 플레이하기'), ('proof-b', 'P-2', '증명 계획')],
                                  body='{{PLAYBOARD}}' + _prf['body'].replace('<article class="sub" id="proof-b"><div class="sub-b">', '<article class="sub" id="proof-b"><div class="sub-h"><span class="sub-no">P-2</span><h3>증명 계획</h3></div><div class="sub-b"><p class="kb-msg">핵심 놀이 하나를,<br><em>세 가지 방법</em>으로 증명합니다</p>'))
 # 프로토타입을 맨 앞에(사용자 2026-12-22 3시 20분). 증명 계획(P-2)은 R-2 표와 C-5에 같은 내용이 있어 뺌
@@ -635,7 +635,7 @@ if DOC == 'detail':
     <p class="hb-say">방치형 RPG 전투 시스템 기획서의 <mark>상세 문서</mark>입니다</p>
     <p class="hb-cta"><a class="go1" href="#detail">상세 문서 읽기</a><a class="go2" href="index.html">본 기획서로 가기</a></p>
     <dl class="hb-meta"><div><dt>기획 대상</dt><dd>증강체 시스템</dd></div><div><dt>본 기획서</dt><dd>방치형 RPG 전투 시스템 기획서</dd></div><div><dt>작성</dt><dd>유운식</dd></div></dl></div>
-  <div class="dc-l"><a href="#detail"><span>PART A</span><b>프로토타입 설명</b><p>증강체의 효과를 어떻게 시험했고, 어떤 결과가 나왔는지 설명합니다</p></a><a href="#spec"><span>PART B</span><b>시스템 명세</b><p>증강체 시스템을 만드는 데 필요한 규칙, 데이터, 화면, 저장, 확인 항목입니다</p></a></div>
+  <div class="dc-l"><a href="#detail"><span>PART A</span><b>프로토타입 설명</b><p>증강체의 효과를 어떻게 테스트했고, 어떤 결과가 나왔는지 설명합니다</p></a><a href="#spec"><span>PART B</span><b>시스템 명세</b><p>증강체 시스템을 만드는 데 필요한 규칙, 데이터, 화면, 저장, 확인 항목입니다</p></a></div>
 </div></header>''')
     page = between(page, '<section class="core" id="core">', '</section>\n\n', ''); page = between(page, '<section class="core risk" id="risk">', '</section>\n\n', ''); page = between(page, '<section class="values" id="values">', '</section>\n', '')
     page = between(page, '<section class="doc2"', '</section>', ''); page = between(page, '<h2>출처</h2>', '{{SOURCES}}', '<h2>본 기획서</h2><p><a href="index.html">방치형 RPG 전투 시스템 기획서로 가기</a></p>')
@@ -671,7 +671,7 @@ import visuals, grouping; page = grouping.apply(visuals.apply(page) if DOC == 'm
 if DOC == 'main':   # 1-5: 전 방식은 회색, 지금 방식은 노란색으로 통일(사용자 2026-12-29)
     i = page.index('id="s1-5"'); j = page.index('</article>', i); seg = page[i:j]; ks = iter(('c-way', 'c-why', 'c-num', 'c-etc'))
     seg = re.sub(r'<table class="tbl[^"]*">', lambda m: f'<table class="tbl chg {next(ks)}">', seg)
-    seg = seg.replace('[바뀜]', '<em class="cg">바뀜</em>'); n_ = iter(range(9))
+    seg = seg.replace('[변경]', '<em class="cg">변경</em>'); n_ = iter(range(9))
     seg = re.sub(r'<td([^>]*)>(?:<[^>]+>)?\[([^\]]+)\] ?(?:</[^>]+>)?(.*?)</td>', r'<td\1><small class="ct">\2</small><b>\3</b></td>', seg)
     page = page[:i] + seg + page[j:]
 open('out.html' if DOC == 'main' else 'out-detail.html', 'w', encoding='utf8').write(page)
